@@ -65,3 +65,51 @@ Stage Summary:
 - FontAwesome icons loaded dynamically from string names
 - Color themes applied dynamically from string keys
 - All features verified working via Agent Browser
+
+---
+Task ID: 3
+Agent: Main Agent
+Task: Add Roadmap Modal with Vertical Timeline for learning paths
+
+Work Log:
+- Added RoadmapStep interface: { step: number, title: string, description: string, topics: string[] }
+- Updated FieldData interface to include roadmap: RoadmapStep[]
+- Added 3 realistic roadmap steps for each of the 4 fields:
+  - تطوير الويب: أساسيات الويب → أطر عمل الواجهة → الإنتاج والنشر
+  - الذكاء الاصطناعي: الرياضيات والأساسيات → تعلم الآلة الكلاسيكي → التعلم العميق والتطبيقات
+  - الأمن السيبراني: أساسيات الشبكات → اختبار الاختراق → الدفاع والاستجابة
+  - علم البيانات: التحليل التأسيسي → التصوير والإحصاء → النمذجة المتقدمة
+- Built RoadmapModal component with:
+  - Dark Mode cyberpunk design with neon glowing borders matching field color theme
+  - Backdrop blur overlay (bg-black/70 backdrop-blur-md)
+  - Header showing field icon, title, tag, step count, duration, and close X button
+  - Vertical Timeline with gradient line (neon-blue → neon-purple → neon-green)
+  - Timeline nodes: circular buttons with step numbers, transform to checkmark when expanded
+  - Expandable steps: clicking reveals topics grid (2x2) with animated expansion
+  - Neon glow on expanded nodes matching field color theme
+  - End marker with rocket icon and "ابدأ رحلتك الآن!" message
+- Implemented openRoadmap(fieldId) function:
+  - Sets roadmapFieldId state to the clicked field's id
+  - selectedField is derived from fieldsData.find(f => f.id === roadmapFieldId)
+- Implemented closeModal() function:
+  - Resets roadmapFieldId to null
+- Wired CTA button "عرض خارطة الطريق" to call onOpenRoadmap(field.id)
+- Added default roadmap for dynamically added fields (3 generic steps)
+- Used lastFieldId pattern instead of useEffect to reset expandedSteps (lint compliance)
+- Fixed lint error (react-hooks/set-state-in-effect) by using derived state pattern
+- Verified with Agent Browser:
+  - Cybersecurity roadmap opens correctly with 3 steps
+  - Step 1 expands to show topics (OSI Model, TCP/IP Suite, Network Protocols, Linux Administration)
+  - Checkmark icon replaces number when expanded
+  - AI roadmap opens with purple neon theme
+  - Close button works correctly
+  - No console errors
+- Lint passes with zero errors
+
+Stage Summary:
+- Roadmap modal with vertical timeline fully functional
+- openRoadmap(fieldId) and closeModal() functions implemented
+- CTA button wired to openRoadmap
+- Expandable step nodes with animated topic reveal
+- Dynamic neon color theming per field
+- All features verified working via Agent Browser

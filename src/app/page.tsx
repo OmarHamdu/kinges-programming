@@ -6,7 +6,8 @@ import {
   Zap, Target, Users, ArrowRight, Star, Clock,
   BookOpen, Rocket, Terminal, Cpu, Lock, Globe,
   Database, Layers, TrendingUp, Plus, Trash2,
-  Filter, SortAsc, XCircle, Sparkles
+  Filter, SortAsc, XCircle, Sparkles, Map,
+  CheckCircle2, Circle, ChevronDown
 } from 'lucide-react'
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -166,6 +167,13 @@ const colorThemes: Record<string, ColorTheme> = {
 /* ──────────────────────────────────────────────
    3. Field Data Interface (JSON Schema)
    ────────────────────────────────────────────── */
+interface RoadmapStep {
+  step: number
+  title: string
+  description: string
+  topics: string[]
+}
+
 interface FieldData {
   id: number
   title: string
@@ -178,6 +186,7 @@ interface FieldData {
   duration: string
   modules: number
   tag: string
+  roadmap: RoadmapStep[]         // Learning path steps
 }
 
 /* ──────────────────────────────────────────────
@@ -196,6 +205,26 @@ const initialFieldsData: FieldData[] = [
     duration: '6 أشهر',
     modules: 56,
     tag: 'ويب',
+    roadmap: [
+      {
+        step: 1,
+        title: 'أساسيات الويب',
+        description: 'تعلم الأساسيات الصلبة لتطوير الويب من HTML/CSS/JS إلى فهم بروتوكولات الإنترنت.',
+        topics: ['HTML5 & Semantic Tags', 'CSS3 & Flexbox/Grid', 'JavaScript ES6+', 'HTTP & Browser APIs'],
+      },
+      {
+        step: 2,
+        title: 'أطر عمل الواجهة',
+        description: 'إتقان React و Next.js وبناء تطبيقاتSPA متقدمة مع إدارة الحالة.',
+        topics: ['React Components & Hooks', 'Next.js App Router', 'State Management (Zustand)', 'TypeScript Integration'],
+      },
+      {
+        step: 3,
+        title: 'الإنتاج والنشر',
+        description: 'تعلم بناء واجهات خلفية API وأتمتة النشر والمراقبة في بيئة الإنتاج.',
+        topics: ['REST API Design', 'Authentication & Security', 'CI/CD Pipelines', 'Performance Monitoring'],
+      },
+    ],
   },
   {
     id: 2,
@@ -209,6 +238,26 @@ const initialFieldsData: FieldData[] = [
     duration: '10 أشهر',
     modules: 68,
     tag: 'AI',
+    roadmap: [
+      {
+        step: 1,
+        title: 'الرياضيات والأساسيات',
+        description: 'بناء أساس رياضي قوي في الجبر الخطي والاحتمالات والإحصاء.',
+        topics: ['Linear Algebra', 'Probability & Statistics', 'Calculus & Optimization', 'Python for Data Science'],
+      },
+      {
+        step: 2,
+        title: 'تعلم الآلة الكلاسيكي',
+        description: 'فهم خوارزميات التعلم التقليدية والتدريب والتقييم.',
+        topics: ['Supervised Learning', 'Unsupervised Learning', 'Model Evaluation & CV', 'Scikit-learn & Pandas'],
+      },
+      {
+        step: 3,
+        title: 'التعلم العميق والتطبيقات',
+        description: 'بناء شبكات عصبية عميقة وتطبيقات متقدمة في NLP ورؤية الحاسوب.',
+        topics: ['Neural Networks & PyTorch', 'NLP & Transformers', 'Computer Vision', 'MLOps & Deployment'],
+      },
+    ],
   },
   {
     id: 3,
@@ -222,6 +271,26 @@ const initialFieldsData: FieldData[] = [
     duration: '8 أشهر',
     modules: 42,
     tag: 'أمن',
+    roadmap: [
+      {
+        step: 1,
+        title: 'أساسيات الشبكات',
+        description: 'فهم عميق لبنية الشبكات والبروتوكولات وأساسيات الأمن.',
+        topics: ['OSI Model', 'TCP/IP Suite', 'Network Protocols', 'Linux Administration'],
+      },
+      {
+        step: 2,
+        title: 'اختبار الاختراق',
+        description: 'تعلم تقنيات الفحص والاستغلال واختبار أمان الأنظمة.',
+        topics: ['Reconnaissance & OSINT', 'Vulnerability Assessment', 'Exploitation (Metasploit)', 'Web Application Hacking'],
+      },
+      {
+        step: 3,
+        title: 'الدفاع والاستجابة',
+        description: 'بناء أنظمة دفاعية والتحقيق في الحوادث والهندسة العكسية.',
+        topics: ['SIEM & Log Analysis', 'Incident Response', 'Malware Analysis', 'Reverse Engineering'],
+      },
+    ],
   },
   {
     id: 4,
@@ -235,6 +304,26 @@ const initialFieldsData: FieldData[] = [
     duration: '7 أشهر',
     modules: 48,
     tag: 'بيانات',
+    roadmap: [
+      {
+        step: 1,
+        title: 'التحليل التأسيسي',
+        description: 'إتقان أدوات التحليل الأساسية والاستكشاف مع Python.',
+        topics: ['Python & Pandas', 'Data Wrangling & Cleaning', 'Exploratory Data Analysis', 'SQL & Databases'],
+      },
+      {
+        step: 2,
+        title: 'التصوير والإحصاء',
+        description: 'بناء تصورات متقدمة وفهم الإحصاء التطبيقي.',
+        topics: ['Matplotlib & Seaborn', 'Statistical Inference', 'Hypothesis Testing', 'Dashboarding (Plotly)'],
+      },
+      {
+        step: 3,
+        title: 'النمذجة المتقدمة',
+        description: 'بناء نماذج تنبؤية ومعالجة البيانات الضخمة.',
+        topics: ['Machine Learning Pipelines', 'Feature Engineering', 'Big Data (Spark)', 'Storytelling with Data'],
+      },
+    ],
   },
 ]
 
@@ -316,10 +405,12 @@ function FieldCard({
   field,
   index,
   onDelete,
+  onOpenRoadmap,
 }: {
   field: FieldData
   index: number
   onDelete?: (id: number) => void
+  onOpenRoadmap: (id: number) => void
 }) {
   const theme = colorThemes[field.color_theme] || colorThemes.neonBlue
   const faIcon = iconMap[field.icon] || faCode
@@ -400,7 +491,9 @@ function FieldCard({
         </div>
 
         {/* CTA Button */}
-        <button className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg
+        <button
+          onClick={(e) => { e.stopPropagation(); onOpenRoadmap(field.id) }}
+          className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg
           ${theme.btnBg} ${theme.btnText} border ${theme.btnBorder}
           ${theme.btnHoverBg} ${theme.btnHoverBorder} ${theme.btnGlow}
           transition-all duration-300 text-sm font-medium group/btn`}>
@@ -453,6 +546,11 @@ function AddFieldModal({
       id: Date.now(),
       ...form,
       difficulty_label: getAutoLabel(form.difficulty_level),
+      roadmap: [
+        { step: 1, title: 'الأساسيات', description: 'تعلم المفاهيم الأساسية والأدوات الأولية.', topics: ['المفاهيم الأساسية', 'إعداد البيئة', 'أول مشروع'] },
+        { step: 2, title: 'المتوسط', description: 'تعمق في المفاهيم المتوسطة وبناء مشاريع عملية.', topics: ['المشاريع العملية', 'أفضل الممارسات', 'الأنماط المتقدمة'] },
+        { step: 3, title: 'الاحتراف', description: 'إتقان المهارات المتقدمة والاستعداد لسوق العمل.', topics: ['المشاريع المتقدمة', 'التحسين والأداء', 'الاستعداد للعمل'] },
+      ],
     })
     setForm({
       title: '',
@@ -656,6 +754,217 @@ function AddFieldModal({
             <Plus className="w-5 h-5" />
             إضافة المجال
           </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+/* ──────────────────────────────────────────────
+   9b. Roadmap Modal — Vertical Timeline
+   ────────────────────────────────────────────── */
+function RoadmapModal({
+  isOpen,
+  onClose,
+  field,
+}: {
+  isOpen: boolean
+  onClose: () => void
+  field: FieldData | null
+}) {
+  const [expandedSteps, setExpandedSteps] = useState<Set<number>>(new Set())
+  const [lastFieldId, setLastFieldId] = useState<number | null>(null)
+
+  // Reset expanded when field changes (not in an effect)
+  if (field && field.id !== lastFieldId) {
+    setLastFieldId(field.id)
+    setExpandedSteps(new Set())
+  }
+
+  const toggleStep = (step: number) => {
+    setExpandedSteps((prev) => {
+      const next = new Set(prev)
+      if (next.has(step)) {
+        next.delete(step)
+      } else {
+        next.add(step)
+      }
+      return next
+    })
+  }
+
+  if (!isOpen || !field) return null
+
+  const theme = colorThemes[field.color_theme] || colorThemes.neonBlue
+  const faIcon = iconMap[field.icon] || faCode
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0, y: 20 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.9, opacity: 0, y: 20 }}
+        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+        className="bg-cyber-card border border-cyber-border rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+        style={{ boxShadow: `0 0 40px rgba(0,0,0,0.5), 0 0 2px ${field.color_theme === 'neonBlue' ? 'rgba(0,212,255,0.3)' : field.color_theme === 'neonPurple' ? 'rgba(180,74,255,0.3)' : field.color_theme === 'neonRed' ? 'rgba(255,51,85,0.3)' : field.color_theme === 'neonGreen' ? 'rgba(0,255,136,0.3)' : 'rgba(0,212,255,0.3)'}` }}
+      >
+        {/* Header */}
+        <div className="relative p-6 border-b border-cyber-border bg-cyber-darker/50">
+          {/* Background glow */}
+          <div className={`absolute inset-0 pointer-events-none ${theme.tagBg} opacity-30`} />
+
+          <div className="relative flex items-start justify-between">
+            <div className="flex items-center gap-4">
+              <div className={`p-3 rounded-xl bg-cyber-card border border-cyber-border ${theme.accent}`}>
+                <FontAwesomeIcon icon={faIcon} className="w-7 h-7" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-foreground">{field.title}</h3>
+                <div className="flex items-center gap-3 mt-1">
+                  <span className={`text-xs font-mono px-2 py-0.5 rounded-full border border-cyber-border ${theme.accent} bg-cyber-darker`}>
+                    {field.tag}
+                  </span>
+                  <span className="text-xs text-muted-foreground flex items-center gap-1">
+                    <Map className="w-3 h-3" />
+                    {field.roadmap.length} خطوات
+                  </span>
+                  <span className="text-xs text-muted-foreground flex items-center gap-1">
+                    <Clock className="w-3 h-3" />
+                    {field.duration}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <button
+              onClick={onClose}
+              className="w-8 h-8 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-center
+                text-muted-foreground hover:text-neon-red hover:border-neon-red/30 transition-all duration-200"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Timeline Content */}
+        <div className="p-6 overflow-y-auto max-h-[calc(90vh-100px)]">
+          <div className="relative">
+            {/* Vertical line */}
+            <div className="absolute right-[19px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-neon-blue/40 via-neon-purple/40 to-neon-green/40" />
+
+            {/* Steps */}
+            <div className="space-y-6">
+              {field.roadmap.map((step, idx) => {
+                const isExpanded = expandedSteps.has(step.step)
+                const isLast = idx === field.roadmap.length - 1
+
+                return (
+                  <motion.div
+                    key={step.step}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: idx * 0.15 }}
+                  >
+                    <div className="relative flex gap-5">
+                      {/* Timeline Node */}
+                      <div className="relative z-10 flex-shrink-0">
+                        <button
+                          onClick={() => toggleStep(step.step)}
+                          className={`w-10 h-10 rounded-full border-2 flex items-center justify-center
+                            transition-all duration-300 cursor-pointer
+                            ${isExpanded
+                              ? `${theme.accent} border-current bg-cyber-card shadow-lg`
+                              : 'border-cyber-border bg-cyber-darker text-muted-foreground hover:border-neon-blue/40 hover:text-neon-blue'
+                            }`}
+                          style={isExpanded ? { boxShadow: `0 0 15px ${field.color_theme === 'neonBlue' ? 'rgba(0,212,255,0.4)' : field.color_theme === 'neonPurple' ? 'rgba(180,74,255,0.4)' : field.color_theme === 'neonRed' ? 'rgba(255,51,85,0.4)' : 'rgba(0,255,136,0.4)'}` } : {}}
+                        >
+                          {isExpanded ? (
+                            <CheckCircle2 className="w-5 h-5" />
+                          ) : (
+                            <span className="text-sm font-mono font-bold">{step.step}</span>
+                          )}
+                        </button>
+                      </div>
+
+                      {/* Step Content */}
+                      <div className={`flex-1 pb-${isLast ? '0' : '2'}`}>
+                        <button
+                          onClick={() => toggleStep(step.step)}
+                          className="w-full text-right group/step"
+                        >
+                          <div className="flex items-center justify-between">
+                            <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
+                            <div className="flex items-center gap-2">
+                              <span className="text-[10px] font-mono text-muted-foreground">الخطوة {step.step}</span>
+                              <h4 className={`text-base font-bold transition-colors duration-200 ${isExpanded ? theme.accent : 'text-foreground group-hover/step:text-neon-blue'}`}>
+                                {step.title}
+                              </h4>
+                            </div>
+                          </div>
+                          <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+                            {step.description}
+                          </p>
+                        </button>
+
+                        {/* Expanded Topics */}
+                        <AnimatePresence>
+                          {isExpanded && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="mt-3 p-4 rounded-xl bg-cyber-darker border border-cyber-border">
+                                <p className="text-xs text-muted-foreground mb-3 flex items-center gap-1">
+                                  <Layers className="w-3 h-3" />
+                                  المواضيع المشمولة
+                                </p>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                  {step.topics.map((topic, tIdx) => (
+                                    <motion.div
+                                      key={tIdx}
+                                      initial={{ opacity: 0, y: 5 }}
+                                      animate={{ opacity: 1, y: 0 }}
+                                      transition={{ duration: 0.2, delay: tIdx * 0.05 }}
+                                      className="flex items-center gap-2 px-3 py-2 rounded-lg bg-cyber-card border border-cyber-border/50"
+                                    >
+                                      <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${theme.accent.replace('text-', 'bg-')}`} />
+                                      <span className="text-xs text-foreground">{topic}</span>
+                                    </motion.div>
+                                  ))}
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+                  </motion.div>
+                )
+              })}
+            </div>
+
+            {/* End marker */}
+            <div className="relative flex gap-5 mt-6">
+              <div className="relative z-10 flex-shrink-0">
+                <div className="w-10 h-10 rounded-full border-2 border-neon-green/40 bg-cyber-darker flex items-center justify-center">
+                  <Rocket className="w-4 h-4 text-neon-green" />
+                </div>
+              </div>
+              <div className="flex-1 pt-2">
+                <p className="text-sm font-bold text-neon-green">ابدأ رحلتك الآن! 🚀</p>
+                <p className="text-xs text-muted-foreground mt-0.5">أنت جاهز للبدء في هذا المسار</p>
+              </div>
+            </div>
+          </div>
         </div>
       </motion.div>
     </motion.div>
@@ -874,6 +1183,21 @@ function FieldsSection() {
   const [sortBy, setSortBy] = useState<SortOption>('default')
   const [filterDifficulty, setFilterDifficulty] = useState<number | null>(null)
   const [showFilters, setShowFilters] = useState(false)
+  const [roadmapFieldId, setRoadmapFieldId] = useState<number | null>(null)
+
+  // ─── openRoadmap(fieldId): find the field and open the modal ───
+  const openRoadmap = useCallback((fieldId: number) => {
+    setRoadmapFieldId(fieldId)
+  }, [])
+
+  // ─── closeModal(): close the roadmap modal ───
+  const closeModal = useCallback(() => {
+    setRoadmapFieldId(null)
+  }, [])
+
+  const selectedField = roadmapFieldId !== null
+    ? fieldsData.find((f) => f.id === roadmapFieldId) ?? null
+    : null
 
   // ─── Render Function: generates cards from fieldsData ───
   const renderFields = useCallback(() => {
@@ -1084,6 +1408,7 @@ function FieldsSection() {
                 field={field}
                 index={index}
                 onDelete={handleDelete}
+                onOpenRoadmap={openRoadmap}
               />
             ))}
           </AnimatePresence>
@@ -1159,6 +1484,17 @@ function FieldsSection() {
             isOpen={showModal}
             onClose={() => setShowModal(false)}
             onAdd={handleAdd}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Roadmap Modal */}
+      <AnimatePresence>
+        {roadmapFieldId !== null && (
+          <RoadmapModal
+            isOpen={roadmapFieldId !== null}
+            onClose={closeModal}
+            field={selectedField}
           />
         )}
       </AnimatePresence>
