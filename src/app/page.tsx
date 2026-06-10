@@ -1,171 +1,263 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Shield, Code2, Brain, BarChart3, Cloud, Smartphone,
-  Wifi, Link2, GitBranch, ChevronLeft, Menu, X,
+  ChevronLeft, Menu, X,
   Zap, Target, Users, ArrowRight, Star, Clock,
   BookOpen, Rocket, Terminal, Cpu, Lock, Globe,
-  Database, Layers, TrendingUp
+  Database, Layers, TrendingUp, Plus, Trash2,
+  Filter, SortAsc, XCircle, Sparkles
 } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo, useCallback } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faShieldHalved,
+  faCode,
+  faBrain,
+  faChartLine,
+  faCloud,
+  faMobileScreen,
+  faWifi,
+  faLink,
+  faCodeBranch,
+  faMicrochip,
+  faRobot,
+  faDatabase,
+  faBug,
+  faServer,
+  faPalette,
+  faGamepad,
+} from '@fortawesome/free-solid-svg-icons'
+import {
+  faReact,
+  faPython,
+  faAws,
+  faDocker,
+  faEthereum,
+} from '@fortawesome/free-brands-svg-icons'
 
-// Types
-interface Field {
+/* ──────────────────────────────────────────────
+   1. FontAwesome Icon Map
+   Maps string names → FontAwesome icon objects
+   ────────────────────────────────────────────── */
+const iconMap: Record<string, any> = {
+  faShieldHalved,
+  faCode,
+  faBrain,
+  faChartLine,
+  faCloud,
+  faMobileScreen,
+  faWifi,
+  faLink,
+  faCodeBranch,
+  faMicrochip,
+  faRobot,
+  faDatabase,
+  faBug,
+  faServer,
+  faPalette,
+  faGamepad,
+  faReact,
+  faPython,
+  faAws,
+  faDocker,
+  faEthereum,
+}
+
+/* ──────────────────────────────────────────────
+   2. Color Theme Map
+   Maps theme string names → actual Tailwind classes
+   ────────────────────────────────────────────── */
+interface ColorTheme {
+  accent: string
+  gradient: string
+  glowShadow: string
+  tagBg: string
+  hoverBorder: string
+  btnBg: string
+  btnText: string
+  btnBorder: string
+  btnHoverBg: string
+  btnHoverBorder: string
+  btnGlow: string
+}
+
+const colorThemes: Record<string, ColorTheme> = {
+  neonBlue: {
+    accent: 'text-neon-blue',
+    gradient: 'from-neon-blue to-cyan-400',
+    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(0,212,255,0.3)]',
+    tagBg: 'bg-neon-blue/10',
+    hoverBorder: 'group-hover:border-neon-blue/30',
+    btnBg: 'bg-neon-blue/10',
+    btnText: 'text-neon-blue',
+    btnBorder: 'border-neon-blue/20',
+    btnHoverBg: 'hover:bg-neon-blue/20',
+    btnHoverBorder: 'hover:border-neon-blue/40',
+    btnGlow: 'hover:glow-blue',
+  },
+  neonPurple: {
+    accent: 'text-neon-purple',
+    gradient: 'from-neon-purple to-purple-400',
+    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(180,74,255,0.3)]',
+    tagBg: 'bg-neon-purple/10',
+    hoverBorder: 'group-hover:border-neon-purple/30',
+    btnBg: 'bg-neon-purple/10',
+    btnText: 'text-neon-purple',
+    btnBorder: 'border-neon-purple/20',
+    btnHoverBg: 'hover:bg-neon-purple/20',
+    btnHoverBorder: 'hover:border-neon-purple/40',
+    btnGlow: 'hover:glow-purple',
+  },
+  neonGreen: {
+    accent: 'text-neon-green',
+    gradient: 'from-neon-green to-emerald-400',
+    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(0,255,136,0.3)]',
+    tagBg: 'bg-neon-green/10',
+    hoverBorder: 'group-hover:border-neon-green/30',
+    btnBg: 'bg-neon-green/10',
+    btnText: 'text-neon-green',
+    btnBorder: 'border-neon-green/20',
+    btnHoverBg: 'hover:bg-neon-green/20',
+    btnHoverBorder: 'hover:border-neon-green/40',
+    btnGlow: '',
+  },
+  neonRed: {
+    accent: 'text-neon-red',
+    gradient: 'from-red-500 to-neon-red',
+    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(255,51,85,0.3)]',
+    tagBg: 'bg-neon-red/10',
+    hoverBorder: 'group-hover:border-neon-red/30',
+    btnBg: 'bg-neon-red/10',
+    btnText: 'text-neon-red',
+    btnBorder: 'border-neon-red/20',
+    btnHoverBg: 'hover:bg-neon-red/20',
+    btnHoverBorder: 'hover:border-neon-red/40',
+    btnGlow: '',
+  },
+  neonOrange: {
+    accent: 'text-neon-orange',
+    gradient: 'from-neon-orange to-orange-400',
+    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(255,107,43,0.3)]',
+    tagBg: 'bg-neon-orange/10',
+    hoverBorder: 'group-hover:border-neon-orange/30',
+    btnBg: 'bg-neon-orange/10',
+    btnText: 'text-neon-orange',
+    btnBorder: 'border-neon-orange/20',
+    btnHoverBg: 'hover:bg-neon-orange/20',
+    btnHoverBorder: 'hover:border-neon-orange/40',
+    btnGlow: '',
+  },
+  neonPink: {
+    accent: 'text-neon-pink',
+    gradient: 'from-neon-pink to-pink-400',
+    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(255,45,149,0.3)]',
+    tagBg: 'bg-neon-pink/10',
+    hoverBorder: 'group-hover:border-neon-pink/30',
+    btnBg: 'bg-neon-pink/10',
+    btnText: 'text-neon-pink',
+    btnBorder: 'border-neon-pink/20',
+    btnHoverBg: 'hover:bg-neon-pink/20',
+    btnHoverBorder: 'hover:border-neon-pink/40',
+    btnGlow: '',
+  },
+}
+
+/* ──────────────────────────────────────────────
+   3. Field Data Interface (JSON Schema)
+   ────────────────────────────────────────────── */
+interface FieldData {
   id: number
-  icon: React.ReactNode
   title: string
-  difficulty: number
-  difficultyLabel: string
-  difficultyColor: string
   description: string
+  difficulty_level: number       // 1-10
+  difficulty_label: string       // e.g. "متقدم"
+  icon: string                   // FontAwesome class name like "faShieldHalved"
+  color_theme: string            // Theme key like "neonBlue"
   students: string
   duration: string
   modules: number
-  accentColor: string
-  glowClass: string
   tag: string
 }
 
-// Data
-const fields: Field[] = [
+/* ──────────────────────────────────────────────
+   4. fieldsData — JSON Array (Dynamic Data Source)
+   ────────────────────────────────────────────── */
+const initialFieldsData: FieldData[] = [
   {
     id: 1,
-    icon: <Shield className="w-7 h-7" />,
-    title: 'الأمن السيبراني الهجومي',
-    difficulty: 9,
-    difficultyLabel: 'متقدم جداً',
-    difficultyColor: 'from-red-500 to-neon-red',
-    description: 'تعلم اختبار الاختراق، تحليل الثغرات، والهندسة العكسية لحماية الأنظمة من التهديدات المتقدمة.',
-    students: '2.4K',
-    duration: '8 أشهر',
-    modules: 42,
-    accentColor: 'text-neon-red',
-    glowClass: 'group-hover:shadow-[0_0_25px_rgba(255,51,85,0.3)]',
-    tag: 'أمن',
-  },
-  {
-    id: 2,
-    icon: <Code2 className="w-7 h-7" />,
     title: 'تطوير الويب المتقدم',
-    difficulty: 6,
-    difficultyLabel: 'متوسط',
-    difficultyColor: 'from-neon-blue to-cyan-400',
-    description: 'إتقان React و Next.js وبناء تطبيقات ويب حديثة مع أفضل الممارسات والأدوات المتقدمة.',
+    description: 'إتقان React و Next.js وبناء تطبيقات ويب حديثة مع أفضل الممارسات والأدوات المتقدمة لتطوير واجهات مستخدم استثنائية.',
+    difficulty_level: 6,
+    difficulty_label: 'متوسط',
+    icon: 'faCode',
+    color_theme: 'neonBlue',
     students: '8.1K',
     duration: '6 أشهر',
     modules: 56,
-    accentColor: 'text-neon-blue',
-    glowClass: 'group-hover:shadow-[0_0_25px_rgba(0,212,255,0.3)]',
     tag: 'ويب',
   },
   {
-    id: 3,
-    icon: <Brain className="w-7 h-7" />,
+    id: 2,
     title: 'الذكاء الاصطناعي',
-    difficulty: 8,
-    difficultyLabel: 'متقدم',
-    difficultyColor: 'from-neon-purple to-purple-400',
-    description: 'تعمق في تعلم الآلة والشبكات العصبية ومعالجة اللغات الطبيعية ورؤية الحاسوب.',
+    description: 'تعمق في تعلم الآلة والشبكات العصبية ومعالجة اللغات الطبيعية ورؤية الحاسوب لبناء أنظمة ذكية متقدمة.',
+    difficulty_level: 8,
+    difficulty_label: 'متقدم',
+    icon: 'faBrain',
+    color_theme: 'neonPurple',
     students: '5.7K',
     duration: '10 أشهر',
     modules: 68,
-    accentColor: 'text-neon-purple',
-    glowClass: 'group-hover:shadow-[0_0_25px_rgba(180,74,255,0.3)]',
     tag: 'AI',
   },
   {
+    id: 3,
+    title: 'الأمن السيبراني',
+    description: 'تعلم اختبار الاختراق، تحليل الثغرات، والهندسة العكسية لحماية الأنظمة من التهديدات المتقدمة والهجمات السيبرانية.',
+    difficulty_level: 9,
+    difficulty_label: 'متقدم جداً',
+    icon: 'faShieldHalved',
+    color_theme: 'neonRed',
+    students: '2.4K',
+    duration: '8 أشهر',
+    modules: 42,
+    tag: 'أمن',
+  },
+  {
     id: 4,
-    icon: <BarChart3 className="w-7 h-7" />,
     title: 'علم البيانات',
-    difficulty: 7,
-    difficultyLabel: 'متوسط-متقدم',
-    difficultyColor: 'from-neon-green to-emerald-400',
-    description: 'تحليل البيانات الضخمة وبناء النماذج التنبؤية باستخدام Python وأدوات التحليل المتقدمة.',
+    description: 'تحليل البيانات الضخمة وبناء النماذج التنبؤية باستخدام Python وأدوات التحليل المتقدمة لاستخراج الرؤى القيمة.',
+    difficulty_level: 7,
+    difficulty_label: 'متوسط-متقدم',
+    icon: 'faChartLine',
+    color_theme: 'neonGreen',
     students: '4.2K',
     duration: '7 أشهر',
     modules: 48,
-    accentColor: 'text-neon-green',
-    glowClass: 'group-hover:shadow-[0_0_25px_rgba(0,255,136,0.3)]',
     tag: 'بيانات',
-  },
-  {
-    id: 5,
-    icon: <Cloud className="w-7 h-7" />,
-    title: 'الحوسبة السحابية',
-    difficulty: 7,
-    difficultyLabel: 'متوسط-متقدم',
-    difficultyColor: 'from-neon-blue to-blue-400',
-    description: 'إتقان AWS و Azure و GCP وبنى البنية التحتية السحابية وتصميم أنظمة موزعة قابلة للتوسع.',
-    students: '3.8K',
-    duration: '8 أشهر',
-    modules: 52,
-    accentColor: 'text-neon-blue',
-    glowClass: 'group-hover:shadow-[0_0_25px_rgba(0,212,255,0.3)]',
-    tag: 'سحابة',
-  },
-  {
-    id: 6,
-    icon: <Smartphone className="w-7 h-7" />,
-    title: 'تطوير تطبيقات الموبايل',
-    difficulty: 5,
-    difficultyLabel: 'متوسط',
-    difficultyColor: 'from-neon-orange to-orange-400',
-    description: 'بناء تطبيقات iOS و Android باستخدام React Native و Flutter مع تجربة مستخدم استثنائية.',
-    students: '6.3K',
-    duration: '5 أشهر',
-    modules: 38,
-    accentColor: 'text-neon-orange',
-    glowClass: 'group-hover:shadow-[0_0_25px_rgba(255,107,43,0.3)]',
-    tag: 'موبايل',
-  },
-  {
-    id: 7,
-    icon: <Wifi className="w-7 h-7" />,
-    title: 'إنترنت الأشياء',
-    difficulty: 7,
-    difficultyLabel: 'متوسط-متقدم',
-    difficultyColor: 'from-teal-400 to-cyan-400',
-    description: 'تصميم أنظمة IoT وتوصيل الأجهزة الذكية وبناء حلول المنازل والمدن الذكية.',
-    students: '1.9K',
-    duration: '6 أشهر',
-    modules: 34,
-    accentColor: 'text-teal-400',
-    glowClass: 'group-hover:shadow-[0_0_25px_rgba(45,212,191,0.3)]',
-    tag: 'IoT',
-  },
-  {
-    id: 8,
-    icon: <Link2 className="w-7 h-7" />,
-    title: 'البلوكتشين',
-    difficulty: 8,
-    difficultyLabel: 'متقدم',
-    difficultyColor: 'from-neon-purple to-violet-400',
-    description: 'تطوير العقود الذكية وDeFi وتطبيقات الويب 3.0 على منصات Ethereum و Solana.',
-    students: '2.1K',
-    duration: '7 أشهر',
-    modules: 36,
-    accentColor: 'text-neon-purple',
-    glowClass: 'group-hover:shadow-[0_0_25px_rgba(180,74,255,0.3)]',
-    tag: 'Web3',
-  },
-  {
-    id: 9,
-    icon: <GitBranch className="w-7 h-7" />,
-    title: 'ديفوبس',
-    difficulty: 6,
-    difficultyLabel: 'متوسط',
-    difficultyColor: 'from-neon-green to-lime-400',
-    description: 'إتقان CI/CD و Docker و Kubernetes وأتمتة عمليات التطوير والنشر والمراقبة.',
-    students: '4.5K',
-    duration: '6 أشهر',
-    modules: 44,
-    accentColor: 'text-neon-green',
-    glowClass: 'group-hover:shadow-[0_0_25px_rgba(0,255,136,0.3)]',
-    tag: 'DevOps',
   },
 ]
 
+/* ──────────────────────────────────────────────
+   5. Helper: Get difficulty color based on level
+   ────────────────────────────────────────────── */
+function getDifficultyGradient(level: number): string {
+  if (level >= 8) return 'from-red-500 to-neon-red'
+  if (level >= 6) return 'from-neon-orange to-orange-400'
+  if (level >= 4) return 'from-neon-blue to-cyan-400'
+  return 'from-neon-green to-emerald-400'
+}
+
+function getDifficultyColorTag(level: number): string {
+  if (level >= 8) return 'text-neon-red'
+  if (level >= 6) return 'text-neon-orange'
+  if (level >= 4) return 'text-neon-blue'
+  return 'text-neon-green'
+}
+
+/* ──────────────────────────────────────────────
+   6. Static Data
+   ────────────────────────────────────────────── */
 const stats = [
   { icon: <Users className="w-5 h-5" />, value: '50K+', label: 'متعلّم نشط' },
   { icon: <BookOpen className="w-5 h-5" />, value: '400+', label: 'وحدة تعليمية' },
@@ -180,56 +272,97 @@ const navLinks = [
   { label: 'المدونة', href: '#blog' },
 ]
 
-// Components
-function DifficultyBar({ level, color }: { level: number; color: string }) {
+/* ──────────────────────────────────────────────
+   7. DifficultyBar Component (Dynamic Width)
+   ────────────────────────────────────────────── */
+function DifficultyBar({ level }: { level: number }) {
   const percentage = (level / 10) * 100
+  const gradient = getDifficultyGradient(level)
+  const colorTag = getDifficultyColorTag(level)
+
   return (
     <div className="space-y-1.5">
       <div className="flex justify-between items-center text-xs">
         <span className="text-muted-foreground">مستوى الصعوبة</span>
-        <span className="font-mono text-foreground font-bold">{level}/10</span>
+        <span className={`font-mono font-bold ${colorTag}`}>{level}/10</span>
       </div>
-      <div className="h-2 w-full rounded-full bg-cyber-darker overflow-hidden border border-cyber-border">
+      <div className="h-2.5 w-full rounded-full bg-cyber-darker overflow-hidden border border-cyber-border">
         <motion.div
-          className={`h-full rounded-full bg-gradient-to-l ${color} relative`}
+          className={`h-full rounded-full bg-gradient-to-l ${gradient} relative`}
           initial={{ width: 0 }}
           whileInView={{ width: `${percentage}%` }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
         >
-          <div className="absolute inset-0 bg-gradient-to-l from-white/20 to-transparent rounded-full" />
+          {/* Shine overlay */}
+          <div className="absolute inset-0 bg-gradient-to-l from-white/25 to-transparent rounded-full" />
+          {/* Pulsing glow on the end */}
+          <div className={`absolute left-0 top-0 h-full w-3 rounded-full bg-gradient-to-l ${gradient} opacity-80 blur-sm`} />
         </motion.div>
+      </div>
+      <div className="flex items-center gap-1">
+        <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${getDifficultyGradient(level).split(' ')[0].replace('from-', 'bg-')}/10 ${colorTag}`}>
+          {level >= 8 ? '🔴' : level >= 6 ? '🟠' : level >= 4 ? '🔵' : '🟢'} {level <= 3 ? 'مبتدئ' : level <= 5 ? 'متوسط' : level <= 7 ? 'متقدم' : 'خبير'}
+        </span>
       </div>
     </div>
   )
 }
 
-function FieldCard({ field, index }: { field: Field; index: number }) {
+/* ──────────────────────────────────────────────
+   8. FieldCard — Generated Dynamically from Data
+   ────────────────────────────────────────────── */
+function FieldCard({
+  field,
+  index,
+  onDelete,
+}: {
+  field: FieldData
+  index: number
+  onDelete?: (id: number) => void
+}) {
+  const theme = colorThemes[field.color_theme] || colorThemes.neonBlue
+  const faIcon = iconMap[field.icon] || faCode
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
+      layout
+      initial={{ opacity: 0, y: 30, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -20, scale: 0.95 }}
+      transition={{ duration: 0.4, delay: index * 0.06 }}
     >
       <div
         className={`group relative rounded-xl border border-cyber-border bg-cyber-card p-6
-          transition-all duration-500 hover:border-neon-blue/30 hover:bg-cyber-card-hover
-          ${field.glowClass} cursor-pointer overflow-hidden`}
+          transition-all duration-500 hover:bg-cyber-card-hover
+          ${theme.hoverBorder} ${theme.glowShadow} cursor-pointer overflow-hidden`}
       >
-        {/* Background glow effect */}
+        {/* Background glow on hover */}
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-          <div className="absolute top-0 right-0 w-40 h-40 bg-neon-blue/5 rounded-full blur-3xl" />
+          <div className={`absolute top-0 right-0 w-40 h-40 rounded-full blur-3xl ${theme.tagBg}`} />
           <div className="absolute bottom-0 left-0 w-32 h-32 bg-neon-purple/5 rounded-full blur-3xl" />
         </div>
 
+        {/* Delete button */}
+        {onDelete && (
+          <button
+            onClick={(e) => { e.stopPropagation(); onDelete(field.id) }}
+            className="absolute top-3 left-3 w-7 h-7 rounded-md bg-cyber-darker border border-cyber-border
+              flex items-center justify-center text-muted-foreground hover:text-neon-red hover:border-neon-red/30
+              transition-all duration-200 opacity-0 group-hover:opacity-100 z-10"
+            title="حذف المجال"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
+        )}
+
         {/* Top row: icon, tag, students */}
         <div className="relative flex items-start justify-between mb-4">
-          <div className={`p-3 rounded-lg bg-cyber-darker border border-cyber-border group-hover:border-neon-blue/20 transition-colors duration-300 ${field.accentColor}`}>
-            {field.icon}
+          <div className={`p-3 rounded-lg bg-cyber-darker border border-cyber-border group-hover:border-current/20 transition-colors duration-300 ${theme.accent}`}>
+            <FontAwesomeIcon icon={faIcon} className="w-6 h-6" />
           </div>
           <div className="flex flex-col items-end gap-2">
-            <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border border-cyber-border ${field.accentColor} bg-cyber-darker`}>
+            <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border border-cyber-border ${theme.accent} bg-cyber-darker`}>
               {field.tag}
             </span>
             <span className="text-[11px] text-muted-foreground flex items-center gap-1">
@@ -240,13 +373,13 @@ function FieldCard({ field, index }: { field: Field; index: number }) {
         </div>
 
         {/* Title */}
-        <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-neon-blue transition-colors duration-300">
+        <h3 className={`text-lg font-bold text-foreground mb-2 group-hover:transition-colors duration-300 ${theme.accent}`}>
           {field.title}
         </h3>
 
-        {/* Difficulty */}
+        {/* Difficulty Bar (Dynamic) */}
         <div className="mb-3">
-          <DifficultyBar level={field.difficulty} color={field.difficultyColor} />
+          <DifficultyBar level={field.difficulty_level} />
         </div>
 
         {/* Description */}
@@ -267,10 +400,10 @@ function FieldCard({ field, index }: { field: Field; index: number }) {
         </div>
 
         {/* CTA Button */}
-        <button className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg
-          bg-neon-blue/10 text-neon-blue border border-neon-blue/20
-          hover:bg-neon-blue/20 hover:border-neon-blue/40 hover:glow-blue
-          transition-all duration-300 text-sm font-medium group/btn">
+        <button className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg
+          ${theme.btnBg} ${theme.btnText} border ${theme.btnBorder}
+          ${theme.btnHoverBg} ${theme.btnHoverBorder} ${theme.btnGlow}
+          transition-all duration-300 text-sm font-medium group/btn`}>
           <span>عرض خارطة الطريق</span>
           <ChevronLeft className="w-4 h-4 transition-transform duration-300 group-hover/btn:-translate-x-1" />
         </button>
@@ -279,6 +412,259 @@ function FieldCard({ field, index }: { field: Field; index: number }) {
   )
 }
 
+/* ──────────────────────────────────────────────
+   9. Add Field Modal Form
+   ────────────────────────────────────────────── */
+const availableIcons = Object.keys(iconMap)
+const availableThemes = Object.keys(colorThemes)
+
+function AddFieldModal({
+  isOpen,
+  onClose,
+  onAdd,
+}: {
+  isOpen: boolean
+  onClose: () => void
+  onAdd: (field: FieldData) => void
+}) {
+  const [form, setForm] = useState({
+    title: '',
+    description: '',
+    difficulty_level: 5,
+    difficulty_label: 'متوسط',
+    icon: 'faCode',
+    color_theme: 'neonBlue',
+    students: '0',
+    duration: '',
+    modules: 0,
+    tag: '',
+  })
+
+  const getAutoLabel = (level: number): string => {
+    if (level <= 3) return 'مبتدئ'
+    if (level <= 5) return 'متوسط'
+    if (level <= 7) return 'متقدم'
+    return 'خبير'
+  }
+
+  const handleSubmit = () => {
+    if (!form.title || !form.description || !form.duration || !form.tag) return
+    onAdd({
+      id: Date.now(),
+      ...form,
+      difficulty_label: getAutoLabel(form.difficulty_level),
+    })
+    setForm({
+      title: '',
+      description: '',
+      difficulty_level: 5,
+      difficulty_label: 'متوسط',
+      icon: 'faCode',
+      color_theme: 'neonBlue',
+      students: '0',
+      duration: '',
+      modules: 0,
+      tag: '',
+    })
+    onClose()
+  }
+
+  if (!isOpen) return null
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        className="bg-cyber-card border border-cyber-border rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-neon-purple" />
+            إضافة مجال جديد
+          </h3>
+          <button onClick={onClose} className="text-muted-foreground hover:text-neon-red transition-colors">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="space-y-4">
+          {/* Title */}
+          <div>
+            <label className="block text-sm text-muted-foreground mb-1.5">عنوان المجال *</label>
+            <input
+              type="text"
+              value={form.title}
+              onChange={(e) => setForm({ ...form, title: e.target.value })}
+              className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
+                focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
+              placeholder="مثال: تطوير الويب المتقدم"
+            />
+          </div>
+
+          {/* Description */}
+          <div>
+            <label className="block text-sm text-muted-foreground mb-1.5">الوصف *</label>
+            <textarea
+              value={form.description}
+              onChange={(e) => setForm({ ...form, description: e.target.value })}
+              rows={2}
+              className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
+                focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm resize-none"
+              placeholder="وصف قصير للمجال..."
+            />
+          </div>
+
+          {/* Difficulty */}
+          <div>
+            <label className="block text-sm text-muted-foreground mb-1.5">
+              مستوى الصعوبة: <span className="text-neon-blue font-mono">{form.difficulty_level}/10</span>
+              <span className="text-xs text-muted-foreground mr-2">({getAutoLabel(form.difficulty_level)})</span>
+            </label>
+            <input
+              type="range"
+              min="1"
+              max="10"
+              value={form.difficulty_level}
+              onChange={(e) => setForm({ ...form, difficulty_level: parseInt(e.target.value) })}
+              className="w-full h-2 rounded-full appearance-none cursor-pointer bg-cyber-darker border border-cyber-border
+                [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4
+                [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-neon-blue
+                [&::-webkit-slider-thumb]:shadow-[0_0_10px_rgba(0,212,255,0.5)] [&::-webkit-slider-thumb]:cursor-pointer"
+            />
+            <div className="flex justify-between text-[10px] text-muted-foreground mt-1">
+              <span>سهل</span>
+              <span>صعب</span>
+            </div>
+          </div>
+
+          {/* Icon & Color Theme */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-muted-foreground mb-1.5">الأيقونة</label>
+              <select
+                value={form.icon}
+                onChange={(e) => setForm({ ...form, icon: e.target.value })}
+                className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
+                  focus:border-neon-blue/50 focus:outline-none transition-all text-sm"
+              >
+                {availableIcons.map((icon) => (
+                  <option key={icon} value={icon}>{icon.replace('fa', '')}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm text-muted-foreground mb-1.5">لون النيون</label>
+              <select
+                value={form.color_theme}
+                onChange={(e) => setForm({ ...form, color_theme: e.target.value })}
+                className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
+                  focus:border-neon-blue/50 focus:outline-none transition-all text-sm"
+              >
+                {availableThemes.map((theme) => (
+                  <option key={theme} value={theme}>{theme}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Duration, Modules, Students, Tag */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-muted-foreground mb-1.5">المدة *</label>
+              <input
+                type="text"
+                value={form.duration}
+                onChange={(e) => setForm({ ...form, duration: e.target.value })}
+                className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
+                  focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
+                placeholder="6 أشهر"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-muted-foreground mb-1.5">عدد الوحدات</label>
+              <input
+                type="number"
+                value={form.modules}
+                onChange={(e) => setForm({ ...form, modules: parseInt(e.target.value) || 0 })}
+                className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
+                  focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
+                placeholder="42"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-muted-foreground mb-1.5">عدد المتعلمين</label>
+              <input
+                type="text"
+                value={form.students}
+                onChange={(e) => setForm({ ...form, students: e.target.value })}
+                className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
+                  focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
+                placeholder="2.4K"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-muted-foreground mb-1.5">الوسم *</label>
+              <input
+                type="text"
+                value={form.tag}
+                onChange={(e) => setForm({ ...form, tag: e.target.value })}
+                className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
+                  focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
+                placeholder="ويب"
+              />
+            </div>
+          </div>
+
+          {/* Preview */}
+          <div className="p-4 rounded-xl border border-dashed border-cyber-border bg-cyber-darker/50">
+            <p className="text-xs text-muted-foreground mb-2">معاينة الكارت:</p>
+            <div className="flex items-center gap-3">
+              <div className={`p-2 rounded-lg bg-cyber-card border border-cyber-border ${colorThemes[form.color_theme]?.accent || 'text-neon-blue'}`}>
+                <FontAwesomeIcon icon={iconMap[form.icon] || faCode} className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-foreground">{form.title || 'عنوان المجال'}</p>
+                <p className="text-[10px] text-muted-foreground">
+                  الصعوبة: {form.difficulty_level}/10 · {getAutoLabel(form.difficulty_level)}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Submit */}
+          <button
+            onClick={handleSubmit}
+            disabled={!form.title || !form.description || !form.duration || !form.tag}
+            className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl
+              bg-neon-purple text-white font-bold text-base
+              hover:bg-neon-purple/90 hover:glow-purple-strong
+              disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:glow-none
+              transition-all duration-300 shadow-lg shadow-neon-purple/20"
+          >
+            <Plus className="w-5 h-5" />
+            إضافة المجال
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+/* ──────────────────────────────────────────────
+   10. Header Component
+   ────────────────────────────────────────────── */
 function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -296,18 +682,13 @@ function Header() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
           <div className="flex items-center gap-2">
-            <div className="relative">
-              <Zap className="w-8 h-8 text-neon-blue text-glow-blue" />
-            </div>
+            <Zap className="w-8 h-8 text-neon-blue text-glow-blue" />
             <span className="text-xl font-bold tracking-tight">
               <span className="text-neon-blue text-glow-blue">Tech</span>
               <span className="text-foreground">Path</span>
             </span>
           </div>
-
-          {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
@@ -320,8 +701,6 @@ function Header() {
               </a>
             ))}
           </nav>
-
-          {/* CTA + Mobile Toggle */}
           <div className="flex items-center gap-3">
             <button className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg
               bg-neon-blue/10 text-neon-blue border border-neon-blue/20
@@ -339,8 +718,6 @@ function Header() {
           </div>
         </div>
       </div>
-
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -373,23 +750,21 @@ function Header() {
   )
 }
 
+/* ──────────────────────────────────────────────
+   11. Hero Section
+   ────────────────────────────────────────────── */
 function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden cyber-grid">
-      {/* Animated background elements */}
       <div className="absolute inset-0 pointer-events-none">
-        {/* Gradient orbs */}
         <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-neon-blue/5 rounded-full blur-[100px] animate-float" />
         <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-neon-purple/5 rounded-full blur-[100px] animate-float" style={{ animationDelay: '2s' }} />
         <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-neon-green/3 rounded-full blur-[80px] animate-float" style={{ animationDelay: '4s' }} />
-
-        {/* Grid lines accent */}
         <div className="absolute top-0 left-1/2 w-px h-full bg-gradient-to-b from-transparent via-neon-blue/10 to-transparent" />
         <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-l from-transparent via-neon-purple/10 to-transparent" />
       </div>
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
-        {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -398,11 +773,10 @@ function HeroSection() {
             bg-neon-blue/10 border border-neon-blue/20 text-neon-blue text-sm mb-8"
         >
           <Rocket className="w-4 h-4" />
-          <span>منصة تعليمية جديدة بالكامل</span>
+          <span>منصة تعليمية ديناميكية</span>
           <span className="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse" />
         </motion.div>
 
-        {/* Main heading */}
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -414,7 +788,6 @@ function HeroSection() {
           <span className="text-neon-blue text-glow-blue">عالم التكنولوجيا</span>
         </motion.h1>
 
-        {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -425,20 +798,22 @@ function HeroSection() {
           من البداية إلى الاحتراف، نحن معك في كل خطوة.
         </motion.p>
 
-        {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
         >
-          <button className="flex items-center gap-2 px-8 py-3.5 rounded-xl
-            bg-neon-blue text-cyber-darker font-bold text-base
-            hover:bg-neon-blue/90 hover:glow-blue-strong
-            transition-all duration-300 shadow-lg shadow-neon-blue/20">
+          <a
+            href="#fields"
+            className="flex items-center gap-2 px-8 py-3.5 rounded-xl
+              bg-neon-blue text-cyber-darker font-bold text-base
+              hover:bg-neon-blue/90 hover:glow-blue-strong
+              transition-all duration-300 shadow-lg shadow-neon-blue/20"
+          >
             استكشف المجالات
             <ArrowRight className="w-5 h-5" />
-          </button>
+          </a>
           <button className="flex items-center gap-2 px-8 py-3.5 rounded-xl
             bg-transparent text-foreground border border-cyber-border font-medium text-base
             hover:border-neon-purple/40 hover:text-neon-purple hover:bg-neon-purple/5
@@ -448,7 +823,6 @@ function HeroSection() {
           </button>
         </motion.div>
 
-        {/* Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -468,7 +842,6 @@ function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -490,7 +863,59 @@ function HeroSection() {
   )
 }
 
+/* ──────────────────────────────────────────────
+   12. Fields Section — Dynamic Rendering
+   ────────────────────────────────────────────── */
+type SortOption = 'default' | 'difficulty-asc' | 'difficulty-desc' | 'name'
+
 function FieldsSection() {
+  const [fieldsData, setFieldsData] = useState<FieldData[]>(initialFieldsData)
+  const [showModal, setShowModal] = useState(false)
+  const [sortBy, setSortBy] = useState<SortOption>('default')
+  const [filterDifficulty, setFilterDifficulty] = useState<number | null>(null)
+  const [showFilters, setShowFilters] = useState(false)
+
+  // ─── Render Function: generates cards from fieldsData ───
+  const renderFields = useCallback(() => {
+    let data = [...fieldsData]
+
+    // Filter by difficulty
+    if (filterDifficulty !== null) {
+      data = data.filter((f) => f.difficulty_level === filterDifficulty)
+    }
+
+    // Sort
+    switch (sortBy) {
+      case 'difficulty-asc':
+        data.sort((a, b) => a.difficulty_level - b.difficulty_level)
+        break
+      case 'difficulty-desc':
+        data.sort((a, b) => b.difficulty_level - a.difficulty_level)
+        break
+      case 'name':
+        data.sort((a, b) => a.title.localeCompare(b.title, 'ar'))
+        break
+    }
+
+    return data
+  }, [fieldsData, sortBy, filterDifficulty])
+
+  const displayedFields = useMemo(() => renderFields(), [renderFields])
+
+  const handleDelete = (id: number) => {
+    setFieldsData((prev) => prev.filter((f) => f.id !== id))
+  }
+
+  const handleAdd = (field: FieldData) => {
+    setFieldsData((prev) => [...prev, field])
+  }
+
+  const handleReset = () => {
+    setFieldsData(initialFieldsData)
+    setSortBy('default')
+    setFilterDifficulty(null)
+  }
+
   return (
     <section id="fields" className="relative py-24 cyber-grid">
       <div className="absolute inset-0 pointer-events-none">
@@ -504,12 +929,12 @@ function FieldsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full
             bg-neon-purple/10 border border-neon-purple/20 text-neon-purple text-xs mb-4">
             <Cpu className="w-3 h-3" />
-            <span>9 مجالات تقنية</span>
+            <span>{fieldsData.length} مجالات تقنية</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">
             <span className="text-foreground">اختر </span>
@@ -520,17 +945,230 @@ function FieldsSection() {
           </p>
         </motion.div>
 
-        {/* Fields Grid */}
+        {/* Controls Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex flex-wrap items-center justify-between gap-3 mb-8 p-4 rounded-xl
+            bg-cyber-card/60 border border-cyber-border/60 backdrop-blur-sm"
+        >
+          {/* Left: Add + Filter toggle */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setShowModal(true)}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg
+                bg-neon-purple/10 text-neon-purple border border-neon-purple/20
+                hover:bg-neon-purple/20 hover:border-neon-purple/40 hover:glow-purple
+                transition-all duration-300 text-sm font-medium"
+            >
+              <Plus className="w-4 h-4" />
+              إضافة مجال
+            </button>
+            <button
+              onClick={() => setShowFilters(!showFilters)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg
+                border text-sm font-medium transition-all duration-300
+                ${showFilters
+                  ? 'bg-neon-blue/10 text-neon-blue border-neon-blue/30'
+                  : 'bg-cyber-darker text-muted-foreground border-cyber-border hover:text-neon-blue hover:border-neon-blue/30'
+                }`}
+            >
+              <Filter className="w-4 h-4" />
+              فلترة وترتيب
+            </button>
+          </div>
+
+          {/* Right: Reset + Count */}
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-muted-foreground">
+              عرض <span className="text-neon-blue font-mono font-bold">{displayedFields.length}</span> من {fieldsData.length}
+            </span>
+            {(sortBy !== 'default' || filterDifficulty !== null) && (
+              <button
+                onClick={handleReset}
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs
+                  text-neon-orange border border-neon-orange/20 bg-neon-orange/10
+                  hover:bg-neon-orange/20 transition-all duration-200"
+              >
+                <XCircle className="w-3 h-3" />
+                إعادة تعيين
+              </button>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Filter Panel (collapsible) */}
+        <AnimatePresence>
+          {showFilters && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="overflow-hidden mb-6"
+            >
+              <div className="p-4 rounded-xl bg-cyber-card border border-cyber-border space-y-4">
+                {/* Sort */}
+                <div>
+                  <label className="block text-sm text-muted-foreground mb-2 flex items-center gap-1">
+                    <SortAsc className="w-4 h-4" />
+                    ترتيب حسب
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { value: 'default' as SortOption, label: 'افتراضي' },
+                      { value: 'difficulty-asc' as SortOption, label: 'الأسهل أولاً' },
+                      { value: 'difficulty-desc' as SortOption, label: 'الأصعب أولاً' },
+                      { value: 'name' as SortOption, label: 'الاسم' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.value}
+                        onClick={() => setSortBy(opt.value)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200
+                          ${sortBy === opt.value
+                            ? 'bg-neon-blue/15 text-neon-blue border-neon-blue/30'
+                            : 'bg-cyber-darker text-muted-foreground border-cyber-border hover:text-foreground hover:border-cyber-border'
+                          }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Filter by difficulty */}
+                <div>
+                  <label className="block text-sm text-muted-foreground mb-2 flex items-center gap-1">
+                    <Filter className="w-4 h-4" />
+                    فلترة حسب الصعوبة
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => setFilterDifficulty(null)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200
+                        ${filterDifficulty === null
+                          ? 'bg-neon-green/15 text-neon-green border-neon-green/30'
+                          : 'bg-cyber-darker text-muted-foreground border-cyber-border hover:text-foreground'
+                        }`}
+                    >
+                      الكل
+                    </button>
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((level) => (
+                      <button
+                        key={level}
+                        onClick={() => setFilterDifficulty(level)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium border transition-all duration-200
+                          ${filterDifficulty === level
+                            ? `bg-gradient-to-l ${getDifficultyGradient(level)} text-white border-transparent`
+                            : 'bg-cyber-darker text-muted-foreground border-cyber-border hover:text-foreground'
+                          }`}
+                      >
+                        {level}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Fields Grid — Dynamically Generated */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {fields.map((field, index) => (
-            <FieldCard key={field.id} field={field} index={index} />
-          ))}
+          <AnimatePresence mode="popLayout">
+            {displayedFields.map((field, index) => (
+              <FieldCard
+                key={field.id}
+                field={field}
+                index={index}
+                onDelete={handleDelete}
+              />
+            ))}
+          </AnimatePresence>
         </div>
+
+        {/* Empty State */}
+        {displayedFields.length === 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-20"
+          >
+            <div className="text-6xl mb-4">🔍</div>
+            <h3 className="text-xl font-bold text-foreground mb-2">لا توجد مجالات</h3>
+            <p className="text-muted-foreground mb-6">
+              {filterDifficulty !== null
+                ? 'لا يوجد مجالات بمستوى الصعوبة المحدد. جرّب فلتراً آخر.'
+                : 'أضف مجالاً جديداً للبدء!'}
+            </p>
+            <div className="flex items-center justify-center gap-3">
+              <button
+                onClick={() => setShowModal(true)}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-lg
+                  bg-neon-purple/10 text-neon-purple border border-neon-purple/20
+                  hover:bg-neon-purple/20 hover:border-neon-purple/40
+                  transition-all duration-300 text-sm font-medium"
+              >
+                <Plus className="w-4 h-4" />
+                إضافة مجال
+              </button>
+              {filterDifficulty !== null && (
+                <button
+                  onClick={handleReset}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-lg
+                    bg-cyber-darker text-foreground border border-cyber-border
+                    hover:border-neon-blue/30 transition-all duration-300 text-sm font-medium"
+                >
+                  إعادة تعيين الفلاتر
+                </button>
+              )}
+            </div>
+          </motion.div>
+        )}
+
+        {/* JSON Data Preview */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mt-12"
+        >
+          <details className="group">
+            <summary className="flex items-center gap-2 cursor-pointer text-sm text-muted-foreground
+              hover:text-neon-blue transition-colors duration-200 select-none">
+              <Terminal className="w-4 h-4" />
+              <span>عرض بيانات fieldsData (JSON)</span>
+              <ChevronLeft className="w-4 h-4 transition-transform duration-200 group-open:-rotate-90" />
+            </summary>
+            <div className="mt-3 p-4 rounded-xl bg-cyber-darker border border-cyber-border overflow-x-auto">
+              <pre className="text-xs font-mono text-neon-green leading-relaxed whitespace-pre-wrap" dir="ltr">
+                {JSON.stringify(fieldsData, null, 2)}
+              </pre>
+            </div>
+          </details>
+        </motion.div>
       </div>
+
+      {/* Add Field Modal */}
+      <AnimatePresence>
+        {showModal && (
+          <AddFieldModal
+            isOpen={showModal}
+            onClose={() => setShowModal(false)}
+            onAdd={handleAdd}
+          />
+        )}
+      </AnimatePresence>
     </section>
   )
 }
 
+/* ──────────────────────────────────────────────
+   13. Features Section
+   ────────────────────────────────────────────── */
 function FeaturesSection() {
   const features = [
     {
@@ -564,7 +1202,6 @@ function FeaturesSection() {
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-l from-transparent via-neon-green/20 to-transparent" />
       </div>
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -586,7 +1223,6 @@ function FeaturesSection() {
             منصة مصممة لتمنحك أفضل تجربة تعليمية ممكنة
           </p>
         </motion.div>
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {features.map((feature, i) => (
             <motion.div
@@ -609,6 +1245,9 @@ function FeaturesSection() {
   )
 }
 
+/* ──────────────────────────────────────────────
+   14. CTA Section
+   ────────────────────────────────────────────── */
 function CTASection() {
   return (
     <section className="relative py-24">
@@ -616,7 +1255,6 @@ function CTASection() {
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-l from-transparent via-neon-purple/20 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-neon-purple/3 to-transparent" />
       </div>
-
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -631,7 +1269,6 @@ function CTASection() {
           <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-10">
             انضم لآلاف المتعلمين وابدأ مسارك اليوم. لا حاجة لبطاقة ائتمان.
           </p>
-
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button className="flex items-center gap-2 px-10 py-4 rounded-xl
               bg-neon-purple text-white font-bold text-lg
@@ -653,12 +1290,14 @@ function CTASection() {
   )
 }
 
+/* ──────────────────────────────────────────────
+   15. Footer
+   ────────────────────────────────────────────── */
 function Footer() {
   return (
     <footer className="relative border-t border-cyber-border bg-cyber-darker">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <Zap className="w-7 h-7 text-neon-blue text-glow-blue" />
@@ -684,8 +1323,6 @@ function Footer() {
               ))}
             </div>
           </div>
-
-          {/* Links */}
           <div>
             <h4 className="text-foreground font-semibold text-sm mb-4">المنصة</h4>
             <ul className="space-y-2.5">
@@ -698,7 +1335,6 @@ function Footer() {
               ))}
             </ul>
           </div>
-
           <div>
             <h4 className="text-foreground font-semibold text-sm mb-4">الدعم</h4>
             <ul className="space-y-2.5">
@@ -712,8 +1348,6 @@ function Footer() {
             </ul>
           </div>
         </div>
-
-        {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-cyber-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-xs">
             © 2025 TechPath. جميع الحقوق محفوظة.
@@ -729,7 +1363,9 @@ function Footer() {
   )
 }
 
-// Main Page
+/* ──────────────────────────────────────────────
+   16. Main Page
+   ────────────────────────────────────────────── */
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-cyber-dark">
