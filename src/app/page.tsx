@@ -68,9 +68,9 @@ function Header() {
 
   const navLinks = [
     { label: 'المسارات', href: '#fields' },
-    { label: 'عن المنصة', href: '#about' },
+    { label: 'عن المنصة', href: '/about' },
     { label: 'المدونة', href: '#blog' },
-    { label: 'تواصل معنا', href: '#contact' },
+    { label: 'تواصل معنا', href: '/about#contact' },
   ]
 
   return (
