@@ -7,71 +7,33 @@ import {
   BookOpen, Rocket, Terminal, Cpu, Lock, Globe,
   Database, Layers, TrendingUp, Plus, Trash2,
   Filter, SortAsc, XCircle, Sparkles, Map,
-  CheckCircle2, Circle, ChevronDown, Milestone
+  CheckCircle2, Circle, ChevronDown, Milestone,
+  Crown, Link2, Youtube, MessageCircle, Github,
+  User, Search, FlaskConical
 } from 'lucide-react'
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
-  faShieldHalved,
-  faCode,
-  faBrain,
-  faChartLine,
-  faCloud,
-  faMobileScreen,
-  faWifi,
-  faLink,
-  faCodeBranch,
-  faMicrochip,
-  faRobot,
-  faDatabase,
-  faBug,
-  faServer,
-  faPalette,
-  faGamepad,
-  faWandMagicSparkles,
-  faGears,
-  faSitemap,
-  faCubes,
-  faVial,
+  faShieldHalved, faCode, faBrain, faChartLine,
+  faCloud, faMobileScreen, faWifi, faLink,
+  faCodeBranch, faMicrochip, faRobot, faDatabase,
+  faBug, faServer, faPalette, faGamepad,
+  faWandMagicSparkles, faGears, faSitemap,
+  faCubes, faVial
 } from '@fortawesome/free-solid-svg-icons'
 import {
-  faReact,
-  faPython,
-  faAws,
-  faDocker,
-  faEthereum,
+  faReact, faPython, faAws, faDocker, faEthereum
 } from '@fortawesome/free-brands-svg-icons'
 
 /* ──────────────────────────────────────────────
    1. FontAwesome Icon Map
    ────────────────────────────────────────────── */
 const iconMap: Record<string, any> = {
-  faShieldHalved,
-  faCode,
-  faBrain,
-  faChartLine,
-  faCloud,
-  faMobileScreen,
-  faWifi,
-  faLink,
-  faCodeBranch,
-  faMicrochip,
-  faRobot,
-  faDatabase,
-  faBug,
-  faServer,
-  faPalette,
-  faGamepad,
-  faWandMagicSparkles,
-  faGears,
-  faSitemap,
-  faCubes,
-  faVial,
-  faReact,
-  faPython,
-  faAws,
-  faDocker,
-  faEthereum,
+  faShieldHalved, faCode, faBrain, faChartLine, faCloud,
+  faMobileScreen, faWifi, faLink, faCodeBranch, faMicrochip,
+  faRobot, faDatabase, faBug, faServer, faPalette, faGamepad,
+  faWandMagicSparkles, faGears, faSitemap, faCubes, faVial,
+  faReact, faPython, faAws, faDocker, faEthereum,
 }
 
 /* ──────────────────────────────────────────────
@@ -199,6 +161,36 @@ const colorThemes: Record<string, ColorTheme> = {
     neonHex: '#ffe156',
     neonRgb: '255,225,86',
   },
+  neonIce: {
+    accent: 'text-neon-ice',
+    gradient: 'from-neon-ice to-cyan-200',
+    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(125,211,252,0.3)]',
+    tagBg: 'bg-neon-ice/10',
+    hoverBorder: 'group-hover:border-neon-ice/30',
+    btnBg: 'bg-neon-ice/10',
+    btnText: 'text-neon-ice',
+    btnBorder: 'border-neon-ice/20',
+    btnHoverBg: 'hover:bg-neon-ice/20',
+    btnHoverBorder: 'hover:border-neon-ice/40',
+    btnGlow: '',
+    neonHex: '#7dd3fc',
+    neonRgb: '125,211,252',
+  },
+  neonNavy: {
+    accent: 'text-neon-navy',
+    gradient: 'from-neon-navy to-indigo-400',
+    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(99,102,241,0.3)]',
+    tagBg: 'bg-neon-navy/10',
+    hoverBorder: 'group-hover:border-neon-navy/30',
+    btnBg: 'bg-neon-navy/10',
+    btnText: 'text-neon-navy',
+    btnBorder: 'border-neon-navy/20',
+    btnHoverBg: 'hover:bg-neon-navy/20',
+    btnHoverBorder: 'hover:border-neon-navy/40',
+    btnGlow: '',
+    neonHex: '#6366f1',
+    neonRgb: '99,102,241',
+  },
 }
 
 /* ──────────────────────────────────────────────
@@ -223,6 +215,7 @@ interface FieldData {
   duration: string
   modules: number
   tag: string
+  badge?: string
   roadmap: RoadmapStep[]
 }
 
@@ -233,7 +226,7 @@ const initialFieldsData: FieldData[] = [
   {
     id: 1,
     title: 'تطوير واجهات الويب',
-    description: 'إتقان بناء واجهات مستخدم حديثة وتفاعلية باستخدام أحدث تقنيات الـ Front-end من HTML/CSS إلى React و Next.js مع أفضل الممارسات.',
+    description: 'إتقان بناء واجهات مستخدم حديثة وتفاعلية باستخدام أحدث تقنيات الـ Front-end',
     difficulty_level: 5,
     difficulty_label: 'متوسط',
     icon: 'faPalette',
@@ -243,54 +236,19 @@ const initialFieldsData: FieldData[] = [
     modules: 72,
     tag: 'Front-end',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات الويب',
-        description: 'تأسيس قوي في HTML5 و CSS3 وفهم بنية صفحات الويب والدلالات Semantic.',
-        topics: ['HTML5 & Semantic Markup', 'CSS3 Fundamentals', 'Browser DevTools', 'Accessibility (a11y)'],
-      },
-      {
-        step: 2,
-        title: 'CSS المتقدم والتخطيط',
-        description: 'إتقان Flexbox و Grid والتصميم المتجاوب والـ Animations والحركات.',
-        topics: ['Flexbox & CSS Grid', 'Responsive Design', 'CSS Animations & Transitions', 'CSS Variables & Custom Properties'],
-      },
-      {
-        step: 3,
-        title: 'JavaScript العميق',
-        description: 'فهم عميق لـ JS من الأساسيات إلى الـ Async والموديولات والـ DOM.',
-        topics: ['ES6+ Features', 'DOM Manipulation & Events', 'Async/Await & Promises', 'Modules & Bundling'],
-      },
-      {
-        step: 4,
-        title: 'React الأساسي',
-        description: 'بناء مكونات React وإدارة الحالة المحلية والـ Hooks الأساسية.',
-        topics: ['JSX & Components', 'useState & useEffect', 'Props & Component Composition', 'Conditional Rendering & Lists'],
-      },
-      {
-        step: 5,
-        title: 'React المتقدم',
-        description: 'إدارة الحالة المعقدة والـ Custom Hooks وتحسين الأداء.',
-        topics: ['useReducer & useContext', 'Custom Hooks', 'React.memo & useMemo', 'Zustand / Redux Toolkit'],
-      },
-      {
-        step: 6,
-        title: 'Next.js والتقديم',
-        description: 'بناء تطبيقات SSR/SSG مع Next.js والـ App Router والتحسين.',
-        topics: ['App Router & Layouts', 'SSR / SSG / ISR', 'API Routes & Server Actions', 'Image & Font Optimization'],
-      },
-      {
-        step: 7,
-        title: 'الاختبار والنشر',
-        description: 'كتابة الاختبارات وإعداد CI/CD ونشر التطبيقات ومراقبة الأداء.',
-        topics: ['Jest & React Testing Library', 'Cypress E2E Tests', 'Vercel / AWS Deployment', 'Lighthouse & Performance Audit'],
-      },
+      { step: 1, title: 'أساسيات الويب', description: 'تأسيس قوي في HTML5 و CSS3 وفهم بنية صفحات الويب والدلالات Semantic.', topics: ['HTML5 & Semantic Markup', 'CSS3 Fundamentals', 'Browser DevTools', 'Accessibility (a11y)'] },
+      { step: 2, title: 'CSS المتقدم والتخطيط', description: 'إتقان Flexbox و Grid والتصميم المتجاوب والـ Animations والحركات.', topics: ['Flexbox & CSS Grid', 'Responsive Design', 'CSS Animations & Transitions', 'CSS Variables & Custom Properties'] },
+      { step: 3, title: 'JavaScript العميق', description: 'فهم عميق لـ JS من الأساسيات إلى الـ Async والموديولات والـ DOM.', topics: ['ES6+ Features', 'DOM Manipulation & Events', 'Async/Await & Promises', 'Modules & Bundling'] },
+      { step: 4, title: 'React الأساسي', description: 'بناء مكونات React وإدارة الحالة المحلية والـ Hooks الأساسية.', topics: ['JSX & Components', 'useState & useEffect', 'Props & Component Composition', 'Conditional Rendering & Lists'] },
+      { step: 5, title: 'React المتقدم', description: 'إدارة الحالة المعقدة والـ Custom Hooks وتحسين الأداء.', topics: ['useReducer & useContext', 'Custom Hooks', 'React.memo & useMemo', 'Zustand / Redux Toolkit'] },
+      { step: 6, title: 'Next.js والتقديم', description: 'بناء تطبيقات SSR/SSG مع Next.js والـ App Router والتحسين.', topics: ['App Router & Layouts', 'SSR / SSG / ISR', 'API Routes & Server Actions', 'Image & Font Optimization'] },
+      { step: 7, title: 'الاختبار والنشر', description: 'كتابة الاختبارات وإعداد CI/CD ونشر التطبيقات ومراقبة الأداء.', topics: ['Jest & React Testing Library', 'Cypress E2E Tests', 'Vercel / AWS Deployment', 'Lighthouse & Performance Audit'] },
     ],
   },
   {
     id: 2,
     title: 'تطوير خوادم الويب',
-    description: 'بناء خوادم و APIs قوية وقابلة للتوسع باستخدام Node.js أو Python مع قواعد البيانات والخدمات السحابية.',
+    description: 'بناء خوادم و APIs قوية وقابلة للتوسع باستخدام Node.js أو Python',
     difficulty_level: 6,
     difficulty_label: 'متوسط-متقدم',
     icon: 'faServer',
@@ -300,105 +258,40 @@ const initialFieldsData: FieldData[] = [
     modules: 84,
     tag: 'Back-end',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات البرمجة',
-        description: 'اختر مسارك: Node.js أو Python وتعلم الأساسيات الصلبة.',
-        topics: ['Node.js / Python Basics', 'Data Structures & Algorithms', 'Package Managers (npm/pip)', 'CLI & Scripting'],
-      },
-      {
-        step: 2,
-        title: 'قواعد البيانات',
-        description: 'إتقان SQL و NoSQL ونمذجة البيانات والعلاقات.',
-        topics: ['PostgreSQL & MySQL', 'MongoDB & Document DBs', 'ORMs (Prisma / SQLAlchemy)', 'Database Design & Normalization'],
-      },
-      {
-        step: 3,
-        title: 'تصميم REST APIs',
-        description: 'بناء APIs احترافية مع توثيق ورسائل خطأ واضحة.',
-        topics: ['REST Principles & Best Practices', 'Express.js / FastAPI', 'Input Validation & Error Handling', 'Swagger / OpenAPI Documentation'],
-      },
-      {
-        step: 4,
-        title: 'المصادقة والتفويض',
-        description: 'تأمين الـ APIs مع JWT و OAuth وإدارة الصلاحيات.',
-        topics: ['JWT & Session Management', 'OAuth 2.0 & Social Login', 'Role-Based Access Control', 'Password Hashing & Security'],
-      },
-      {
-        step: 5,
-        title: 'التخزين المؤقت والطوابير',
-        description: 'تحسين الأداء مع Redis و Message Queues.',
-        topics: ['Redis Caching Strategies', 'Message Queues (RabbitMQ / Bull)', 'Rate Limiting & Throttling', 'WebSocket & Real-time'],
-      },
-      {
-        step: 6,
-        title: 'الخدمات المصغرة والحاويات',
-        description: 'بناء معمارية Microservices مع Docker و Kubernetes.',
-        topics: ['Docker & Containerization', 'Kubernetes Basics', 'Microservices Patterns', 'gRPC & Event-Driven Architecture'],
-      },
-      {
-        step: 7,
-        title: 'CI/CD والمراقبة',
-        description: 'أتمتة النشر ومراقبة الخوادم والتنبيهات.',
-        topics: ['GitHub Actions / GitLab CI', 'Logging & Monitoring (Grafana)', 'Auto-scaling & Load Balancing', 'Incident Response & On-call'],
-      },
+      { step: 1, title: 'أساسيات البرمجة', description: 'اختر مسارك: Node.js أو Python وتعلم الأساسيات الصلبة.', topics: ['Node.js / Python Basics', 'Data Structures & Algorithms', 'Package Managers (npm/pip)', 'CLI & Scripting'] },
+      { step: 2, title: 'قواعد البيانات', description: 'إتقان SQL و NoSQL ونمذجة البيانات والعلاقات.', topics: ['PostgreSQL & MySQL', 'MongoDB & Document DBs', 'ORMs (Prisma / SQLAlchemy)', 'Database Design & Normalization'] },
+      { step: 3, title: 'تصميم REST APIs', description: 'بناء APIs احترافية مع توثيق ورسائل خطأ واضحة.', topics: ['REST Principles & Best Practices', 'Express.js / FastAPI', 'Input Validation & Error Handling', 'Swagger / OpenAPI Documentation'] },
+      { step: 4, title: 'المصادقة والتفويض', description: 'تأمين الـ APIs مع JWT و OAuth وإدارة الصلاحيات.', topics: ['JWT & Session Management', 'OAuth 2.0 & Social Login', 'Role-Based Access Control', 'Password Hashing & Security'] },
+      { step: 5, title: 'التخزين المؤقت والطوابير', description: 'تحسين الأداء مع Redis و Message Queues.', topics: ['Redis Caching Strategies', 'Message Queues (RabbitMQ / Bull)', 'Rate Limiting & Throttling', 'WebSocket & Real-time'] },
+      { step: 6, title: 'الخدمات المصغرة والحاويات', description: 'بناء معمارية Microservices مع Docker و Kubernetes.', topics: ['Docker & Containerization', 'Kubernetes Basics', 'Microservices Patterns', 'gRPC & Event-Driven Architecture'] },
+      { step: 7, title: 'CI/CD والمراقبة', description: 'أتمتة النشر ومراقبة الخوادم والتنبيهات.', topics: ['GitHub Actions / GitLab CI', 'Logging & Monitoring (Grafana)', 'Auto-scaling & Load Balancing', 'Incident Response & On-call'] },
     ],
   },
   {
     id: 3,
     title: 'تطوير الويب المتكامل',
-    description: 'الجمع بين Front-end و Back-end لبناء تطبيقات ويب كاملة من الصفر حتى الإنتاج مع فهم شامل للبنية التحتية.',
+    description: 'الجمع بين Front-end و Back-end لبناء تطبيقات ويب كاملة من الصفر حتى الإنتاج',
     difficulty_level: 7,
     difficulty_label: 'متقدم',
     icon: 'faCodeBranch',
-    color_theme: 'neonPurple',
+    color_theme: 'neonBlue',
     students: '7.8K',
     duration: '10 أشهر',
     modules: 96,
     tag: 'Full-Stack',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات الويب الشاملة',
-        description: 'تأسيس قوي في كل من Front-end و Back-end مع فهم HTTP والويب.',
-        topics: ['HTML/CSS/JS Deep Dive', 'HTTP Protocol & REST', 'Git & Version Control', 'Command Line Mastery'],
-      },
-      {
-        step: 2,
-        title: 'أطر عمل الواجهة',
-        description: 'إتقان React مع إدارة الحالة والتوجيه.',
-        topics: ['React + TypeScript', 'State Management (Zustand)', 'Client-side Routing', 'API Integration & Fetching'],
-      },
-      {
-        step: 3,
-        title: 'الخوادم و APIs',
-        description: 'بناء APIs قوية مع Node.js وقواعد البيانات.',
-        topics: ['Express.js / Fastify', 'Database Design with Prisma', 'Authentication (JWT/OAuth)', 'File Upload & Processing'],
-      },
-      {
-        step: 4,
-        title: 'قواعد البيانات والتخزين',
-        description: 'إتقان SQL و NoSQL والـ Caching والـ Migration.',
-        topics: ['PostgreSQL Advanced Queries', 'Redis for Caching & Sessions', 'Database Migrations', 'Data Modeling Patterns'],
-      },
-      {
-        step: 5,
-        title: 'DevOps والنشر',
-        description: 'إعداد بيئات الإنتاج مع Docker والـ CI/CD والمراقبة.',
-        topics: ['Docker & Docker Compose', 'CI/CD Pipelines', 'Cloud Providers (AWS/Vercel)', 'Monitoring & Error Tracking'],
-      },
-      {
-        step: 6,
-        title: 'تصميم النظم والمشاريع',
-        description: 'بناء مشاريع كاملة وتعلم تصميم النظم والتحجيم.',
-        topics: ['System Design Fundamentals', 'Scalability Patterns', 'Full-Stack Capstone Project', 'Code Review & Best Practices'],
-      },
+      { step: 1, title: 'أساسيات الويب الشاملة', description: 'تأسيس قوي في كل من Front-end و Back-end مع فهم HTTP والويب.', topics: ['HTML/CSS/JS Deep Dive', 'HTTP Protocol & REST', 'Git & Version Control', 'Command Line Mastery'] },
+      { step: 2, title: 'أطر عمل الواجهة', description: 'إتقان React مع إدارة الحالة والتوجيه.', topics: ['React + TypeScript', 'State Management (Zustand)', 'Client-side Routing', 'API Integration & Fetching'] },
+      { step: 3, title: 'الخوادم و APIs', description: 'بناء APIs قوية مع Node.js وقواعد البيانات.', topics: ['Express.js / Fastify', 'Database Design with Prisma', 'Authentication (JWT/OAuth)', 'File Upload & Processing'] },
+      { step: 4, title: 'قواعد البيانات والتخزين', description: 'إتقان SQL و NoSQL والـ Caching والـ Migration.', topics: ['PostgreSQL Advanced Queries', 'Redis for Caching & Sessions', 'Database Migrations', 'Data Modeling Patterns'] },
+      { step: 5, title: 'DevOps والنشر', description: 'إعداد بيئات الإنتاج مع Docker والـ CI/CD والمراقبة.', topics: ['Docker & Docker Compose', 'CI/CD Pipelines', 'Cloud Providers (AWS/Vercel)', 'Monitoring & Error Tracking'] },
+      { step: 6, title: 'تصميم النظم والمشاريع', description: 'بناء مشاريع كاملة وتعلم تصميم النظم والتحجيم.', topics: ['System Design Fundamentals', 'Scalability Patterns', 'Full-Stack Capstone Project', 'Code Review & Best Practices'] },
     ],
   },
   {
     id: 4,
     title: 'تطوير تطبيقات الموبايل',
-    description: 'بناء تطبيقات_mobile متعددة المنصات باستخدام React Native أو Flutter مع واجهات أصلية وأداء عالي.',
+    description: 'بناء تطبيقات موبايل متعددة المنصات باستخدام React Native أو Flutter',
     difficulty_level: 6,
     difficulty_label: 'متوسط-متقدم',
     icon: 'faMobileScreen',
@@ -408,105 +301,40 @@ const initialFieldsData: FieldData[] = [
     modules: 64,
     tag: 'Mobile',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات البرمجة والموبايل',
-        description: 'فهم بيئات تطوير الموبايل والفرق بين المنصات المختلفة.',
-        topics: ['Mobile Dev Landscape', 'JavaScript/TypeScript Refresher', 'React Fundamentals', 'Mobile UI/UX Principles'],
-      },
-      {
-        step: 2,
-        title: 'React Native الأساسي',
-        description: 'بناء واجهات مع React Native ومكوناتها الأساسية.',
-        topics: ['Expo & React Native Setup', 'Core Components (View, Text, Image)', 'StyleSheet & Flexbox', 'Navigation (React Navigation)'],
-      },
-      {
-        step: 3,
-        title: 'التصميم وتجربة المستخدم',
-        description: 'تصميم واجهات جذابة ومتجاوبة لمنصات iOS و Android.',
-        topics: ['Platform-specific Design', 'Responsive Layouts', 'Custom Animations (Reanimated)', 'Dark Mode & Theming'],
-      },
-      {
-        step: 4,
-        title: 'إدارة الحالة والبيانات',
-        description: 'إدارة حالة التطبيق والاتصال بالـ APIs والتخزين المحلي.',
-        topics: ['State Management (Zustand/MobX)', 'API Integration & Fetching', 'AsyncStorage & SQLite', 'Offline-first Architecture'],
-      },
-      {
-        step: 5,
-        title: 'الميزات الأصلية',
-        description: 'الوصول لميزات الجهاز مثل الكاميرا والـ GPS والإشعارات.',
-        topics: ['Camera & Image Picker', 'Geolocation & Maps', 'Push Notifications', 'Biometric Authentication'],
-      },
-      {
-        step: 6,
-        title: 'الاختبار والنشر',
-        description: 'اختبار التطبيق ونشره على متجري App Store و Google Play.',
-        topics: ['Unit & Integration Testing', 'E2E Testing (Detox)', 'App Store Submission', 'OTA Updates & Analytics'],
-      },
+      { step: 1, title: 'أساسيات البرمجة والموبايل', description: 'فهم بيئات تطوير الموبايل والفرق بين المنصات المختلفة.', topics: ['Mobile Dev Landscape', 'JavaScript/TypeScript Refresher', 'React Fundamentals', 'Mobile UI/UX Principles'] },
+      { step: 2, title: 'React Native الأساسي', description: 'بناء واجهات مع React Native ومكوناتها الأساسية.', topics: ['Expo & React Native Setup', 'Core Components (View, Text, Image)', 'StyleSheet & Flexbox', 'Navigation (React Navigation)'] },
+      { step: 3, title: 'التصميم وتجربة المستخدم', description: 'تصميم واجهات جذابة ومتجاوبة لمنصات iOS و Android.', topics: ['Platform-specific Design', 'Responsive Layouts', 'Custom Animations (Reanimated)', 'Dark Mode & Theming'] },
+      { step: 4, title: 'إدارة الحالة والبيانات', description: 'إدارة حالة التطبيق والاتصال بالـ APIs والتخزين المحلي.', topics: ['State Management (Zustand/MobX)', 'API Integration & Fetching', 'AsyncStorage & SQLite', 'Offline-first Architecture'] },
+      { step: 5, title: 'الميزات الأصلية', description: 'الوصول لميزات الجهاز مثل الكاميرا والـ GPS والإشعارات.', topics: ['Camera & Image Picker', 'Geolocation & Maps', 'Push Notifications', 'Biometric Authentication'] },
+      { step: 6, title: 'الاختبار والنشر', description: 'اختبار التطبيق ونشره على متجري App Store و Google Play.', topics: ['Unit & Integration Testing', 'E2E Testing (Detox)', 'App Store Submission', 'OTA Updates & Analytics'] },
     ],
   },
   {
     id: 5,
-    title: 'الذكاء الاصطناعي وتعلم الآلة',
-    description: 'تعمق في تعلم الآلة والشبكات العصبية ومعالجة اللغات الطبيعية ورؤية الحاسوب لبناء أنظمة ذكية متقدمة.',
+    title: 'تعلم الآلة والشبكات العصبية',
+    description: 'تعمق في تعلم الآلة والشبكات العصبية ومعالجة اللغات ورؤية الحاسوب لبناء أنظمة ذكية',
     difficulty_level: 9,
     difficulty_label: 'خبير',
     icon: 'faBrain',
-    color_theme: 'neonPink',
+    color_theme: 'neonPurple',
     students: '5.7K',
     duration: '12 شهر',
     modules: 92,
     tag: 'AI/ML',
     roadmap: [
-      {
-        step: 1,
-        title: 'الرياضيات للذكاء الاصطناعي',
-        description: 'بناء أساس رياضي قوي في الجبر الخطي والاحتمالات والتفاضل.',
-        topics: ['Linear Algebra & Matrices', 'Probability & Bayes Theorem', 'Calculus & Gradient Descent', 'Optimization Techniques'],
-      },
-      {
-        step: 2,
-        title: 'Python لعلوم البيانات',
-        description: 'إتقان Python والأدوات الأساسية لتحليل البيانات.',
-        topics: ['Python Advanced Concepts', 'NumPy & Pandas', 'Jupyter Notebooks', 'Data Cleaning & Preprocessing'],
-      },
-      {
-        step: 3,
-        title: 'تعلم الآلة الكلاسيكي',
-        description: 'فهم خوارزميات التعلم التقليدية والتدريب والتقييم.',
-        topics: ['Supervised Learning (SVM, RF)', 'Unsupervised Learning (K-Means)', 'Cross-Validation & Metrics', 'Scikit-learn Pipelines'],
-      },
-      {
-        step: 4,
-        title: 'التعلم العميق',
-        description: 'بناء شبكات عصبية عميقة مع PyTorch أو TensorFlow.',
-        topics: ['Neural Networks Fundamentals', 'CNN & Image Classification', 'RNN & LSTM Sequences', 'PyTorch / TensorFlow'],
-      },
-      {
-        step: 5,
-        title: 'معالجة اللغات الطبيعية',
-        description: 'تقنيات NLP المتقدمة ونماذج Transformers و LLMs.',
-        topics: ['Text Processing & Tokenization', 'Word Embeddings & Transformers', 'Fine-tuning LLMs', 'Prompt Engineering & RAG'],
-      },
-      {
-        step: 6,
-        title: 'رؤية الحاسوب',
-        description: 'تطبيقات CV من الكشف عن الأجسام إلى التوليد.',
-        topics: ['Object Detection (YOLO)', 'Image Segmentation', 'GANs & Image Generation', 'Video Analysis'],
-      },
-      {
-        step: 7,
-        title: 'MLOps والإنتاج',
-        description: 'نشر نماذج AI في الإنتاج ومراقبتها وتحديثها.',
-        topics: ['Model Serving & APIs', 'MLflow & Experiment Tracking', 'Model Monitoring & Drift', 'Responsible AI & Ethics'],
-      },
+      { step: 1, title: 'الرياضيات لتعلم الآلة', description: 'بناء أساس رياضي قوي في الجبر الخطي والاحتمالات والتفاضل.', topics: ['Linear Algebra & Matrices', 'Probability & Bayes Theorem', 'Calculus & Gradient Descent', 'Optimization Techniques'] },
+      { step: 2, title: 'Python لعلوم البيانات', description: 'إتقان Python والأدوات الأساسية لتحليل البيانات.', topics: ['Python Advanced Concepts', 'NumPy & Pandas', 'Jupyter Notebooks', 'Data Cleaning & Preprocessing'] },
+      { step: 3, title: 'تعلم الآلة الكلاسيكي', description: 'فهم خوارزميات التعلم التقليدية والتدريب والتقييم.', topics: ['Supervised Learning (SVM, RF)', 'Unsupervised Learning (K-Means)', 'Cross-Validation & Metrics', 'Scikit-learn Pipelines'] },
+      { step: 4, title: 'التعلم العميق', description: 'بناء شبكات عصبية عميقة مع PyTorch أو TensorFlow.', topics: ['Neural Networks Fundamentals', 'CNN & Image Classification', 'RNN & LSTM Sequences', 'PyTorch / TensorFlow'] },
+      { step: 5, title: 'معالجة اللغات الطبيعية', description: 'تقنيات NLP المتقدمة ونماذج Transformers و LLMs.', topics: ['Text Processing & Tokenization', 'Word Embeddings & Transformers', 'Fine-tuning LLMs', 'Prompt Engineering & RAG'] },
+      { step: 6, title: 'رؤية الحاسوب', description: 'تطبيقات CV من الكشف عن الأجسام إلى التوليد.', topics: ['Object Detection (YOLO)', 'Image Segmentation', 'GANs & Image Generation', 'Video Analysis'] },
+      { step: 7, title: 'MLOps والإنتاج', description: 'نشر نماذج تعلم الآلة في الإنتاج ومراقبتها وتحديثها.', topics: ['Model Serving & APIs', 'MLflow & Experiment Tracking', 'Model Monitoring & Drift', 'Responsible ML & Ethics'] },
     ],
   },
   {
     id: 6,
     title: 'علم البيانات والتحليلات',
-    description: 'تحليل البيانات الضخمة وبناء النماذج التنبؤية واستخراج الرؤى القيمة لدعم اتخاذ القرار.',
+    description: 'تحليل البيانات الضخمة وبناء النماذج التنبؤية واستخراج الرؤى القيمة',
     difficulty_level: 7,
     difficulty_label: 'متقدم',
     icon: 'faChartLine',
@@ -516,48 +344,18 @@ const initialFieldsData: FieldData[] = [
     modules: 68,
     tag: 'بيانات',
     roadmap: [
-      {
-        step: 1,
-        title: 'الإحصاء والاحتمالات',
-        description: 'بناء أساس إحصائي قوي لفهم البيانات واستخلاص النتائج.',
-        topics: ['Descriptive Statistics', 'Probability Distributions', 'Hypothesis Testing', 'Confidence Intervals'],
-      },
-      {
-        step: 2,
-        title: 'معالجة البيانات مع Python',
-        description: 'إتقان أدوات تحليل ومعالجة البيانات.',
-        topics: ['Python & Pandas Mastery', 'Data Wrangling & Cleaning', 'SQL Advanced Queries', 'Data Types & Schema Design'],
-      },
-      {
-        step: 3,
-        title: 'التصوير البياني',
-        description: 'بناء تصورات متقدمة تفاعلية لتمثيل البيانات.',
-        topics: ['Matplotlib & Seaborn', 'Plotly & Interactive Charts', 'Dashboarding with Streamlit', 'Geospatial Visualization'],
-      },
-      {
-        step: 4,
-        title: 'تعلم الآلة للتحليلات',
-        description: 'تطبيق خوارزميات ML على مشاكل أعمال واقعية.',
-        topics: ['Regression & Classification', 'Clustering & Segmentation', 'Time Series Forecasting', 'A/B Testing & Experimentation'],
-      },
-      {
-        step: 5,
-        title: 'البيانات الضخمة',
-        description: 'معالجة كميات ضخمة من البيانات مع أدوات Big Data.',
-        topics: ['Apache Spark & PySpark', 'Data Lake Architecture', 'ETL Pipelines', 'Cloud Data (AWS/GCP)'],
-      },
-      {
-        step: 6,
-        title: 'ذكاء الأعمال والسرد',
-        description: 'تحويل البيانات لقرارات أعمال مع Storytelling و BI.',
-        topics: ['Business Intelligence Tools', 'Data Storytelling', 'KPI Design & Metrics', 'Executive Reporting & Dashboards'],
-      },
+      { step: 1, title: 'الإحصاء والاحتمالات', description: 'بناء أساس إحصائي قوي لفهم البيانات واستخلاص النتائج.', topics: ['Descriptive Statistics', 'Probability Distributions', 'Hypothesis Testing', 'Confidence Intervals'] },
+      { step: 2, title: 'معالجة البيانات مع Python', description: 'إتقان أدوات تحليل ومعالجة البيانات.', topics: ['Python & Pandas Mastery', 'Data Wrangling & Cleaning', 'SQL Advanced Queries', 'Data Types & Schema Design'] },
+      { step: 3, title: 'التصوير البياني', description: 'بناء تصورات متقدمة تفاعلية لتمثيل البيانات.', topics: ['Matplotlib & Seaborn', 'Plotly & Interactive Charts', 'Dashboarding with Streamlit', 'Geospatial Visualization'] },
+      { step: 4, title: 'تعلم الآلة للتحليلات', description: 'تطبيق خوارزميات ML على مشاكل أعمال واقعية.', topics: ['Regression & Classification', 'Clustering & Segmentation', 'Time Series Forecasting', 'A/B Testing & Experimentation'] },
+      { step: 5, title: 'البيانات الضخمة', description: 'معالجة كميات ضخمة من البيانات مع أدوات Big Data.', topics: ['Apache Spark & PySpark', 'Data Lake Architecture', 'ETL Pipelines', 'Cloud Data (AWS/GCP)'] },
+      { step: 6, title: 'ذكاء الأعمال والسرد', description: 'تحويل البيانات لقرارات أعمال مع Storytelling و BI.', topics: ['Business Intelligence Tools', 'Data Storytelling', 'KPI Design & Metrics', 'Executive Reporting & Dashboards'] },
     ],
   },
   {
     id: 7,
-    title: 'الأمن الهجومي - الفريق الأحمر',
-    description: 'تعلم تقنيات الاختراق الأخلاقي والاستغلال واختبار الأمان من منظور المهاجم لتقوية دفاعات الأنظمة.',
+    title: 'الأمن السيبراني الهجومي',
+    description: 'تعلم تقنيات الاختراق الأخلاقي والاستغلال واختبار الأمان من منظور المهاجم',
     difficulty_level: 9,
     difficulty_label: 'خبير',
     icon: 'faBug',
@@ -567,48 +365,18 @@ const initialFieldsData: FieldData[] = [
     modules: 78,
     tag: 'Red Team',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات الشبكات والأنظمة',
-        description: 'فهم عميق لبنية الشبكات والبروتوكولات ونظام Linux.',
-        topics: ['OSI & TCP/IP Models', 'Network Protocols & Ports', 'Linux Administration & CLI', 'Bash Scripting'],
-      },
-      {
-        step: 2,
-        title: 'الاستطلاع وجمع المعلومات',
-        description: 'تقنيات OSINT والفحص لاكتشاف الأهداف ونقاط الضعف.',
-        topics: ['Passive & Active Recon', 'OSINT Techniques & Tools', 'Nmap & Network Scanning', 'DNS & Subdomain Enumeration'],
-      },
-      {
-        step: 3,
-        title: 'تقييم الثغرات',
-        description: 'اكتشاف وتصنيف الثغرات الأمنية وتقييم خطورتها.',
-        topics: ['Vulnerability Scanning (Nessus)', 'CVE Analysis & Exploit-DB', 'Web Vulnerability Scanning', 'Misconfiguration Detection'],
-      },
-      {
-        step: 4,
-        title: 'تقنيات الاستغلال',
-        description: 'تعلم استغلال الثغرات مع Metasploit وأدوات أخرى.',
-        topics: ['Metasploit Framework', 'Privilege Escalation (Linux/Win)', 'Buffer Overflow Basics', 'Password Attacks & Cracking'],
-      },
-      {
-        step: 5,
-        title: 'أمان تطبيقات الويب',
-        description: 'اختبار أمان تطبيقات الويب و OWASP Top 10.',
-        topics: ['SQL Injection & XSS', 'CSRF & SSRF Attacks', 'API Security Testing', 'Burp Suite & OWASP ZAP'],
-      },
-      {
-        step: 6,
-        title: 'عمليات الفريق الأحمر',
-        description: 'تنفيذ عمليات Red Team كاملة وكتابة التقارير.',
-        topics: ['Active Directory Attacks', 'Social Engineering', 'Red Team Engagement Planning', 'Reporting & Remediation Guidance'],
-      },
+      { step: 1, title: 'أساسيات الشبكات والأنظمة', description: 'فهم عميق لبنية الشبكات والبروتوكولات ونظام Linux.', topics: ['OSI & TCP/IP Models', 'Network Protocols & Ports', 'Linux Administration & CLI', 'Bash Scripting'] },
+      { step: 2, title: 'الاستطلاع وجمع المعلومات', description: 'تقنيات OSINT والفحص لاكتشاف الأهداف ونقاط الضعف.', topics: ['Passive & Active Recon', 'OSINT Techniques & Tools', 'Nmap & Network Scanning', 'DNS & Subdomain Enumeration'] },
+      { step: 3, title: 'تقييم الثغرات', description: 'اكتشاف وتصنيف الثغرات الأمنية وتقييم خطورتها.', topics: ['Vulnerability Scanning (Nessus)', 'CVE Analysis & Exploit-DB', 'Web Vulnerability Scanning', 'Misconfiguration Detection'] },
+      { step: 4, title: 'تقنيات الاستغلال', description: 'تعلم استغلال الثغرات مع Metasploit وأدوات أخرى.', topics: ['Metasploit Framework', 'Privilege Escalation (Linux/Win)', 'Buffer Overflow Basics', 'Password Attacks & Cracking'] },
+      { step: 5, title: 'أمان تطبيقات الويب', description: 'اختبار أمان تطبيقات الويب و OWASP Top 10.', topics: ['SQL Injection & XSS', 'CSRF & SSRF Attacks', 'API Security Testing', 'Burp Suite & OWASP ZAP'] },
+      { step: 6, title: 'عمليات الفريق الأحمر', description: 'تنفيذ عمليات Red Team كاملة وكتابة التقارير.', topics: ['Active Directory Attacks', 'Social Engineering', 'Red Team Engagement Planning', 'Reporting & Remediation Guidance'] },
     ],
   },
   {
     id: 8,
-    title: 'الأمن الدفاعي - الفريق الأزرق',
-    description: 'بناء وتشغيل أنظمة الدفاع السيبراني ومراقبة التهديدات والاستجابة للحوادث لحماية المؤسسات.',
+    title: 'الأمن السيبراني الدفاعي',
+    description: 'بناء وتشغيل أنظمة الدفاع السيبراني ومراقبة التهديدات والاستجابة للحوادث',
     difficulty_level: 8,
     difficulty_label: 'متقدم جداً',
     icon: 'faShieldHalved',
@@ -618,49 +386,18 @@ const initialFieldsData: FieldData[] = [
     modules: 72,
     tag: 'Blue Team',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات الأمن والشبكات',
-        description: 'تأسيس قوي في مبادئ الأمن والشبكات والتهديدات.',
-        topics: ['Security Fundamentals (CIA)', 'Network Architecture & Firewalls', 'Linux & Windows Security', 'Security Frameworks (NIST)'],
-      },
-      {
-        step: 2,
-        title: 'المراقبة الأمنية و SIEM',
-        description: 'إعداد أنظمة مراقبة الأمن وجمع وتحليل السجلات.',
-        topics: ['SIEM Architecture & Setup', 'Log Collection & Parsing', 'Security Alerts & Correlation', 'Splunk / ELK Stack'],
-      },
-      {
-        step: 3,
-        title: 'الاستجابة للحوادث',
-        description: 'التعامل مع الحوادث الأمنية والتحقيق الجنائي الرقمي.',
-        topics: ['Incident Response Lifecycle', 'Digital Forensics Techniques', 'Memory & Disk Analysis', 'Evidence Collection & Chain of Custody'],
-      },
-      {
-        step: 4,
-        title: 'الاستخبارات التهديدية',
-        description: 'تتبع التهديدات المتقدمة والبحث عنها (Threat Hunting).',
-        topics: ['Threat Intelligence Platforms', 'IOC & TTP Analysis', 'MITRE ATT&CK Framework', 'Proactive Threat Hunting'],
-      },
-      {
-        step: 5,
-        title: 'أمان السحابة والتحصين',
-        description: 'تأمين البنية التحتية السحابية وتحصين الأنظمة.',
-        topics: ['AWS/Azure Security', 'Container Security (Docker/K8s)', 'Hardening Benchmarks (CIS)', 'Zero Trust Architecture'],
-      },
-      {
-        step: 6,
-        title: 'هندسة الأمن والامتثال',
-        description: 'تصميم بنية أمنية شاملة وضمان الامتثال التنظيمي.',
-        topics: ['Security Architecture Design', 'Compliance (GDPR, PCI-DSS)', 'Risk Assessment & Management', 'Security Awareness Programs'],
-      },
+      { step: 1, title: 'أساسيات الأمن والشبكات', description: 'تأسيس قوي في مبادئ الأمن والشبكات والتهديدات.', topics: ['Security Fundamentals (CIA)', 'Network Architecture & Firewalls', 'Linux & Windows Security', 'Security Frameworks (NIST)'] },
+      { step: 2, title: 'المراقبة الأمنية و SIEM', description: 'إعداد أنظمة مراقبة الأمن وجمع وتحليل السجلات.', topics: ['SIEM Architecture & Setup', 'Log Collection & Parsing', 'Security Alerts & Correlation', 'Splunk / ELK Stack'] },
+      { step: 3, title: 'الاستجابة للحوادث', description: 'التعامل مع الحوادث الأمنية والتحقيق الجنائي الرقمي.', topics: ['Incident Response Lifecycle', 'Digital Forensics Techniques', 'Memory & Disk Analysis', 'Evidence Collection & Chain of Custody'] },
+      { step: 4, title: 'الاستخبارات التهديدية', description: 'تتبع التهديدات المتقدمة والبحث عنها (Threat Hunting).', topics: ['Threat Intelligence Platforms', 'IOC & TTP Analysis', 'MITRE ATT&CK Framework', 'Proactive Threat Hunting'] },
+      { step: 5, title: 'أمان السحابة والتحصين', description: 'تأمين البنية التحتية السحابية وتحصين الأنظمة.', topics: ['AWS/Azure Security', 'Container Security (Docker/K8s)', 'Hardening Benchmarks (CIS)', 'Zero Trust Architecture'] },
+      { step: 6, title: 'هندسة الأمن والامتثال', description: 'تصميم بنية أمنية شاملة وضمان الامتثال التنظيمي.', topics: ['Security Architecture Design', 'Compliance (GDPR, PCI-DSS)', 'Risk Assessment & Management', 'Security Awareness Programs'] },
     ],
   },
-  /* ──── New Fields (9-15) ──── */
   {
     id: 9,
     title: 'تصميم واجهات وتجربة المستخدم',
-    description: 'إتقان تصميم واجهات المستخدم وتجربة الاستخدام من البحث والتفكير التصميمي إلى النماذج التفاعلية واختبار الاستخدام وبناء معرض أعمال احترافي.',
+    description: 'إتقان تصميم واجهات المستخدم وتجربة الاستخدام من البحث إلى النماذج التفاعلية',
     difficulty_level: 4,
     difficulty_label: 'متوسط',
     icon: 'faWandMagicSparkles',
@@ -669,301 +406,116 @@ const initialFieldsData: FieldData[] = [
     duration: '6 أشهر',
     modules: 56,
     tag: 'UI/UX',
+    badge: 'مطلوب',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات التصميم',
-        description: 'تأسيس قوي في مبادئ التصميم البصري ونظرية الألوان والطباعة والتكوين.',
-        topics: ['Design Principles & Gestalt', 'Color Theory & Psychology', 'Typography & Hierarchy', 'Composition & Layout'],
-      },
-      {
-        step: 2,
-        title: 'أبحاث المستخدمين',
-        description: 'تعلم منهجيات البحث لفهم احتياجات المستخدمين وسلوكياتهم ودوافعهم.',
-        topics: ['User Interviews & Surveys', 'Personas & Empathy Maps', 'Journey Mapping', 'Competitive Analysis'],
-      },
-      {
-        step: 3,
-        title: 'تصميم واجهات المستخدم (UI)',
-        description: 'إتقان أدوات التصميم وبناء أنظمة مكونات متسقة واحترافية.',
-        topics: ['Figma Mastery', 'Component Libraries & Design Systems', 'Responsive & Adaptive Design', 'Accessibility Standards (WCAG)'],
-      },
-      {
-        step: 4,
-        title: 'تصميم تجربة المستخدم (UX)',
-        description: 'تصميم تدفقات المستخدم وهيكلة المعلومات والسلكفرام والنماذج الأولية.',
-        topics: ['Information Architecture', 'Wireframing & User Flows', 'Interaction Design Patterns', 'Heuristic Evaluation'],
-      },
-      {
-        step: 5,
-        title: 'النماذج التفاعلية والحركات',
-        description: 'بناء نماذج تفاعلية متقدمة مع حركات دقيقة وانتقالات سلسة.',
-        topics: ['High-fidelity Prototyping', 'Micro-interactions & Animations', 'Figma Prototyping & Smart Animate', 'Lottie & Motion Design'],
-      },
-      {
-        step: 6,
-        title: 'اختبار الاستخدام والتحليل',
-        description: 'إجراء اختبارات الاستخدام وتحليل البيانات لتحسين التصميم.',
-        topics: ['Usability Testing Methods', 'A/B Testing & Analytics', 'Heatmaps & Session Recording', 'Data-driven Design Decisions'],
-      },
-      {
-        step: 7,
-        title: 'بناء معرض الأعمال',
-        description: 'توثيق المشاريع في دراسات حالة احترافية والاستعداد لسوق العمل.',
-        topics: ['Case Study Writing', 'Portfolio Website Design', 'Design Presentation Skills', 'Freelancing & Job Hunting'],
-      },
+      { step: 1, title: 'أساسيات التصميم', description: 'تأسيس قوي في مبادئ التصميم البصري ونظرية الألوان والطباعة والتكوين.', topics: ['Design Principles & Gestalt', 'Color Theory & Psychology', 'Typography & Hierarchy', 'Composition & Layout'] },
+      { step: 2, title: 'أبحاث المستخدمين', description: 'تعلم منهجيات البحث لفهم احتياجات المستخدمين وسلوكياتهم ودوافعهم.', topics: ['User Interviews & Surveys', 'Personas & Empathy Maps', 'Journey Mapping', 'Competitive Analysis'] },
+      { step: 3, title: 'تصميم واجهات المستخدم (UI)', description: 'إتقان أدوات التصميم وبناء أنظمة مكونات متسقة واحترافية.', topics: ['Figma Mastery', 'Component Libraries & Design Systems', 'Responsive & Adaptive Design', 'Accessibility Standards (WCAG)'] },
+      { step: 4, title: 'تصميم تجربة المستخدم (UX)', description: 'تصميم تدفقات المستخدم وهيكلة المعلومات والسلكفرام والنماذج الأولية.', topics: ['Information Architecture', 'Wireframing & User Flows', 'Interaction Design Patterns', 'Heuristic Evaluation'] },
+      { step: 5, title: 'النماذج التفاعلية والحركات', description: 'بناء نماذج تفاعلية متقدمة مع حركات دقيقة وانتقالات سلسة.', topics: ['High-fidelity Prototyping', 'Micro-interactions & Animations', 'Figma Prototyping & Smart Animate', 'Lottie & Motion Design'] },
+      { step: 6, title: 'اختبار الاستخدام والتحليل', description: 'إجراء اختبارات الاستخدام وتحليل البيانات لتحسين التصميم.', topics: ['Usability Testing Methods', 'A/B Testing & Analytics', 'Heatmaps & Session Recording', 'Data-driven Design Decisions'] },
+      { step: 7, title: 'بناء معرض الأعمال', description: 'توثيق المشاريع في دراسات حالة احترافية والاستعداد لسوق العمل.', topics: ['Case Study Writing', 'Portfolio Website Design', 'Design Presentation Skills', 'Freelancing & Job Hunting'] },
     ],
   },
   {
     id: 10,
     title: 'هندسة العمليات والحوسبة السحابية',
-    description: 'إتقان DevOps والبنية التحتية ككود والحاويات والتنسيق والخدمات السحابية لتبسيط دورة حياة البرمجيات من التطوير حتى الإنتاج.',
+    description: 'إتقان DevOps والبنية التحتية ككود والحاويات والتنسيق والخدمات السحابية',
     difficulty_level: 7,
     difficulty_label: 'متقدم',
     icon: 'faGears',
-    color_theme: 'neonYellow',
+    color_theme: 'neonGreen',
     students: '4.9K',
     duration: '9 أشهر',
     modules: 82,
     tag: 'DevOps',
+    badge: 'متقدم',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات Linux والشبكات',
-        description: 'بناء أساس قوي في إدارة Linux والشبكات وسطر الأوامر.',
-        topics: ['Linux Administration & CLI', 'Networking & DNS & HTTP', 'Bash Scripting & Automation', 'SSH & Security Basics'],
-      },
-      {
-        step: 2,
-        title: 'Git وتحكم الإصدارات',
-        description: 'إتقان Git واستراتيجيات التفريع وسير عمل الفرق.',
-        topics: ['Git Advanced Workflows', 'Branching Strategies (GitFlow/Trunk)', 'Code Review Practices', 'Monorepo vs Polyrepo'],
-      },
-      {
-        step: 3,
-        title: 'الحاويات و Docker',
-        description: 'بناء وإدارة الحاويات مع Docker و Docker Compose.',
-        topics: ['Docker Fundamentals & Dockerfile', 'Multi-stage Builds & Optimization', 'Docker Compose & Networking', 'Container Registry & Security'],
-      },
-      {
-        step: 4,
-        title: 'التنسيق مع Kubernetes',
-        description: 'نشر وإدارة التطبيقات الموزعة باستخدام Kubernetes.',
-        topics: ['K8s Architecture & Core Concepts', 'Pods, Services & Deployments', 'ConfigMaps, Secrets & Ingress', 'Helm Charts & Operators'],
-      },
-      {
-        step: 5,
-        title: 'CI/CD والبنية التحتية ككود',
-        description: 'أتمتة خطوط الأنابيب وإدارة البنية التحتية بالكود.',
-        topics: ['GitHub Actions / GitLab CI', 'Terraform & IaC Principles', 'ArgoCD & GitOps', 'Pipeline Security & Scanning'],
-      },
-      {
-        step: 6,
-        title: 'الخدمات السحابية',
-        description: 'تصميم وإدارة البنية التحتية على AWS أو GCP أو Azure.',
-        topics: ['AWS Core Services (EC2, S3, RDS)', 'Cloud Architecture Patterns', 'Cost Optimization Strategies', 'Serverless & Lambda Functions'],
-      },
-      {
-        step: 7,
-        title: 'المراقبة والاستجابة للحوادث',
-        description: 'إعداد أنظمة المراقبة والتنبيهات والاستجابة الفعالة للحوادث.',
-        topics: ['Prometheus & Grafana', 'ELK Stack & Log Management', 'Alerting & On-call Practices', 'SLOs, SLIs & Error Budgets'],
-      },
-      {
-        step: 8,
-        title: 'أمان DevOps والامتثال',
-        description: 'دمج الأمان في خطوط الأنابيب وضمان الامتثال التنظيمي.',
-        topics: ['DevSecOps Practices', 'Container Image Scanning', 'Secrets Management (Vault)', 'Compliance Automation & Audit'],
-      },
+      { step: 1, title: 'أساسيات Linux والشبكات', description: 'بناء أساس قوي في إدارة Linux والشبكات وسطر الأوامر.', topics: ['Linux Administration & CLI', 'Networking & DNS & HTTP', 'Bash Scripting & Automation', 'SSH & Security Basics'] },
+      { step: 2, title: 'Git وتحكم الإصدارات', description: 'إتقان Git واستراتيجيات التفريع وسير عمل الفرق.', topics: ['Git Advanced Workflows', 'Branching Strategies (GitFlow/Trunk)', 'Code Review Practices', 'Monorepo vs Polyrepo'] },
+      { step: 3, title: 'الحاويات و Docker', description: 'بناء وإدارة الحاويات مع Docker و Docker Compose.', topics: ['Docker Fundamentals & Dockerfile', 'Multi-stage Builds & Optimization', 'Docker Compose & Networking', 'Container Registry & Security'] },
+      { step: 4, title: 'التنسيق مع Kubernetes', description: 'نشر وإدارة التطبيقات الموزعة باستخدام Kubernetes.', topics: ['K8s Architecture & Core Concepts', 'Pods, Services & Deployments', 'ConfigMaps, Secrets & Ingress', 'Helm Charts & Operators'] },
+      { step: 5, title: 'CI/CD والبنية التحتية ككود', description: 'أتمتة خطوط الأنابيب وإدارة البنية التحتية بالكود.', topics: ['GitHub Actions / GitLab CI', 'Terraform & IaC Principles', 'ArgoCD & GitOps', 'Pipeline Security & Scanning'] },
+      { step: 6, title: 'الخدمات السحابية', description: 'تصميم وإدارة البنية التحتية على AWS أو GCP أو Azure.', topics: ['AWS Core Services (EC2, S3, RDS)', 'Cloud Architecture Patterns', 'Cost Optimization Strategies', 'Serverless & Lambda Functions'] },
+      { step: 7, title: 'المراقبة والاستجابة للحوادث', description: 'إعداد أنظمة المراقبة والتنبيهات والاستجابة الفعالة للحوادث.', topics: ['Prometheus & Grafana', 'ELK Stack & Log Management', 'Alerting & On-call Practices', 'SLOs, SLIs & Error Budgets'] },
+      { step: 8, title: 'أمان DevOps والامتثال', description: 'دمج الأمان في خطوط الأنابيب وضمان الامتثال التنظيمي.', topics: ['DevSecOps Practices', 'Container Image Scanning', 'Secrets Management (Vault)', 'Compliance Automation & Audit'] },
     ],
   },
   {
     id: 11,
     title: 'تطوير الألعاب',
-    description: 'تعلم بناء الألعاب ثنائية وثلاثية الأبعاد باستخدام Unity و Unreal مع الفيزياء والذكاء الاصطناعي والشبكات والنشر.',
+    description: 'تعلم بناء الألعاب ثنائية وثلاثية الأبعاد باستخدام Unity و Unreal',
     difficulty_level: 8,
     difficulty_label: 'متقدم جداً',
     icon: 'faGamepad',
-    color_theme: 'neonGreen',
+    color_theme: 'neonYellow',
     students: '3.6K',
     duration: '10 أشهر',
     modules: 88,
     tag: 'Game Dev',
+    badge: 'جديد',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات تطوير الألعاب',
-        description: 'فهم مبادئ تطوير الألعاب وحلقة اللعبة والرياضيات الأساسية.',
-        topics: ['Game Design Fundamentals', 'Game Loop & Architecture', 'Math for Games (Vectors, Matrices)', 'Game Engines Landscape'],
-      },
-      {
-        step: 2,
-        title: 'محرك Unity و C#',
-        description: 'بناء ألعاب مع Unity وإتقان البرمجة بـ C#.',
-        topics: ['Unity Editor & Workflow', 'C# Scripting in Unity', 'GameObjects & Components', 'Scenes & Prefabs'],
-      },
-      {
-        step: 3,
-        title: 'الفيزياء والرسومات',
-        description: 'تطبيق الفيزياء الواقعية والشيدرز والمواد في الألعاب.',
-        topics: ['Physics Engine & Colliders', 'Rigidbodies & Raycasting', 'Shader Graph & Materials', 'Lighting & Post-processing'],
-      },
-      {
-        step: 4,
-        title: 'تصميم المستويات والعوالم',
-        description: 'بناء مستويات ممتعة وبيئات لعب جذابة.',
-        topics: ['Level Design Principles', 'Procedural Generation', 'Environment Art & Terrain', 'Navigation & Pathfinding'],
-      },
-      {
-        step: 5,
-        title: 'الذكاء الاصطناعي في الألعاب',
-        description: 'برمجة سلوك الشخصيات والأعداء بشجرة السلوك والحالات.',
-        topics: ['Behavior Trees & FSM', 'NPC AI & Pathfinding (A*)', 'Flocking & Group Behaviors', 'Machine Learning in Games (ML-Agents)'],
-      },
-      {
-        step: 6,
-        title: 'اللعب الجماعي والشبكات',
-        description: 'بناء أنظمة متعددة اللاعبين ومعماريات الخوادم.',
-        topics: ['Multiplayer Architecture', 'Netcode & State Synchronization', 'Server-authoritative Design', 'Matchmaking & Lobbies'],
-      },
-      {
-        step: 7,
-        title: 'الصوت والتأثيرات البصرية',
-        description: 'إضافة مؤثرات صوتية وبصرية احترافية للعبة.',
-        topics: ['Audio Design & Mixing', 'Particle Systems & VFX', 'Cinematics & Cutscenes', 'UI/UX for Games'],
-      },
-      {
-        step: 8,
-        title: 'النشر والتحسين والتوزيع',
-        description: 'تحسين الأداء ونشر اللعبة على المنصات المختلفة.',
-        topics: ['Performance Profiling & Optimization', 'Platform-specific Builds', 'Monetization Strategies', 'Steam / Mobile Store Publishing'],
-      },
+      { step: 1, title: 'أساسيات تطوير الألعاب', description: 'فهم مبادئ تطوير الألعاب وحلقة اللعبة والرياضيات الأساسية.', topics: ['Game Design Fundamentals', 'Game Loop & Architecture', 'Math for Games (Vectors, Matrices)', 'Game Engines Landscape'] },
+      { step: 2, title: 'محرك Unity و C#', description: 'بناء ألعاب مع Unity وإتقان البرمجة بـ C#.', topics: ['Unity Editor & Workflow', 'C# Scripting in Unity', 'GameObjects & Components', 'Scenes & Prefabs'] },
+      { step: 3, title: 'الفيزياء والرسومات', description: 'تطبيق الفيزياء الواقعية والشيدرز والمواد في الألعاب.', topics: ['Physics Engine & Colliders', 'Rigidbodies & Raycasting', 'Shader Graph & Materials', 'Lighting & Post-processing'] },
+      { step: 4, title: 'تصميم المستويات والعوالم', description: 'بناء مستويات ممتعة وبيئات لعب جذابة.', topics: ['Level Design Principles', 'Procedural Generation', 'Environment Art & Terrain', 'Navigation & Pathfinding'] },
+      { step: 5, title: 'الذكاء الآلي في الألعاب', description: 'برمجة سلوك الشخصيات والأعداء بشجرة السلوك والحالات.', topics: ['Behavior Trees & FSM', 'NPC AI & Pathfinding (A*)', 'Flocking & Group Behaviors', 'Machine Learning in Games (ML-Agents)'] },
+      { step: 6, title: 'اللعب الجماعي والشبكات', description: 'بناء أنظمة متعددة اللاعبين ومعماريات الخوادم.', topics: ['Multiplayer Architecture', 'Netcode & State Synchronization', 'Server-authoritative Design', 'Matchmaking & Lobbies'] },
+      { step: 7, title: 'الصوت والتأثيرات البصرية', description: 'إضافة مؤثرات صوتية وبصرية احترافية للعبة.', topics: ['Audio Design & Mixing', 'Particle Systems & VFX', 'Cinematics & Cutscenes', 'UI/UX for Games'] },
+      { step: 8, title: 'النشر والتحسين والتوزيع', description: 'تحسين الأداء ونشر اللعبة على المنصات المختلفة.', topics: ['Performance Profiling & Optimization', 'Platform-specific Builds', 'Monetization Strategies', 'Steam / Mobile Store Publishing'] },
     ],
   },
   {
     id: 12,
     title: 'إدارة المنتجات الرقمية',
-    description: 'تعلم قيادة المنتجات الرقمية من الفكرة إلى الإطلاق والنمو مع التركيز على الاستراتيجية والبحث والتحليل والتخطيط.',
+    description: 'تعلم قيادة المنتجات الرقمية من الفكرة إلى الإطلاق والنمو',
     difficulty_level: 6,
     difficulty_label: 'متوسط-متقدم',
     icon: 'faSitemap',
-    color_theme: 'neonPurple',
+    color_theme: 'neonIce',
     students: '5.3K',
     duration: '6 أشهر',
     modules: 52,
     tag: 'Product',
+    badge: 'شائع',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات إدارة المنتجات',
-        description: 'فهم دور مدير المنتج ودورة حياة المنتج وأساسيات السوق.',
-        topics: ['Product Manager Role & Responsibilities', 'Product Lifecycle Management', 'Market Research & Competitor Analysis', 'Business Model Canvas'],
-      },
-      {
-        step: 2,
-        title: 'استراتيجية المنتج',
-        description: 'بناء رؤية واستراتيجية واضحة للمنتج وتحديد الأهداف.',
-        topics: ['Product Vision & Strategy', 'OKRs & KPIs Setting', 'Roadmap Planning & Prioritization', 'Stakeholder Management'],
-      },
-      {
-        step: 3,
-        title: 'اكتشاف المنتج والتحقق',
-        description: 'التحقق من فرضيات المنتج وبناء ما يحتاجه المستخدمون فعلاً.',
-        topics: ['Product Discovery Frameworks', 'User Interviews & Validation', 'MVP & Lean Startup Methodology', 'Problem-Solution Fit'],
-      },
-      {
-        step: 4,
-        title: 'تخطيط وتصميم التجربة',
-        description: 'التعاون مع فريق التصميم وكتابة متطلبات المستخدم بوضوح.',
-        topics: ['User Stories & Acceptance Criteria', 'Wireframes & UX Collaboration', 'PRD Writing (Product Requirements)', 'Backlog Grooming & Sprint Planning'],
-      },
-      {
-        step: 5,
-        title: 'التحليل والبيانات',
-        description: 'اتخاذ قرارات مبنية على البيانات وتحليل المقاييس الرئيسية.',
-        topics: ['Product Analytics Tools (Amplitude, Mixpanel)', 'A/B Testing & Experimentation', 'Funnel Analysis & Retention', 'Data-driven Decision Making'],
-      },
-      {
-        step: 6,
-        title: 'إطلاق المنتج',
-        description: 'التخطيط للاطلاق والتنسيق بين الفرق وضمان النجاح.',
-        topics: ['Go-to-Market Strategy', 'Launch Checklist & Coordination', 'Marketing & Growth Collaboration', 'Post-launch Monitoring'],
-      },
-      {
-        step: 7,
-        title: 'النمو والتحسين المستمر',
-        description: 'قياس النجاح وتحسين المنتج باستمرار واستراتيجيات النمو.',
-        topics: ['Growth Hacking Strategies', 'Churn Analysis & Retention', 'Feature Prioritization (RICE, ICE)', 'Product-Led Growth'],
-      },
+      { step: 1, title: 'أساسيات إدارة المنتجات', description: 'فهم دور مدير المنتج ودورة حياة المنتج وأساسيات السوق.', topics: ['Product Manager Role & Responsibilities', 'Product Lifecycle Management', 'Market Research & Competitor Analysis', 'Business Model Canvas'] },
+      { step: 2, title: 'استراتيجية المنتج', description: 'بناء رؤية واستراتيجية واضحة للمنتج وتحديد الأهداف.', topics: ['Product Vision & Strategy', 'OKRs & KPIs Setting', 'Roadmap Planning & Prioritization', 'Stakeholder Management'] },
+      { step: 3, title: 'اكتشاف المنتج والتحقق', description: 'التحقق من فرضيات المنتج وبناء ما يحتاجه المستخدمون فعلاً.', topics: ['Product Discovery Frameworks', 'User Interviews & Validation', 'MVP & Lean Startup Methodology', 'Problem-Solution Fit'] },
+      { step: 4, title: 'تخطيط وتصميم التجربة', description: 'التعاون مع فريق التصميم وكتابة متطلبات المستخدم بوضوح.', topics: ['User Stories & Acceptance Criteria', 'Wireframes & UX Collaboration', 'PRD Writing (Product Requirements)', 'Backlog Grooming & Sprint Planning'] },
+      { step: 5, title: 'التحليل والبيانات', description: 'اتخاذ قرارات مبنية على البيانات وتحليل المقاييس الرئيسية.', topics: ['Product Analytics Tools (Amplitude, Mixpanel)', 'A/B Testing & Experimentation', 'Funnel Analysis & Retention', 'Data-driven Decision Making'] },
+      { step: 6, title: 'إطلاق المنتج', description: 'التخطيط للاطلاق والتنسيق بين الفرق وضمان النجاح.', topics: ['Go-to-Market Strategy', 'Launch Checklist & Coordination', 'Marketing & Growth Collaboration', 'Post-launch Monitoring'] },
+      { step: 7, title: 'النمو والتحسين المستمر', description: 'قياس النجاح وتحسين المنتج باستمرار واستراتيجيات النمو.', topics: ['Growth Hacking Strategies', 'Churn Analysis & Retention', 'Feature Prioritization (RICE, ICE)', 'Product-Led Growth'] },
     ],
   },
   {
     id: 13,
     title: 'هندسة البيانات',
-    description: 'بناء وإدارة أنابيب البيانات ومستودعاتها ومعالجة البيانات الضخمة والبث الآني لدعم المنظمات بالبيانات الموثوقة.',
+    description: 'بناء وإدارة أنابيب البيانات ومستودعاتها ومعالجة البيانات الضخمة',
     difficulty_level: 7,
     difficulty_label: 'متقدم',
     icon: 'faCubes',
-    color_theme: 'neonBlue',
+    color_theme: 'neonPurple',
     students: '3.8K',
     duration: '9 أشهر',
     modules: 76,
     tag: 'Data Eng',
+    badge: 'متقدم',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات البيانات والبرمجة',
-        description: 'بناء أساس قوي في Python و SQL وتنسيقات البيانات المختلفة.',
-        topics: ['Python for Data Engineering', 'SQL Deep Dive (Joins, Window Functions)', 'Data Formats (CSV, JSON, Parquet)', 'Linux & CLI for Data Pipelines'],
-      },
-      {
-        step: 2,
-        title: 'قواعد البيانات المتقدمة',
-        description: 'إتقان قواعد البيانات العلائقية وغير العلائقية ونمذجة البيانات.',
-        topics: ['PostgreSQL Advanced & Partitioning', 'MongoDB & Document Databases', 'Data Modeling & Schema Design', 'Database Performance Tuning'],
-      },
-      {
-        step: 3,
-        title: 'معالجة البيانات و ETL',
-        description: 'بناء أنابيب استخراج وتحويل وتحميل البيانات بأدوات احترافية.',
-        topics: ['ETL/ELT Pipeline Design', 'Apache Airflow & Orchestration', 'Data Transformation (dbt)', 'Error Handling & Idempotency'],
-      },
-      {
-        step: 4,
-        title: 'معالجة البيانات الضخمة',
-        description: 'التعامل مع كميات ضخمة من البيانات باستخدام أدوات Big Data.',
-        topics: ['Apache Spark & PySpark', 'Hadoop Ecosystem (HDFS, Hive)', 'Distributed Computing Concepts', 'Batch vs Stream Processing'],
-      },
-      {
-        step: 5,
-        title: 'مستودعات البيانات وبحيراتها',
-        description: 'تصميم مستودعات بيانات وبحيرات بيانات على السحابة.',
-        topics: ['Data Warehouse Design (Snowflake, BigQuery)', 'Data Lake Architecture (S3, ADLS)', 'Dimensional Modeling (Star Schema)', 'Lakehouse Pattern (Databricks)'],
-      },
-      {
-        step: 6,
-        title: 'البث والمعالجة الآنية',
-        description: 'معالجة البيانات في الوقت الحقيقي مع Kafka وأنظمة البث.',
-        topics: ['Apache Kafka & Event Streaming', 'Stream Processing (Flink, Spark Streaming)', 'Change Data Capture (CDC)', 'Real-time Dashboarding'],
-      },
-      {
-        step: 7,
-        title: 'هندسة البنية التحتية للبيانات',
-        description: 'تصميم بنية تحتية متكاملة للبيانات مع DataOps والحوكمة.',
-        topics: ['Cloud Data Infrastructure (AWS/GCP)', 'DataOps & CI/CD for Data', 'Data Governance & Cataloging', 'Data Quality & Lineage'],
-      },
-      {
-        step: 8,
-        title: 'أمن وخصوصية البيانات',
-        description: 'تأمين البيانات وضمان الخصوصية والامتثال التنظيمي.',
-        topics: ['Data Encryption & Masking', 'Access Control & RBAC', 'Privacy Regulations (GDPR, CCPA)', 'Data Compliance Automation'],
-      },
+      { step: 1, title: 'أساسيات البيانات والبرمجة', description: 'بناء أساس قوي في Python و SQL وتنسيقات البيانات المختلفة.', topics: ['Python for Data Engineering', 'SQL Deep Dive (Joins, Window Functions)', 'Data Formats (CSV, JSON, Parquet)', 'Linux & CLI for Data Pipelines'] },
+      { step: 2, title: 'قواعد البيانات المتقدمة', description: 'إتقان قواعد البيانات العلائقية وغير العلائقية ونمذجة البيانات.', topics: ['PostgreSQL Advanced & Partitioning', 'MongoDB & Document Databases', 'Data Modeling & Schema Design', 'Database Performance Tuning'] },
+      { step: 3, title: 'معالجة البيانات و ETL', description: 'بناء أنابيب استخراج وتحويل وتحميل البيانات بأدوات احترافية.', topics: ['ETL/ELT Pipeline Design', 'Apache Airflow & Orchestration', 'Data Transformation (dbt)', 'Error Handling & Idempotency'] },
+      { step: 4, title: 'معالجة البيانات الضخمة', description: 'التعامل مع كميات ضخمة من البيانات باستخدام أدوات Big Data.', topics: ['Apache Spark & PySpark', 'Hadoop Ecosystem (HDFS, Hive)', 'Distributed Computing Concepts', 'Batch vs Stream Processing'] },
+      { step: 5, title: 'مستودعات البيانات وبحيراتها', description: 'تصميم مستودعات بيانات وبحيرات بيانات على السحابة.', topics: ['Data Warehouse Design (Snowflake, BigQuery)', 'Data Lake Architecture (S3, ADLS)', 'Dimensional Modeling (Star Schema)', 'Lakehouse Pattern (Databricks)'] },
+      { step: 6, title: 'البث والمعالجة الآنية', description: 'معالجة البيانات في الوقت الحقيقي مع Kafka وأنظمة البث.', topics: ['Apache Kafka & Event Streaming', 'Stream Processing (Flink, Spark Streaming)', 'Change Data Capture (CDC)', 'Real-time Dashboarding'] },
+      { step: 7, title: 'هندسة البنية التحتية للبيانات', description: 'تصميم بنية تحتية متكاملة للبيانات مع DataOps والحوكمة.', topics: ['Cloud Data Infrastructure (AWS/GCP)', 'DataOps & CI/CD for Data', 'Data Governance & Cataloging', 'Data Quality & Lineage'] },
+      { step: 8, title: 'أمن وخصوصية البيانات', description: 'تأمين البيانات وضمان الخصوصية والامتثال التنظيمي.', topics: ['Data Encryption & Masking', 'Access Control & RBAC', 'Privacy Regulations (GDPR, CCPA)', 'Data Compliance Automation'] },
     ],
   },
   {
     id: 14,
     title: 'اختبار البرمجيات وضمان الجودة',
-    description: 'إتقان منهجيات اختبار البرمجيات من الاختبار اليدوي إلى الأتمتة واختبار الأداء والأمان مع ثقافة جودة شاملة.',
+    description: 'إتقان منهجيات اختبار البرمجيات من الاختبار اليدوي إلى الأتمتة',
     difficulty_level: 5,
     difficulty_label: 'متوسط',
     icon: 'faVial',
@@ -972,112 +524,59 @@ const initialFieldsData: FieldData[] = [
     duration: '7 أشهر',
     modules: 62,
     tag: 'QA',
+    badge: 'مطلوب',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات اختبار البرمجيات',
-        description: 'فهم مبادئ الاختبار وأنواعه ودورة حياة تطوير البرمجيات.',
-        topics: ['Testing Fundamentals & Principles', 'Test Types (Unit, Integration, E2E)', 'SDLC & Testing Lifecycle', 'Bug Lifecycle & Defect Tracking'],
-      },
-      {
-        step: 2,
-        title: 'الاختبار اليدوي وتصميم الاختبارات',
-        description: 'كتابة حالات اختبار فعالة وإجراء اختبارات استكشافية شاملة.',
-        topics: ['Test Case Design Techniques', 'Equivalence & Boundary Value Analysis', 'Exploratory Testing & Session-based', 'Test Planning & Strategy Documents'],
-      },
-      {
-        step: 3,
-        title: 'أتمتة الاختبار الوظيفي',
-        description: 'بناء أطر اختبار آلي باستخدام Playwright أو Cypress.',
-        topics: ['Playwright / Cypress Setup', 'Page Object Model Pattern', 'Test Data Management', 'Parallel Execution & Reporting'],
-      },
-      {
-        step: 4,
-        title: 'اختبار APIs والأداء',
-        description: 'اختبار واجهات البرمجة وقياس أداء التطبيقات تحت الضغط.',
-        topics: ['API Testing (Postman, REST Client)', 'Contract Testing (Pact)', 'Performance Testing (k6, JMeter)', 'Load & Stress Testing Strategies'],
-      },
-      {
-        step: 5,
-        title: 'الاختبار في CI/CD',
-        description: 'دمج الاختبارات الآلية في خطوط الأنابيب وضمان الجودة المستمرة.',
-        topics: ['CI/CD Test Pipeline Integration', 'Test Gates & Quality Policies', 'Flaky Test Management', 'Test Coverage & Reporting (Allure)'],
-      },
-      {
-        step: 6,
-        title: 'اختبار الموبايل والأمان',
-        description: 'اختبار تطبيقات الموبايل واختبارات الأمان الأساسية.',
-        topics: ['Mobile Testing (Appium, Detox)', 'Cross-browser & Cross-device Testing', 'Security Testing Basics (OWASP)', 'Accessibility Testing'],
-      },
-      {
-        step: 7,
-        title: 'إدارة الجودة والعمليات',
-        description: 'بناء ثقافة جودة وقياس فعالية الاختبار وتحسين العمليات.',
-        topics: ['QA Metrics & Dashboards', 'Shift-left Testing Culture', 'Risk-based Testing', 'Quality Process Improvement'],
-      },
+      { step: 1, title: 'أساسيات اختبار البرمجيات', description: 'فهم مبادئ الاختبار وأنواعه ودورة حياة تطوير البرمجيات.', topics: ['Testing Fundamentals & Principles', 'Test Types (Unit, Integration, E2E)', 'SDLC & Testing Lifecycle', 'Bug Lifecycle & Defect Tracking'] },
+      { step: 2, title: 'الاختبار اليدوي وتصميم الاختبارات', description: 'كتابة حالات اختبار فعالة وإجراء اختبارات استكشافية شاملة.', topics: ['Test Case Design Techniques', 'Equivalence & Boundary Value Analysis', 'Exploratory Testing & Session-based', 'Test Planning & Strategy Documents'] },
+      { step: 3, title: 'أتمتة الاختبار الوظيفي', description: 'بناء أطر اختبار آلي باستخدام Playwright أو Cypress.', topics: ['Playwright / Cypress Setup', 'Page Object Model Pattern', 'Test Data Management', 'Parallel Execution & Reporting'] },
+      { step: 4, title: 'اختبار APIs والأداء', description: 'اختبار واجهات البرمجة وقياس أداء التطبيقات تحت الضغط.', topics: ['API Testing (Postman, REST Client)', 'Contract Testing (Pact)', 'Performance Testing (k6, JMeter)', 'Load & Stress Testing Strategies'] },
+      { step: 5, title: 'الاختبار في CI/CD', description: 'دمج الاختبارات الآلية في خطوط الأنابيب وضمان الجودة المستمرة.', topics: ['CI/CD Test Pipeline Integration', 'Test Gates & Quality Policies', 'Flaky Test Management', 'Test Coverage & Reporting (Allure)'] },
+      { step: 6, title: 'اختبار الموبايل والأمان', description: 'اختبار تطبيقات الموبايل واختبارات الأمان الأساسية.', topics: ['Mobile Testing (Appium, Detox)', 'Cross-browser & Cross-device Testing', 'Security Testing Basics (OWASP)', 'Accessibility Testing'] },
+      { step: 7, title: 'إدارة الجودة والعمليات', description: 'بناء ثقافة جودة وقياس فعالية الاختبار وتحسين العمليات.', topics: ['QA Metrics & Dashboards', 'Shift-left Testing Culture', 'Risk-based Testing', 'Quality Process Improvement'] },
     ],
   },
   {
     id: 15,
     title: 'تطوير البلوك تشين و Web3',
-    description: 'تعلم بناء تطبيقات لامركزية وعقود ذكية على Ethereum مع فهم معايير الرموز وأمن العقود والطبقات الثانية وإطلاق المشاريع.',
+    description: 'تعلم بناء تطبيقات لامركزية وعقود ذكية على Ethereum',
     difficulty_level: 8,
     difficulty_label: 'متقدم جداً',
     icon: 'faEthereum',
-    color_theme: 'neonRed',
+    color_theme: 'neonNavy',
     students: '2.1K',
     duration: '8 أشهر',
     modules: 70,
     tag: 'Web3',
+    badge: 'جديد',
     roadmap: [
-      {
-        step: 1,
-        title: 'أساسيات البلوكتشين',
-        description: 'فهم تقنية البلوكتشين وآليات الإجماع والتشفير الأساسي.',
-        topics: ['Blockchain Architecture & Mechanics', 'Consensus Mechanisms (PoW, PoS)', 'Cryptographic Hashing & Signatures', 'Ethereum Ecosystem & EVM'],
-      },
-      {
-        step: 2,
-        title: 'العقود الذكية مع Solidity',
-        description: 'كتابة ونشر عقود ذكية احترافية باستخدام Solidity.',
-        topics: ['Solidity Fundamentals & Syntax', 'Remix IDE & Hardhat Setup', 'Contract Structure & Data Types', 'Events, Modifiers & Error Handling'],
-      },
-      {
-        step: 3,
-        title: 'تطوير DApps',
-        description: 'بناء تطبيقات لامركزية تتواصل مع العقود الذكية عبر المتصفح.',
-        topics: ['ethers.js / viem & web3.js', 'Wallet Integration (MetaMask, WalletConnect)', 'Frontend DApp Architecture', 'The Graph & Data Indexing'],
-      },
-      {
-        step: 4,
-        title: 'معايير الرموز و DeFi',
-        description: 'إنشاء رموز قابلة للاستبدال وغير قابلة للاستبدال وبناء بروتوكولات مالية.',
-        topics: ['ERC-20 Token Development', 'ERC-721 & ERC-1155 (NFTs)', 'DeFi Protocols (AMM, Lending)', 'Yield Farming & Staking Contracts'],
-      },
-      {
-        step: 5,
-        title: 'أمن العقود الذكية',
-        description: 'كشف وإصلاح الثغرات الأمنية وإجراء عمليات التدقيق.',
-        topics: ['Common Vulnerabilities (Reentrancy, Overflow)', 'OpenZeppelin Security Libraries', 'Static Analysis (Slither, Mythril)', 'Audit Methodology & Best Practices'],
-      },
-      {
-        step: 6,
-        title: 'حلول التوسع و Layer 2',
-        description: 'فهم حلول الطبقة الثانية وتقنيات التوسع لتحسين الأداء.',
-        topics: ['Rollups (Optimistic, ZK)', 'Sidechains & AppChains', 'Cross-chain Bridges & Interoperability', 'Gas Optimization Techniques'],
-      },
-      {
-        step: 7,
-        title: 'بناء وإطلاق المشاريع',
-        description: 'اختبار ونشر المشاريع على الشبكة الرئيسية وبناء الحوكمة.',
-        topics: ['Testing (Foundry, Waffle)', 'Testnet to Mainnet Deployment', 'DAO Governance & Tokenomics', 'Legal & Compliance Considerations'],
-      },
+      { step: 1, title: 'أساسيات البلوكتشين', description: 'فهم تقنية البلوكتشين وآليات الإجماع والتشفير الأساسي.', topics: ['Blockchain Architecture & Mechanics', 'Consensus Mechanisms (PoW, PoS)', 'Cryptographic Hashing & Signatures', 'Ethereum Ecosystem & EVM'] },
+      { step: 2, title: 'العقود الذكية مع Solidity', description: 'كتابة ونشر عقود ذكية احترافية باستخدام Solidity.', topics: ['Solidity Fundamentals & Syntax', 'Remix IDE & Hardhat Setup', 'Contract Structure & Data Types', 'Events, Modifiers & Error Handling'] },
+      { step: 3, title: 'تطوير DApps', description: 'بناء تطبيقات لامركزية تتواصل مع العقود الذكية عبر المتصفح.', topics: ['ethers.js / viem & web3.js', 'Wallet Integration (MetaMask, WalletConnect)', 'Frontend DApp Architecture', 'The Graph & Data Indexing'] },
+      { step: 4, title: 'معايير الرموز و DeFi', description: 'إنشاء رموز قابلة للاستبدال وغير قابلة للاستبدال وبناء بروتوكولات مالية.', topics: ['ERC-20 Token Development', 'ERC-721 & ERC-1155 (NFTs)', 'DeFi Protocols (AMM, Lending)', 'Yield Farming & Staking Contracts'] },
+      { step: 5, title: 'أمن العقود الذكية', description: 'كشف وإصلاح الثغرات الأمنية وإجراء عمليات التدقيق.', topics: ['Common Vulnerabilities (Reentrancy, Overflow)', 'OpenZeppelin Security Libraries', 'Static Analysis (Slither, Mythril)', 'Audit Methodology & Best Practices'] },
+      { step: 6, title: 'حلول التوسع و Layer 2', description: 'فهم حلول الطبقة الثانية وتقنيات التوسع لتحسين الأداء.', topics: ['Rollups (Optimistic, ZK)', 'Sidechains & AppChains', 'Cross-chain Bridges & Interoperability', 'Gas Optimization Techniques'] },
+      { step: 7, title: 'بناء وإطلاق المشاريع', description: 'اختبار ونشر المشاريع على الشبكة الرئيسية وبناء الحوكمة.', topics: ['Testing (Foundry, Waffle)', 'Testnet to Mainnet Deployment', 'DAO Governance & Tokenomics', 'Legal & Compliance Considerations'] },
     ],
   },
 ]
 
 /* ──────────────────────────────────────────────
-   5. Helper: Get difficulty color based on level
+   5. topicBadgeColors
+   ────────────────────────────────────────────── */
+const topicBadgeColors = [
+  { bg: 'bg-neon-blue/15', text: 'text-neon-blue', border: 'border-neon-blue/20' },
+  { bg: 'bg-neon-purple/15', text: 'text-neon-purple', border: 'border-neon-purple/20' },
+  { bg: 'bg-neon-green/15', text: 'text-neon-green', border: 'border-neon-green/20' },
+  { bg: 'bg-neon-orange/15', text: 'text-neon-orange', border: 'border-neon-orange/20' },
+  { bg: 'bg-neon-pink/15', text: 'text-neon-pink', border: 'border-neon-pink/20' },
+  { bg: 'bg-neon-red/15', text: 'text-neon-red', border: 'border-neon-red/20' },
+  { bg: 'bg-neon-yellow/15', text: 'text-neon-yellow', border: 'border-neon-yellow/20' },
+  { bg: 'bg-neon-ice/15', text: 'text-neon-ice', border: 'border-neon-ice/20' },
+  { bg: 'bg-neon-navy/15', text: 'text-neon-navy', border: 'border-neon-navy/20' },
+]
+
+/* ──────────────────────────────────────────────
+   6. Helper Functions
    ────────────────────────────────────────────── */
 function getDifficultyGradient(level: number): string {
   if (level >= 8) return 'from-red-500 to-neon-red'
@@ -1093,8 +592,18 @@ function getDifficultyColorTag(level: number): string {
   return 'text-neon-green'
 }
 
+function getBadgeStyle(badge: string) {
+  switch (badge) {
+    case 'مطلوب': return 'bg-neon-red/15 text-neon-red border-neon-red/20'
+    case 'متقدم': return 'bg-neon-orange/15 text-neon-orange border-neon-orange/20'
+    case 'جديد': return 'bg-neon-green/15 text-neon-green border-neon-green/20'
+    case 'شائع': return 'bg-neon-blue/15 text-neon-blue border-neon-blue/20'
+    default: return 'bg-neon-purple/15 text-neon-purple border-neon-purple/20'
+  }
+}
+
 /* ──────────────────────────────────────────────
-   6. Static Data
+   7. Stats Data
    ────────────────────────────────────────────── */
 const stats = [
   { icon: <Users className="w-5 h-5" />, value: '50K+', label: 'متعلّم نشط' },
@@ -1103,15 +612,8 @@ const stats = [
   { icon: <TrendingUp className="w-5 h-5" />, value: '92%', label: 'نسبة التوظيف' },
 ]
 
-const navLinks = [
-  { label: 'المجالات', href: '#fields' },
-  { label: 'المسارات', href: '#paths' },
-  { label: 'المجتمع', href: '#community' },
-  { label: 'المدونة', href: '#blog' },
-]
-
 /* ──────────────────────────────────────────────
-   7. DifficultyBar Component (Dynamic Width)
+   8. DifficultyBar Component
    ────────────────────────────────────────────── */
 function DifficultyBar({ level }: { level: number }) {
   const percentage = (level / 10) * 100
@@ -1146,7 +648,200 @@ function DifficultyBar({ level }: { level: number }) {
 }
 
 /* ──────────────────────────────────────────────
-   8. FieldCard — Generated Dynamically from Data
+   9. Header Component
+   ────────────────────────────────────────────── */
+function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const navLinks = [
+    { label: 'المسارات', href: '#fields' },
+    { label: 'عن المنصة', href: '#about' },
+    { label: 'المدونة', href: '#blog' },
+    { label: 'الإحصائيات', href: '#stats' },
+    { label: 'تواصل معنا', href: '#contact' },
+  ]
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
+        ${scrolled ? 'frozen-glass-strong border-b border-white/5 shadow-lg shadow-black/20' : 'bg-transparent'}`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Kings Tech Logo */}
+          <div className="flex items-center gap-2">
+            <div className="relative flex items-center gap-1">
+              <Crown className="w-7 h-7 text-neon-blue text-glow-blue" />
+              <Link2 className="w-5 h-5 text-neon-purple text-glow-purple -mr-1" />
+            </div>
+            <span className="text-xl font-bold tracking-tight">
+              <span className="text-neon-blue text-glow-blue">Kings</span>
+              <span className="text-foreground"> Tech</span>
+            </span>
+          </div>
+
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <a key={link.label} href={link.href}
+                className="text-sm text-muted-foreground hover:text-neon-blue transition-colors duration-200 relative group/nav">
+                {link.label}
+                <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-neon-blue transition-all duration-300 group-hover/nav:w-full" />
+              </a>
+            ))}
+          </nav>
+
+          {/* User Profile + Mobile Menu */}
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-lg frozen-glass">
+              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+                <User className="w-4 h-4 text-white" />
+              </div>
+              <span className="text-sm text-foreground font-medium">عمر حمدو</span>
+            </div>
+            <button className="md:hidden text-muted-foreground hover:text-neon-blue transition-colors"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
+          className="md:hidden frozen-glass-strong border-b border-white/5">
+          <div className="px-4 py-4 space-y-3">
+            {navLinks.map((link) => (
+              <a key={link.label} href={link.href}
+                className="block text-sm text-muted-foreground hover:text-neon-blue transition-colors py-2"
+                onClick={() => setMobileMenuOpen(false)}>
+                {link.label}
+              </a>
+            ))}
+            <div className="flex items-center gap-2.5 pt-2 border-t border-white/5">
+              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+                <User className="w-4 h-4 text-white" />
+              </div>
+              <span className="text-sm text-foreground font-medium">عمر حمدو</span>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </header>
+  )
+}
+
+/* ──────────────────────────────────────────────
+   10. Hero Section
+   ────────────────────────────────────────────── */
+function HeroSection() {
+  return (
+    <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-16">
+      {/* Neon Flow Background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-neon-blue/10 rounded-full blur-[120px] animate-neon-flow" />
+        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-neon-purple/10 rounded-full blur-[100px] animate-neon-flow" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-neon-green/5 rounded-full blur-[90px] animate-neon-flow" style={{ animationDelay: '4s' }} />
+      </div>
+
+      <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full frozen-glass mb-8">
+            <Sparkles className="w-4 h-4 text-neon-purple" />
+            <span className="text-sm text-muted-foreground">مقدمة لكم بواسطة <span className="text-neon-blue font-medium">عمر حمدو</span></span>
+          </div>
+        </motion.div>
+
+        <motion.h1
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <span className="text-foreground">اكتشف مسارك في</span>
+          <br />
+          <span className="bg-gradient-to-l from-neon-blue via-neon-purple to-neon-green bg-clip-text text-transparent">
+            عالم التكنولوجيا
+          </span>
+        </motion.h1>
+
+        <motion.p
+          className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+        >
+          منصة شاملة لاستكشاف المسارات التقنية الدقيقة واكتساب المهارات العملية
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
+          <a href="#fields"
+            className="group flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-l from-neon-blue to-neon-purple text-white font-bold text-base
+              shadow-[0_0_30px_rgba(0,212,255,0.3)] hover:shadow-[0_0_40px_rgba(0,212,255,0.5)] transition-all duration-300">
+            <span>استكشاف المجالات</span>
+            <ChevronLeft className="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-1" />
+          </a>
+          <a href="#stats"
+            className="flex items-center gap-2 px-6 py-3.5 rounded-xl frozen-glass text-foreground font-medium text-base
+              hover:bg-white/5 transition-all duration-300">
+            <Target className="w-5 h-5 text-neon-purple" />
+            <span>شاهد الإحصائيات</span>
+          </a>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+/* ──────────────────────────────────────────────
+   11. Stats Section
+   ────────────────────────────────────────────── */
+function StatsSection() {
+  return (
+    <section id="stats" className="py-16 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {stats.map((stat, idx) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="frozen-glass rounded-xl p-6 text-center group hover:shadow-[0_0_25px_rgba(0,212,255,0.15)] transition-all duration-300"
+            >
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-neon-blue/10 text-neon-blue mb-3 group-hover:glow-blue transition-all duration-300">
+                {stat.icon}
+              </div>
+              <div className="text-3xl font-bold text-foreground mb-1">{stat.value}</div>
+              <div className="text-sm text-muted-foreground">{stat.label}</div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ──────────────────────────────────────────────
+   12. FieldCard Component
    ────────────────────────────────────────────── */
 function FieldCard({
   field,
@@ -1171,7 +866,7 @@ function FieldCard({
       transition={{ duration: 0.4, delay: index * 0.06 }}
     >
       <div
-        className={`group relative rounded-xl border border-cyber-border bg-cyber-card p-6
+        className={`group relative rounded-xl frozen-glass p-6
           transition-all duration-500 hover:bg-cyber-card-hover
           ${theme.hoverBorder} ${theme.glowShadow} cursor-pointer overflow-hidden`}
       >
@@ -1209,6 +904,15 @@ function FieldCard({
             </span>
           </div>
         </div>
+
+        {/* Badge */}
+        {field.badge && (
+          <div className="mb-3">
+            <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border ${getBadgeStyle(field.badge)}`}>
+              {field.badge}
+            </span>
+          </div>
+        )}
 
         {/* Title */}
         <h3 className={`text-lg font-bold text-foreground mb-2 group-hover:transition-colors duration-300 ${theme.accent}`}>
@@ -1257,7 +961,153 @@ function FieldCard({
 }
 
 /* ──────────────────────────────────────────────
-   9. Add Field Modal Form
+   13. Roadmap Modal — Flowing Path Design
+   ────────────────────────────────────────────── */
+function RoadmapModal({
+  field,
+  onClose,
+}: {
+  field: FieldData
+  onClose: () => void
+}) {
+  const [expandedStep, setExpandedStep] = useState<number | null>(null)
+  const theme = colorThemes[field.color_theme] || colorThemes.neonBlue
+  const faIcon = iconMap[field.icon] || faCode
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        className="frozen-glass-strong rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="p-6 border-b border-white/5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className={`p-2.5 rounded-lg bg-cyber-darker border border-cyber-border ${theme.accent}`}>
+                <FontAwesomeIcon icon={faIcon} className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-foreground">{field.title}</h3>
+                <p className="text-sm text-muted-foreground">{field.roadmap.length} خطوة · {field.duration}</p>
+              </div>
+            </div>
+            <button onClick={onClose} className="text-muted-foreground hover:text-neon-red transition-colors p-2">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Flowing Roadmap Path */}
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
+          <div className="relative">
+            {/* Vertical glowing line */}
+            <div
+              className="absolute right-6 top-0 bottom-0 w-0.5 opacity-30"
+              style={{ backgroundColor: theme.neonHex }}
+            />
+
+            <div className="space-y-0">
+              {field.roadmap.map((step, idx) => {
+                const isExpanded = expandedStep === idx
+                const isEven = idx % 2 === 0
+                const badgeColor = topicBadgeColors[idx % topicBadgeColors.length]
+
+                return (
+                  <div key={step.step} className="relative">
+                    {/* Step node */}
+                    <div className={`flex gap-4 ${isEven ? '' : 'mr-4'}`}>
+                      {/* Connector dot */}
+                      <div className="relative flex-shrink-0 w-12 flex items-start justify-center pt-1">
+                        <div
+                          className={`w-3.5 h-3.5 rounded-full border-2 z-10 transition-all duration-300
+                            ${isExpanded ? 'scale-125' : 'scale-100'}`}
+                          style={{
+                            borderColor: theme.neonHex,
+                            backgroundColor: isExpanded ? theme.neonHex : 'transparent',
+                            boxShadow: isExpanded ? `0 0 15px rgba(${theme.neonRgb},0.5)` : 'none',
+                          }}
+                        />
+                      </div>
+
+                      {/* Step card */}
+                      <div className={`flex-1 mb-4 ${!isEven ? 'mr-2' : ''}`}>
+                        <motion.div
+                          initial={{ opacity: 0, x: isEven ? 10 : -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.3, delay: idx * 0.05 }}
+                          className={`frozen-glass rounded-lg overflow-hidden transition-all duration-300
+                            ${isExpanded ? 'border-current/20' : 'border-cyber-border'}`}
+                          style={isExpanded ? { borderColor: `${theme.neonHex}33` } : {}}
+                        >
+                          <button
+                            onClick={() => setExpandedStep(isExpanded ? null : idx)}
+                            className="w-full text-right p-4 flex items-center justify-between"
+                          >
+                            <div className="flex items-center gap-3">
+                              <span
+                                className="text-xs font-mono px-2 py-0.5 rounded-md"
+                                style={{ backgroundColor: `${theme.neonHex}15`, color: theme.neonHex }}
+                              >
+                                {step.step}
+                              </span>
+                              <span className="text-sm font-bold text-foreground">{step.title}</span>
+                            </div>
+                            <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
+                          </button>
+
+                          <AnimatePresence>
+                            {isExpanded && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.3 }}
+                                className="overflow-hidden"
+                              >
+                                <div className="px-4 pb-4">
+                                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                                    {step.description}
+                                  </p>
+                                  <div className="flex flex-wrap gap-2">
+                                    {step.topics.map((topic, tIdx) => (
+                                      <span
+                                        key={tIdx}
+                                        className={`text-[11px] px-2.5 py-1 rounded-md border ${badgeColor.bg} ${badgeColor.text} ${badgeColor.border}`}
+                                      >
+                                        {topic}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </motion.div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+/* ──────────────────────────────────────────────
+   14. Add Field Modal Form
    ────────────────────────────────────────────── */
 const availableIcons = Object.keys(iconMap)
 const availableThemes = Object.keys(colorThemes)
@@ -1332,7 +1182,7 @@ function AddFieldModal({
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
-        className="bg-cyber-card border border-cyber-border rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        className="frozen-glass-strong rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-6">
@@ -1426,7 +1276,7 @@ function AddFieldModal({
                 onChange={(e) => setForm({ ...form, duration: e.target.value })}
                 className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
                   focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
-                placeholder="6 أشهر"
+                placeholder="مثال: 6 أشهر"
               />
             </div>
             <div>
@@ -1437,22 +1287,11 @@ function AddFieldModal({
                 onChange={(e) => setForm({ ...form, modules: parseInt(e.target.value) || 0 })}
                 className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
                   focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
-                placeholder="42"
+                placeholder="0"
               />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm text-muted-foreground mb-1.5">عدد المتعلمين</label>
-              <input
-                type="text"
-                value={form.students}
-                onChange={(e) => setForm({ ...form, students: e.target.value })}
-                className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
-                  focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
-                placeholder="2.4K"
-              />
-            </div>
             <div>
               <label className="block text-sm text-muted-foreground mb-1.5">الوسم *</label>
               <input
@@ -1461,34 +1300,30 @@ function AddFieldModal({
                 onChange={(e) => setForm({ ...form, tag: e.target.value })}
                 className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
                   focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
-                placeholder="ويب"
+                placeholder="مثال: Front-end"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-muted-foreground mb-1.5">المتعلمون</label>
+              <input
+                type="text"
+                value={form.students}
+                onChange={(e) => setForm({ ...form, students: e.target.value })}
+                className="w-full px-3 py-2.5 rounded-lg bg-cyber-darker border border-cyber-border text-foreground
+                  focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all text-sm"
+                placeholder="0"
               />
             </div>
           </div>
-          <div className="p-4 rounded-xl border border-dashed border-cyber-border bg-cyber-darker/50">
-            <p className="text-xs text-muted-foreground mb-2">معاينة الكارت:</p>
-            <div className="flex items-center gap-3">
-              <div className={`p-2 rounded-lg bg-cyber-card border border-cyber-border ${colorThemes[form.color_theme]?.accent || 'text-neon-blue'}`}>
-                <FontAwesomeIcon icon={iconMap[form.icon] || faCode} className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-foreground">{form.title || 'عنوان المجال'}</p>
-                <p className="text-[10px] text-muted-foreground">
-                  الصعوبة: {form.difficulty_level}/10 · {getAutoLabel(form.difficulty_level)}
-                </p>
-              </div>
-            </div>
-          </div>
+
           <button
             onClick={handleSubmit}
             disabled={!form.title || !form.description || !form.duration || !form.tag}
-            className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl
-              bg-neon-purple text-white font-bold text-base
-              hover:bg-neon-purple/90 hover:glow-purple-strong
-              disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:glow-none
-              transition-all duration-300 shadow-lg shadow-neon-purple/20"
+            className="w-full py-3 px-4 rounded-lg bg-gradient-to-l from-neon-blue to-neon-purple text-white font-bold text-sm
+              hover:shadow-[0_0_25px_rgba(0,212,255,0.4)] transition-all duration-300
+              disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-none flex items-center justify-center gap-2"
           >
-            <Plus className="w-5 h-5" />
+            <Plus className="w-4 h-4" />
             إضافة المجال
           </button>
         </div>
@@ -1498,946 +1333,71 @@ function AddFieldModal({
 }
 
 /* ──────────────────────────────────────────────
-   9b. Roadmap Modal — Professional Vertical Timeline
-   Glassmorphism + Backdrop Blur + Glowing Timeline + Topic Badges
+   15. Toast Notification
    ────────────────────────────────────────────── */
+function Toast({ show, onDismiss }: { show: boolean; onDismiss: () => void }) {
+  const [isOut, setIsOut] = useState(false)
 
-// Topic badge color rotation for variety
-const topicBadgeColors = [
-  { bg: 'bg-neon-blue/15', text: 'text-neon-blue', border: 'border-neon-blue/20' },
-  { bg: 'bg-neon-purple/15', text: 'text-neon-purple', border: 'border-neon-purple/20' },
-  { bg: 'bg-neon-green/15', text: 'text-neon-green', border: 'border-neon-green/20' },
-  { bg: 'bg-neon-orange/15', text: 'text-neon-orange', border: 'border-neon-orange/20' },
-  { bg: 'bg-neon-pink/15', text: 'text-neon-pink', border: 'border-neon-pink/20' },
-  { bg: 'bg-neon-red/15', text: 'text-neon-red', border: 'border-neon-red/20' },
-  { bg: 'bg-neon-yellow/15', text: 'text-neon-yellow', border: 'border-neon-yellow/20' },
-]
-
-function RoadmapModal({
-  isOpen,
-  onClose,
-  field,
-}: {
-  isOpen: boolean
-  onClose: () => void
-  field: FieldData | null
-}) {
-  const [expandedSteps, setExpandedSteps] = useState<Set<number>>(new Set())
-  const [lastFieldId, setLastFieldId] = useState<number | null>(null)
-
-  // Reset expanded when field changes
-  if (field && field.id !== lastFieldId) {
-    setLastFieldId(field.id)
-    setExpandedSteps(new Set())
-  }
-
-  const toggleStep = (step: number) => {
-    setExpandedSteps((prev) => {
-      const next = new Set(prev)
-      if (next.has(step)) {
-        next.delete(step)
-      } else {
-        next.add(step)
-      }
-      return next
-    })
-  }
-
-  // Expand all steps by default
-  const expandAll = () => {
-    if (!field) return
-    setExpandedSteps(new Set(field.roadmap.map((s) => s.step)))
-  }
-
-  const collapseAll = () => {
-    setExpandedSteps(new Set())
-  }
-
-  if (!isOpen || !field) return null
-
-  const theme = colorThemes[field.color_theme] || colorThemes.neonBlue
-  const faIcon = iconMap[field.icon] || faCode
-  const neonRgb = theme.neonRgb
-  const totalTopics = field.roadmap.reduce((sum, s) => sum + s.topics.length, 0)
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-lg"
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ scale: 0.85, opacity: 0, y: 30 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.85, opacity: 0, y: 30 }}
-        transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-hidden rounded-2xl"
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          background: 'rgba(15, 15, 26, 0.85)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          border: `1px solid rgba(${neonRgb}, 0.25)`,
-          boxShadow: `0 0 60px rgba(0,0,0,0.6), 0 0 3px rgba(${neonRgb}, 0.35), inset 0 1px 0 rgba(${neonRgb}, 0.1)`,
-        }}
-      >
-        {/* Decorative top glow line */}
-        <div
-          className="absolute top-0 left-0 right-0 h-px"
-          style={{ background: `linear-gradient(90deg, transparent, rgba(${neonRgb}, 0.6), transparent)` }}
-        />
-
-        {/* Header */}
-        <div className="relative p-6 pb-4 border-b border-cyber-border/60">
-          {/* Background glow */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-20"
-            style={{ background: `radial-gradient(ellipse at top right, rgba(${neonRgb}, 0.15), transparent 60%)` }}
-          />
-
-          <div className="relative">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-4">
-                <div
-                  className="p-3.5 rounded-xl border border-cyber-border bg-cyber-card/80"
-                  style={{ boxShadow: `0 0 20px rgba(${neonRgb}, 0.2)` }}
-                >
-                  <FontAwesomeIcon icon={faIcon} className={`w-7 h-7 ${theme.accent}`} />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-foreground">{field.title}</h3>
-                  <div className="flex items-center gap-3 mt-1.5 flex-wrap">
-                    <span className={`text-xs font-mono px-2.5 py-0.5 rounded-full border ${theme.accent} bg-cyber-darker/80`} style={{ borderColor: `rgba(${neonRgb}, 0.3)` }}>
-                      {field.tag}
-                    </span>
-                    <span className="text-xs text-muted-foreground flex items-center gap-1">
-                      <Milestone className="w-3 h-3" />
-                      {field.roadmap.length} خطوات
-                    </span>
-                    <span className="text-xs text-muted-foreground flex items-center gap-1">
-                      <Layers className="w-3 h-3" />
-                      {totalTopics} موضوع
-                    </span>
-                    <span className="text-xs text-muted-foreground flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      {field.duration}
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <button
-                onClick={onClose}
-                className="w-9 h-9 rounded-lg bg-cyber-card/60 border border-cyber-border/60 flex items-center justify-center
-                  text-muted-foreground hover:text-neon-red hover:border-neon-red/30 transition-all duration-200"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Expand/Collapse controls */}
-            <div className="flex items-center gap-2 mt-4">
-              <button
-                onClick={expandAll}
-                className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1 px-2.5 py-1 rounded-md bg-cyber-darker/60 border border-cyber-border/50 transition-all duration-200"
-              >
-                <ChevronDown className="w-3 h-3" />
-                توسيع الكل
-              </button>
-              <button
-                onClick={collapseAll}
-                className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1 px-2.5 py-1 rounded-md bg-cyber-darker/60 border border-cyber-border/50 transition-all duration-200"
-              >
-                <ChevronLeft className="w-3 h-3 rotate-90" />
-                طي الكل
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Timeline Content */}
-        <div className="p-6 overflow-y-auto max-h-[calc(92vh-160px)] custom-scrollbar">
-          <div className="relative">
-            {/* Glowing Vertical Timeline Line */}
-            <div
-              className="absolute right-[23px] top-3 bottom-3 w-[2px] rounded-full"
-              style={{
-                background: `linear-gradient(180deg, rgba(${neonRgb}, 0.6), rgba(${neonRgb}, 0.15) 80%, transparent)`,
-                boxShadow: `0 0 8px rgba(${neonRgb}, 0.3)`,
-              }}
-            />
-
-            {/* Steps */}
-            <div className="space-y-5">
-              {field.roadmap.map((step, idx) => {
-                const isExpanded = expandedSteps.has(step.step)
-                const isLast = idx === field.roadmap.length - 1
-
-                return (
-                  <motion.div
-                    key={step.step}
-                    initial={{ opacity: 0, x: 25 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  >
-                    <div className="relative flex gap-5">
-                      {/* Timeline Node — Glowing Circle */}
-                      <div className="relative z-10 flex-shrink-0 mt-1">
-                        <div
-                          className="w-12 h-12 rounded-full flex items-center justify-center
-                            transition-all duration-400 cursor-pointer border-2"
-                          onClick={() => toggleStep(step.step)}
-                          style={{
-                            borderColor: isExpanded ? `rgba(${neonRgb}, 0.8)` : `rgba(${neonRgb}, 0.2)`,
-                            background: isExpanded ? `rgba(${neonRgb}, 0.12)` : 'rgba(6,6,12,0.8)',
-                            boxShadow: isExpanded ? `0 0 20px rgba(${neonRgb}, 0.35), 0 0 6px rgba(${neonRgb}, 0.2)` : 'none',
-                          }}
-                        >
-                          {isExpanded ? (
-                            <CheckCircle2 className="w-5 h-5" style={{ color: theme.neonHex }} />
-                          ) : (
-                            <span className="text-sm font-mono font-bold" style={{ color: `rgba(${neonRgb}, 0.7)` }}>{step.step}</span>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Step Card */}
-                      <div className={`flex-1 ${isLast ? '' : 'pb-2'}`}>
-                        <div
-                          className="rounded-xl border p-4 transition-all duration-300 cursor-pointer"
-                          onClick={() => toggleStep(step.step)}
-                          style={{
-                            background: isExpanded ? `rgba(${neonRgb}, 0.04)` : 'rgba(15,15,26,0.5)',
-                            borderColor: isExpanded ? `rgba(${neonRgb}, 0.25)` : 'rgba(26,26,46,0.8)',
-                            boxShadow: isExpanded ? `0 0 25px rgba(${neonRgb}, 0.08)` : 'none',
-                          }}
-                        >
-                          <div className="flex items-center justify-between">
-                            <ChevronDown
-                              className={`w-4 h-4 text-muted-foreground transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}
-                            />
-                            <div className="flex items-center gap-2.5">
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-cyber-darker/80 text-muted-foreground border border-cyber-border/50">
-                                الخطوة {step.step}
-                              </span>
-                              <h4
-                                className="text-base font-bold transition-colors duration-200"
-                                style={{ color: isExpanded ? theme.neonHex : 'var(--foreground)' }}
-                              >
-                                {step.title}
-                              </h4>
-                            </div>
-                          </div>
-                          <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                            {step.description}
-                          </p>
-
-                          {/* Always show topics as badges when expanded */}
-                          <AnimatePresence>
-                            {isExpanded && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.3, ease: 'easeOut' }}
-                                className="overflow-hidden"
-                              >
-                                <div className="mt-3 pt-3 border-t border-cyber-border/40">
-                                  <p className="text-[11px] text-muted-foreground mb-2.5 flex items-center gap-1.5">
-                                    <Sparkles className="w-3 h-3" />
-                                    المواضيع المشمولة
-                                  </p>
-                                  <div className="flex flex-wrap gap-2">
-                                    {step.topics.map((topic, tIdx) => {
-                                      const badgeColor = topicBadgeColors[(tIdx + idx) % topicBadgeColors.length]
-                                      return (
-                                        <motion.span
-                                          key={tIdx}
-                                          initial={{ opacity: 0, scale: 0.8 }}
-                                          animate={{ opacity: 1, scale: 1 }}
-                                          transition={{ duration: 0.2, delay: tIdx * 0.04 }}
-                                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium border ${badgeColor.bg} ${badgeColor.text} ${badgeColor.border} transition-all duration-200 hover:scale-105`}
-                                        >
-                                          <span className="w-1 h-1 rounded-full bg-current opacity-60" />
-                                          {topic}
-                                        </motion.span>
-                                      )
-                                    })}
-                                  </div>
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                )
-              })}
-            </div>
-
-            {/* End marker — Rocket */}
-            <div className="relative flex gap-5 mt-5">
-              <div className="relative z-10 flex-shrink-0 mt-1">
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center border-2 border-neon-green/40 bg-cyber-darker/80"
-                  style={{ boxShadow: '0 0 15px rgba(0,255,136,0.2)' }}
-                >
-                  <Rocket className="w-5 h-5 text-neon-green" />
-                </div>
-              </div>
-              <div className="flex-1 pt-3">
-                <p className="text-sm font-bold text-neon-green">ابدأ رحلتك الآن! 🚀</p>
-                <p className="text-xs text-muted-foreground mt-0.5">أنت جاهز للبدء في هذا المسار</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-/* ──────────────────────────────────────────────
-   10. Header Component
-   ────────────────────────────────────────────── */
-function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const handleDismiss = useCallback(() => {
+    setIsOut(true)
+    setTimeout(onDismiss, 300)
+  }, [onDismiss])
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
-        ${scrolled ? 'bg-cyber-darker/90 backdrop-blur-xl border-b border-cyber-border shadow-lg shadow-black/20' : 'bg-transparent'}`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex items-center gap-2">
-            <Zap className="w-8 h-8 text-neon-blue text-glow-blue" />
-            <span className="text-xl font-bold tracking-tight">
-              <span className="text-neon-blue text-glow-blue">Tech</span>
-              <span className="text-foreground">Path</span>
-            </span>
-          </div>
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-sm text-muted-foreground hover:text-neon-blue transition-colors duration-200 relative group/nav"
-              >
-                {link.label}
-                <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-neon-blue transition-all duration-300 group-hover/nav:w-full" />
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-3">
-            <button className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg
-              bg-neon-blue/10 text-neon-blue border border-neon-blue/20
-              hover:bg-neon-blue/20 hover:border-neon-blue/40 hover:glow-blue
-              transition-all duration-300 text-sm font-medium">
-              <Terminal className="w-4 h-4" />
-              ابدأ الآن
-            </button>
-            <button
-              className="md:hidden text-muted-foreground hover:text-neon-blue transition-colors"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-      </div>
-      {mobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          className="md:hidden bg-cyber-darker/95 backdrop-blur-xl border-b border-cyber-border"
-        >
-          <div className="px-4 py-4 space-y-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="block text-sm text-muted-foreground hover:text-neon-blue transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            ))}
-            <button className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg
-              bg-neon-blue/10 text-neon-blue border border-neon-blue/20
-              hover:bg-neon-blue/20 hover:border-neon-blue/40
-              transition-all duration-300 text-sm font-medium mt-2">
-              <Terminal className="w-4 h-4" />
-              ابدأ الآن
-            </button>
-          </div>
-        </motion.div>
-      )}
-    </header>
-  )
-}
-
-/* ──────────────────────────────────────────────
-   11. Hero Section
-   ────────────────────────────────────────────── */
-function HeroSection() {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden cyber-grid">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-neon-blue/5 rounded-full blur-[100px] animate-float" />
-        <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-neon-purple/5 rounded-full blur-[100px] animate-float" style={{ animationDelay: '2s' }} />
-        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-neon-green/3 rounded-full blur-[80px] animate-float" style={{ animationDelay: '4s' }} />
-        <div className="absolute top-0 left-1/2 w-px h-full bg-gradient-to-b from-transparent via-neon-blue/10 to-transparent" />
-        <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-l from-transparent via-neon-purple/10 to-transparent" />
-      </div>
-
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full
-            bg-neon-blue/10 border border-neon-blue/20 text-neon-blue text-sm mb-8"
-        >
-          <Rocket className="w-4 h-4" />
-          <span>منصة تعليمية ديناميكية</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse" />
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6"
-        >
-          <span className="text-foreground">اكتشف مسارك في</span>
-          <br />
-          <span className="text-neon-blue text-glow-blue">عالم التكنولوجيا</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          مسارات تعلم شاملة مصممة بعناية مع خارطة طريق واضحة لكل مجال تقني.
-          من البداية إلى الاحتراف، نحن معك في كل خطوة.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-        >
-          <a
-            href="#fields"
-            className="flex items-center gap-2 px-8 py-3.5 rounded-xl
-              bg-neon-blue text-cyber-darker font-bold text-base
-              hover:bg-neon-blue/90 hover:glow-blue-strong
-              transition-all duration-300 shadow-lg shadow-neon-blue/20"
-          >
-            استكشف المجالات
-            <ArrowRight className="w-5 h-5" />
-          </a>
-          <button className="flex items-center gap-2 px-8 py-3.5 rounded-xl
-            bg-transparent text-foreground border border-cyber-border font-medium text-base
-            hover:border-neon-purple/40 hover:text-neon-purple hover:bg-neon-purple/5
-            transition-all duration-300">
-            <Target className="w-5 h-5" />
-            اختر مسارك
-          </button>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto"
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={i}
-              className="flex flex-col items-center gap-1 p-4 rounded-xl bg-cyber-card/50 border border-cyber-border/50 backdrop-blur-sm"
-            >
-              <span className="text-neon-blue mb-1">{stat.icon}</span>
-              <span className="text-2xl font-bold text-foreground font-mono">{stat.value}</span>
-              <span className="text-xs text-muted-foreground">{stat.label}</span>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <div className="flex flex-col items-center gap-2 text-muted-foreground">
-          <span className="text-xs">استكشف</span>
-          <div className="w-5 h-8 rounded-full border border-cyber-border flex items-start justify-center p-1">
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-1 h-1.5 rounded-full bg-neon-blue"
-            />
-          </div>
-        </div>
-      </motion.div>
-    </section>
-  )
-}
-
-/* ──────────────────────────────────────────────
-   12. Fields Section — Dynamic Rendering
-   ────────────────────────────────────────────── */
-type SortOption = 'default' | 'difficulty-asc' | 'difficulty-desc' | 'name'
-
-function FieldsSection() {
-  const [fieldsData, setFieldsData] = useState<FieldData[]>(initialFieldsData)
-  const [showModal, setShowModal] = useState(false)
-  const [sortBy, setSortBy] = useState<SortOption>('default')
-  const [filterDifficulty, setFilterDifficulty] = useState<number | null>(null)
-  const [showFilters, setShowFilters] = useState(false)
-  const [roadmapFieldId, setRoadmapFieldId] = useState<number | null>(null)
-
-  const openRoadmap = useCallback((fieldId: number) => {
-    setRoadmapFieldId(fieldId)
-  }, [])
-
-  const closeModal = useCallback(() => {
-    setRoadmapFieldId(null)
-  }, [])
-
-  const selectedField = roadmapFieldId !== null
-    ? fieldsData.find((f) => f.id === roadmapFieldId) ?? null
-    : null
-
-  const renderFields = useCallback(() => {
-    let data = [...fieldsData]
-
-    if (filterDifficulty !== null) {
-      data = data.filter((f) => f.difficulty_level === filterDifficulty)
+    if (show) {
+      const timer = setTimeout(handleDismiss, 5000)
+      return () => clearTimeout(timer)
     }
+  }, [show, handleDismiss])
 
-    switch (sortBy) {
-      case 'difficulty-asc':
-        data.sort((a, b) => a.difficulty_level - b.difficulty_level)
-        break
-      case 'difficulty-desc':
-        data.sort((a, b) => b.difficulty_level - a.difficulty_level)
-        break
-      case 'name':
-        data.sort((a, b) => a.title.localeCompare(b.title, 'ar'))
-        break
-    }
-
-    return data
-  }, [fieldsData, sortBy, filterDifficulty])
-
-  const displayedFields = useMemo(() => renderFields(), [renderFields])
-
-  const handleDelete = (id: number) => {
-    setFieldsData((prev) => prev.filter((f) => f.id !== id))
-  }
-
-  const handleAdd = (field: FieldData) => {
-    setFieldsData((prev) => [...prev, field])
-  }
-
-  const handleReset = () => {
-    setFieldsData(initialFieldsData)
-    setSortBy('default')
-    setFilterDifficulty(null)
-  }
+  if (!show) return null
 
   return (
-    <section id="fields" className="relative py-24 cyber-grid">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-l from-transparent via-neon-blue/20 to-transparent" />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full
-            bg-neon-purple/10 border border-neon-purple/20 text-neon-purple text-xs mb-4">
-            <Cpu className="w-3 h-3" />
-            <span>{fieldsData.length} مجالات تقنية</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">
-            <span className="text-foreground">اختر </span>
-            <span className="text-neon-purple text-glow-purple">مجالك التقني</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            كل مجال يحتوي على مسار تعلم شامل مع خارطة طريق واضحة ومشاريع عملية
-          </p>
-        </motion.div>
-
-        {/* Controls Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-wrap items-center justify-between gap-3 mb-8 p-4 rounded-xl
-            bg-cyber-card/60 border border-cyber-border/60 backdrop-blur-sm"
-        >
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowModal(true)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg
-                bg-neon-purple/10 text-neon-purple border border-neon-purple/20
-                hover:bg-neon-purple/20 hover:border-neon-purple/40 hover:glow-purple
-                transition-all duration-300 text-sm font-medium"
-            >
-              <Plus className="w-4 h-4" />
-              إضافة مجال
-            </button>
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg
-                border text-sm font-medium transition-all duration-300
-                ${showFilters
-                  ? 'bg-neon-blue/10 text-neon-blue border-neon-blue/30'
-                  : 'bg-cyber-darker text-muted-foreground border-cyber-border hover:text-neon-blue hover:border-neon-blue/30'
-                }`}
-            >
-              <Filter className="w-4 h-4" />
-              فلترة وترتيب
-            </button>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-muted-foreground">
-              عرض <span className="text-neon-blue font-mono font-bold">{displayedFields.length}</span> من {fieldsData.length}
-            </span>
-            {(sortBy !== 'default' || filterDifficulty !== null) && (
-              <button
-                onClick={handleReset}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs
-                  text-neon-orange border border-neon-orange/20 bg-neon-orange/10
-                  hover:bg-neon-orange/20 transition-all duration-200"
-              >
-                <XCircle className="w-3 h-3" />
-                إعادة تعيين
-              </button>
-            )}
-          </div>
-        </motion.div>
-
-        {/* Filter Panel */}
-        <AnimatePresence>
-          {showFilters && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden mb-6"
-            >
-              <div className="p-4 rounded-xl bg-cyber-card border border-cyber-border space-y-4">
-                <div>
-                  <label className="block text-sm text-muted-foreground mb-2 flex items-center gap-1">
-                    <SortAsc className="w-4 h-4" />
-                    ترتيب حسب
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      { value: 'default' as SortOption, label: 'افتراضي' },
-                      { value: 'difficulty-asc' as SortOption, label: 'الأسهل أولاً' },
-                      { value: 'difficulty-desc' as SortOption, label: 'الأصعب أولاً' },
-                      { value: 'name' as SortOption, label: 'الاسم' },
-                    ].map((opt) => (
-                      <button
-                        key={opt.value}
-                        onClick={() => setSortBy(opt.value)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200
-                          ${sortBy === opt.value
-                            ? 'bg-neon-blue/15 text-neon-blue border-neon-blue/30'
-                            : 'bg-cyber-darker text-muted-foreground border-cyber-border hover:text-foreground hover:border-cyber-border'
-                          }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm text-muted-foreground mb-2 flex items-center gap-1">
-                    <Filter className="w-4 h-4" />
-                    فلترة حسب الصعوبة
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      onClick={() => setFilterDifficulty(null)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200
-                        ${filterDifficulty === null
-                          ? 'bg-neon-green/15 text-neon-green border-neon-green/30'
-                          : 'bg-cyber-darker text-muted-foreground border-cyber-border hover:text-foreground'
-                        }`}
-                    >
-                      الكل
-                    </button>
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((level) => (
-                      <button
-                        key={level}
-                        onClick={() => setFilterDifficulty(level)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium border transition-all duration-200
-                          ${filterDifficulty === level
-                            ? `bg-gradient-to-l ${getDifficultyGradient(level)} text-white border-transparent`
-                            : 'bg-cyber-darker text-muted-foreground border-cyber-border hover:text-foreground'
-                          }`}
-                      >
-                        {level}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Fields Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          <AnimatePresence mode="popLayout">
-            {displayedFields.map((field, index) => (
-              <FieldCard
-                key={field.id}
-                field={field}
-                index={index}
-                onDelete={handleDelete}
-                onOpenRoadmap={openRoadmap}
-              />
-            ))}
-          </AnimatePresence>
+    <div className={`fixed bottom-6 left-6 z-[200] ${isOut ? 'animate-toast-out' : 'animate-toast-in'}`}>
+      <div className="frozen-glass-strong rounded-xl p-4 flex items-center gap-3 max-w-sm shadow-lg shadow-black/30 border border-neon-purple/20" style={{ boxShadow: '0 0 20px rgba(180,74,255,0.15)' }}>
+        <div className="w-8 h-8 rounded-full bg-neon-purple/20 flex items-center justify-center flex-shrink-0">
+          <CheckCircle2 className="w-5 h-5 text-neon-green" />
         </div>
-
-        {/* Empty State */}
-        {displayedFields.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-20"
-          >
-            <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-xl font-bold text-foreground mb-2">لا توجد مجالات</h3>
-            <p className="text-muted-foreground mb-6">
-              {filterDifficulty !== null
-                ? 'لا يوجد مجالات بمستوى الصعوبة المحدد. جرّب فلتراً آخر.'
-                : 'أضف مجالاً جديداً للبدء!'}
-            </p>
-            <div className="flex items-center justify-center gap-3">
-              <button
-                onClick={() => setShowModal(true)}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg
-                  bg-neon-purple/10 text-neon-purple border border-neon-purple/20
-                  hover:bg-neon-purple/20 hover:border-neon-purple/40
-                  transition-all duration-300 text-sm font-medium"
-              >
-                <Plus className="w-4 h-4" />
-                إضافة مجال
-              </button>
-              {filterDifficulty !== null && (
-                <button
-                  onClick={handleReset}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-lg
-                    bg-cyber-darker text-foreground border border-cyber-border
-                    hover:border-neon-blue/30 transition-all duration-300 text-sm font-medium"
-                >
-                  إعادة تعيين الفلاتر
-                </button>
-              )}
-            </div>
-          </motion.div>
-        )}
-
-        {/* JSON Data Preview */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-12"
-        >
-          <details className="group">
-            <summary className="flex items-center gap-2 cursor-pointer text-sm text-muted-foreground
-              hover:text-neon-blue transition-colors duration-200 select-none">
-              <Terminal className="w-4 h-4" />
-              <span>عرض بيانات fieldsData (JSON)</span>
-              <ChevronLeft className="w-4 h-4 transition-transform duration-200 group-open:-rotate-90" />
-            </summary>
-            <div className="mt-3 p-4 rounded-xl bg-cyber-darker border border-cyber-border overflow-x-auto max-h-96 overflow-y-auto">
-              <pre className="text-xs font-mono text-neon-green leading-relaxed whitespace-pre-wrap" dir="ltr">
-                {JSON.stringify(fieldsData, null, 2)}
-              </pre>
-            </div>
-          </details>
-        </motion.div>
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-medium text-foreground">تم تحميل مسار تعلم الآلة بنجاح!</p>
+        </div>
+        <button onClick={handleDismiss} className="text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+          <XCircle className="w-4 h-4" />
+        </button>
       </div>
-
-      {/* Add Field Modal */}
-      <AnimatePresence>
-        {showModal && (
-          <AddFieldModal
-            isOpen={showModal}
-            onClose={() => setShowModal(false)}
-            onAdd={handleAdd}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Roadmap Modal */}
-      <AnimatePresence>
-        {roadmapFieldId !== null && (
-          <RoadmapModal
-            isOpen={roadmapFieldId !== null}
-            onClose={closeModal}
-            field={selectedField}
-          />
-        )}
-      </AnimatePresence>
-    </section>
+    </div>
   )
 }
 
 /* ──────────────────────────────────────────────
-   13. Features Section
-   ────────────────────────────────────────────── */
-function FeaturesSection() {
-  const features = [
-    {
-      icon: <Globe className="w-6 h-6" />,
-      title: 'محتوى بالعربية',
-      description: 'محتوى تعليمي كامل باللغة العربية مع أمثلة عملية ومصطلحات تقنية معربة.',
-      color: 'text-neon-blue',
-      borderColor: 'border-neon-blue/20',
-      bgHover: 'hover:border-neon-blue/30',
-    },
-    {
-      icon: <Database className="w-6 h-6" />,
-      title: 'مشاريع حقيقية',
-      description: 'طبّق ما تعلمته على مشاريع واقعية تحاكي بيئات العمل الفعلية.',
-      color: 'text-neon-green',
-      borderColor: 'border-neon-green/20',
-      bgHover: 'hover:border-neon-green/30',
-    },
-    {
-      icon: <Lock className="w-6 h-6" />,
-      title: 'شهادات معتمدة',
-      description: 'احصل على شهادات إتمام معترف بها تعزز سيرتك الذاتية ومسارك المهني.',
-      color: 'text-neon-purple',
-      borderColor: 'border-neon-purple/20',
-      bgHover: 'hover:border-neon-purple/30',
-    },
-  ]
-
-  return (
-    <section className="relative py-24">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-l from-transparent via-neon-green/20 to-transparent" />
-      </div>
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full
-            bg-neon-green/10 border border-neon-green/20 text-neon-green text-xs mb-4">
-            <Zap className="w-3 h-3" />
-            <span>لماذا TechPath؟</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">
-            <span className="text-foreground">تعلم بـ </span>
-            <span className="text-neon-green text-glow-green">طريقة مختلفة</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            منصة مصممة لتمنحك أفضل تجربة تعليمية ممكنة
-          </p>
-        </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {features.map((feature, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`group p-8 rounded-xl border ${feature.borderColor} bg-cyber-card
-                ${feature.bgHover} transition-all duration-300 cursor-pointer`}
-            >
-              <div className={`${feature.color} mb-5`}>{feature.icon}</div>
-              <h3 className="text-xl font-bold text-foreground mb-3">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ──────────────────────────────────────────────
-   14. CTA Section
+   16. CTA Section
    ────────────────────────────────────────────── */
 function CTASection() {
   return (
-    <section className="relative py-24">
+    <section className="py-20 relative">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-l from-transparent via-neon-purple/20 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-neon-purple/3 to-transparent" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-neon-blue/5 rounded-full blur-[120px]" />
+        <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[200px] bg-neon-purple/5 rounded-full blur-[100px]" />
       </div>
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="max-w-3xl mx-auto px-4 text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6">
-            <span className="text-foreground">جاهز لبدء </span>
-            <span className="text-neon-purple text-glow-purple">رحلتك التقنية؟</span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+            جاهز لبدء رحلتك التقنية؟
           </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-10">
-            انضم لآلاف المتعلمين وابدأ مسارك اليوم. لا حاجة لبطاقة ائتمان.
+          <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
+            انضم إلى الآلاف من المتعلمين الطموحين وابدأ بناء مسارك اليوم. لا حاجة لبطاقة ائتمان
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="flex items-center gap-2 px-10 py-4 rounded-xl
-              bg-neon-purple text-white font-bold text-lg
-              hover:bg-neon-purple/90 hover:glow-purple-strong
-              transition-all duration-300 shadow-lg shadow-neon-purple/20">
-              ابدأ مجاناً
-              <ArrowRight className="w-5 h-5" />
-            </button>
-            <button className="flex items-center gap-2 px-8 py-4 rounded-xl
-              bg-transparent text-foreground border border-cyber-border font-medium text-base
-              hover:border-neon-blue/40 hover:text-neon-blue hover:bg-neon-blue/5
-              transition-all duration-300">
-              تواصل معنا
-            </button>
-          </div>
+          <a href="#fields"
+            className="inline-flex items-center gap-2 px-10 py-4 rounded-xl bg-gradient-to-l from-neon-blue to-neon-purple text-white font-bold text-base
+              shadow-[0_0_30px_rgba(0,212,255,0.3)] hover:shadow-[0_0_50px_rgba(0,212,255,0.5)] transition-all duration-300 group">
+            <span>ابدأ مجاناً</span>
+            <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
         </motion.div>
       </div>
     </section>
@@ -2445,72 +1405,52 @@ function CTASection() {
 }
 
 /* ──────────────────────────────────────────────
-   15. Footer
+   17. Footer Component
    ────────────────────────────────────────────── */
 function Footer() {
+  const socialLinks = [
+    { icon: <Youtube className="w-5 h-5" />, label: 'YouTube', href: '#' },
+    { icon: <MessageCircle className="w-5 h-5" />, label: 'Discord', href: '#' },
+    { icon: <Github className="w-5 h-5" />, label: 'GitHub', href: '#' },
+    { icon: <span className="font-bold text-sm">X</span>, label: 'X/Twitter', href: '#' },
+  ]
+
   return (
-    <footer className="relative border-t border-cyber-border bg-cyber-darker">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <Zap className="w-7 h-7 text-neon-blue text-glow-blue" />
-              <span className="text-xl font-bold tracking-tight">
-                <span className="text-neon-blue">Tech</span>
-                <span className="text-foreground">Path</span>
-              </span>
+    <footer className="border-t border-white/5 bg-cyber-darker/50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Kings Tech Logo */}
+          <div className="flex items-center gap-2">
+            <div className="relative flex items-center gap-1">
+              <Crown className="w-6 h-6 text-neon-blue text-glow-blue" />
+              <Link2 className="w-4 h-4 text-neon-purple text-glow-purple -mr-1" />
             </div>
-            <p className="text-muted-foreground text-sm max-w-sm leading-relaxed mb-4">
-              منصة مسارات التعلم التقنية تساعدك على اكتشاف مسارك في عالم التكنولوجيا
-              مع خارطة طريق واضحة ومحتوى عربي شامل.
-            </p>
-            <div className="flex items-center gap-3">
-              {['X', 'GH', 'DC', 'YT'].map((social) => (
-                <div
-                  key={social}
-                  className="w-9 h-9 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-center
-                    text-muted-foreground text-xs font-mono hover:text-neon-blue hover:border-neon-blue/30
-                    transition-all duration-200 cursor-pointer"
-                >
-                  {social}
-                </div>
-              ))}
-            </div>
+            <span className="text-lg font-bold">
+              <span className="text-neon-blue">Kings</span>
+              <span className="text-foreground"> Tech</span>
+            </span>
           </div>
-          <div>
-            <h4 className="text-foreground font-semibold text-sm mb-4">المنصة</h4>
-            <ul className="space-y-2.5">
-              {['المجالات', 'المسارات', 'المدونة', 'الأسئلة الشائعة'].map((link) => (
-                <li key={link}>
-                  <a href="#" className="text-muted-foreground text-sm hover:text-neon-blue transition-colors duration-200">
-                    {link}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-foreground font-semibold text-sm mb-4">الدعم</h4>
-            <ul className="space-y-2.5">
-              {['مركز المساعدة', 'تواصل معنا', 'سياسة الخصوصية', 'الشروط والأحكام'].map((link) => (
-                <li key={link}>
-                  <a href="#" className="text-muted-foreground text-sm hover:text-neon-blue transition-colors duration-200">
-                    {link}
-                  </a>
-                </li>
-              ))}
-            </ul>
+
+          {/* Social Links */}
+          <div className="flex items-center gap-3">
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                aria-label={link.label}
+                className="w-10 h-10 rounded-full frozen-glass flex items-center justify-center text-muted-foreground
+                  hover:text-neon-blue hover:glow-blue transition-all duration-300"
+              >
+                {link.icon}
+              </a>
+            ))}
           </div>
         </div>
-        <div className="mt-12 pt-6 border-t border-cyber-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-muted-foreground text-xs">
-            © 2025 TechPath. جميع الحقوق محفوظة.
+
+        <div className="mt-6 pt-6 border-t border-white/5 text-center">
+          <p className="text-sm text-muted-foreground">
+            صنع بحب بواسطة <span className="text-neon-blue font-medium">عمر حمدو</span> © Kings Tech 2026. جميع الحقوق محفوظة.
           </p>
-          <div className="flex items-center gap-1 text-xs text-muted-foreground">
-            <span>صُنع بـ</span>
-            <span className="text-neon-red">♥</span>
-            <span>للمتعلمين العرب</span>
-          </div>
         </div>
       </div>
     </footer>
@@ -2518,19 +1458,300 @@ function Footer() {
 }
 
 /* ──────────────────────────────────────────────
-   16. Main Page
+   18. Background Particles
+   ────────────────────────────────────────────── */
+function BackgroundParticles() {
+  // Deterministic particles based on index - no Math.random() to avoid hydration issues
+  const particles = useMemo(() => {
+    const items = []
+    const symbols = ['{ }', '< />', '//', '=>', '( )', '[ ]']
+    // Use a simple hash-like deterministic approach
+    for (let i = 0; i < 20; i++) {
+      const seed = (i * 2654435761) >>> 0 // Knuth multiplicative hash
+      const rand1 = ((seed & 0xFF) / 255)
+      const rand2 = (((seed >> 8) & 0xFF) / 255)
+      const rand3 = (((seed >> 16) & 0xFF) / 255)
+      const rand4 = (((seed >> 24) & 0xFF) / 255)
+      items.push({
+        id: i,
+        type: rand1 > 0.6 ? 'symbol' : 'dot',
+        symbol: symbols[Math.floor(rand2 * 6)],
+        left: `${rand3 * 100}%`,
+        duration: `${15 + rand4 * 25}s`,
+        delay: `${rand1 * 15}s`,
+        size: rand2 > 0.5 ? 'w-1 h-1' : 'w-0.5 h-0.5',
+        opacity: 0.05 + rand4 * 0.1,
+      })
+    }
+    return items
+  }, [])
+
+  return (
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      {particles.map((p) => (
+        <div
+          key={p.id}
+          className="absolute animate-particle"
+          style={{
+            left: p.left,
+            bottom: '-5%',
+            '--duration': p.duration,
+            '--delay': p.delay,
+            opacity: p.opacity,
+          } as React.CSSProperties}
+        >
+          {p.type === 'dot' ? (
+            <div className={`rounded-full bg-neon-blue ${p.size}`} />
+          ) : (
+            <span className="text-[10px] font-mono text-neon-blue">{p.symbol}</span>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* ──────────────────────────────────────────────
+   19. Main Home Component
    ────────────────────────────────────────────── */
 export default function Home() {
+  const [fieldsData, setFieldsData] = useState<FieldData[]>(initialFieldsData)
+  const [sortBy, setSortBy] = useState<'default' | 'difficulty' | 'students' | 'modules'>('default')
+  const [filterDifficulty, setFilterDifficulty] = useState<number | null>(null)
+  const [showFilters, setShowFilters] = useState(false)
+  const [showAddModal, setShowAddModal] = useState(false)
+  const [selectedField, setSelectedField] = useState<FieldData | null>(null)
+  const [showToast, setShowToast] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowToast(true), 3000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  const handleDelete = useCallback((id: number) => {
+    setFieldsData((prev) => prev.filter((f) => f.id !== id))
+  }, [])
+
+  const handleAdd = useCallback((field: FieldData) => {
+    setFieldsData((prev) => [...prev, field])
+  }, [])
+
+  const handleOpenRoadmap = useCallback((id: number) => {
+    const field = fieldsData.find((f) => f.id === id)
+    if (field) setSelectedField(field)
+  }, [fieldsData])
+
+  const filteredAndSorted = useMemo(() => {
+    let result = [...fieldsData]
+
+    // Search filter
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase()
+      result = result.filter((f) =>
+        f.title.toLowerCase().includes(q) ||
+        f.description.toLowerCase().includes(q) ||
+        f.tag.toLowerCase().includes(q)
+      )
+    }
+
+    // Difficulty filter
+    if (filterDifficulty !== null) {
+      if (filterDifficulty <= 3) result = result.filter((f) => f.difficulty_level <= 3)
+      else if (filterDifficulty <= 5) result = result.filter((f) => f.difficulty_level >= 4 && f.difficulty_level <= 5)
+      else if (filterDifficulty <= 7) result = result.filter((f) => f.difficulty_level >= 6 && f.difficulty_level <= 7)
+      else result = result.filter((f) => f.difficulty_level >= 8)
+    }
+
+    // Sort
+    switch (sortBy) {
+      case 'difficulty':
+        result.sort((a, b) => a.difficulty_level - b.difficulty_level)
+        break
+      case 'students':
+        result.sort((a, b) => parseFloat(b.students) - parseFloat(a.students))
+        break
+      case 'modules':
+        result.sort((a, b) => b.modules - a.modules)
+        break
+    }
+
+    return result
+  }, [fieldsData, sortBy, filterDifficulty, searchQuery])
+
   return (
-    <div className="min-h-screen flex flex-col bg-cyber-dark">
+    <div className="min-h-screen flex flex-col bg-cyber-dark text-foreground cyber-grid scanlines" dir="rtl">
+      <BackgroundParticles />
       <Header />
-      <main className="flex-1">
+
+      <main className="flex-1 relative z-10">
         <HeroSection />
-        <FieldsSection />
-        <FeaturesSection />
+        <StatsSection />
+
+        {/* Fields Grid Section */}
+        <section id="fields" className="py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Section Header */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground flex items-center gap-2">
+                  <Rocket className="w-7 h-7 text-neon-purple" />
+                  المسارات التقنية
+                </h2>
+                <p className="text-muted-foreground text-sm mt-1">اختر المسار المناسب وابدأ رحلتك</p>
+              </div>
+
+              <div className="flex items-center gap-2 flex-wrap">
+                {/* Search */}
+                <div className="relative">
+                  <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="بحث..."
+                    className="pr-9 pl-3 py-2 rounded-lg bg-cyber-darker border border-cyber-border text-foreground text-sm
+                      focus:border-neon-blue/50 focus:outline-none focus:ring-1 focus:ring-neon-blue/30 transition-all w-36 sm:w-48"
+                  />
+                </div>
+
+                {/* Filter Toggle */}
+                <button
+                  onClick={() => setShowFilters(!showFilters)}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-sm transition-all
+                    ${showFilters ? 'border-neon-blue/30 bg-neon-blue/10 text-neon-blue' : 'border-cyber-border text-muted-foreground hover:text-foreground'}`}
+                >
+                  <Filter className="w-4 h-4" />
+                  <span className="hidden sm:inline">تصفية</span>
+                </button>
+
+                {/* Sort */}
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as any)}
+                  className="px-3 py-2 rounded-lg bg-cyber-darker border border-cyber-border text-foreground text-sm
+                    focus:border-neon-blue/50 focus:outline-none transition-all"
+                >
+                  <option value="default">افتراضي</option>
+                  <option value="difficulty">الصعوبة</option>
+                  <option value="students">المتعلمون</option>
+                  <option value="modules">الوحدات</option>
+                </select>
+
+                {/* Add Button */}
+                <button
+                  onClick={() => setShowAddModal(true)}
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-l from-neon-blue to-neon-purple text-white text-sm font-medium
+                    hover:shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span className="hidden sm:inline">إضافة</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Filters Panel */}
+            <AnimatePresence>
+              {showFilters && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="overflow-hidden mb-6"
+                >
+                  <div className="frozen-glass rounded-xl p-4 flex flex-wrap items-center gap-3">
+                    <span className="text-sm text-muted-foreground flex items-center gap-1">
+                      <SortAsc className="w-4 h-4" />
+                      مستوى الصعوبة:
+                    </span>
+                    {[
+                      { label: 'الكل', value: null },
+                      { label: 'مبتدئ', value: 3 },
+                      { label: 'متوسط', value: 5 },
+                      { label: 'متقدم', value: 7 },
+                      { label: 'خبير', value: 10 },
+                    ].map((opt) => (
+                      <button
+                        key={opt.label}
+                        onClick={() => setFilterDifficulty(opt.value)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all
+                          ${filterDifficulty === opt.value
+                            ? 'border-neon-blue/30 bg-neon-blue/10 text-neon-blue'
+                            : 'border-cyber-border text-muted-foreground hover:text-foreground hover:border-white/10'}`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                    {filterDifficulty !== null && (
+                      <button
+                        onClick={() => setFilterDifficulty(null)}
+                        className="text-xs text-neon-red hover:text-neon-red/80 transition-colors flex items-center gap-1"
+                      >
+                        <XCircle className="w-3 h-3" />
+                        إزالة التصفية
+                      </button>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Results count */}
+            <div className="mb-4 text-sm text-muted-foreground">
+              عرض <span className="text-foreground font-medium">{filteredAndSorted.length}</span> مسار
+            </div>
+
+            {/* Cards Grid */}
+            <AnimatePresence mode="popLayout">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredAndSorted.map((field, idx) => (
+                  <FieldCard
+                    key={field.id}
+                    field={field}
+                    index={idx}
+                    onDelete={field.id <= 15 ? undefined : handleDelete}
+                    onOpenRoadmap={handleOpenRoadmap}
+                  />
+                ))}
+              </div>
+            </AnimatePresence>
+
+            {filteredAndSorted.length === 0 && (
+              <div className="text-center py-16">
+                <FlaskConical className="w-12 h-12 text-muted-foreground mx-auto mb-3 opacity-50" />
+                <p className="text-muted-foreground">لا توجد مسارات مطابقة للبحث</p>
+              </div>
+            )}
+          </div>
+        </section>
+
         <CTASection />
       </main>
+
       <Footer />
+
+      {/* Modals */}
+      <AnimatePresence>
+        {showAddModal && (
+          <AddFieldModal
+            isOpen={showAddModal}
+            onClose={() => setShowAddModal(false)}
+            onAdd={handleAdd}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {selectedField && (
+          <RoadmapModal
+            field={selectedField}
+            onClose={() => setSelectedField(null)}
+          />
+        )}
+      </AnimatePresence>
+
+      <Toast show={showToast} onDismiss={() => setShowToast(false)} />
     </div>
   )
 }
