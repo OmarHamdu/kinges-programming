@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kings Tech - الاختبار المهني</title>
+  <title>Kings Tech - اختبار تحديد المسار المهني</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -55,26 +55,27 @@
     }
 
     .glass-header {
-      background: rgba(10, 10, 20, 0.8);
+      background: rgba(10, 10, 20, 0.85);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border-bottom: 1px solid rgba(255,255,255,0.06);
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, #00d4ff, #b44aff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .gradient-text-full {
       background: linear-gradient(135deg, #00d4ff, #b44aff, #00ff88);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
+    .gradient-text-dual {
+      background: linear-gradient(135deg, #00d4ff, #b44aff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Background blurs */
     .hero-blur-blue {
       position: absolute;
       width: 500px;
@@ -84,7 +85,6 @@
       filter: blur(80px);
       animation: float1 8s ease-in-out infinite;
     }
-
     .hero-blur-purple {
       position: absolute;
       width: 400px;
@@ -94,7 +94,6 @@
       filter: blur(80px);
       animation: float2 10s ease-in-out infinite;
     }
-
     .hero-blur-green {
       position: absolute;
       width: 350px;
@@ -102,7 +101,7 @@
       background: radial-gradient(circle, rgba(0,255,136,0.1) 0%, transparent 70%);
       border-radius: 50%;
       filter: blur(80px);
-      animation: float3 12s ease-in-out infinite;
+      animation: float1 12s ease-in-out infinite;
     }
 
     @keyframes float1 {
@@ -110,83 +109,66 @@
       33% { transform: translate(30px, -40px) scale(1.1); }
       66% { transform: translate(-20px, 20px) scale(0.95); }
     }
-
     @keyframes float2 {
       0%, 100% { transform: translate(0, 0) scale(1); }
       33% { transform: translate(-40px, 30px) scale(0.9); }
       66% { transform: translate(25px, -35px) scale(1.05); }
     }
 
-    @keyframes float3 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, 25px) scale(1.1); }
-    }
-
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    @keyframes glowPulse {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
-    }
-
     .animate-fade-in-up {
       animation: fadeInUp 0.6s ease-out forwards;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: #1a1a2e; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #2a2a4e; }
-
-    /* Mobile Menu */
-    .mobile-menu {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease-out;
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
     }
-    .mobile-menu.open {
-      max-height: 300px;
+    .slide-in-right {
+      animation: slideInRight 0.4s ease-out forwards;
     }
 
-    /* Progress bar */
-    .progress-fill {
-      transition: width 0.5s ease-out;
-      background: linear-gradient(90deg, #00d4ff, #b44aff, #00ff88);
-      border-radius: 9999px;
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.2); }
+      50% { box-shadow: 0 0 40px rgba(0,212,255,0.4); }
     }
 
-    /* Quiz option cards */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* Particles */
+    .particle {
+      position: absolute;
+      color: rgba(0,212,255,0.15);
+      pointer-events: none;
+      animation: particleFloat linear infinite;
+      font-family: monospace;
+      user-select: none;
+    }
+    @keyframes particleFloat {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Quiz option styling */
     .quiz-option {
-      background: rgba(10, 10, 20, 0.5);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.06);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 18px 24px;
       cursor: pointer;
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
     }
-
-    .quiz-option:hover {
-      border-color: rgba(0,212,255,0.3);
-      background: rgba(0,212,255,0.05);
-      transform: translateX(-4px);
-      box-shadow: 0 0 20px rgba(0,212,255,0.1);
-    }
-
-    .quiz-option.selected {
-      border-color: rgba(0,212,255,0.6);
-      background: rgba(0,212,255,0.1);
-      box-shadow: 0 0 30px rgba(0,212,255,0.2), inset 0 0 20px rgba(0,212,255,0.05);
-    }
-
-    .quiz-option.selected::before {
+    .quiz-option::before {
       content: '';
       position: absolute;
       top: 0;
@@ -194,697 +176,799 @@
       right: 0;
       bottom: 0;
       background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(180,74,255,0.05));
-      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 16px;
+    }
+    .quiz-option:hover {
+      border-color: rgba(0,212,255,0.3);
+      background: rgba(0,212,255,0.05);
+      transform: translateX(-4px);
+      box-shadow: 0 0 20px rgba(0,212,255,0.1);
+    }
+    .quiz-option:hover::before {
+      opacity: 1;
+    }
+    .quiz-option.selected {
+      border-color: rgba(0,212,255,0.6);
+      background: rgba(0,212,255,0.1);
+      box-shadow: 0 0 30px rgba(0,212,255,0.2);
+      transform: translateX(-4px) scale(1.02);
     }
 
-    .quiz-option .option-indicator {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-      flex-shrink: 0;
-    }
-
-    .quiz-option.selected .option-indicator {
-      border-color: #00d4ff;
-      background: rgba(0,212,255,0.2);
-      box-shadow: 0 0 10px rgba(0,212,255,0.3);
-    }
-
-    .quiz-option.selected .option-indicator::after {
-      content: '';
+    .option-indicator {
       width: 10px;
       height: 10px;
       border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .quiz-option:hover .option-indicator {
+      border-color: #00d4ff;
+      box-shadow: 0 0 8px rgba(0,212,255,0.4);
+    }
+    .quiz-option.selected .option-indicator {
+      border-color: #00d4ff;
       background: #00d4ff;
-      box-shadow: 0 0 8px rgba(0,212,255,0.5);
+      box-shadow: 0 0 12px rgba(0,212,255,0.6);
     }
 
-    /* Slide animations */
-    .slide-in-right {
-      animation: slideInRight 0.4s ease-out forwards;
-    }
-
-    .slide-out-left {
-      animation: slideOutLeft 0.3s ease-in forwards;
-    }
-
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(60px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes slideOutLeft {
-      from { opacity: 1; transform: translateX(0); }
-      to { opacity: 0; transform: translateX(-60px); }
-    }
-
-    /* Result card glow */
-    .result-card {
-      position: relative;
-    }
-
-    .result-card::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: -2px;
-      right: -2px;
-      bottom: -2px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, #00d4ff, #b44aff, #00ff88);
-      z-index: -1;
-      opacity: 0.4;
-      filter: blur(6px);
-      animation: resultGlow 2s ease-in-out infinite alternate;
-    }
-
-    @keyframes resultGlow {
-      0% { opacity: 0.3; filter: blur(6px); }
-      100% { opacity: 0.6; filter: blur(10px); }
-    }
-
-    /* Celebration particles */
-    .celebration-particle {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      pointer-events: none;
-      animation: celebrationBurst 1.5s ease-out forwards;
-    }
-
-    @keyframes celebrationBurst {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--tx), var(--ty)) scale(0);
-      }
-    }
-
-    /* Difficulty bar */
-    .difficulty-bar {
-      background: rgba(255,255,255,0.08);
-      border-radius: 9999px;
+    /* Progress bar */
+    .progress-track {
+      background: rgba(255,255,255,0.05);
+      border-radius: 999px;
       overflow: hidden;
-      height: 8px;
+      height: 6px;
     }
-
-    .difficulty-fill {
+    .progress-fill {
       height: 100%;
-      border-radius: 9999px;
-      transition: width 1s ease-out;
-    }
-
-    /* Match percentage ring */
-    .match-ring {
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00d4ff, #b44aff, #00ff88);
+      transition: width 0.5s ease;
       position: relative;
-      width: 120px;
-      height: 120px;
     }
-
-    .match-ring svg {
-      transform: rotate(-90deg);
-    }
-
-    .match-ring circle {
-      fill: none;
-      stroke-width: 6;
-      stroke-linecap: round;
-    }
-
-    .match-ring .ring-bg {
-      stroke: rgba(255,255,255,0.08);
-    }
-
-    .match-ring .ring-fill {
-      stroke: url(#matchGradient);
-      transition: stroke-dashoffset 1.5s ease-out;
-    }
-
-    /* Button glow */
-    .btn-glow {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-glow::after {
+    .progress-fill::after {
       content: '';
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      background: rgba(255,255,255,0.2);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      transition: width 0.6s, height 0.6s;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
     }
 
-    .btn-glow:hover::after {
-      width: 300px;
-      height: 300px;
-    }
-
-    /* Section transitions */
+    /* Section visibility */
     .section-hidden {
       display: none !important;
     }
-
     .section-visible {
-      display: flex !important;
+      display: block;
     }
 
-    /* Floating particles background */
-    .particle {
-      position: fixed;
+    /* Celebration particles */
+    @keyframes celebrationBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+    .celebration-particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: celebrationBurst 1.5s ease-out forwards;
       pointer-events: none;
-      z-index: 0;
+    }
+
+    /* Result card glow */
+    @keyframes resultGlow {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,212,255,0.15); }
+      50% { box-shadow: 0 0 60px rgba(0,212,255,0.3); }
+    }
+
+    /* Counter animation for match percentage */
+    @keyframes ringDraw {
+      from { stroke-dashoffset: var(--circumference); }
+      to { stroke-dashoffset: var(--offset); }
+    }
+
+    /* Neon button */
+    .neon-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .neon-btn::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #00d4ff, #b44aff, #00ff88);
+      z-index: -1;
       opacity: 0;
-      animation: particleFloat linear infinite;
-      color: rgba(0,212,255,0.3);
-      font-family: 'Fira Code', monospace, 'Tajawal';
+      transition: opacity 0.3s ease;
+    }
+    .neon-btn:hover::before {
+      opacity: 1;
+    }
+    .neon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0,212,255,0.3), 0 0 60px rgba(180,74,255,0.15);
     }
 
-    @keyframes particleFloat {
-      0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
-      10% { opacity: 0.5; }
-      90% { opacity: 0.3; }
-      100% { opacity: 0; transform: translateY(-100px) rotate(360deg); }
+    /* Question category badge */
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .category-personal {
+      background: rgba(0,212,255,0.1);
+      color: #00d4ff;
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .category-technical {
+      background: rgba(180,74,255,0.1);
+      color: #b44aff;
+      border: 1px solid rgba(180,74,255,0.2);
     }
 
-    /* Quiz start button animation */
-    @keyframes btnFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+    /* Top 3 fields in result */
+    .top-field-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 12px 16px;
+      transition: all 0.3s ease;
+    }
+    .top-field-card:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.1);
     }
 
-    .btn-float {
-      animation: btnFloat 3s ease-in-out infinite;
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+    /* Mobile responsive */
+    @media (max-width: 640px) {
+      .quiz-option {
+        padding: 14px 18px;
+      }
     }
   </style>
 </head>
-<body class="font-tajawal">
+<body class="min-h-screen flex flex-col">
 
-  <!-- ════════════════ PARTICLES ════════════════ -->
-  <div id="particles-container"></div>
+  <!-- ═══════ Background Particles ═══════ -->
+  <div id="particles-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
 
-  <!-- ════════════════ HEADER ════════════════ -->
+  <!-- ═══════ Header ═══════ -->
   <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: transparent;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        <!-- Logo -->
-        <a href="index.html" class="flex items-center gap-2 group">
-          <div class="relative">
-            <i class="fa-solid fa-crown text-xl" style="color: #00d4ff; filter: drop-shadow(0 0 6px rgba(0,212,255,0.5));"></i>
-            <i class="fa-solid fa-link text-[10px] absolute -bottom-1 -left-1" style="color: #b44aff;"></i>
+        <a href="index.html" class="flex items-center gap-3 no-underline">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+            <i class="fas fa-crown text-white text-sm"></i>
           </div>
-          <span class="text-xl font-bold">
-            <span style="color: #00d4ff; text-shadow: 0 0 10px rgba(0,212,255,0.4);">Kings</span>
-            <span class="text-white"> Tech</span>
-          </span>
+          <span class="text-lg font-bold gradient-text">Kings Tech</span>
         </a>
-
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-6">
-          <a href="index.html" class="text-sm text-gray-300 hover:text-white transition-colors">الرئيسية</a>
-          <a href="index.html#fields" class="text-sm text-gray-300 hover:text-white transition-colors">المسارات</a>
-          <a href="quiz.html" class="text-sm font-bold" style="color: #00d4ff;">الاختبار المهني</a>
-          <a href="dashboard.html" class="text-sm text-gray-300 hover:text-white transition-colors">لوحة التحكم</a>
-          <a href="about.html" class="text-sm text-gray-300 hover:text-white transition-colors">عن المنصة</a>
+        <nav class="hidden sm:flex items-center gap-6">
+          <a href="index.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">المجالات</a>
+          <a href="quiz.html" class="text-sm text-neon-blue font-semibold no-underline">الاختبار المهني</a>
+          <a href="about.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">عن المنصة</a>
         </nav>
-
-        <!-- User Badge -->
-        <div class="hidden md:flex items-center gap-2">
-          <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: linear-gradient(135deg, #00d4ff, #b44aff);">ع</div>
-          <span class="text-sm text-gray-300">عمر حمدي محمود</span>
-        </div>
-
-        <!-- Mobile Hamburger -->
-        <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2">
-          <i class="fa-solid fa-bars text-xl"></i>
+        <button id="mobile-menu-btn" class="sm:hidden text-gray-400 hover:text-white transition-colors bg-transparent border-none cursor-pointer">
+          <i class="fas fa-bars text-xl"></i>
         </button>
       </div>
-
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="mobile-menu md:hidden">
-        <div class="py-3 space-y-2 border-t border-white/5">
-          <a href="index.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">الرئيسية</a>
-          <a href="index.html#fields" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">المسارات</a>
-          <a href="quiz.html" class="block px-3 py-2 text-sm font-bold rounded-lg hover:bg-white/5 transition-colors" style="color: #00d4ff;">الاختبار المهني</a>
-          <a href="dashboard.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">لوحة التحكم</a>
-          <a href="about.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">عن المنصة</a>
-          <div class="flex items-center gap-2 px-3 py-2">
-            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: linear-gradient(135deg, #00d4ff, #b44aff);">ع</div>
-            <span class="text-sm text-gray-300">عمر حمدي محمود</span>
-          </div>
-        </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="sm:hidden hidden glass-header">
+      <div class="px-4 py-3 space-y-2">
+        <a href="index.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">المجالات</a>
+        <a href="quiz.html" class="block text-sm text-neon-blue font-semibold py-2 no-underline">الاختبار المهني</a>
+        <a href="about.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">عن المنصة</a>
       </div>
     </div>
   </header>
 
-  <!-- ════════════════ QUIZ INTRO SECTION ════════════════ -->
-  <section id="quiz-intro" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-    <!-- Background Blur Circles -->
-    <div class="hero-blur-blue" style="top: 10%; right: 10%;"></div>
-    <div class="hero-blur-purple" style="top: 30%; left: 5%;"></div>
-    <div class="hero-blur-green" style="bottom: 10%; right: 30%;"></div>
+  <!-- ═══════ Main Content ═══════ -->
+  <main class="flex-1 relative z-10 pt-16">
 
-    <div class="relative z-10 text-center max-w-3xl mx-auto px-4 py-20">
-      <!-- Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-fade-in-up" style="animation-delay: 0.1s;">
-        <i class="fa-solid fa-sparkles text-xs" style="color: #ffe156;"></i>
-        <span class="text-sm text-gray-300">مقدمة بواسطة <strong class="text-white">عمر حمدي محمود</strong></span>
-      </div>
+    <!-- ──────── Quiz Intro Section ──────── -->
+    <div id="quiz-intro" class="section-visible min-h-screen flex items-center justify-center relative overflow-hidden">
+      <div class="hero-blur-blue" style="top: -100px; right: -100px;"></div>
+      <div class="hero-blur-purple" style="bottom: -80px; left: -80px;"></div>
+      <div class="hero-blur-green" style="top: 40%; left: 30%;"></div>
 
-      <!-- Quiz Icon -->
-      <div class="mb-6 animate-fade-in-up" style="animation-delay: 0.15s;">
-        <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl glass" style="box-shadow: 0 0 40px rgba(0,212,255,0.15);">
-          <i class="fa-solid fa-route text-3xl" style="color: #00d4ff; filter: drop-shadow(0 0 8px rgba(0,212,255,0.5));"></i>
+      <div class="max-w-2xl mx-auto px-4 text-center relative z-10">
+        <div class="mb-8 animate-fade-in-up">
+          <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 border border-neon-blue/20 flex items-center justify-center" style="animation: pulseGlow 3s infinite;">
+            <i class="fas fa-compass text-4xl text-neon-blue"></i>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-black mb-4">
+            <span class="gradient-text">اكتشف مسارك المهني</span>
+          </h1>
+          <p class="text-gray-400 text-lg sm:text-xl leading-relaxed mb-3">
+            اختبار تحديد المسار المهني الأكثر دقة — 30 سؤالاً عميقاً يحللون شخصيتك وميولك ليوجهوك للمجال المثالي من بين 21 مجالاً تقنياً وإبداعياً
+          </p>
         </div>
+
+        <div class="glass rounded-2xl p-6 mb-8 animate-fade-in-up" style="animation-delay: 0.2s;">
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div class="text-2xl font-bold text-neon-blue">30</div>
+              <div class="text-xs text-gray-500">سؤال عميق</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-neon-purple">21</div>
+              <div class="text-xs text-gray-500">مسار مهني</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-neon-green">5 دقائق</div>
+              <div class="text-xs text-gray-500">متوسط الوقت</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8 animate-fade-in-up" style="animation-delay: 0.3s;">
+          <div class="category-badge category-personal">
+            <i class="fas fa-heart text-xs"></i>
+            <span>15 سؤال شخصي</span>
+          </div>
+          <div class="category-badge category-technical">
+            <i class="fas fa-microchip text-xs"></i>
+            <span>15 سؤال تقني</span>
+          </div>
+        </div>
+
+        <a id="start-quiz-btn" class="neon-btn inline-flex items-center gap-3 px-10 py-4 rounded-2xl bg-gradient-to-r from-neon-blue/20 to-neon-purple/20 border border-neon-blue/30 text-lg font-bold text-white no-underline cursor-pointer animate-fade-in-up" style="animation-delay: 0.4s;">
+          <i class="fas fa-rocket"></i>
+          <span>ابدأ الاختبار الآن</span>
+        </a>
+
+        <p class="text-gray-600 text-sm mt-6 animate-fade-in-up" style="animation-delay: 0.5s;">
+          منصة Kings Tech —by المهندس عمر حمدي محمود
+        </p>
       </div>
+    </div>
 
-      <!-- Main Heading -->
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black mb-4 leading-tight animate-fade-in-up" style="animation-delay: 0.2s;">
-        الاختبار المهني
-      </h1>
+    <!-- ──────── Quiz Section ──────── -->
+    <div id="quiz-section" class="section-hidden min-h-screen flex flex-col items-center justify-center px-4 py-8">
+      <div class="w-full max-w-2xl">
 
-      <!-- Gradient Subtitle -->
-      <p class="text-xl sm:text-2xl font-bold mb-6 animate-fade-in-up" style="animation-delay: 0.3s;">
-        <span class="gradient-text">أجب عن 10 أسئلة واكتشف المسار التقني الأنسب لك</span>
+        <!-- Progress Bar -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-2">
+            <span id="question-badge" class="text-xs font-semibold text-gray-500">سؤال 1 من 30</span>
+            <span id="progress-percent" class="text-xs font-bold text-neon-blue">3%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-fill" style="width: 3%;"></div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span id="progress-text" class="text-xs text-gray-600">سؤال 1 من 30</span>
+            <span id="question-category" class="category-badge category-personal text-xs">
+              <i class="fas fa-heart" style="font-size: 8px;"></i>
+              شخصي
+            </span>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="question-container" class="glass rounded-3xl p-6 sm:p-8">
+          <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-white mb-8 leading-relaxed"></h2>
+          <div id="options-container" class="space-y-4"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ──────── Results Section ──────── -->
+    <div id="results-section" class="section-hidden min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden">
+      <div id="celebration-container" class="fixed inset-0 pointer-events-none z-30"></div>
+
+      <div class="w-full max-w-2xl relative z-10">
+        <!-- Result Card -->
+        <div class="glass rounded-3xl p-8 sm:p-10 text-center" style="animation: resultGlow 3s infinite;">
+
+          <div class="mb-6">
+            <div class="text-6xl mb-4">🏆</div>
+            <h2 class="text-2xl sm:text-3xl font-black mb-2">
+              <span class="gradient-text">تهانينا! اكتشفنا مسارك</span>
+            </h2>
+            <p class="text-gray-400 text-sm">بناءً على تحليل إجاباتك الـ 30، هذا هو المسار المثالي لك</p>
+          </div>
+
+          <!-- Winner Field -->
+          <div class="relative inline-block mb-6">
+            <div id="result-icon-glow" class="absolute inset-0 rounded-full filter blur-3xl opacity-40" style="background: #00d4ff;"></div>
+            <div id="result-icon-bg" class="relative w-28 h-28 rounded-full flex items-center justify-center mx-auto" style="background: rgba(0,212,255,0.1); border: 2px solid rgba(0,212,255,0.3);">
+              <i id="result-icon" class="fas fa-code text-4xl" style="color: #00d4ff; filter: drop-shadow(0 0 12px #00d4ff);"></i>
+            </div>
+          </div>
+
+          <div id="result-tag-wrapper" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4" style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2);">
+            <span id="result-tag" class="text-sm font-bold" style="color: #00d4ff;">Front-end</span>
+          </div>
+
+          <h3 id="result-title" class="text-3xl sm:text-4xl font-black text-white mb-3"></h3>
+          <p id="result-description" class="text-gray-400 leading-relaxed mb-8 max-w-lg mx-auto"></p>
+
+          <!-- Match Percentage Ring -->
+          <div class="flex items-center justify-center mb-8">
+            <div class="relative w-32 h-32">
+              <svg class="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"/>
+                <circle id="match-ring-fill" cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-linecap="round" style="stroke-dasharray: 314.16; stroke-dashoffset: 314.16; transition: stroke-dashoffset 1.5s ease;"/>
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#b44aff;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span id="match-percent" class="text-2xl font-black text-white">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-gray-500 text-sm mb-6">نسبة تطابق مسارك مع هذا المجال</p>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            <div class="text-center p-3 rounded-xl" style="background: rgba(255,255,255,0.03);">
+              <div id="result-students" class="text-lg font-bold text-white">—</div>
+              <div class="text-xs text-gray-500">متدرب</div>
+            </div>
+            <div class="text-center p-3 rounded-xl" style="background: rgba(255,255,255,0.03);">
+              <div id="result-duration" class="text-lg font-bold text-white">—</div>
+              <div class="text-xs text-gray-500">مدة التعلم</div>
+            </div>
+            <div class="text-center p-3 rounded-xl" style="background: rgba(255,255,255,0.03);">
+              <div id="result-modules" class="text-lg font-bold text-white">—</div>
+              <div class="text-xs text-gray-500">وحدة تعليمية</div>
+            </div>
+          </div>
+
+          <!-- Difficulty -->
+          <div class="mb-8">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs text-gray-500">مستوى الصعوبة</span>
+              <span id="difficulty-label" class="text-xs font-bold text-neon-blue">متوسط</span>
+            </div>
+            <div class="w-full h-2 rounded-full" style="background: rgba(255,255,255,0.05);">
+              <div id="difficulty-fill" class="h-full rounded-full transition-all duration-1000" style="width: 0%; background: linear-gradient(90deg, #00d4ff, rgba(0,212,255,0.5));"></div>
+            </div>
+          </div>
+
+          <!-- Top 3 Fields -->
+          <div class="mb-8">
+            <h4 class="text-sm font-bold text-gray-400 mb-3">أقرب 3 مجالات لك</h4>
+            <div id="top-fields-container" class="space-y-2"></div>
+          </div>
+
+          <!-- CTA Button -->
+          <a id="roadmap-link" href="#" class="neon-btn inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-neon-blue to-neon-purple text-lg font-black text-white no-underline cursor-pointer" style="box-shadow: 0 0 30px rgba(0,212,255,0.3), 0 0 60px rgba(180,74,255,0.15);">
+            <i class="fas fa-route"></i>
+            <span>ابدأ مسارك الآن</span>
+            <i class="fas fa-arrow-left"></i>
+          </a>
+
+        </div>
+
+        <!-- Restart -->
+        <div class="text-center mt-6">
+          <a id="restart-btn" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 transition-colors no-underline cursor-pointer">
+            <i class="fas fa-redo"></i>
+            <span>إعادة الاختبار</span>
+          </a>
+        </div>
+
+        <p class="text-center text-gray-700 text-xs mt-4">
+          منصة Kings Tech — by المهندس عمر حمدي محمود
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════ Footer ═══════ -->
+  <footer class="relative z-10 border-t border-white/5 py-4 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p class="text-gray-600 text-sm">
+        © 2025 <span class="gradient-text-dual font-bold">Kings Tech</span> — by المهندس عمر حمدي محمود
       </p>
-
-      <!-- Description -->
-      <p class="text-gray-400 text-base sm:text-lg mb-10 max-w-xl mx-auto leading-relaxed animate-fade-in-up" style="animation-delay: 0.35s;">
-        اختبار ذكي مصمم لمساعدتك في اكتشاف المسار التقني الذي يتوافق مع شغفك ومهاراتك. أجب بصراحة واحصل على نتيجة دقيقة!
-      </p>
-
-      <!-- Features -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 animate-fade-in-up" style="animation-delay: 0.4s;">
-        <div class="glass rounded-xl p-4 text-center">
-          <i class="fa-solid fa-clock text-lg mb-2" style="color: #00d4ff;"></i>
-          <p class="text-sm text-gray-300">3 دقائق فقط</p>
-        </div>
-        <div class="glass rounded-xl p-4 text-center">
-          <i class="fa-solid fa-bullseye text-lg mb-2" style="color: #b44aff;"></i>
-          <p class="text-sm text-gray-300">نتيجة دقيقة</p>
-        </div>
-        <div class="glass rounded-xl p-4 text-center">
-          <i class="fa-solid fa-rocket text-lg mb-2" style="color: #00ff88;"></i>
-          <p class="text-sm text-gray-300">خارطة طريق مخصصة</p>
-        </div>
-      </div>
-
-      <!-- Start Button -->
-      <div class="animate-fade-in-up" style="animation-delay: 0.5s;">
-        <button id="start-quiz-btn" class="btn-glow btn-float px-10 py-5 rounded-2xl font-bold text-white text-xl transition-all duration-300 hover:scale-105" style="background: linear-gradient(135deg, #00d4ff, #b44aff); box-shadow: 0 0 40px rgba(0,212,255,0.3), 0 0 40px rgba(180,74,255,0.2);">
-          ابدأ الاختبار
-          <i class="fa-solid fa-arrow-left mr-2"></i>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════ QUIZ SECTION ════════════════ -->
-  <section id="quiz-section" class="section-hidden relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-10">
-    <!-- Background -->
-    <div class="hero-blur-blue" style="top: 5%; right: 5%; opacity: 0.5;"></div>
-    <div class="hero-blur-purple" style="bottom: 10%; left: 10%; opacity: 0.4;"></div>
-
-    <div class="relative z-10 w-full max-w-2xl mx-auto px-4">
-      <!-- Progress Bar -->
-      <div class="mb-8">
-        <div class="flex items-center justify-between mb-3">
-          <span id="progress-text" class="text-sm font-bold" style="color: #00d4ff;">سؤال 1 من 10</span>
-          <span id="progress-percent" class="text-sm text-gray-400">10%</span>
-        </div>
-        <div class="w-full h-2 rounded-full" style="background: rgba(255,255,255,0.08);">
-          <div id="progress-bar" class="progress-fill h-full" style="width: 10%;"></div>
-        </div>
-      </div>
-
-      <!-- Question Card -->
-      <div id="question-container" class="glass rounded-2xl p-6 sm:p-8">
-        <!-- Question Number Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-6" style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2);">
-          <i class="fa-solid fa-question text-xs" style="color: #00d4ff;"></i>
-          <span id="question-badge" class="text-sm font-bold" style="color: #00d4ff;">سؤال 1 من 10</span>
-        </div>
-
-        <!-- Question Text -->
-        <h2 id="question-text" class="text-xl sm:text-2xl font-black text-white mb-8 leading-relaxed"></h2>
-
-        <!-- Answer Options -->
-        <div id="options-container" class="space-y-3">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════ RESULTS SECTION ════════════════ -->
-  <section id="results-section" class="section-hidden relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-10">
-    <!-- Background -->
-    <div class="hero-blur-blue" style="top: 5%; right: 15%; opacity: 0.6;"></div>
-    <div class="hero-blur-purple" style="top: 20%; left: 5%; opacity: 0.5;"></div>
-    <div class="hero-blur-green" style="bottom: 15%; right: 20%; opacity: 0.4;"></div>
-
-    <!-- Celebration Container -->
-    <div id="celebration-container" class="fixed inset-0 pointer-events-none z-40"></div>
-
-    <div class="relative z-10 w-full max-w-2xl mx-auto px-4">
-      <!-- Result Heading -->
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4">
-          <i class="fa-solid fa-trophy text-sm" style="color: #ffe156;"></i>
-          <span class="text-sm text-gray-300">النتيجة جاهزة!</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">المجال الأنسب لك</h2>
-      </div>
-
-      <!-- Result Card -->
-      <div id="result-card" class="result-card glass rounded-3xl p-6 sm:p-8 mb-8">
-        <!-- SVG gradient definition for match ring -->
-        <svg width="0" height="0" class="absolute">
-          <defs>
-            <linearGradient id="matchGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" style="stop-color: #00d4ff;" />
-              <stop offset="50%" style="stop-color: #b44aff;" />
-              <stop offset="100%" style="stop-color: #00ff88;" />
-            </linearGradient>
-          </defs>
-        </svg>
-
-        <div class="flex flex-col items-center text-center">
-          <!-- Field Icon -->
-          <div id="result-icon-wrapper" class="mb-6 relative">
-            <div class="absolute inset-0 rounded-full blur-xl opacity-40" id="result-icon-glow"></div>
-            <div class="relative w-24 h-24 rounded-full flex items-center justify-center" id="result-icon-bg" style="box-shadow: 0 0 30px rgba(0,212,255,0.2);">
-              <i id="result-icon" class="text-4xl"></i>
-            </div>
-          </div>
-
-          <!-- Field Title -->
-          <h3 id="result-title" class="text-2xl sm:text-3xl font-black mb-3 gradient-text-full"></h3>
-
-          <!-- Field Tag -->
-          <div class="inline-flex items-center gap-1 px-3 py-1 rounded-full mb-4" id="result-tag-wrapper" style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2);">
-            <span id="result-tag" class="text-sm font-bold" style="color: #00d4ff;"></span>
-          </div>
-
-          <!-- Field Description -->
-          <p id="result-description" class="text-gray-400 text-base leading-relaxed mb-6 max-w-lg"></p>
-
-          <!-- Match Percentage + Difficulty -->
-          <div class="flex flex-col sm:flex-row items-center gap-8 mb-6 w-full">
-            <!-- Match Ring -->
-            <div class="flex flex-col items-center">
-              <div class="match-ring">
-                <svg width="120" height="120" viewBox="0 0 120 120">
-                  <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
-                  <circle class="ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314" id="match-ring-fill"></circle>
-                </svg>
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <span id="match-percent" class="text-2xl font-black text-white">0%</span>
-                </div>
-              </div>
-              <span class="text-xs text-gray-400 mt-2">نسبة التوافق</span>
-            </div>
-
-            <!-- Difficulty -->
-            <div class="flex-1 w-full max-w-xs">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-sm text-gray-400">مستوى الصعوبة</span>
-                <span id="difficulty-label" class="text-sm font-bold text-white"></span>
-              </div>
-              <div class="difficulty-bar">
-                <div id="difficulty-fill" class="difficulty-fill" style="width: 0%;"></div>
-              </div>
-              <div class="flex items-center justify-between mt-2">
-                <span class="text-xs text-gray-500">مبتدئ</span>
-                <span class="text-xs text-gray-500">متقدم</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Field Stats -->
-          <div class="grid grid-cols-3 gap-4 w-full mb-2">
-            <div class="glass rounded-xl p-3 text-center">
-              <i class="fa-solid fa-users text-sm mb-1" style="color: #00d4ff;"></i>
-              <p id="result-students" class="text-sm font-bold text-white"></p>
-              <p class="text-xs text-gray-500">طالب</p>
-            </div>
-            <div class="glass rounded-xl p-3 text-center">
-              <i class="fa-solid fa-clock text-sm mb-1" style="color: #b44aff;"></i>
-              <p id="result-duration" class="text-sm font-bold text-white"></p>
-              <p class="text-xs text-gray-500">مدة التعلم</p>
-            </div>
-            <div class="glass rounded-xl p-3 text-center">
-              <i class="fa-solid fa-book text-sm mb-1" style="color: #00ff88;"></i>
-              <p id="result-modules" class="text-sm font-bold text-white"></p>
-              <p class="text-xs text-gray-500">وحدة تعليمية</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
-        <a id="roadmap-link" href="#" class="btn-glow px-8 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 hover:scale-105 w-full sm:w-auto text-center" style="background: linear-gradient(135deg, #00d4ff, #b44aff); box-shadow: 0 0 30px rgba(0,212,255,0.3), 0 0 30px rgba(180,74,255,0.2);">
-          <i class="fa-solid fa-map ml-2"></i>
-          عرض خارطة الطريق
-        </a>
-        <button id="restart-btn" class="px-8 py-4 rounded-2xl font-bold text-white text-lg glass transition-all duration-300 hover:bg-white/10 hover:scale-105 w-full sm:w-auto">
-          <i class="fa-solid fa-rotate-right ml-2"></i>
-          إعادة الاختبار
-        </button>
-      </div>
-
-      <!-- Explore All Link -->
-      <div class="text-center">
-        <a href="index.html#fields" class="inline-flex items-center gap-2 text-sm transition-colors hover:text-white" style="color: #00d4ff;">
-          استكشف جميع المجالات
-          <i class="fa-solid fa-arrow-left text-xs"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════ FOOTER ════════════════ -->
-  <footer class="relative z-10 border-t border-white/5 py-10 px-4">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        <!-- Logo -->
-        <a href="index.html" class="flex items-center gap-2">
-          <div class="relative">
-            <i class="fa-solid fa-crown text-lg" style="color: #00d4ff;"></i>
-            <i class="fa-solid fa-link text-[8px] absolute -bottom-0.5 -left-0.5" style="color: #b44aff;"></i>
-          </div>
-          <span class="text-lg font-bold">
-            <span style="color: #00d4ff;">Kings</span>
-            <span class="text-white"> Tech</span>
-          </span>
-        </a>
-
-        <!-- Social Links -->
-        <div class="flex items-center gap-4">
-          <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
-            <i class="fa-brands fa-youtube"></i>
-          </a>
-          <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="Discord">
-            <i class="fa-brands fa-discord"></i>
-          </a>
-          <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="X">
-            <i class="fa-brands fa-x-twitter"></i>
-          </a>
-        </div>
-
-        <!-- Copyright -->
-        <p class="text-sm text-gray-500">صنع بحب بواسطة <strong class="text-gray-300">عمر حمدي محمود</strong> &copy; Kings Tech 2026</p>
-      </div>
     </div>
   </footer>
 
-  <!-- ════════════════ JAVASCRIPT ════════════════ -->
+  <!-- ═══════ JavaScript ═══════ -->
   <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', function() {
 
     /* ──────────────────────────────────────────────
-       1. Icon Map
-       ────────────────────────────────────────────── */
-    const iconMap = {
-      faPalette: 'fa-solid fa-palette',
-      faServer: 'fa-solid fa-server',
-      faCodeBranch: 'fa-solid fa-code-branch',
-      faMobileScreen: 'fa-solid fa-mobile-screen',
-      faBrain: 'fa-solid fa-brain',
-      faChartLine: 'fa-solid fa-chart-line',
-      faShieldHalved: 'fa-solid fa-shield-halved',
-      faCloud: 'fa-solid fa-cloud',
-      faMicrochip: 'fa-solid fa-microchip',
-      faLink: 'fa-solid fa-link',
-      faWandMagicSparkles: 'fa-solid fa-wand-magic-sparkles',
-      faPenNib: 'fa-solid fa-pen-nib',
-      faVideo: 'fa-solid fa-video',
-      faClapperboard: 'fa-solid fa-clapperboard',
-      faPaintbrush: 'fa-solid fa-paintbrush',
-      faBullhorn: 'fa-solid fa-bullhorn',
-      faNetworkWired: 'fa-solid fa-network-wired',
-      faPuzzlePiece: 'fa-solid fa-puzzle-piece',
-      faChartPie: 'fa-solid fa-chart-pie',
-      faCube: 'fa-solid fa-cube',
-      faVrCardboard: 'fa-solid fa-vr-cardboard',
-    };
-
-    /* ──────────────────────────────────────────────
-       2. Color Theme Map
-       ────────────────────────────────────────────── */
-    const colorThemes = {
-      neonBlue: { accent: '#00d4ff', rgb: '0,212,255' },
-      neonPurple: { accent: '#b44aff', rgb: '180,74,255' },
-      neonGreen: { accent: '#00ff88', rgb: '0,255,136' },
-      neonRed: { accent: '#ff3355', rgb: '255,51,85' },
-      neonOrange: { accent: '#ff6b2b', rgb: '255,107,43' },
-      neonPink: { accent: '#ff2d95', rgb: '255,45,149' },
-      neonYellow: { accent: '#ffe156', rgb: '255,225,86' },
-      neonIce: { accent: '#7dd3fc', rgb: '125,211,252' },
-      neonNavy: { accent: '#6366f1', rgb: '99,102,241' },
-    };
-
-    /* ──────────────────────────────────────────────
-       3. Fields Data
+       1. Field Definitions (matching roadmap.html IDs 1-21)
        ────────────────────────────────────────────── */
     const fields = [
-      { id: 1, title: 'تطوير واجهات الويب', icon: 'faPalette', colorTheme: 'neonBlue', tag: 'Front-end', difficultyLevel: 5, students: 15700, duration: '8 أشهر', modules: 84, badge: 'الأكثر طلباً', description: 'إتقان بناء واجهات مستخدم حديثة وتفاعلية باستخدام أحدث تقنيات الـ Front-end.' },
-      { id: 2, title: 'تطوير الخوادم والـ APIs', icon: 'faServer', colorTheme: 'neonPurple', tag: 'Back-end', difficultyLevel: 6, students: 11200, duration: '8 أشهر', modules: 88, badge: 'طلب مرتفع', description: 'بناء خوادم قوية و APIs آمنة مع إتقان قواعد البيانات والبنية التحتية.' },
-      { id: 3, title: 'تطوير الويب المتكامل', icon: 'faCodeBranch', colorTheme: 'neonGreen', tag: 'Full-stack', difficultyLevel: 7, students: 9800, duration: '10 أشهر', modules: 96, badge: 'الأكثر شمولاً', description: 'إتقان تطوير الويب من الواجهة للخادم لبناء تطبيقات كاملة.' },
-      { id: 4, title: 'تطوير تطبيقات الموبايل', icon: 'faMobileScreen', colorTheme: 'neonOrange', tag: 'Mobile', difficultyLevel: 6, students: 8400, duration: '8 أشهر', modules: 80, badge: 'مستقبل التقنية', description: 'بناء تطبيقات موبايل أصلية ومتعددة المنصات لنظامي iOS و Android.' },
-      { id: 5, title: 'الذكاء الاصطناعي وتعلم الآلة', icon: 'faBrain', colorTheme: 'neonPink', tag: 'AI/ML', difficultyLevel: 8, students: 7100, duration: '10 أشهر', modules: 92, badge: 'ثورة التقنية', description: 'بناء أنظمة ذكية ونماذج تعلم آلة من الصفر حتى الإنتاج.' },
-      { id: 6, title: 'علم البيانات والتحليلات', icon: 'faChartLine', colorTheme: 'neonYellow', tag: 'Data Science', difficultyLevel: 6, students: 6300, duration: '8 أشهر', modules: 76, badge: 'تحليل ذكي', description: 'تحويل البيانات الخام إلى رؤى قابلة للتنفيذ باستخدام التحليلات المتقدمة.' },
-      { id: 7, title: 'الأمن السيبراني', icon: 'faShieldHalved', colorTheme: 'neonRed', tag: 'Cybersecurity', difficultyLevel: 8, students: 5900, duration: '9 أشهر', modules: 86, badge: 'حرج وأساسي', description: 'حماية الأنظمة والشبكات والبيانات من التهديدات والاختراقات.' },
-      { id: 8, title: 'الحوسبة السحابية و DevOps', icon: 'faCloud', colorTheme: 'neonIce', tag: 'Cloud/DevOps', difficultyLevel: 7, students: 6700, duration: '9 أشهر', modules: 82, badge: 'بنية المستقبل', description: 'بناء وإدارة البنية التحتية السحابية وتنسيق عمليات التطوير والنشر.' },
-      { id: 9, title: 'الأنظمة المدمجة وإنترنت الأشياء', icon: 'faMicrochip', colorTheme: 'neonNavy', tag: 'IoT/Embedded', difficultyLevel: 7, students: 3800, duration: '9 أشهر', modules: 78, badge: 'أجهزة ذكية', description: 'بناء أنظمة إلكترونية ذكية وتوصيلها بالإنترنت.' },
-      { id: 10, title: 'البلوك تشين والويب 3', icon: 'faLink', colorTheme: 'neonPurple', tag: 'Blockchain/Web3', difficultyLevel: 8, students: 3100, duration: '8 أشهر', modules: 72, badge: 'الويب اللامركزي', description: 'بناء التطبيقات اللامركزية والعقود الذكية على شبكات البلوك تشين.' },
-      { id: 11, title: 'تطوير الألعاب', icon: 'faWandMagicSparkles', colorTheme: 'neonGreen', tag: 'Game Dev', difficultyLevel: 7, students: 4500, duration: '10 أشهر', modules: 90, badge: 'اصنع عالمك', description: 'بناء ألعاب ثنائية وثلاثية الأبعاد باستخدام Unity و Unreal Engine.' },
-      { id: 12, title: 'تصميم واجهات وتجربة المستخدم', icon: 'faPenNib', colorTheme: 'neonPink', tag: 'UI/UX', difficultyLevel: 4, students: 9200, duration: '7 أشهر', modules: 70, badge: 'التصميم والتجربة', description: 'تصميم تجارب مستخدم استثنائية وواجهات جذابة وسهلة الاستخدام.' },
-      { id: 13, title: 'المونتاج والإنتاج المرئي', icon: 'faVideo', colorTheme: 'neonRed', tag: 'Video Editing', difficultyLevel: 4, students: 10500, duration: '7 أشهر', modules: 68, badge: 'الصناعة الإبداعية', description: 'إتقان المونتاج والإنتاج المرئي من التصوير للنشر الاحترافي.' },
-      { id: 14, title: 'صناعة المحتوى القصير', icon: 'faClapperboard', colorTheme: 'neonOrange', tag: 'Short-form', difficultyLevel: 3, students: 13800, duration: '5 أشهر', modules: 52, badge: 'صناع المحتوى', description: 'إتقان صناعة الريلز والـ Shorts والمحتوى القصير الجذاب.' },
-      { id: 15, title: 'التصميم الجرافيكي', icon: 'faPaintbrush', colorTheme: 'neonYellow', tag: 'Graphic Design', difficultyLevel: 4, students: 11400, duration: '7 أشهر', modules: 66, badge: 'الإبداع البصري', description: 'إتقان التصميم الجرافيكي والفنون البصرية من الشعار للهوية البصرية.' },
-      { id: 16, title: 'التسويق الرقمي', icon: 'faBullhorn', colorTheme: 'neonBlue', tag: 'Digital Marketing', difficultyLevel: 4, students: 12100, duration: '6 أشهر', modules: 64, badge: 'نمو الأعمال', description: 'إتقان استراتيجيات التسويق الرقمي والإعلانات وتحليل البيانات.' },
-      { id: 17, title: 'هندسة الشبكات', icon: 'faNetworkWired', colorTheme: 'neonIce', tag: 'Networking', difficultyLevel: 6, students: 4200, duration: '8 أشهر', modules: 74, badge: 'شبكات متقدمة', description: 'تصميم وإدارة الشبكات المؤسسية وتأمين البنية التحتية للاتصالات.' },
-      { id: 18, title: 'بدون كود / كود منخفض', icon: 'faPuzzlePiece', colorTheme: 'neonGreen', tag: 'No-Code', difficultyLevel: 2, students: 8900, duration: '5 أشهر', modules: 50, badge: 'ابدأ بدون كود', description: 'بناء تطبيقات ومواقع ومتاجر إلكترونية بدون كتابة كود برمجي.' },
-      { id: 19, title: 'ذكاء الأعمال', icon: 'faChartPie', colorTheme: 'neonYellow', tag: 'BI', difficultyLevel: 5, students: 5400, duration: '7 أشهر', modules: 68, badge: 'ذكاء أعمال', description: 'تحويل البيانات الخام إلى قرارات أعمال استراتيجية باستخدام أدوات BI.' },
-      { id: 20, title: 'الـ 3D والموشن جرافيك', icon: 'faCube', colorTheme: 'neonPurple', tag: '3D/Motion', difficultyLevel: 6, students: 4800, duration: '9 أشهر', modules: 80, badge: '3D وموشن', description: 'إتقان التصميم ثلاثي الأبعاد والموشن جرافيك والإنتاج المرئي المتقدم.' },
-      { id: 21, title: 'تطوير الواقع المعزز والافتراضي', icon: 'faVrCardboard', colorTheme: 'neonNavy', tag: 'AR/VR', difficultyLevel: 8, students: 2900, duration: '9 أشهر', modules: 76, badge: 'واقع المستقبل', description: 'بناء تجارب واقع معزز وافتراضي غامرة ومبتكرة.' },
+      { id: 1, title: 'تطوير واجهات الويب', icon: 'faPalette', colorTheme: 'neonBlue', tag: 'Front-end', difficultyLevel: 5, students: '15.7K', duration: '12 شهر', modules: 160, description: 'بناء واجهات مستخدم مبهرة وتفاعلية من الصفر — من HTML و CSS لحد React و Next.js' },
+      { id: 2, title: 'تطوير خلفيات الويب', icon: 'faServer', colorTheme: 'neonPurple', tag: 'Back-end', difficultyLevel: 6, students: '12.3K', duration: '12 شهر', modules: 150, description: 'بناء خوادم قوية و APIs آمنة مع إتقان قواعد البيانات والبنية التحتية' },
+      { id: 3, title: 'تطوير الويب المتكامل', icon: 'faCodeBranch', colorTheme: 'neonGreen', tag: 'Full-stack', difficultyLevel: 7, students: '9.8K', duration: '14 شهر', modules: 180, description: 'إتقان تطوير الويب من الواجهة للخادم لبناء تطبيقات كاملة' },
+      { id: 4, title: 'تطوير تطبيقات الموبايل', icon: 'faMobileScreen', colorTheme: 'neonOrange', tag: 'Mobile', difficultyLevel: 6, students: '11.4K', duration: '12 شهر', modules: 145, description: 'بناء تطبيقات موبايل أصلية ومتعددة المنصات لنظامي iOS و Android' },
+      { id: 5, title: 'الذكاء الاصطناعي وتعلم الآلة', icon: 'faBrain', colorTheme: 'neonPink', tag: 'AI/ML', difficultyLevel: 8, students: '8.9K', duration: '14 شهر', modules: 165, description: 'بناء أنظمة ذكية ونماذج تعلم آلة من الصفر حتى الإنتاج' },
+      { id: 6, title: 'علم البيانات والتحليلات', icon: 'faChartLine', colorTheme: 'neonYellow', tag: 'Data Science', difficultyLevel: 6, students: '7.6K', duration: '11 شهر', modules: 130, description: 'تحويل البيانات الخام إلى رؤى قابلة للتنفيذ باستخدام التحليلات المتقدمة' },
+      { id: 7, title: 'الأمن السيبراني الهجومي', icon: 'faShieldHalved', colorTheme: 'neonRed', tag: 'Red Team', difficultyLevel: 8, students: '6.2K', duration: '13 شهر', modules: 155, description: 'اختبار اختراق الأنظاكتشف الثغرات قبل المخترقين' },
+      { id: 8, title: 'الأمن السيبراني الدفاعي', icon: 'faShieldHalved', colorTheme: 'neonIce', tag: 'Blue Team', difficultyLevel: 7, students: '5.8K', duration: '12 شهر', modules: 148, description: 'حماية الأنظمة والشبكات والبيانات من التهديدات والاختراقات' },
+      { id: 9, title: 'تصميم واجهات وتجربة المستخدم', icon: 'faPenNib', colorTheme: 'neonPink', tag: 'UI/UX', difficultyLevel: 4, students: '13.1K', duration: '9 شهر', modules: 110, description: 'تصميم تجارب مستخدم استثنائية وواجهات جذابة وسهلة الاستخدام' },
+      { id: 10, title: 'هندسة العمليات والحوسبة السحابية', icon: 'faCloud', colorTheme: 'neonIce', tag: 'DevOps/Cloud', difficultyLevel: 7, students: '7.4K', duration: '12 شهر', modules: 140, description: 'بناء وإدارة البنية التحتية السحابية وتنسيق عمليات التطوير والنشر' },
+      { id: 11, title: 'تطوير الألعاب', icon: 'faWandMagicSparkles', colorTheme: 'neonGreen', tag: 'Game Dev', difficultyLevel: 7, students: '6.8K', duration: '14 شهر', modules: 170, description: 'بناء ألعاب ثنائية وثلاثية الأبعاد باستخدام Unity و Unreal Engine' },
+      { id: 12, title: 'إدارة المنتجات الرقمية', icon: 'faChartPie', colorTheme: 'neonYellow', tag: 'Product Mgmt', difficultyLevel: 5, students: '5.4K', duration: '10 شهر', modules: 105, description: 'قيادة المنتجات الرقمية من الفكرة للإطلاق والنمو' },
+      { id: 13, title: 'هندسة البيانات', icon: 'faLink', colorTheme: 'neonNavy', tag: 'Data Eng', difficultyLevel: 7, students: '4.9K', duration: '12 شهر', modules: 135, description: 'بناء أنابيب البيانات والبنية التحتية للبيانات الضخمة' },
+      { id: 14, title: 'اختبار البرمجيات وضمان الجودة', icon: 'faBug', colorTheme: 'neonOrange', tag: 'QA/Testing', difficultyLevel: 5, students: '6.1K', duration: '10 شهر', modules: 120, description: 'ضمان جودة البرمجيات واكتشاف الأخطاء قبل وصولها للمستخدم' },
+      { id: 15, title: 'تطوير البلوك تشين وويب3', icon: 'faLink', colorTheme: 'neonNavy', tag: 'Blockchain/Web3', difficultyLevel: 8, students: '3.8K', duration: '11 شهر', modules: 125, description: 'بناء التطبيقات اللامركزية والعقود الذكية على شبكات البلوك تشين' },
+      { id: 16, title: 'تحرير الفيديو والمونتاج', icon: 'faVideo', colorTheme: 'neonPurple', tag: 'Video Editing', difficultyLevel: 4, students: '14.2K', duration: '9 شهر', modules: 100, description: 'إتقان المونتاج والإنتاج المرئي من التصوير للنشر الاحترافي' },
+      { id: 17, title: 'صناعة الفيديوهات القصيرة', icon: 'faClapperboard', colorTheme: 'neonPink', tag: 'Short-form', difficultyLevel: 3, students: '16.5K', duration: '6 شهر', modules: 75, description: 'إتقان صناعة الريلز والـ Shorts والمحتوى القصير الجذاب' },
+      { id: 18, title: 'التصميم الجرافيكي وبناء الهوية البصرية', icon: 'faPaintbrush', colorTheme: 'neonOrange', tag: 'Graphic Design', difficultyLevel: 4, students: '12.8K', duration: '9 شهر', modules: 108, description: 'إتقان التصميم الجرافيكي والفنون البصرية من الشعار للهوية البصرية' },
+      { id: 19, title: 'التسويق الرقمي والسيو', icon: 'faBullhorn', colorTheme: 'neonYellow', tag: 'Digital Marketing', difficultyLevel: 4, students: '13.9K', duration: '8 شهر', modules: 95, description: 'إتقان استراتيجيات التسويق الرقمي والإعلانات وتحليل البيانات' },
+      { id: 20, title: 'هندسة الشبكات وإدارة السيرفرات', icon: 'faNetworkWired', colorTheme: 'neonIce', tag: 'Networking', difficultyLevel: 6, students: '5.3K', duration: '11 شهر', modules: 128, description: 'تصميم وإدارة الشبكات المؤسسية وتأمين البنية التحتية للاتصالات' },
+      { id: 21, title: 'تطوير البرمجيات بدون كود', icon: 'faPuzzlePiece', colorTheme: 'neonGreen', tag: 'No-Code', difficultyLevel: 2, students: '11.6K', duration: '5 شهر', modules: 65, description: 'بناء تطبيقات ومواقع ومتاجر إلكترونية بدون كتابة كود برمجي' },
     ];
 
     /* ──────────────────────────────────────────────
-       4. Quiz Questions
+       2. Color Themes
+       ────────────────────────────────────────────── */
+    const colorThemes = {
+      neonBlue:   { accent: '#00d4ff', rgb: '0,212,255' },
+      neonPurple: { accent: '#b44aff', rgb: '180,74,255' },
+      neonGreen:  { accent: '#00ff88', rgb: '0,255,136' },
+      neonPink:   { accent: '#ff2d95', rgb: '255,45,149' },
+      neonYellow: { accent: '#ffe156', rgb: '255,225,86' },
+      neonOrange: { accent: '#ff6b2b', rgb: '255,107,43' },
+      neonRed:    { accent: '#ff3355', rgb: '255,51,85' },
+      neonIce:    { accent: '#7dd3fc', rgb: '125,211,252' },
+      neonNavy:   { accent: '#6366f1', rgb: '99,102,241' },
+    };
+
+    const iconMap = {
+      faPalette: 'fas fa-palette',
+      faServer: 'fas fa-server',
+      faCodeBranch: 'fas fa-code-branch',
+      faMobileScreen: 'fas fa-mobile-screen',
+      faBrain: 'fas fa-brain',
+      faChartLine: 'fas fa-chart-line',
+      faShieldHalved: 'fas fa-shield-halved',
+      faPenNib: 'fas fa-pen-nib',
+      faCloud: 'fas fa-cloud',
+      faWandMagicSparkles: 'fas fa-wand-magic-sparkles',
+      faChartPie: 'fas fa-chart-pie',
+      faLink: 'fas fa-link',
+      faBug: 'fas fa-bug',
+      faVideo: 'fas fa-video',
+      faClapperboard: 'fas fa-clapperboard',
+      faPaintbrush: 'fas fa-paintbrush',
+      faBullhorn: 'fas fa-bullhorn',
+      faNetworkWired: 'fas fa-network-wired',
+      faPuzzlePiece: 'fas fa-puzzle-piece',
+    };
+
+    /* ──────────────────────────────────────────────
+       3. Quiz Questions — 30 Deep Questions
+          Q1-Q15: Personal / Life Style
+          Q16-Q30: Technical / Logical
+          Each option adds weights to specific field IDs
        ────────────────────────────────────────────── */
     const questions = [
+      // ═══════ PERSONAL QUESTIONS (1-15) ═══════
       {
-        text: 'ما الذي يثير اهتمامك أكثر؟',
+        text: 'كيف تتعامل مع المهام الكبيرة والمعقدة؟',
+        category: 'personal',
         options: [
-          { text: 'تصميم واجهات جذابة وتجربة المستخدم', scores: { 1: 2, 12: 2 } },
-          { text: 'بناء أنظمة شبكات وسيرفرات قوية', scores: { 17: 2, 8: 1 } },
-          { text: 'إنشاء محتوى مرئي وفيديوهات إبداعية', scores: { 13: 2, 20: 1 } },
-          { text: 'بناء تطبيقات بسرعة بدون كود', scores: { 18: 2, 3: 1 } },
+          { text: 'أقسمها لمهام صغيرة وأنظمها في لوحة مرئية', scores: { 1: 2, 9: 2, 12: 1 } },
+          { text: 'أبني خطة منطقية بخطوات واضحة وأتتبع التقدم', scores: { 2: 2, 13: 2, 14: 1 } },
+          { text: 'أبدأ بالتجربة والخطأ وأتعلم أثناء التنفيذ', scores: { 7: 2, 11: 1, 21: 1 } },
+          { text: 'أستخدم أدوات جاهزة وقوالب لتسريع الإنجاز', scores: { 21: 2, 18: 1, 17: 1 } },
         ]
       },
       {
-        text: 'كيف تفضل أن تعمل؟',
+        text: 'ما الذي يجعلك تشعر بالرضا أكثر في نهاية يوم عمل؟',
+        category: 'personal',
         options: [
-          { text: 'مع واجهات مرئية وألوان وتصميم', scores: { 1: 2, 15: 2 } },
-          { text: 'مع بيانات وأرقام وتحليلات أعمال', scores: { 19: 2, 6: 1 } },
-          { text: 'مع خوادم وأجهزة شبكات', scores: { 17: 2, 8: 1 } },
-          { text: 'مع كاميرا ومونتاج وتأثيرات بصرية', scores: { 13: 2, 20: 2 } },
+          { text: 'رؤية تصميم جميل أو واجهة أنيقة اكتملت', scores: { 1: 2, 9: 2, 18: 1 } },
+          { text: 'حل مشكلة تقنية معقدة أو تحسين أداء نظام', scores: { 2: 2, 5: 1, 13: 1 } },
+          { text: 'اكتشاف ثغرة أمنية أو حماية نظام من اختراق', scores: { 7: 2, 8: 2, 20: 1 } },
+          { text: 'إنتاج فيديو أو محتوى إبداعي حقق تفاعل كبير', scores: { 16: 2, 17: 2, 19: 1 } },
         ]
       },
       {
-        text: 'ما نوع التطبيقات التي تحلم ببنائها؟',
+        text: 'كيف تتعامل مع الإحباط والفشل في مشروع؟',
+        category: 'personal',
         options: [
-          { text: 'مواقع ومتاجر بدون كتابة كود', scores: { 18: 3 } },
-          { text: 'تطبيقات واقع افتراضي ومعزز', scores: { 21: 3 } },
-          { text: 'لوحات تحليلات وذكاء أعمال', scores: { 19: 2, 6: 1 } },
-          { text: 'أنظمة IoT وأجهزة ذكية', scores: { 9: 3 } },
+          { text: 'أعيد التفكير في التصميم والنهج من زاوية مختلفة', scores: { 9: 2, 11: 1, 18: 1 } },
+          { text: 'أحلل الأسباب بالبيانات وأعدل الاستراتيجية', scores: { 6: 2, 12: 1, 19: 1 } },
+          { text: 'أبحث عن الطريقة اللي غابت عني وأحاول اختراق العقبة', scores: { 7: 2, 5: 1, 14: 1 } },
+          { text: 'أغير الوسيلة وأستخدم طريقة أخرى أسهل لتحقيق الهدف', scores: { 21: 2, 17: 1, 19: 1 } },
         ]
       },
       {
-        text: 'عندما تواجه مشكلة تقنية، ماذا تفعل أولاً؟',
+        text: 'هل تميل للخيال والإبداع أم للمنطق والتحليل؟',
+        category: 'personal',
         options: [
-          { text: 'أحلل المشكلة بصرياً وأرسم مخطط', scores: { 15: 2, 1: 2 } },
-          { text: 'أقرأ السجلات وأتتبع الأخطاء', scores: { 2: 2, 8: 2 } },
-          { text: 'أبحث عن الثغرات وأختبر الأمان', scores: { 7: 2, 17: 1 } },
-          { text: 'أستخدم أدوات جاهزة لحلها بسرعة', scores: { 18: 2, 19: 1 } },
+          { text: 'الخيال والإبداع — أحب ابتكار أشياء من لا شيء', scores: { 9: 2, 11: 2, 18: 1 } },
+          { text: 'المنطق والتحليل — البيانات والأرقام هي أساس قراراتي', scores: { 6: 2, 13: 2, 5: 1 } },
+          { text: 'المزج بين الاثنين — أبدأ بالخيال وأنهي بالمنطق', scores: { 3: 2, 12: 1, 1: 1 } },
+          { text: 'العمل العملي — أفضل التطبيق المباشر عن التفكير الطويل', scores: { 4: 1, 21: 2, 14: 1 } },
         ]
       },
       {
-        text: 'أي بيئة عمل تفضل؟',
+        text: 'هل تفضل العمل بمفردك أم ضمن فريق؟',
+        category: 'personal',
         options: [
-          { text: 'استوديو تصميم 3D وموشن جرافيك', scores: { 20: 2, 15: 1 } },
-          { text: 'غرفة سيرفرات ومعدات شبكات', scores: { 17: 2, 9: 1 } },
-          { text: 'مختبر بيانات ولوحات تحليلات', scores: { 19: 2, 6: 1 } },
-          { text: 'مكتب مرن مع نظارة VR', scores: { 21: 2, 11: 1 } },
+          { text: 'مفرداً — أركز أكثر وأنجز أعمق', scores: { 2: 1, 7: 1, 13: 2 } },
+          { text: 'فريق صغير — أحب تبادل الأفكار والتعاون الوثيق', scores: { 3: 2, 10: 1, 12: 1 } },
+          { text: 'فريق كبير مع أدوار واضحة — أحب التنظيم والقيادة', scores: { 12: 2, 10: 2, 8: 1 } },
+          { text: 'مرن — أتكيف حسب الموقف والمشروع', scores: { 3: 1, 4: 1, 21: 1 } },
         ]
       },
       {
-        text: 'ما الموضوع الذي تجده الأكثر إثارة؟',
+        text: 'ما نوع المحتوى الذي تتصفحه تلقائياً في وقت فراغك؟',
+        category: 'personal',
         options: [
-          { text: 'التصميم المتجاوب والحركات', scores: { 1: 2, 20: 2 } },
-          { text: 'الشبكات والسيرفرات والأمن', scores: { 17: 2, 7: 1 } },
-          { text: 'الواقع الافتراضي والتجارب الغامرة', scores: { 21: 2, 11: 1 } },
-          { text: 'أتمتة العمليات بدون كود', scores: { 18: 2, 8: 1 } },
+          { text: 'تصاميم غرافيك وموشن جرافيك وفيديوهات إبداعية', scores: { 18: 2, 16: 1, 9: 1 } },
+          { text: 'مقالات تقنية وآخر أخبار البرمجة والذكاء الاصطناعي', scores: { 5: 2, 2: 1, 3: 1 } },
+          { text: 'فيديوهات اختراق وتحديات أمن سيبراني', scores: { 7: 2, 8: 1, 20: 1 } },
+          { text: 'نصائح تسويق وبناء علامات تجارية على السوشيال', scores: { 19: 2, 17: 1, 12: 1 } },
         ]
       },
       {
-        text: 'كيف تتعلم أفضل؟',
+        text: 'كيف تتخذ قراراتك المهمة في الحياة؟',
+        category: 'personal',
         options: [
-          { text: 'بالمشاهدة والتطبيق العملي المرئي', scores: { 13: 2, 14: 2 } },
-          { text: 'بالتحضير للشهادات المهنية', scores: { 17: 2, 19: 1 } },
-          { text: 'بالتطبيق العملي على أجهزة حقيقية', scores: { 9: 2, 4: 1 } },
-          { text: 'ببناء مشاريع بسرعة بأدوات No-Code', scores: { 18: 2, 3: 1 } },
+          { text: 'بحدسي وشعوري — أثق في إحساسي الأول', scores: { 9: 2, 11: 1, 18: 1 } },
+          { text: 'بالبيانات والأرقام — أجمع معلومات وأحللها', scores: { 6: 2, 13: 1, 5: 1 } },
+          { text: 'بالتجربة — أجرب الخيارات وأشوف أيهم يشتغل', scores: { 7: 1, 14: 2, 4: 1 } },
+          { text: 'بسؤال الخبراء والاعتماد على تجارب الآخرين', scores: { 12: 1, 10: 1, 21: 2 } },
         ]
       },
       {
-        text: 'ما الذي تريد أن تكون خبيراً فيه بعد 5 سنوات؟',
+        text: 'ما هو الكتاب أو الموضوع الذي لو تتفرغ له تشعر بسعادة؟',
+        category: 'personal',
         options: [
-          { text: 'بناء هويات بصرية وتصاميم 3D', scores: { 15: 2, 20: 2 } },
-          { text: 'إدارة بنية تحتية شبكية ضخمة', scores: { 17: 2, 8: 1 } },
-          { text: 'بناء تجارب XR غامرة', scores: { 21: 2, 11: 1 } },
-          { text: 'قيادة تحليلات أعمال استراتيجية', scores: { 19: 2, 6: 1 } },
+          { text: 'فن التصميم وعلم النفس البشري وتجربة المستخدم', scores: { 9: 2, 18: 1, 12: 1 } },
+          { text: 'الخوارزميات وهياكل البيانات والذكاء الاصطناعي', scores: { 5: 2, 2: 1, 13: 1 } },
+          { text: 'أمن المعلومات والهاكنج الأخلاقي وتحليل الشبكات', scores: { 7: 2, 8: 1, 20: 1 } },
+          { text: 'ريادة الأعمال والتسويق وبناء العلامات التجارية', scores: { 19: 2, 12: 1, 21: 1 } },
         ]
       },
       {
-        text: 'أي عبارة تصفك أكثر؟',
+        text: 'كيف تقضي وقتك لو كان عندك ساعتين فاضيين؟',
+        category: 'personal',
         options: [
-          { text: '"التفاصيل البصرية تصنع الفرق"', scores: { 15: 2, 20: 2 } },
-          { text: '"البنية التحتية هي الأساس"', scores: { 17: 2, 8: 1 } },
-          { text: '"البيانات تقود القرار"', scores: { 19: 2, 6: 1 } },
-          { text: '"المستقبل في الواقع الافتراضي"', scores: { 21: 2, 11: 1 } },
+          { text: 'أرسم أو أصمم أو أتعلم أداة تصميم جديدة', scores: { 9: 2, 18: 2, 1: 1 } },
+          { text: 'أبرمج مشروع جانبي أو أحل مسألة برمجية', scores: { 3: 2, 5: 1, 2: 1 } },
+          { text: 'أعمل تحدي CTF أو أجرب أداة أمنية جديدة', scores: { 7: 2, 8: 1, 14: 1 } },
+          { text: 'أصور فيديو أو أعرب فيديوهات قديمة', scores: { 16: 2, 17: 2, 18: 1 } },
         ]
       },
       {
-        text: 'ما حلمك المهني النهائي؟',
+        text: 'ما الذي يزعجك أكثر في التطبيقات والمواقع؟',
+        category: 'personal',
         options: [
-          { text: 'Network Architect أو Cloud Infra Lead', scores: { 17: 2, 8: 2 } },
-          { text: 'BI Director أو Chief Data Officer', scores: { 19: 2, 6: 1 } },
-          { text: 'XR Creative Director أو Game Dev Lead', scores: { 21: 2, 11: 1 } },
-          { text: 'No-Code Entrepreneur أو Product Builder', scores: { 18: 2, 16: 1 } },
+          { text: 'التصميم القبيح وعدم التناسق البصري', scores: { 1: 2, 9: 2, 18: 1 } },
+          { text: 'البطء والأداء الضعيف والأخطاء البرمجية', scores: { 2: 2, 10: 1, 14: 1 } },
+          { text: 'الثغرات الأمنية وعدم حماية بياناتي', scores: { 7: 2, 8: 1, 15: 1 } },
+          { text: 'صعوبة الاستخدام وتعقيد الواجهة', scores: { 9: 1, 21: 2, 12: 1 } },
+        ]
+      },
+      {
+        text: 'لو ربحت مبلغ كبير، ما أول مشروع تستثمر فيه؟',
+        category: 'personal',
+        options: [
+          { text: 'استوديو تصميم أو شركة إنتاج مرئي', scores: { 18: 2, 16: 2, 17: 1 } },
+          { text: 'شركة تقنية ناشئة أو منتج SaaS', scores: { 3: 2, 12: 1, 10: 1 } },
+          { text: 'شركة أمن سيبراني أو مختبر اختراق', scores: { 7: 2, 8: 1, 20: 1 } },
+          { text: 'وكالة تسويق رقمي أو منصة محتوى', scores: { 19: 2, 17: 1, 12: 1 } },
+        ]
+      },
+      {
+        text: 'كيف تتعامل مع التعلم والمهارات الجديدة؟',
+        category: 'personal',
+        options: [
+          { text: 'أتعلم بالعمل — أبدأ مشروع وأتعلم أثناء البناء', scores: { 3: 2, 4: 1, 21: 1 } },
+          { text: 'أدرس الأساسيات بعمق ثم أطبق — أريد فهم حقيقي', scores: { 5: 2, 2: 1, 13: 1 } },
+          { text: 'أتبع مسارات تعليمية منظمة خطوة بخطوة', scores: { 6: 1, 10: 1, 14: 1 } },
+          { text: 'أشاهد فيديوهات وأحاكي — التعلم البصري هو الأفضل لي', scores: { 16: 2, 17: 1, 9: 1 } },
+        ]
+      },
+      {
+        text: 'ما الذي يسبب لك الملل أسرع؟',
+        category: 'personal',
+        options: [
+          { text: 'العمل المتكرر بدون إبداع أو تجديد', scores: { 9: 1, 11: 2, 18: 1 } },
+          { text: 'غياب التحدي والمشاكل المعقدة', scores: { 5: 1, 7: 2, 13: 1 } },
+          { text: 'العمل البطيء بدون إنتاج ملموس', scores: { 21: 2, 17: 1, 4: 1 } },
+          { text: 'العمل بعيداً عن الناس والتواصل', scores: { 19: 2, 12: 1, 17: 1 } },
+        ]
+      },
+      {
+        text: 'لو طلب منك وصف نفسك بكلمة واحدة، ماذا تختار؟',
+        category: 'personal',
+        options: [
+          { text: 'مبدع', scores: { 9: 2, 18: 2, 16: 1 } },
+          { text: 'محلل', scores: { 6: 2, 13: 1, 5: 1 } },
+          { text: 'مستكشف', scores: { 7: 2, 11: 1, 4: 1 } },
+          { text: 'منظم', scores: { 10: 2, 12: 1, 14: 1 } },
+        ]
+      },
+      {
+        text: 'ما هو حلمك المهني الأكبر؟',
+        category: 'personal',
+        options: [
+          { text: 'قيادة فريق تصميم في شركة عالمية أو افتح استوديو خاص', scores: { 9: 2, 18: 1, 16: 1 } },
+          { text: 'بناء منتج تقني يغير حياة ملايين الناس', scores: { 3: 2, 5: 1, 12: 1 } },
+          { text: 'أن أكون خبير أمن سيبراني يحمي مؤسسات كبرى', scores: { 7: 2, 8: 1, 20: 1 } },
+          { text: 'بناء علامة تجارية ناجحة أو وكالة تسويق', scores: { 19: 2, 12: 1, 18: 1 } },
+        ]
+      },
+
+      // ═══════ TECHNICAL QUESTIONS (16-30) ═══════
+      {
+        text: 'أي نوع من المشاكل تستمتع بحلها أكثر؟',
+        category: 'technical',
+        options: [
+          { text: 'مشاكل بصرية — تنسيق ألوان وتخطيطات وتجربة مستخدم', scores: { 1: 2, 9: 2, 18: 1 } },
+          { text: 'مشاكل خوارزمية — تحسين أداء وبناء منطق معقد', scores: { 2: 2, 5: 1, 13: 1 } },
+          { text: 'مشاكل أمنية — اكتشاف ثغرات وحماية أنظمة', scores: { 7: 2, 8: 2, 20: 1 } },
+          { text: 'مشاكل بيانات — تنظيف وتحليل واستخراج رؤى', scores: { 6: 2, 13: 1, 19: 1 } },
+        ]
+      },
+      {
+        text: 'لو عندك سيرفر، ما أول شيء تعمله عليه؟',
+        category: 'technical',
+        options: [
+          { text: 'أركب عليه موقع ويب أو تطبيق ويب متكامل', scores: { 3: 2, 2: 1, 10: 1 } },
+          { text: 'أحميه وأعمل Hardening وأختبر أمانه', scores: { 8: 2, 7: 1, 20: 1 } },
+          { text: 'أبني عليه Pipeline بيانات أو نظام تحليلات', scores: { 13: 2, 6: 1, 10: 1 } },
+          { text: 'أعمله Virtualization وأقسمه لأكثر من بيئة', scores: { 10: 2, 20: 1, 8: 1 } },
+        ]
+      },
+      {
+        text: 'ما الذي يثير فضولك تقنياً أكثر؟',
+        category: 'technical',
+        options: [
+          { text: 'كيف تبني مواقع مثل Netflix و Spotify', scores: { 1: 2, 3: 1, 2: 1 } },
+          { text: 'كيف يفهم ChatGPT و Midjourney كلامك ويرد', scores: { 5: 2, 6: 1, 15: 1 } },
+          { text: 'كيف يخترق الهاكرز الأنظمة وكيف تمنعهم', scores: { 7: 2, 8: 1, 20: 1 } },
+          { text: 'كيف تعمل الألعاب مثل GTA و Minecraft', scores: { 11: 2, 5: 1, 4: 1 } },
+        ]
+      },
+      {
+        text: 'لو عندك بيانات ضخمة لشركة، ماذا تفعل بها؟',
+        category: 'technical',
+        options: [
+          { text: 'أبني لوحة تحكم تفاعلية جميلة تعرض المؤشرات', scores: { 1: 1, 6: 2, 9: 1 } },
+          { text: 'أبني Pipeline يcleanها ويخزنها ويحللها تلقائياً', scores: { 13: 2, 10: 1, 6: 1 } },
+          { text: 'أدرب عليها نموذج ذكاء اصطناعي يتنبأ بالمستقبل', scores: { 5: 2, 6: 1, 13: 1 } },
+          { text: 'أبني منها تقرير تسويقي واستراتيجية نمو', scores: { 19: 2, 12: 1, 6: 1 } },
+        ]
+      },
+      {
+        text: 'أي بيئة تطوير تجعلك أكثر إنتاجية؟',
+        category: 'technical',
+        options: [
+          { text: 'VS Code مع Extensions التصميم والـ Live Preview', scores: { 1: 2, 3: 1, 9: 1 } },
+          { text: 'Terminal و Docker و Kubernetes', scores: { 10: 2, 2: 1, 20: 1 } },
+          { text: 'Jupyter Notebook و Python و Colab', scores: { 5: 2, 6: 1, 13: 1 } },
+          { text: 'Canva و Figma و WordPress و Bubble', scores: { 21: 2, 18: 1, 9: 1 } },
+        ]
+      },
+      {
+        text: 'ما هو نوع التطبيق الذي تحلم ببنائه؟',
+        category: 'technical',
+        options: [
+          { text: 'تطبيق موبايل يسهل حياة الناس يومياً', scores: { 4: 2, 3: 1, 21: 1 } },
+          { text: 'نظام ذكاء اصطناعي يفهم الصور والنصوص', scores: { 5: 2, 13: 1, 6: 1 } },
+          { text: 'منصة لامركزية على البلوك تشين', scores: { 15: 2, 2: 1, 3: 1 } },
+          { text: 'لعبة ثلاثية الأبعاد بمؤثرات خرافية', scores: { 11: 2, 5: 1, 16: 1 } },
+        ]
+      },
+      {
+        text: 'كيف تتعامل مع الأخطاء والـ Bugs في الكود؟',
+        category: 'technical',
+        options: [
+          { text: 'أستخدم DevTools وأقرأ الـ Console بدقة', scores: { 1: 2, 2: 1, 14: 1 } },
+          { text: 'أكتب Tests تلقائية و CI/CD يكتشف الأخطاء مبكراً', scores: { 14: 2, 10: 1, 8: 1 } },
+          { text: 'أحلل الـ Logs وأتبع الـ Stack Trace خطوة بخطوة', scores: { 2: 1, 8: 1, 13: 1 } },
+          { text: 'أعيد كتابة الجزء اللي فيه المشكلة من الأول', scores: { 3: 1, 7: 1, 11: 1 } },
+        ]
+      },
+      {
+        text: 'لو شفت موقع يتهاكر قدامك، ماذا تعمل؟',
+        category: 'technical',
+        options: [
+          { text: 'أحلل طريقة الاختراق وأبلّغ الموقع بطريقة الهاكر', scores: { 7: 2, 8: 1, 14: 1 } },
+          { text: 'أحمي بياناتي فوراً وأفحص أمان حساباتي', scores: { 8: 2, 20: 1, 7: 1 } },
+          { text: 'أدرس الثغرة وأتعلم منها لحماية مشاريعي', scores: { 7: 1, 8: 1, 10: 1 } },
+          { text: 'أتواصل مع فريق الموقع وأعرض مساعدتي', scores: { 12: 1, 8: 1, 3: 1 } },
+        ]
+      },
+      {
+        text: 'أي لغة برمجة أو أداة تتشوق لتعلمها؟',
+        category: 'technical',
+        options: [
+          { text: 'JavaScript/TypeScript — لغة الويب والتفاعل', scores: { 1: 2, 3: 1, 4: 1 } },
+          { text: 'Python — لغة الذكاء الاصطناعي والبيانات', scores: { 5: 2, 6: 1, 13: 1 } },
+          { text: 'Solidity/Rust — لغة البلوك تشين والأنظمة', scores: { 15: 2, 2: 1, 11: 1 } },
+          { text: 'لا أحتاج كود — أفضل الأدوات البصرية', scores: { 21: 2, 9: 1, 18: 1 } },
+        ]
+      },
+      {
+        text: 'ما هو المفهوم التقني الذي يجذبك أكثر؟',
+        category: 'technical',
+        options: [
+          { text: 'Responsive Design و Animations و Micro-interactions', scores: { 1: 2, 9: 1, 4: 1 } },
+          { text: 'Microservices و APIs و Event-Driven Architecture', scores: { 2: 2, 10: 1, 13: 1 } },
+          { text: 'Neural Networks و Deep Learning و NLP', scores: { 5: 2, 6: 1, 13: 1 } },
+          { text: 'Smart Contracts و DeFi و Tokenomics', scores: { 15: 2, 5: 1, 3: 1 } },
+        ]
+      },
+      {
+        text: 'لو طلبت منك تصميم نظام لمستشفى، ما أول شيء تفكر فيه؟',
+        category: 'technical',
+        options: [
+          { text: 'واجهة سهلة الاستخدام للأطباء والمرضى', scores: { 9: 2, 1: 1, 21: 1 } },
+          { text: 'حماية بيانات المرضى والأمن السيبراني', scores: { 8: 2, 7: 1, 20: 1 } },
+          { text: 'بنية تحتية سحابية موزعة وموثوقة', scores: { 10: 2, 20: 1, 13: 1 } },
+          { text: 'نظام تحليلات يتنبأ بالأوبئة ويحسن الخدمة', scores: { 5: 2, 6: 1, 13: 1 } },
+        ]
+      },
+      {
+        text: 'ما الذي يجعلك تستمر في تعلم تقنية جديدة لساعات بدون ملل؟',
+        category: 'technical',
+        options: [
+          { text: 'الناتج البصري — كل خطوة أشوف نتيجة مرئية', scores: { 1: 1, 9: 2, 16: 1 } },
+          { text: 'التحدي العقلي — كلما زادت الصعوبة زاد الحماس', scores: { 5: 1, 7: 1, 13: 1 } },
+          { text: 'الفائدة العملية — أقدر أستخدمها في مشروع حقيقي', scores: { 3: 1, 10: 1, 4: 1 } },
+          { text: 'السرعة — أقدر أعمل حاجة بسرعة بدون تعقيد', scores: { 21: 2, 17: 1, 19: 1 } },
+        ]
+      },
+      {
+        text: 'لو عندك مشروع مفتوح المصدر، ما دورك المفضل فيه؟',
+        category: 'technical',
+        options: [
+          { text: 'تصميم الـ UI والـ UX وتحسين تجربة المستخدم', scores: { 9: 2, 1: 1, 18: 1 } },
+          { text: 'كتابة الـ Backend والـ APIs وتحسين الأداء', scores: { 2: 2, 10: 1, 13: 1 } },
+          { text: 'مراجعة الأمان والـ Code Audit', scores: { 7: 1, 8: 2, 14: 1 } },
+          { text: 'كتابة الـ Tests وضمان الجودة', scores: { 14: 2, 10: 1, 8: 1 } },
+        ]
+      },
+      {
+        text: 'ما هي المهارة التي لو أتقنتها ستغير مسار حياتك المهنية؟',
+        category: 'technical',
+        options: [
+          { text: 'التصميم الاحترافي — Figma و After Effects و Blender', scores: { 9: 1, 18: 2, 16: 1 } },
+          { text: 'البرمجة المتقدمة — System Design و Architecture', scores: { 3: 1, 2: 1, 10: 2 } },
+          { text: 'الأمن السيبراني — Penetration Testing و Incident Response', scores: { 7: 2, 8: 1, 20: 1 } },
+          { text: 'الذكاء الاصطناعي — Machine Learning و Deep Learning', scores: { 5: 2, 6: 1, 13: 1 } },
+        ]
+      },
+      {
+        text: 'لو عندك فكرة مشروع مبتكرة، ما أول خطوة تنفذها؟',
+        category: 'technical',
+        options: [
+          { text: 'أصمم Prototype بصري على Figma وأعرضه على الناس', scores: { 9: 2, 12: 1, 1: 1 } },
+          { text: 'أبني MVP بأسرع طريقة ممكنة وأختبر الفكرة', scores: { 21: 2, 3: 1, 4: 1 } },
+          { text: 'أعمل بحث سوق وتحليل بيانات المنافسين', scores: { 19: 2, 6: 1, 12: 1 } },
+          { text: 'أكتب Smart Contract على البلوك تشين وأعمل Tokenomics', scores: { 15: 2, 5: 1, 3: 1 } },
         ]
       },
     ];
 
     /* ──────────────────────────────────────────────
-       5. State
+       4. State
        ────────────────────────────────────────────── */
     let currentQuestion = 0;
     let fieldScores = {};
@@ -892,7 +976,7 @@
     let isTransitioning = false;
 
     /* ──────────────────────────────────────────────
-       6. DOM Elements
+       5. DOM Elements
        ────────────────────────────────────────────── */
     const quizIntro = document.getElementById('quiz-intro');
     const quizSection = document.getElementById('quiz-section');
@@ -904,15 +988,16 @@
     const progressBar = document.getElementById('progress-bar');
     const questionBadge = document.getElementById('question-badge');
     const questionText = document.getElementById('question-text');
+    const questionCategory = document.getElementById('question-category');
     const optionsContainer = document.getElementById('options-container');
     const questionContainer = document.getElementById('question-container');
     const celebrationContainer = document.getElementById('celebration-container');
 
     /* ──────────────────────────────────────────────
-       7. Header Scroll Effect + Mobile Menu
+       6. Header Scroll Effect + Mobile Menu
        ────────────────────────────────────────────── */
     const header = document.getElementById('main-header');
-    window.addEventListener('scroll', () => {
+    window.addEventListener('scroll', function() {
       if (window.scrollY > 50) {
         header.classList.add('glass-header');
         header.style.background = '';
@@ -922,12 +1007,12 @@
       }
     });
 
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-      const icon = mobileMenuBtn.querySelector('i');
-      if (mobileMenu.classList.contains('open')) {
+    var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      var icon = mobileMenuBtn.querySelector('i');
+      if (!mobileMenu.classList.contains('hidden')) {
         icon.classList.remove('fa-bars');
         icon.classList.add('fa-xmark');
       } else {
@@ -937,37 +1022,38 @@
     });
 
     /* ──────────────────────────────────────────────
-       8. Background Particles
+       7. Background Particles (deterministic)
        ────────────────────────────────────────────── */
-    const particlesContainer = document.getElementById('particles-container');
-    const symbols = ['</>', '{ }', '01', '#', '&&', '||', '=>', '++', '**', 'fn', '::'];
-    for (let i = 0; i < 18; i++) {
-      const p = document.createElement('div');
+    var particlesContainer = document.getElementById('particles-container');
+    var symbols = ['</>', '{ }', '01', '#', '&&', '||', '=>', '++', '**', 'fn', '::', 'AI'];
+    for (var i = 0; i < 18; i++) {
+      var p = document.createElement('div');
       p.className = 'particle';
-      p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      p.style.left = Math.random() * 100 + '%';
-      p.style.fontSize = (Math.random() * 10 + 10) + 'px';
-      p.style.animationDuration = (Math.random() * 15 + 15) + 's';
-      p.style.animationDelay = (Math.random() * 15) + 's';
+      var hash = (i * 2654435761) >>> 0;
+      p.textContent = symbols[hash % symbols.length];
+      p.style.left = (hash % 100) + '%';
+      p.style.fontSize = ((hash % 10) + 10) + 'px';
+      p.style.animationDuration = ((hash % 15) + 15) + 's';
+      p.style.animationDelay = ((hash % 15)) + 's';
       particlesContainer.appendChild(p);
     }
 
     /* ──────────────────────────────────────────────
-       9. Quiz Logic
+       8. Quiz Logic
        ────────────────────────────────────────────── */
     function initScores() {
       fieldScores = {};
-      for (let i = 1; i <= 21; i++) {
+      for (var i = 1; i <= 21; i++) {
         fieldScores[i] = 0;
       }
     }
 
     function showSection(sectionId) {
-      [quizIntro, quizSection, resultsSection].forEach(s => {
+      [quizIntro, quizSection, resultsSection].forEach(function(s) {
         s.classList.add('section-hidden');
         s.classList.remove('section-visible');
       });
-      const target = document.getElementById(sectionId);
+      var target = document.getElementById(sectionId);
       target.classList.remove('section-hidden');
       target.classList.add('section-visible');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -987,8 +1073,8 @@
         return;
       }
 
-      const q = questions[currentQuestion];
-      const progress = ((currentQuestion + 1) / questions.length) * 100;
+      var q = questions[currentQuestion];
+      var progress = ((currentQuestion + 1) / questions.length) * 100;
 
       progressText.textContent = 'سؤال ' + (currentQuestion + 1) + ' من ' + questions.length;
       progressPercent.textContent = Math.round(progress) + '%';
@@ -996,20 +1082,27 @@
       questionBadge.textContent = 'سؤال ' + (currentQuestion + 1) + ' من ' + questions.length;
       questionText.textContent = q.text;
 
+      // Update category badge
+      if (q.category === 'personal') {
+        questionCategory.className = 'category-badge category-personal text-xs';
+        questionCategory.innerHTML = '<i class="fas fa-heart" style="font-size: 8px;"></i> شخصي';
+      } else {
+        questionCategory.className = 'category-badge category-technical text-xs';
+        questionCategory.innerHTML = '<i class="fas fa-microchip" style="font-size: 8px;"></i> تقني';
+      }
+
       optionsContainer.innerHTML = '';
+      var optionLabels = ['أ', 'ب', 'ج', 'د'];
 
-      const optionLabels = ['أ', 'ب', 'ج', 'د'];
-
-      q.options.forEach((option, idx) => {
-        const optionEl = document.createElement('div');
+      q.options.forEach(function(option, idx) {
+        var optionEl = document.createElement('div');
         optionEl.className = 'quiz-option flex items-center gap-4';
-        optionEl.innerHTML = `
-          <div class="option-indicator"></div>
-          <span class="text-sm font-bold" style="color: rgba(255,255,255,0.3); min-width: 20px;">${optionLabels[idx]}</span>
-          <span class="text-base text-gray-200">${option.text}</span>
-        `;
+        optionEl.innerHTML =
+          '<div class="option-indicator"></div>' +
+          '<span class="text-sm font-bold" style="color: rgba(255,255,255,0.3); min-width: 20px;">' + optionLabels[idx] + '</span>' +
+          '<span class="text-base text-gray-200">' + option.text + '</span>';
 
-        optionEl.addEventListener('click', () => {
+        optionEl.addEventListener('click', function() {
           if (isTransitioning) return;
           selectOption(idx, optionEl);
         });
@@ -1019,7 +1112,7 @@
 
       // Slide-in animation
       questionContainer.classList.remove('slide-in-right');
-      void questionContainer.offsetWidth; // force reflow
+      void questionContainer.offsetWidth;
       questionContainer.classList.add('slide-in-right');
     }
 
@@ -1027,108 +1120,121 @@
       isTransitioning = true;
 
       // Highlight selected option
-      const allOptions = optionsContainer.querySelectorAll('.quiz-option');
-      allOptions.forEach(opt => opt.classList.remove('selected'));
+      var allOptions = optionsContainer.querySelectorAll('.quiz-option');
+      allOptions.forEach(function(opt) { opt.classList.remove('selected'); });
       element.classList.add('selected');
 
       // Add scores
-      const q = questions[currentQuestion];
-      const selectedScores = q.options[idx].scores;
-      for (const fieldId in selectedScores) {
+      var q = questions[currentQuestion];
+      var selectedScores = q.options[idx].scores;
+      for (var fieldId in selectedScores) {
         fieldScores[fieldId] = (fieldScores[fieldId] || 0) + selectedScores[fieldId];
       }
 
       // Auto-advance after delay
-      setTimeout(() => {
+      setTimeout(function() {
         currentQuestion++;
         isTransitioning = false;
         renderQuestion();
       }, 500);
     }
 
-    function getWinnerField() {
-      let maxScore = 0;
-      let winnerId = 1;
-
-      for (const fieldId in fieldScores) {
-        if (fieldScores[fieldId] > maxScore) {
-          maxScore = fieldScores[fieldId];
-          winnerId = parseInt(fieldId);
-        }
+    function getTopFields(count) {
+      var sorted = [];
+      for (var fieldId in fieldScores) {
+        sorted.push({ id: parseInt(fieldId), score: fieldScores[fieldId] });
       }
-
-      // Calculate max possible score per field
-      // Each question gives max ~3 points to some fields, so max possible = 10 * 3 = 30
-      // But realistically a field can get 2 points per question at most = 20
-      const maxPossible = 20;
-      let matchPercent = Math.round((maxScore / maxPossible) * 100);
-      matchPercent = Math.max(70, Math.min(98, matchPercent));
-
-      return { field: fields.find(f => f.id === winnerId), score: maxScore, matchPercent };
+      sorted.sort(function(a, b) { return b.score - a.score; });
+      return sorted.slice(0, count);
     }
 
     function showResults() {
-      const result = getWinnerField();
-      const field = result.field;
-      const theme = colorThemes[field.colorTheme];
+      var topFields = getTopFields(3);
+      var winnerId = topFields[0].id;
+      var field = fields.find(function(f) { return f.id === winnerId; });
+      var theme = colorThemes[field.colorTheme];
 
       showSection('results-section');
 
       // Set result card content
-      const resultIcon = document.getElementById('result-icon');
+      var resultIcon = document.getElementById('result-icon');
       resultIcon.className = iconMap[field.icon] + ' text-4xl';
       resultIcon.style.color = theme.accent;
       resultIcon.style.filter = 'drop-shadow(0 0 12px ' + theme.accent + ')';
 
-      const resultIconBg = document.getElementById('result-icon-bg');
+      var resultIconBg = document.getElementById('result-icon-bg');
       resultIconBg.style.background = 'rgba(' + theme.rgb + ', 0.1)';
       resultIconBg.style.border = '2px solid rgba(' + theme.rgb + ', 0.3)';
 
-      const resultIconGlow = document.getElementById('result-icon-glow');
+      var resultIconGlow = document.getElementById('result-icon-glow');
       resultIconGlow.style.background = theme.accent;
 
       document.getElementById('result-title').textContent = field.title;
 
-      const tagWrapper = document.getElementById('result-tag-wrapper');
+      var tagWrapper = document.getElementById('result-tag-wrapper');
       tagWrapper.style.background = 'rgba(' + theme.rgb + ', 0.1)';
       tagWrapper.style.border = '1px solid rgba(' + theme.rgb + ', 0.2)';
-      const tagEl = document.getElementById('result-tag');
+      var tagEl = document.getElementById('result-tag');
       tagEl.textContent = field.tag;
       tagEl.style.color = theme.accent;
 
       document.getElementById('result-description').textContent = field.description;
 
       // Match percentage ring
-      const circumference = 2 * Math.PI * 50; // r=50
-      const offset = circumference - (result.matchPercent / 100) * circumference;
-      const ringFill = document.getElementById('match-ring-fill');
+      var maxScore = topFields[0].score;
+      var maxPossible = 30; // Each question gives ~2 points max, 30 questions = ~60 max, but realistically ~30
+      var matchPercent = Math.round((maxScore / maxPossible) * 100);
+      matchPercent = Math.max(72, Math.min(98, matchPercent));
+
+      var circumference = 2 * Math.PI * 50;
+      var offset = circumference - (matchPercent / 100) * circumference;
+      var ringFill = document.getElementById('match-ring-fill');
       ringFill.style.strokeDasharray = circumference;
       ringFill.style.strokeDashoffset = circumference;
 
-      setTimeout(() => {
+      setTimeout(function() {
         ringFill.style.strokeDashoffset = offset;
       }, 300);
 
-      const matchPercentEl = document.getElementById('match-percent');
-      animateCounter(matchPercentEl, 0, result.matchPercent, 1500, '%');
+      var matchPercentEl = document.getElementById('match-percent');
+      animateCounter(matchPercentEl, 0, matchPercent, 1500, '%');
 
       // Difficulty
-      const difficultyLabels = ['', 'مبتدئ جداً', 'مبتدئ', 'أساسي', 'متوسط', 'متوسط', 'متقدم', 'متقدم', 'صعب', 'صعب جداً', 'خبير'];
+      var difficultyLabels = ['', 'مبتدئ جداً', 'مبتدئ', 'أساسي', 'متوسط', 'متوسط', 'متوسط', 'متقدم', 'متقدم', 'صعب جداً', 'خبير'];
       document.getElementById('difficulty-label').textContent = difficultyLabels[field.difficultyLevel] || 'متقدم';
-      const diffFill = document.getElementById('difficulty-fill');
-      const diffPercent = (field.difficultyLevel / 10) * 100;
+      var diffFill = document.getElementById('difficulty-fill');
+      var diffPercent = (field.difficultyLevel / 10) * 100;
       diffFill.style.background = 'linear-gradient(90deg, ' + theme.accent + ', rgba(' + theme.rgb + ', 0.5))';
-      setTimeout(() => {
+      setTimeout(function() {
         diffFill.style.width = diffPercent + '%';
       }, 300);
 
       // Stats
-      document.getElementById('result-students').textContent = field.students.toLocaleString('ar-EG');
+      document.getElementById('result-students').textContent = field.students;
       document.getElementById('result-duration').textContent = field.duration;
       document.getElementById('result-modules').textContent = field.modules;
 
+      // Top 3 fields
+      var topFieldsContainer = document.getElementById('top-fields-container');
+      topFieldsContainer.innerHTML = '';
+      topFields.forEach(function(item, index) {
+        var f = fields.find(function(x) { return x.id === item.id; });
+        if (!f) return;
+        var fTheme = colorThemes[f.colorTheme];
+        var rank = index + 1;
+        var rankEmoji = rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🥉';
+        var card = document.createElement('div');
+        card.className = 'top-field-card flex items-center gap-3';
+        card.innerHTML =
+          '<span class="text-lg">' + rankEmoji + '</span>' +
+          '<i class="' + iconMap[f.icon] + ' text-sm" style="color: ' + fTheme.accent + ';"></i>' +
+          '<span class="text-sm font-bold text-white flex-1">' + f.title + '</span>' +
+          '<span class="text-xs font-bold px-2 py-1 rounded-full" style="background: rgba(' + fTheme.rgb + ', 0.1); color: ' + fTheme.accent + ';">' + f.tag + '</span>';
+        topFieldsContainer.appendChild(card);
+      });
+
       // Roadmap link
-      const roadmapLink = document.getElementById('roadmap-link');
+      var roadmapLink = document.getElementById('roadmap-link');
       roadmapLink.href = 'roadmap.html?id=' + field.id;
 
       // Celebration particles
@@ -1136,12 +1242,12 @@
     }
 
     function animateCounter(element, start, end, duration, suffix) {
-      const startTime = performance.now();
+      var startTime = performance.now();
       function update(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-        const current = Math.round(start + (end - start) * eased);
+        var elapsed = currentTime - startTime;
+        var progress = Math.min(elapsed / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var current = Math.round(start + (end - start) * eased);
         element.textContent = current + suffix;
         if (progress < 1) {
           requestAnimationFrame(update);
@@ -1152,14 +1258,14 @@
 
     function createCelebration(color) {
       celebrationContainer.innerHTML = '';
-      const colors = [color, '#00d4ff', '#b44aff', '#00ff88', '#ffe156', '#ff2d95'];
-      for (let i = 0; i < 40; i++) {
-        const particle = document.createElement('div');
+      var colors = [color, '#00d4ff', '#b44aff', '#00ff88', '#ffe156', '#ff2d95'];
+      for (var i = 0; i < 40; i++) {
+        var particle = document.createElement('div');
         particle.className = 'celebration-particle';
-        const angle = (Math.PI * 2 * i) / 40;
-        const distance = 100 + Math.random() * 200;
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance - 100;
+        var angle = (Math.PI * 2 * i) / 40;
+        var distance = 100 + (Math.random() * 200);
+        var tx = Math.cos(angle) * distance;
+        var ty = Math.sin(angle) * distance - 100;
         particle.style.setProperty('--tx', tx + 'px');
         particle.style.setProperty('--ty', ty + 'px');
         particle.style.left = '50%';
@@ -1172,33 +1278,25 @@
         celebrationContainer.appendChild(particle);
       }
 
-      // Remove particles after animation
-      setTimeout(() => {
+      setTimeout(function() {
         celebrationContainer.innerHTML = '';
       }, 2000);
     }
 
     /* ──────────────────────────────────────────────
-       10. Event Listeners
+       9. Event Listeners
        ────────────────────────────────────────────── */
     startBtn.addEventListener('click', startQuiz);
 
-    restartBtn.addEventListener('click', () => {
+    restartBtn.addEventListener('click', function() {
       resultsSection.classList.add('section-hidden');
       resultsSection.classList.remove('section-visible');
       celebrationContainer.innerHTML = '';
       startQuiz();
     });
 
-    /* ──────────────────────────────────────────────
-       11. Initialize
-       ────────────────────────────────────────────── */
-    // Header initial state
-    if (window.scrollY > 50) {
-      header.classList.add('glass-header');
-    }
-
   }); // end DOMContentLoaded
   </script>
+
 </body>
 </html>
