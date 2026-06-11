@@ -1,0 +1,717 @@
+     1→<!DOCTYPE html>
+     2→<html lang="ar" dir="rtl">
+     3→<head>
+     4→  <meta charset="UTF-8">
+     5→  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     6→  <title>Kings Tech - عن المنصة</title>
+     7→  <link rel="preconnect" href="https://fonts.googleapis.com">
+     8→  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     9→  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    10→  <script src="https://cdn.tailwindcss.com"></script>
+    11→  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    12→  <script>
+    13→    tailwind.config = {
+    14→      theme: {
+    15→        extend: {
+    16→          colors: {
+    17→            'neon-blue': '#00d4ff',
+    18→            'neon-purple': '#b44aff',
+    19→            'neon-green': '#00ff88',
+    20→            'neon-pink': '#ff2d95',
+    21→            'neon-yellow': '#ffe156',
+    22→            'neon-orange': '#ff6b2b',
+    23→            'neon-red': '#ff3355',
+    24→            'neon-ice': '#7dd3fc',
+    25→            'neon-navy': '#6366f1',
+    26→            'cyber-dark': '#050505',
+    27→            'cyber-darker': '#030308',
+    28→            'cyber-card': '#0a0a15',
+    29→            'cyber-card-hover': '#0f0f1e',
+    30→            'cyber-border': '#1a1a2e',
+    31→          },
+    32→          fontFamily: {
+    33→            'tajawal': ['Tajawal', 'sans-serif'],
+    34→          }
+    35→        }
+    36→      }
+    37→    }
+    38→  </script>
+    39→  <style>
+    40→    * { box-sizing: border-box; }
+    41→    body {
+    42→      background: #050505;
+    43→      color: #e4e4ef;
+    44→      font-family: 'Tajawal', sans-serif;
+    45→      overflow-x: hidden;
+    46→      margin: 0;
+    47→      padding: 0;
+    48→    }
+    49→
+    50→    .glass {
+    51→      background: rgba(10, 10, 20, 0.6);
+    52→      backdrop-filter: blur(20px);
+    53→      -webkit-backdrop-filter: blur(20px);
+    54→      border: 1px solid rgba(255,255,255,0.06);
+    55→    }
+    56→
+    57→    .glass-header {
+    58→      background: rgba(10, 10, 20, 0.8);
+    59→      backdrop-filter: blur(24px);
+    60→      -webkit-backdrop-filter: blur(24px);
+    61→      border-bottom: 1px solid rgba(255,255,255,0.06);
+    62→    }
+    63→
+    64→    .gradient-text {
+    65→      background: linear-gradient(135deg, #00d4ff, #b44aff, #00ff88);
+    66→      -webkit-background-clip: text;
+    67→      -webkit-text-fill-color: transparent;
+    68→      background-clip: text;
+    69→    }
+    70→
+    71→    .gradient-text-purple {
+    72→      background: linear-gradient(135deg, #b44aff, #ff2d95);
+    73→      -webkit-background-clip: text;
+    74→      -webkit-text-fill-color: transparent;
+    75→      background-clip: text;
+    76→    }
+    77→
+    78→    .hero-blur-blue {
+    79→      position: absolute;
+    80→      width: 500px;
+    81→      height: 500px;
+    82→      background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+    83→      border-radius: 50%;
+    84→      filter: blur(80px);
+    85→      animation: float1 8s ease-in-out infinite;
+    86→    }
+    87→
+    88→    .hero-blur-purple {
+    89→      position: absolute;
+    90→      width: 400px;
+    91→      height: 400px;
+    92→      background: radial-gradient(circle, rgba(180,74,255,0.12) 0%, transparent 70%);
+    93→      border-radius: 50%;
+    94→      filter: blur(80px);
+    95→      animation: float2 10s ease-in-out infinite;
+    96→    }
+    97→
+    98→    .hero-blur-green {
+    99→      position: absolute;
+   100→      width: 350px;
+   101→      height: 350px;
+   102→      background: radial-gradient(circle, rgba(0,255,136,0.1) 0%, transparent 70%);
+   103→      border-radius: 50%;
+   104→      filter: blur(80px);
+   105→      animation: float3 12s ease-in-out infinite;
+   106→    }
+   107→
+   108→    @keyframes float1 {
+   109→      0%, 100% { transform: translate(0, 0) scale(1); }
+   110→      33% { transform: translate(30px, -40px) scale(1.1); }
+   111→      66% { transform: translate(-20px, 20px) scale(0.95); }
+   112→    }
+   113→
+   114→    @keyframes float2 {
+   115→      0%, 100% { transform: translate(0, 0) scale(1); }
+   116→      33% { transform: translate(-40px, 30px) scale(0.9); }
+   117→      66% { transform: translate(25px, -35px) scale(1.05); }
+   118→    }
+   119→
+   120→    @keyframes float3 {
+   121→      0%, 100% { transform: translate(0, 0) scale(1); }
+   122→      50% { transform: translate(35px, 25px) scale(1.1); }
+   123→    }
+   124→
+   125→    @keyframes fadeInUp {
+   126→      from { opacity: 0; transform: translateY(30px); }
+   127→      to { opacity: 1; transform: translateY(0); }
+   128→    }
+   129→
+   130→    @keyframes glowPulse {
+   131→      0%, 100% { opacity: 0.6; }
+   132→      50% { opacity: 1; }
+   133→    }
+   134→
+   135→    .animate-fade-in-up {
+   136→      animation: fadeInUp 0.6s ease-out forwards;
+   137→    }
+   138→
+   139→    .card-hover {
+   140→      transition: all 0.3s ease;
+   141→    }
+   142→    .card-hover:hover {
+   143→      transform: translateY(-4px);
+   144→      border-color: rgba(255,255,255,0.12);
+   145→    }
+   146→
+   147→    /* Custom Scrollbar */
+   148→    ::-webkit-scrollbar { width: 6px; }
+   149→    ::-webkit-scrollbar-track { background: #050505; }
+   150→    ::-webkit-scrollbar-thumb { background: #1a1a2e; border-radius: 3px; }
+   151→    ::-webkit-scrollbar-thumb:hover { background: #2a2a4e; }
+   152→
+   153→    /* Mobile Menu */
+   154→    .mobile-menu {
+   155→      max-height: 0;
+   156→      overflow: hidden;
+   157→      transition: max-height 0.3s ease-out;
+   158→    }
+   159→    .mobile-menu.open {
+   160→      max-height: 300px;
+   161→    }
+   162→
+   163→    /* Social link hover effects */
+   164→    .social-link-github:hover {
+   165→      color: #00ff88 !important;
+   166→      border-color: rgba(0,255,136,0.3) !important;
+   167→      box-shadow: 0 0 20px rgba(0,255,136,0.15);
+   168→    }
+   169→    .social-link-linkedin:hover {
+   170→      color: #00d4ff !important;
+   171→      border-color: rgba(0,212,255,0.3) !important;
+   172→      box-shadow: 0 0 20px rgba(0,212,255,0.15);
+   173→    }
+   174→    .social-link-youtube:hover {
+   175→      color: #ff3355 !important;
+   176→      border-color: rgba(255,51,85,0.3) !important;
+   177→      box-shadow: 0 0 20px rgba(255,51,85,0.15);
+   178→    }
+   179→
+   180→    /* Toast notification */
+   181→    .toast {
+   182→      position: fixed;
+   183→      top: 80px;
+   184→      left: 50%;
+   185→      transform: translateX(-50%) translateY(-20px);
+   186→      opacity: 0;
+   187→      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+   188→      z-index: 9999;
+   189→      pointer-events: none;
+   190→    }
+   191→    .toast.show {
+   192→      opacity: 1;
+   193→      transform: translateX(-50%) translateY(0);
+   194→      pointer-events: auto;
+   195→    }
+   196→
+   197→    /* Form validation */
+   198→    .field-error {
+   199→      color: #ff3355;
+   200→      font-size: 0.8rem;
+   201→      margin-top: 4px;
+   202→      display: none;
+   203→    }
+   204→    .field-error.visible {
+   205→      display: block;
+   206→    }
+   207→    input:focus, textarea:focus {
+   208→      outline: none;
+   209→      border-color: rgba(180,74,255,0.5) !important;
+   210→      box-shadow: 0 0 0 2px rgba(180,74,255,0.15);
+   211→    }
+   212→    input.error, textarea.error {
+   213→      border-color: rgba(255,51,85,0.5) !important;
+   214→      box-shadow: 0 0 0 2px rgba(255,51,85,0.15);
+   215→    }
+   216→
+   217→    /* Founder avatar ring animation */
+   218→    @keyframes avatarRingSpin {
+   219→      0% { transform: rotate(0deg); }
+   220→      100% { transform: rotate(360deg); }
+   221→    }
+   222→    .avatar-ring {
+   223→      animation: avatarRingSpin 6s linear infinite;
+   224→    }
+   225→
+   226→    /* Vision card icon glow */
+   227→    .vision-icon {
+   228→      transition: all 0.3s ease;
+   229→    }
+   230→    .card-hover:hover .vision-icon {
+   231→      filter: drop-shadow(0 0 12px currentColor);
+   232→    }
+   233→
+   234→    /* Button glow */
+   235→    .btn-glow {
+   236→      position: relative;
+   237→      overflow: hidden;
+   238→    }
+   239→    .btn-glow::before {
+   240→      content: '';
+   241→      position: absolute;
+   242→      top: -2px; left: -2px; right: -2px; bottom: -2px;
+   243→      background: linear-gradient(135deg, #00d4ff, #b44aff, #00d4ff);
+   244→      border-radius: inherit;
+   245→      z-index: -1;
+   246→      opacity: 0;
+   247→      transition: opacity 0.3s ease;
+   248→      filter: blur(8px);
+   249→    }
+   250→    .btn-glow:hover::before {
+   251→      opacity: 0.6;
+   252→    }
+   253→  </style>
+   254→</head>
+   255→<body>
+   256→
+   257→  <!-- ════════════════ FIXED HEADER ════════════════ -->
+   258→  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: transparent;">
+   259→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   260→      <div class="flex items-center justify-between h-16">
+   261→        <!-- Logo -->
+   262→        <a href="index.html" class="flex items-center gap-2 group">
+   263→          <div class="relative">
+   264→            <i class="fa-solid fa-crown text-xl" style="color: #00d4ff; filter: drop-shadow(0 0 6px rgba(0,212,255,0.5));"></i>
+   265→            <i class="fa-solid fa-link text-[10px] absolute -bottom-1 -left-1" style="color: #b44aff;"></i>
+   266→          </div>
+   267→          <span class="text-xl font-bold">
+   268→            <span style="color: #00d4ff; text-shadow: 0 0 10px rgba(0,212,255,0.4);">Kings</span>
+   269→            <span class="text-white"> Tech</span>
+   270→          </span>
+   271→        </a>
+   272→
+   273→        <!-- Desktop Nav -->
+   274→        <nav class="hidden md:flex items-center gap-6">
+   275→          <a href="index.html" class="text-sm text-gray-300 hover:text-white transition-colors">الرئيسية</a>
+   276→          <a href="index.html#fields" class="text-sm text-gray-300 hover:text-white transition-colors">المسارات</a>
+   277→          <a href="quiz.html" class="text-sm text-gray-300 hover:text-white transition-colors">الاختبار المهني</a>
+   278→          <a href="dashboard.html" class="text-sm text-gray-300 hover:text-white transition-colors">لوحة التحكم</a>
+   279→          <a href="about.html" class="text-sm text-white transition-colors" style="color: #00d4ff !important;">عن المنصة</a>
+   280→        </nav>
+   281→
+   282→        <!-- User Badge -->
+   283→        <div class="hidden md:flex items-center gap-2">
+   284→          <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: linear-gradient(135deg, #00d4ff, #b44aff);">ع</div>
+   285→          <span class="text-sm text-gray-300">عمر حمدي محمود</span>
+   286→        </div>
+   287→
+   288→        <!-- Mobile Hamburger -->
+   289→        <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2">
+   290→          <i class="fa-solid fa-bars text-xl"></i>
+   291→        </button>
+   292→      </div>
+   293→
+   294→      <!-- Mobile Menu -->
+   295→      <div id="mobile-menu" class="mobile-menu md:hidden">
+   296→        <div class="py-3 space-y-2 border-t border-white/5">
+   297→          <a href="index.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">الرئيسية</a>
+   298→          <a href="index.html#fields" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">المسارات</a>
+   299→          <a href="quiz.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">الاختبار المهني</a>
+   300→          <a href="dashboard.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">لوحة التحكم</a>
+   301→          <a href="about.html" class="block px-3 py-2 text-sm rounded-lg hover:bg-white/5 transition-colors" style="color: #00d4ff;">عن المنصة</a>
+   302→          <div class="flex items-center gap-2 px-3 py-2">
+   303→            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: linear-gradient(135deg, #00d4ff, #b44aff);">ع</div>
+   304→            <span class="text-sm text-gray-300">عمر حمدي محمود</span>
+   305→          </div>
+   306→        </div>
+   307→      </div>
+   308→    </div>
+   309→  </header>
+   310→
+   311→  <!-- ════════════════ TOAST NOTIFICATION ════════════════ -->
+   312→  <div id="toast" class="toast">
+   313→    <div class="glass rounded-xl px-6 py-4 flex items-center gap-3" style="border-color: rgba(180,74,255,0.3); box-shadow: 0 0 30px rgba(180,74,255,0.2);">
+   314→      <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #b44aff, #ff2d95);">
+   315→        <i class="fa-solid fa-check text-white"></i>
+   316→      </div>
+   317→      <p class="text-sm font-medium text-white">تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.</p>
+   318→    </div>
+   319→  </div>
+   320→
+   321→  <!-- ════════════════ HERO SECTION ════════════════ -->
+   322→  <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-16">
+   323→    <!-- Background Blur Circles -->
+   324→    <div class="hero-blur-blue" style="top: 10%; right: 10%;"></div>
+   325→    <div class="hero-blur-purple" style="top: 40%; left: 5%;"></div>
+   326→
+   327→    <div class="relative z-10 text-center max-w-4xl mx-auto px-4 py-20">
+   328→      <!-- Badge -->
+   329→      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+   330→        <i class="fa-solid fa-info-circle text-xs" style="color: #00d4ff;"></i>
+   331→        <span class="text-sm text-gray-300">مقدمة لكم بواسطة <strong class="text-white">عمر حمدي محمود</strong></span>
+   332→      </div>
+   333→
+   334→      <!-- Main Heading -->
+   335→      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight animate-fade-in-up" style="animation-delay: 0.2s;">
+   336→        <span class="gradient-text">عن المنصة</span>
+   337→      </h1>
+   338→
+   339→      <!-- Subtitle -->
+   340→      <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto animate-fade-in-up" style="animation-delay: 0.3s;">
+   341→        تعرّف على القصة خلف <span class="text-white font-semibold">Kings Tech</span>
+   342→      </p>
+   343→
+   344→      <!-- Scroll Indicator -->
+   345→      <div class="mt-12 animate-fade-in-up" style="animation-delay: 0.5s;">
+   346→        <a href="#founder" class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-300 transition-colors">
+   347→          <i class="fa-solid fa-chevron-down text-sm animate-bounce"></i>
+   348→        </a>
+   349→      </div>
+   350→    </div>
+   351→  </section>
+   352→
+   353→  <!-- ════════════════ FOUNDER SECTION ════════════════ -->
+   354→  <section id="founder" class="relative z-10 py-20 px-4">
+   355→    <div class="max-w-4xl mx-auto">
+   356→      <!-- Section Title -->
+   357→      <div class="text-center mb-12">
+   358→        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-4">
+   359→          <i class="fa-solid fa-user-tie text-xs" style="color: #b44aff;"></i>
+   360→          <span class="text-xs text-gray-400">المؤسس</span>
+   361→        </div>
+   362→        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+   363→          <span class="gradient-text-purple">مؤسس المنصة</span>
+   364→        </h2>
+   365→      </div>
+   366→
+   367→      <!-- Founder Card -->
+   368→      <div class="glass rounded-2xl p-6 sm:p-10 card-hover">
+   369→        <div class="flex flex-col md:flex-row items-center gap-8">
+   370→          <!-- Avatar -->
+   371→          <div class="flex-shrink-0">
+   372→            <div class="relative">
+   373→              <!-- Rotating ring -->
+   374→              <div class="absolute inset-0 rounded-full avatar-ring" style="background: conic-gradient(from 0deg, #00d4ff, #b44aff, #00ff88, #ff2d95, #00d4ff); padding: 3px; width: 140px; height: 140px; border-radius: 50%;"></div>
+   375→              <div class="relative w-[140px] h-[140px] rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #0a0a15, #0f0f1e);">
+   376→                <div class="w-[128px] h-[128px] rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(180,74,255,0.2));">
+   377→                  <span class="text-5xl font-black gradient-text">ع</span>
+   378→                </div>
+   379→              </div>
+   380→            </div>
+   381→          </div>
+   382→
+   383→          <!-- Info -->
+   384→          <div class="flex-1 text-center md:text-right">
+   385→            <!-- Arabic Name -->
+   386→            <h3 class="text-3xl sm:text-4xl font-black text-white mb-1">م. عمر حمدي محمود</h3>
+   387→            <!-- English Name -->
+   388→            <p class="text-sm text-gray-500 mb-3 font-mono" dir="ltr">Eng. Omar Hamdi Mahmoud</p>
+   389→            <!-- Title -->
+   390→            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-5">
+   391→              <i class="fa-solid fa-code text-xs" style="color: #00d4ff;"></i>
+   392→              <span class="text-sm" style="color: #00d4ff;">Full-Stack Web Developer & Tech Content Creator</span>
+   393→            </div>
+   394→            <!-- Bio -->
+   395→            <p class="text-gray-400 leading-relaxed text-base sm:text-lg mb-6">
+   396→              مطور ويب متكامل وصانع محتوى تقني، أسّس منصة Kings Tech بهدف تسهيل التعليم التقني للناطقين بالعربية. يمتلك خبرة عملية واسعة في تطوير تطبيقات الويب الحديثة باستخدام أحدث التقنيات، ويسعى لبناء جسر بين المعرفة النظرية والتطبيق العملي من خلال محتوى عربي احترافي يرتقي بجودة التعليم التقني في المنطقة العربية.
+   397→            </p>
+   398→
+   399→            <!-- Social Links -->
+   400→            <div class="flex items-center justify-center md:justify-start gap-4">
+   401→              <!-- GitHub -->
+   402→              <a href="https://github.com/OmarHamdu" target="_blank" rel="noopener noreferrer"
+   403→                 class="social-link-github w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 transition-all duration-300"
+   404→                 aria-label="GitHub">
+   405→                <i class="fa-brands fa-github text-xl"></i>
+   406→              </a>
+   407→              <!-- LinkedIn -->
+   408→              <a href="https://www.linkedin.com/in/omar-hamdi-mahmoud-6735963b9" target="_blank" rel="noopener noreferrer"
+   409→                 class="social-link-linkedin w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 transition-all duration-300"
+   410→                 aria-label="LinkedIn">
+   411→                <i class="fa-brands fa-linkedin text-xl"></i>
+   412→              </a>
+   413→              <!-- YouTube -->
+   414→              <a href="https://www.youtube.com/@omarhmadi1" target="_blank" rel="noopener noreferrer"
+   415→                 class="social-link-youtube w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 transition-all duration-300"
+   416→                 aria-label="YouTube">
+   417→                <i class="fa-brands fa-youtube text-xl"></i>
+   418→              </a>
+   419→            </div>
+   420→          </div>
+   421→        </div>
+   422→      </div>
+   423→    </div>
+   424→  </section>
+   425→
+   426→  <!-- ════════════════ PLATFORM VISION SECTION ════════════════ -->
+   427→  <section class="relative z-10 py-20 px-4">
+   428→    <div class="max-w-6xl mx-auto">
+   429→      <!-- Section Title -->
+   430→      <div class="text-center mb-12">
+   431→        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-4">
+   432→          <i class="fa-solid fa-eye text-xs" style="color: #00ff88;"></i>
+   433→          <span class="text-xs text-gray-400">الرؤية</span>
+   434→        </div>
+   435→        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+   436→          <span class="gradient-text">رؤية المنصة</span>
+   437→        </h2>
+   438→        <p class="text-gray-400 max-w-xl mx-auto">نؤمن بأن التعليم التقني يجب أن يكون متاحاً للجميع بجودة عالية وطرق مبتكرة</p>
+   439→      </div>
+   440→
+   441→      <!-- Vision Cards -->
+   442→      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+   443→        <!-- Card 1: Professional Education -->
+   444→        <div class="glass rounded-2xl p-6 card-hover text-center">
+   445→          <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center vision-icon" style="background: rgba(0,212,255,0.1); color: #00d4ff;">
+   446→            <i class="fa-solid fa-bullseye text-2xl"></i>
+   447→          </div>
+   448→          <h3 class="text-xl font-bold text-white mb-3">تعليم احترافي</h3>
+   449→          <p class="text-gray-400 text-sm leading-relaxed">محتوى عالي الجودة مبني على خبرة عملية في سوق العمل</p>
+   450→        </div>
+   451→
+   452→        <!-- Card 2: Clear Paths -->
+   453→        <div class="glass rounded-2xl p-6 card-hover text-center">
+   454→          <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center vision-icon" style="background: rgba(180,74,255,0.1); color: #b44aff;">
+   455→            <i class="fa-solid fa-route text-2xl"></i>
+   456→          </div>
+   457→          <h3 class="text-xl font-bold text-white mb-3">مسارات واضحة</h3>
+   458→          <p class="text-gray-400 text-sm leading-relaxed">خوارط طريق مفصلة من البداية حتى الاحتراف لكل مجال تقني</p>
+   459→        </div>
+   460→
+   461→        <!-- Card 3: Supportive Community -->
+   462→        <div class="glass rounded-2xl p-6 card-hover text-center">
+   463→          <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center vision-icon" style="background: rgba(0,255,136,0.1); color: #00ff88;">
+   464→            <i class="fa-solid fa-users text-2xl"></i>
+   465→          </div>
+   466→          <h3 class="text-xl font-bold text-white mb-3">مجتمع داعم</h3>
+   467→          <p class="text-gray-400 text-sm leading-relaxed">انضم لمجتمع من المتعلمين والمحترفين وتبادل الخبرات</p>
+   468→        </div>
+   469→      </div>
+   470→    </div>
+   471→  </section>
+   472→
+   473→  <!-- ════════════════ CONTACT SECTION ════════════════ -->
+   474→  <section id="contact" class="relative z-10 py-20 px-4">
+   475→    <div class="max-w-2xl mx-auto">
+   476→      <!-- Section Title -->
+   477→      <div class="text-center mb-12">
+   478→        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-4">
+   479→          <i class="fa-solid fa-envelope text-xs" style="color: #ff2d95;"></i>
+   480→          <span class="text-xs text-gray-400">تواصل</span>
+   481→        </div>
+   482→        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+   483→          <span class="gradient-text-purple">تواصل معنا</span>
+   484→        </h2>
+   485→        <p class="text-gray-400">نسعد بتلقي رسائلكم واستفساراتكم</p>
+   486→      </div>
+   487→
+   488→      <!-- Contact Form -->
+   489→      <div class="glass rounded-2xl p-6 sm:p-8 card-hover">
+   490→        <form id="contact-form" novalidate>
+   491→          <!-- Name Field -->
+   492→          <div class="mb-5">
+   493→            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
+   494→              <i class="fa-solid fa-user text-xs ml-1" style="color: #b44aff;"></i>
+   495→              الاسم
+   496→            </label>
+   497→            <input type="text" id="name" name="name" placeholder="أدخل اسمك الكامل"
+   498→                   class="w-full px-4 py-3 rounded-xl text-white text-sm transition-all duration-300"
+   499→                   style="background: rgba(10,10,20,0.8); border: 1px solid rgba(255,255,255,0.08);">
+   500→            <p class="field-error" id="name-error">يرجى إدخال اسمك</p>
+   501→          </div>
+   502→
+   503→          <!-- Email Field -->
+   504→          <div class="mb-5">
+   505→            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
+   506→              <i class="fa-solid fa-at text-xs ml-1" style="color: #00d4ff;"></i>
+   507→              البريد الإلكتروني
+   508→            </label>
+   509→            <input type="email" id="email" name="email" placeholder="example@email.com" dir="ltr"
+   510→                   class="w-full px-4 py-3 rounded-xl text-white text-sm transition-all duration-300 text-right"
+   511→                   style="background: rgba(10,10,20,0.8); border: 1px solid rgba(255,255,255,0.08);">
+   512→            <p class="field-error" id="email-error">يرجى إدخال بريد إلكتروني صحيح</p>
+   513→          </div>
+   514→
+   515→          <!-- Message Field -->
+   516→          <div class="mb-6">
+   517→            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">
+   518→              <i class="fa-solid fa-message text-xs ml-1" style="color: #00ff88;"></i>
+   519→              الرسالة
+   520→            </label>
+   521→            <textarea id="message" name="message" rows="5" placeholder="اكتب رسالتك هنا..."
+   522→                      class="w-full px-4 py-3 rounded-xl text-white text-sm transition-all duration-300 resize-none"
+   523→                      style="background: rgba(10,10,20,0.8); border: 1px solid rgba(255,255,255,0.08);"></textarea>
+   524→            <p class="field-error" id="message-error">يرجى كتابة رسالتك</p>
+   525→          </div>
+   526→
+   527→          <!-- Submit Button -->
+   528→          <button type="submit"
+   529→                  class="btn-glow w-full py-3.5 rounded-xl text-white font-bold text-base transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+   530→                  style="background: linear-gradient(135deg, #00d4ff, #b44aff); border: none;">
+   531→            <i class="fa-solid fa-paper-plane ml-2"></i>
+   532→            إرسال الرسالة
+   533→          </button>
+   534→        </form>
+   535→      </div>
+   536→    </div>
+   537→  </section>
+   538→
+   539→  <!-- ════════════════ FOOTER ════════════════ -->
+   540→  <footer class="relative z-10 border-t border-white/5 py-10 px-4">
+   541→    <div class="max-w-7xl mx-auto">
+   542→      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+   543→        <!-- Logo -->
+   544→        <a href="index.html" class="flex items-center gap-2">
+   545→          <div class="relative">
+   546→            <i class="fa-solid fa-crown text-lg" style="color: #00d4ff;"></i>
+   547→            <i class="fa-solid fa-link text-[8px] absolute -bottom-0.5 -left-0.5" style="color: #b44aff;"></i>
+   548→          </div>
+   549→          <span class="text-lg font-bold">
+   550→            <span style="color: #00d4ff;">Kings</span>
+   551→            <span class="text-white"> Tech</span>
+   552→          </span>
+   553→        </a>
+   554→
+   555→        <!-- Social Links -->
+   556→        <div class="flex items-center gap-4">
+   557→          <a href="https://www.youtube.com/@omarhmadi1" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
+   558→            <i class="fa-brands fa-youtube"></i>
+   559→          </a>
+   560→          <a href="https://github.com/OmarHamdu" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="GitHub">
+   561→            <i class="fa-brands fa-github"></i>
+   562→          </a>
+   563→          <a href="https://www.linkedin.com/in/omar-hamdi-mahmoud-6735963b9" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
+   564→            <i class="fa-brands fa-linkedin"></i>
+   565→          </a>
+   566→        </div>
+   567→
+   568→        <!-- Copyright -->
+   569→        <p class="text-sm text-gray-500">صنع بحب بواسطة <strong class="text-gray-300">عمر حمدي محمود</strong> &copy; Kings Tech 2026</p>
+   570→      </div>
+   571→    </div>
+   572→  </footer>
+   573→
+   574→  <!-- ════════════════ JAVASCRIPT ════════════════ -->
+   575→  <script>
+   576→  document.addEventListener('DOMContentLoaded', () => {
+   577→
+   578→    // ─── Header Scroll Effect ───
+   579→    const header = document.getElementById('main-header');
+   580→    window.addEventListener('scroll', () => {
+   581→      if (window.scrollY > 20) {
+   582→        header.classList.add('glass-header');
+   583→        header.style.background = '';
+   584→      } else {
+   585→        header.classList.remove('glass-header');
+   586→        header.style.background = 'transparent';
+   587→      }
+   588→    });
+   589→
+   590→    // ─── Mobile Menu Toggle ───
+   591→    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+   592→    const mobileMenu = document.getElementById('mobile-menu');
+   593→    mobileMenuBtn.addEventListener('click', () => {
+   594→      mobileMenu.classList.toggle('open');
+   595→      const icon = mobileMenuBtn.querySelector('i');
+   596→      if (mobileMenu.classList.contains('open')) {
+   597→        icon.classList.remove('fa-bars');
+   598→        icon.classList.add('fa-xmark');
+   599→      } else {
+   600→        icon.classList.remove('fa-xmark');
+   601→        icon.classList.add('fa-bars');
+   602→      }
+   603→    });
+   604→
+   605→    // ─── Contact Form Validation & Submission ───
+   606→    const form = document.getElementById('contact-form');
+   607→    const nameInput = document.getElementById('name');
+   608→    const emailInput = document.getElementById('email');
+   609→    const messageInput = document.getElementById('message');
+   610→
+   611→    const nameError = document.getElementById('name-error');
+   612→    const emailError = document.getElementById('email-error');
+   613→    const messageError = document.getElementById('message-error');
+   614→
+   615→    function validateEmail(email) {
+   616→      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+   617→      return re.test(email);
+   618→    }
+   619→
+   620→    function clearErrors() {
+   621→      nameError.classList.remove('visible');
+   622→      emailError.classList.remove('visible');
+   623→      messageError.classList.remove('visible');
+   624→      nameInput.classList.remove('error');
+   625→      emailInput.classList.remove('error');
+   626→      messageInput.classList.remove('error');
+   627→    }
+   628→
+   629→    function showFieldError(input, errorEl) {
+   630→      input.classList.add('error');
+   631→      errorEl.classList.add('visible');
+   632→    }
+   633→
+   634→    // Clear error on input
+   635→    nameInput.addEventListener('input', () => {
+   636→      if (nameInput.value.trim()) {
+   637→        nameInput.classList.remove('error');
+   638→        nameError.classList.remove('visible');
+   639→      }
+   640→    });
+   641→    emailInput.addEventListener('input', () => {
+   642→      if (validateEmail(emailInput.value.trim())) {
+   643→        emailInput.classList.remove('error');
+   644→        emailError.classList.remove('visible');
+   645→      }
+   646→    });
+   647→    messageInput.addEventListener('input', () => {
+   648→      if (messageInput.value.trim()) {
+   649→        messageInput.classList.remove('error');
+   650→        messageError.classList.remove('visible');
+   651→      }
+   652→    });
+   653→
+   654→    form.addEventListener('submit', (e) => {
+   655→      e.preventDefault();
+   656→      clearErrors();
+   657→
+   658→      let isValid = true;
+   659→
+   660→      if (!nameInput.value.trim()) {
+   661→        showFieldError(nameInput, nameError);
+   662→        isValid = false;
+   663→      }
+   664→
+   665→      if (!emailInput.value.trim() || !validateEmail(emailInput.value.trim())) {
+   666→        showFieldError(emailInput, emailError);
+   667→        isValid = false;
+   668→      }
+   669→
+   670→      if (!messageInput.value.trim()) {
+   671→        showFieldError(messageInput, messageError);
+   672→        isValid = false;
+   673→      }
+   674→
+   675→      if (!isValid) return;
+   676→
+   677→      // Show toast
+   678→      const toast = document.getElementById('toast');
+   679→      toast.classList.add('show');
+   680→
+   681→      // Reset form
+   682→      form.reset();
+   683→
+   684→      // Hide toast after 4 seconds
+   685→      setTimeout(() => {
+   686→        toast.classList.remove('show');
+   687→      }, 4000);
+   688→    });
+   689→
+   690→    // ─── Scroll Reveal Animation ───
+   691→    const observerOptions = {
+   692→      threshold: 0.1,
+   693→      rootMargin: '0px 0px -50px 0px'
+   694→    };
+   695→
+   696→    const observer = new IntersectionObserver((entries) => {
+   697→      entries.forEach(entry => {
+   698→        if (entry.isIntersecting) {
+   699→          entry.target.style.opacity = '1';
+   700→          entry.target.style.transform = 'translateY(0)';
+   701→          observer.unobserve(entry.target);
+   702→        }
+   703→      });
+   704→    }, observerOptions);
+   705→
+   706→    document.querySelectorAll('section > div').forEach(el => {
+   707→      el.style.opacity = '0';
+   708→      el.style.transform = 'translateY(30px)';
+   709→      el.style.transition = 'all 0.6s ease-out';
+   710→      observer.observe(el);
+   711→    });
+   712→
+   713→  });
+   714→  </script>
+   715→
+   716→</body>
+   717→</html>

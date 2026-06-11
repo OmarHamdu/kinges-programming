@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kings Tech - عن المنصة</title>
+  <title>Kings Tech - عن المنصة والمؤسس</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@
     }
 
     .glass-header {
-      background: rgba(10, 10, 20, 0.8);
+      background: rgba(10, 10, 20, 0.85);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -68,41 +68,50 @@
       background-clip: text;
     }
 
-    .gradient-text-purple {
-      background: linear-gradient(135deg, #b44aff, #ff2d95);
+    .gradient-text-dual {
+      background: linear-gradient(135deg, #00d4ff, #b44aff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
+    .gradient-text-warm {
+      background: linear-gradient(135deg, #ff6b2b, #ff2d95, #b44aff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Background blurs */
     .hero-blur-blue {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(100px);
+      animation: float1 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-blur-purple {
       position: absolute;
       width: 500px;
       height: 500px;
-      background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(180,74,255,0.12) 0%, transparent 70%);
       border-radius: 50%;
-      filter: blur(80px);
-      animation: float1 8s ease-in-out infinite;
+      filter: blur(100px);
+      animation: float2 10s ease-in-out infinite;
+      pointer-events: none;
     }
-
-    .hero-blur-purple {
+    .hero-blur-pink {
       position: absolute;
       width: 400px;
       height: 400px;
-      background: radial-gradient(circle, rgba(180,74,255,0.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255,45,149,0.10) 0%, transparent 70%);
       border-radius: 50%;
       filter: blur(80px);
-      animation: float2 10s ease-in-out infinite;
-    }
-
-    .hero-blur-green {
-      position: absolute;
-      width: 350px;
-      height: 350px;
-      background: radial-gradient(circle, rgba(0,255,136,0.1) 0%, transparent 70%);
-      border-radius: 50%;
-      filter: blur(80px);
-      animation: float3 12s ease-in-out infinite;
+      animation: float1 12s ease-in-out infinite;
+      pointer-events: none;
     }
 
     @keyframes float1 {
@@ -110,475 +119,566 @@
       33% { transform: translate(30px, -40px) scale(1.1); }
       66% { transform: translate(-20px, 20px) scale(0.95); }
     }
-
     @keyframes float2 {
       0%, 100% { transform: translate(0, 0) scale(1); }
       33% { transform: translate(-40px, 30px) scale(0.9); }
       66% { transform: translate(25px, -35px) scale(1.05); }
     }
 
-    @keyframes float3 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, 25px) scale(1.1); }
-    }
-
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    @keyframes glowPulse {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
-    }
-
     .animate-fade-in-up {
       animation: fadeInUp 0.6s ease-out forwards;
     }
 
-    .card-hover {
-      transition: all 0.3s ease;
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
     }
-    .card-hover:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255,255,255,0.12);
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: #1a1a2e; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #2a2a4e; }
-
-    /* Mobile Menu */
-    .mobile-menu {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease-out;
-    }
-    .mobile-menu.open {
-      max-height: 300px;
+    .animate-fade-in-scale {
+      animation: fadeInScale 0.8s ease-out forwards;
     }
 
-    /* Social link hover effects */
-    .social-link-github:hover {
-      color: #00ff88 !important;
-      border-color: rgba(0,255,136,0.3) !important;
-      box-shadow: 0 0 20px rgba(0,255,136,0.15);
-    }
-    .social-link-linkedin:hover {
-      color: #00d4ff !important;
-      border-color: rgba(0,212,255,0.3) !important;
-      box-shadow: 0 0 20px rgba(0,212,255,0.15);
-    }
-    .social-link-youtube:hover {
-      color: #ff3355 !important;
-      border-color: rgba(255,51,85,0.3) !important;
-      box-shadow: 0 0 20px rgba(255,51,85,0.15);
-    }
-
-    /* Toast notification */
-    .toast {
-      position: fixed;
-      top: 80px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      opacity: 0;
-      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      z-index: 9999;
-      pointer-events: none;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
-    }
-
-    /* Form validation */
-    .field-error {
-      color: #ff3355;
-      font-size: 0.8rem;
-      margin-top: 4px;
-      display: none;
-    }
-    .field-error.visible {
-      display: block;
-    }
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: rgba(180,74,255,0.5) !important;
-      box-shadow: 0 0 0 2px rgba(180,74,255,0.15);
-    }
-    input.error, textarea.error {
-      border-color: rgba(255,51,85,0.5) !important;
-      box-shadow: 0 0 0 2px rgba(255,51,85,0.15);
-    }
-
-    /* Founder avatar ring animation */
-    @keyframes avatarRingSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* Rotating ring for avatar */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
     .avatar-ring {
-      animation: avatarRingSpin 6s linear infinite;
+      animation: spinSlow 6s linear infinite;
     }
 
-    /* Vision card icon glow */
-    .vision-icon {
-      transition: all 0.3s ease;
-    }
-    .card-hover:hover .vision-icon {
-      filter: drop-shadow(0 0 12px currentColor);
+    /* Pulse glow for avatar */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,212,255,0.2), 0 0 60px rgba(180,74,255,0.1); }
+      50% { box-shadow: 0 0 50px rgba(0,212,255,0.4), 0 0 80px rgba(180,74,255,0.2); }
     }
 
-    /* Button glow */
-    .btn-glow {
+    /* Skill card hover */
+    .skill-card {
+      background: rgba(10, 10, 20, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 28px;
+      transition: all 0.4s ease;
       position: relative;
       overflow: hidden;
     }
-    .btn-glow::before {
+    .skill-card::before {
       content: '';
       position: absolute;
-      top: -2px; left: -2px; right: -2px; bottom: -2px;
-      background: linear-gradient(135deg, #00d4ff, #b44aff, #00d4ff);
-      border-radius: inherit;
-      z-index: -1;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      border-radius: 20px 20px 0 0;
       opacity: 0;
-      transition: opacity 0.3s ease;
-      filter: blur(8px);
+      transition: opacity 0.4s ease;
     }
-    .btn-glow:hover::before {
-      opacity: 0.6;
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .skill-card-blue::before { background: linear-gradient(90deg, #00d4ff, rgba(0,212,255,0.3)); }
+    .skill-card-blue:hover { border-color: rgba(0,212,255,0.25); box-shadow: 0 8px 40px rgba(0,212,255,0.12), 0 0 80px rgba(0,212,255,0.05); }
+
+    .skill-card-purple::before { background: linear-gradient(90deg, #b44aff, rgba(180,74,255,0.3)); }
+    .skill-card-purple:hover { border-color: rgba(180,74,255,0.25); box-shadow: 0 8px 40px rgba(180,74,255,0.12), 0 0 80px rgba(180,74,255,0.05); }
+
+    .skill-card-pink::before { background: linear-gradient(90deg, #ff2d95, rgba(255,45,149,0.3)); }
+    .skill-card-pink:hover { border-color: rgba(255,45,149,0.25); box-shadow: 0 8px 40px rgba(255,45,149,0.12), 0 0 80px rgba(255,45,149,0.05); }
+
+    .skill-card-green::before { background: linear-gradient(90deg, #00ff88, rgba(0,255,136,0.3)); }
+    .skill-card-green:hover { border-color: rgba(0,255,136,0.25); box-shadow: 0 8px 40px rgba(0,255,136,0.12), 0 0 80px rgba(0,255,136,0.05); }
+
+    /* Skill tag pills */
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .skill-tag:hover {
+      transform: scale(1.05);
+    }
+
+    .skill-tag-blue { background: rgba(0,212,255,0.08); color: #00d4ff; border: 1px solid rgba(0,212,255,0.15); }
+    .skill-tag-blue:hover { background: rgba(0,212,255,0.15); box-shadow: 0 0 15px rgba(0,212,255,0.15); }
+
+    .skill-tag-purple { background: rgba(180,74,255,0.08); color: #b44aff; border: 1px solid rgba(180,74,255,0.15); }
+    .skill-tag-purple:hover { background: rgba(180,74,255,0.15); box-shadow: 0 0 15px rgba(180,74,255,0.15); }
+
+    .skill-tag-pink { background: rgba(255,45,149,0.08); color: #ff2d95; border: 1px solid rgba(255,45,149,0.15); }
+    .skill-tag-pink:hover { background: rgba(255,45,149,0.15); box-shadow: 0 0 15px rgba(255,45,149,0.15); }
+
+    .skill-tag-green { background: rgba(0,255,136,0.08); color: #00ff88; border: 1px solid rgba(0,255,136,0.15); }
+    .skill-tag-green:hover { background: rgba(0,255,136,0.15); box-shadow: 0 0 15px rgba(0,255,136,0.15); }
+
+    /* Title tag pill */
+    .title-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Particles */
+    .particle {
+      position: absolute;
+      color: rgba(0,212,255,0.12);
+      pointer-events: none;
+      animation: particleFloat linear infinite;
+      font-family: monospace;
+      user-select: none;
+    }
+    @keyframes particleFloat {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Bio quote style */
+    .bio-text {
+      position: relative;
+      padding-right: 20px;
+      border-right: 3px solid rgba(0,212,255,0.2);
+    }
+    .bio-text::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      right: -5px;
+      font-size: 3rem;
+      color: rgba(0,212,255,0.15);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    /* Timeline dot pulse */
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.5); opacity: 1; }
+    }
+
+    /* Stats counter */
+    .stat-card {
+      background: rgba(10, 10, 20, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .stat-card:hover {
+      border-color: rgba(0,212,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+    /* Neon link */
+    .neon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <!-- ════════════════ FIXED HEADER ════════════════ -->
+  <!-- ═══════ Background Particles ═══════ -->
+  <div id="particles-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- ═══════ Header ═══════ -->
   <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: transparent;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        <!-- Logo -->
-        <a href="index.html" class="flex items-center gap-2 group">
-          <div class="relative">
-            <i class="fa-solid fa-crown text-xl" style="color: #00d4ff; filter: drop-shadow(0 0 6px rgba(0,212,255,0.5));"></i>
-            <i class="fa-solid fa-link text-[10px] absolute -bottom-1 -left-1" style="color: #b44aff;"></i>
+        <a href="index.html" class="flex items-center gap-3 no-underline">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+            <i class="fas fa-crown text-white text-sm"></i>
           </div>
-          <span class="text-xl font-bold">
-            <span style="color: #00d4ff; text-shadow: 0 0 10px rgba(0,212,255,0.4);">Kings</span>
-            <span class="text-white"> Tech</span>
-          </span>
+          <span class="text-lg font-bold gradient-text-dual">Kings Tech</span>
         </a>
-
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-6">
-          <a href="index.html" class="text-sm text-gray-300 hover:text-white transition-colors">الرئيسية</a>
-          <a href="index.html#fields" class="text-sm text-gray-300 hover:text-white transition-colors">المسارات</a>
-          <a href="quiz.html" class="text-sm text-gray-300 hover:text-white transition-colors">الاختبار المهني</a>
-          <a href="dashboard.html" class="text-sm text-gray-300 hover:text-white transition-colors">لوحة التحكم</a>
-          <a href="about.html" class="text-sm text-white transition-colors" style="color: #00d4ff !important;">عن المنصة</a>
-        </nav>
-
-        <!-- User Badge -->
-        <div class="hidden md:flex items-center gap-2">
-          <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: linear-gradient(135deg, #00d4ff, #b44aff);">ع</div>
-          <span class="text-sm text-gray-300">عمر حمدي محمود</span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-gray-600 hidden sm:block">by المهندس عمر حمدي محمود</span>
         </div>
-
-        <!-- Mobile Hamburger -->
-        <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2">
-          <i class="fa-solid fa-bars text-xl"></i>
+        <nav class="hidden sm:flex items-center gap-6">
+          <a href="index.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">المجالات</a>
+          <a href="quiz.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">الاختبار المهني</a>
+          <a href="dashboard.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">لوحة التحكم</a>
+          <a href="about.html" class="text-sm text-neon-blue font-semibold no-underline">عن المنصة</a>
+        </nav>
+        <button id="mobile-menu-btn" class="sm:hidden text-gray-400 hover:text-white transition-colors bg-transparent border-none cursor-pointer">
+          <i class="fas fa-bars text-xl"></i>
         </button>
       </div>
-
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="mobile-menu md:hidden">
-        <div class="py-3 space-y-2 border-t border-white/5">
-          <a href="index.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">الرئيسية</a>
-          <a href="index.html#fields" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">المسارات</a>
-          <a href="quiz.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">الاختبار المهني</a>
-          <a href="dashboard.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">لوحة التحكم</a>
-          <a href="about.html" class="block px-3 py-2 text-sm rounded-lg hover:bg-white/5 transition-colors" style="color: #00d4ff;">عن المنصة</a>
-          <div class="flex items-center gap-2 px-3 py-2">
-            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: linear-gradient(135deg, #00d4ff, #b44aff);">ع</div>
-            <span class="text-sm text-gray-300">عمر حمدي محمود</span>
-          </div>
-        </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="sm:hidden hidden glass-header">
+      <div class="px-4 py-3 space-y-2">
+        <a href="index.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">المجالات</a>
+        <a href="quiz.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">الاختبار المهني</a>
+        <a href="dashboard.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">لوحة التحكم</a>
+        <a href="about.html" class="block text-sm text-neon-blue font-semibold py-2 no-underline">عن المنصة</a>
       </div>
     </div>
   </header>
 
-  <!-- ════════════════ TOAST NOTIFICATION ════════════════ -->
-  <div id="toast" class="toast">
-    <div class="glass rounded-xl px-6 py-4 flex items-center gap-3" style="border-color: rgba(180,74,255,0.3); box-shadow: 0 0 30px rgba(180,74,255,0.2);">
-      <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #b44aff, #ff2d95);">
-        <i class="fa-solid fa-check text-white"></i>
-      </div>
-      <p class="text-sm font-medium text-white">تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.</p>
-    </div>
-  </div>
+  <!-- ═══════ Main Content ═══════ -->
+  <main class="flex-1 relative z-10 pt-16">
 
-  <!-- ════════════════ HERO SECTION ════════════════ -->
-  <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-16">
-    <!-- Background Blur Circles -->
-    <div class="hero-blur-blue" style="top: 10%; right: 10%;"></div>
-    <div class="hero-blur-purple" style="top: 40%; left: 5%;"></div>
+    <!-- ═══════════════════════════════════════════════════════
+         HERO SECTION — عن المؤسس
+         ═══════════════════════════════════════════════════════ -->
+    <section class="relative min-h-screen flex items-center overflow-hidden py-20 px-4">
+      <!-- Background effects -->
+      <div class="hero-blur-blue" style="top: -200px; right: -150px;"></div>
+      <div class="hero-blur-purple" style="bottom: -100px; left: -100px;"></div>
+      <div class="hero-blur-pink" style="top: 50%; left: 40%;"></div>
 
-    <div class="relative z-10 text-center max-w-4xl mx-auto px-4 py-20">
-      <!-- Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-fade-in-up" style="animation-delay: 0.1s;">
-        <i class="fa-solid fa-info-circle text-xs" style="color: #00d4ff;"></i>
-        <span class="text-sm text-gray-300">مقدمة لكم بواسطة <strong class="text-white">عمر حمدي محمود</strong></span>
-      </div>
+      <div class="max-w-5xl mx-auto relative z-10">
 
-      <!-- Main Heading -->
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight animate-fade-in-up" style="animation-delay: 0.2s;">
-        <span class="gradient-text">عن المنصة</span>
-      </h1>
-
-      <!-- Subtitle -->
-      <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto animate-fade-in-up" style="animation-delay: 0.3s;">
-        تعرّف على القصة خلف <span class="text-white font-semibold">Kings Tech</span>
-      </p>
-
-      <!-- Scroll Indicator -->
-      <div class="mt-12 animate-fade-in-up" style="animation-delay: 0.5s;">
-        <a href="#founder" class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-300 transition-colors">
-          <i class="fa-solid fa-chevron-down text-sm animate-bounce"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════ FOUNDER SECTION ════════════════ -->
-  <section id="founder" class="relative z-10 py-20 px-4">
-    <div class="max-w-4xl mx-auto">
-      <!-- Section Title -->
-      <div class="text-center mb-12">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-4">
-          <i class="fa-solid fa-user-tie text-xs" style="color: #b44aff;"></i>
-          <span class="text-xs text-gray-400">المؤسس</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-black mb-3">
-          <span class="gradient-text-purple">مؤسس المنصة</span>
-        </h2>
-      </div>
-
-      <!-- Founder Card -->
-      <div class="glass rounded-2xl p-6 sm:p-10 card-hover">
-        <div class="flex flex-col md:flex-row items-center gap-8">
+        <!-- ── Avatar + Name ── -->
+        <div class="text-center mb-10 animate-fade-in-up">
           <!-- Avatar -->
-          <div class="flex-shrink-0">
-            <div class="relative">
-              <!-- Rotating ring -->
-              <div class="absolute inset-0 rounded-full avatar-ring" style="background: conic-gradient(from 0deg, #00d4ff, #b44aff, #00ff88, #ff2d95, #00d4ff); padding: 3px; width: 140px; height: 140px; border-radius: 50%;"></div>
-              <div class="relative w-[140px] h-[140px] rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #0a0a15, #0f0f1e);">
-                <div class="w-[128px] h-[128px] rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(180,74,255,0.2));">
-                  <span class="text-5xl font-black gradient-text">ع</span>
-                </div>
+          <div class="relative inline-block mb-8">
+            <!-- Rotating ring -->
+            <div class="avatar-ring absolute inset-0 rounded-full" style="background: conic-gradient(from 0deg, #00d4ff, #b44aff, #00ff88, #ff2d95, #00d4ff); padding: 3px; width: 160px; height: 160px; border-radius: 50%;"></div>
+            <div class="relative w-[160px] h-[160px] rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #0a0a15, #0f0f1e); animation: pulseGlow 4s infinite;">
+              <div class="w-[146px] h-[146px] rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(180,74,255,0.15), rgba(255,45,149,0.10));">
+                <span class="text-6xl font-black gradient-text" style="font-size: 4rem;">ع</span>
               </div>
             </div>
           </div>
 
-          <!-- Info -->
-          <div class="flex-1 text-center md:text-right">
-            <!-- Arabic Name -->
-            <h3 class="text-3xl sm:text-4xl font-black text-white mb-1">م. عمر حمدي محمود</h3>
-            <!-- English Name -->
-            <p class="text-sm text-gray-500 mb-3 font-mono" dir="ltr">Eng. Omar Hamdi Mahmoud</p>
-            <!-- Title -->
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-5">
-              <i class="fa-solid fa-code text-xs" style="color: #00d4ff;"></i>
-              <span class="text-sm" style="color: #00d4ff;">Full-Stack Web Developer & Tech Content Creator</span>
-            </div>
-            <!-- Bio -->
-            <p class="text-gray-400 leading-relaxed text-base sm:text-lg mb-6">
-              مطور ويب متكامل وصانع محتوى تقني، أسّس منصة Kings Tech بهدف تسهيل التعليم التقني للناطقين بالعربية. يمتلك خبرة عملية واسعة في تطوير تطبيقات الويب الحديثة باستخدام أحدث التقنيات، ويسعى لبناء جسر بين المعرفة النظرية والتطبيق العملي من خلال محتوى عربي احترافي يرتقي بجودة التعليم التقني في المنطقة العربية.
+          <!-- Name -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black mb-3">
+            <span class="gradient-text">م. عمر حمدي محمود</span>
+          </h1>
+
+          <!-- Title Tags -->
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-2">
+            <span class="title-tag" style="background: rgba(0,212,255,0.08); color: #00d4ff; border: 1px solid rgba(0,212,255,0.2);">
+              <i class="fas fa-laptop-code text-xs"></i> Creative Technologist
+            </span>
+            <span class="title-tag" style="background: rgba(0,255,136,0.08); color: #00ff88; border: 1px solid rgba(0,255,136,0.2);">
+              <i class="fas fa-code text-xs"></i> Full-Stack Developer
+            </span>
+            <span class="title-tag" style="background: rgba(180,74,255,0.08); color: #b44aff; border: 1px solid rgba(180,74,255,0.2);">
+              <i class="fas fa-film text-xs"></i> Video Editor
+            </span>
+            <span class="title-tag" style="background: rgba(255,45,149,0.08); color: #ff2d95; border: 1px solid rgba(255,45,149,0.2);">
+              <i class="fas fa-chess-knight text-xs"></i> Tactical Analyst
+            </span>
+          </div>
+
+          <!-- English name -->
+          <p class="text-sm text-gray-600 font-mono mt-2" dir="ltr">Eng. Omar Hamdi Mahmoud</p>
+        </div>
+
+        <!-- ── Bio Card ── -->
+        <div class="glass rounded-2xl p-6 sm:p-10 animate-fade-in-up" style="animation-delay: 0.2s;">
+          <div class="bio-text">
+            <p class="text-gray-300 leading-loose text-base sm:text-lg">
+              المهندس عمر حمدي محمود، ليس مجرد مطور ويب تقليدي، بل هو <strong class="text-white">'صانع عوالم رقمية'</strong> متكاملة. يدرس في كلية الحاسبات وتكنولوجيا المعلومات، ويجمع بين قوة الأساس الأكاديمي والاحترافية العملية في بناء أنظمة معمارية متطورة.
             </p>
+            <p class="text-gray-300 leading-loose text-base sm:text-lg mt-5">
+              يمتد شغفه ليتجاوز شاشات الكود؛ فهو <strong class="text-white">فنان بصري، مصمم واجهات، ومونتير محترف</strong> يخلق تجارب بصرية سينمائية تأسر العين. أما في عالم الرياضة والجيمينج، يبرز عمر كـ<strong class="text-white">محلل تكتيكي من الطراز الرفيع</strong>، سواء في تفكيك الخطط المعقدة مثل 4-2-2-2 في eFootball، أو في تحليله العميق لأداء الكيان الأعظم (النادي الأهلي) خاصة بعد التدعيمات التاريخية وانضمام زيزو لكتيبة الشياطين الحمر. كما يشارك شغفه وتحدياته في البث المباشر مع مجتمعه عبر تطبيق Kick.
+            </p>
+            <p class="text-gray-300 leading-loose text-base sm:text-lg mt-5">
+              م. عمر يمثل <strong class="gradient-text-warm">الجيل الجديد من المبدعين الشاملين</strong>، حيث تلتقي دقة البرمجة، مع سحر التصميم، وعبقرية التكتيك، في عقل واحد.
+            </p>
+          </div>
+        </div>
 
-            <!-- Social Links -->
-            <div class="flex items-center justify-center md:justify-start gap-4">
-              <!-- GitHub -->
-              <a href="https://github.com/OmarHamdu" target="_blank" rel="noopener noreferrer"
-                 class="social-link-github w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 transition-all duration-300"
-                 aria-label="GitHub">
-                <i class="fa-brands fa-github text-xl"></i>
-              </a>
-              <!-- LinkedIn -->
-              <a href="https://www.linkedin.com/in/omar-hamdi-mahmoud-6735963b9" target="_blank" rel="noopener noreferrer"
-                 class="social-link-linkedin w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 transition-all duration-300"
-                 aria-label="LinkedIn">
-                <i class="fa-brands fa-linkedin text-xl"></i>
-              </a>
-              <!-- YouTube -->
-              <a href="https://www.youtube.com/@omarhmadi1" target="_blank" rel="noopener noreferrer"
-                 class="social-link-youtube w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 transition-all duration-300"
-                 aria-label="YouTube">
-                <i class="fa-brands fa-youtube text-xl"></i>
-              </a>
+        <!-- ── Stats Row ── -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 animate-fade-in-up" style="animation-delay: 0.3s;">
+          <div class="stat-card">
+            <div class="text-2xl sm:text-3xl font-black gradient-text mb-1">21</div>
+            <div class="text-xs text-gray-500">مسار تعليمي</div>
+          </div>
+          <div class="stat-card">
+            <div class="text-2xl sm:text-3xl font-black gradient-text-dual mb-1">315</div>
+            <div class="text-xs text-gray-500">خطوة تفصيلية</div>
+          </div>
+          <div class="stat-card">
+            <div class="text-2xl sm:text-3xl font-black gradient-text-warm mb-1">30</div>
+            <div class="text-xs text-gray-500">سؤال تحليلي</div>
+          </div>
+          <div class="stat-card">
+            <div class="text-2xl sm:text-3xl font-black gradient-text mb-1">∞</div>
+            <div class="text-xs text-gray-500">شغف بلا حدود</div>
+          </div>
+        </div>
+
+        <!-- ── Social Links ── -->
+        <div class="flex items-center justify-center gap-4 mt-8 animate-fade-in-up" style="animation-delay: 0.4s;">
+          <a href="https://github.com/OmarHamdu" target="_blank" rel="noopener noreferrer"
+             class="w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-500/30 transition-all duration-300 no-underline" aria-label="GitHub">
+            <i class="fa-brands fa-github text-xl"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/omar-hamdi-mahmoud-6735963b9" target="_blank" rel="noopener noreferrer"
+             class="w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-blue-400 hover:border-blue-400/30 transition-all duration-300 no-underline" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin text-xl"></i>
+          </a>
+          <a href="https://www.youtube.com/@omarhmadi1" target="_blank" rel="noopener noreferrer"
+             class="w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-red-400 hover:border-red-400/30 transition-all duration-300 no-underline" aria-label="YouTube">
+            <i class="fa-brands fa-youtube text-xl"></i>
+          </a>
+          <a href="https://kick.com" target="_blank" rel="noopener noreferrer"
+             class="w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-green-400 hover:border-green-400/30 transition-all duration-300 no-underline" aria-label="Kick">
+            <i class="fa-brands fa-kick text-xl"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SKILLS ARSENAL — ترسانة المهارات
+         ═══════════════════════════════════════════════════════ -->
+    <section class="relative z-10 py-20 px-4">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- Section Title -->
+        <div class="text-center mb-14 animate-fade-in-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4" style="background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.12);">
+            <i class="fas fa-crosshairs text-neon-blue text-xs"></i>
+            <span class="text-xs font-bold text-neon-blue">ترسانة المهارات</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-3">
+            <span class="gradient-text">The Tech & Creative Stack</span>
+          </h2>
+          <p class="text-gray-400 max-w-xl mx-auto text-base">أدوات وتقنيات يتعامل معها يومياً — من الكود للكاميرا ومن التكتيك للبث</p>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+          <!-- Card 1: Web Engineering -->
+          <div class="skill-card skill-card-blue animate-fade-in-up" style="animation-delay: 0.1s;">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15);">
+                <i class="fas fa-laptop-code text-2xl text-neon-blue"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">هندسة الويب</h3>
+                <p class="text-xs text-gray-500">Web Engineering</p>
+              </div>
+            </div>
+            <p class="text-sm text-gray-400 leading-relaxed mb-5">بناء تطبيقات ويب كاملة من الواجهة للخادم باستخدام أحدث التقنيات والإطارات</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag skill-tag-blue"><i class="fab fa-js text-xs"></i> Next.js</span>
+              <span class="skill-tag skill-tag-blue"><i class="fas fa-wind text-xs"></i> Tailwind CSS</span>
+              <span class="skill-tag skill-tag-blue"><i class="fab fa-js text-xs"></i> JavaScript</span>
+              <span class="skill-tag skill-tag-blue"><i class="fab fa-node-js text-xs"></i> Node.js</span>
             </div>
           </div>
+
+          <!-- Card 2: Video Production -->
+          <div class="skill-card skill-card-purple animate-fade-in-up" style="animation-delay: 0.2s;">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: rgba(180,74,255,0.08); border: 1px solid rgba(180,74,255,0.15);">
+                <i class="fas fa-film text-2xl text-neon-purple"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">الإخراج والمونتاج</h3>
+                <p class="text-xs text-gray-500">Video Production</p>
+              </div>
+            </div>
+            <p class="text-sm text-gray-400 leading-relaxed mb-5">إنتاج محتوى مرئي سينمائي ومونتاج احترافي بتأثيرات بصرية مبهرة</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag skill-tag-purple"><i class="fas fa-play text-xs"></i> Premiere Pro</span>
+              <span class="skill-tag skill-tag-purple"><i class="fas fa-magic text-xs"></i> After Effects</span>
+              <span class="skill-tag skill-tag-purple"><i class="fas fa-scissors text-xs"></i> CapCut</span>
+            </div>
+          </div>
+
+          <!-- Card 3: UI & Branding -->
+          <div class="skill-card skill-card-pink animate-fade-in-up" style="animation-delay: 0.3s;">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: rgba(255,45,149,0.08); border: 1px solid rgba(255,45,149,0.15);">
+                <i class="fas fa-palette text-2xl text-neon-pink"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">الهوية والتصميم</h3>
+                <p class="text-xs text-gray-500">UI & Branding</p>
+              </div>
+            </div>
+            <p class="text-sm text-gray-400 leading-relaxed mb-5">تصميم واجهات مستخدم استثنائية وبناء هويات بصرية مميزة ولا تُنسى</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag skill-tag-pink"><i class="fab fa-figma text-xs"></i> Figma</span>
+              <span class="skill-tag skill-tag-pink"><i class="fas fa-image text-xs"></i> Photoshop</span>
+              <span class="skill-tag skill-tag-pink"><i class="fas fa-pen-nib text-xs"></i> Illustrator</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Gaming & Streaming -->
+          <div class="skill-card skill-card-green animate-fade-in-up" style="animation-delay: 0.4s;">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.15);">
+                <i class="fas fa-gamepad text-2xl text-neon-green"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">التحليل والبث</h3>
+                <p class="text-xs text-gray-500">Gaming & Streaming</p>
+              </div>
+            </div>
+            <p class="text-sm text-gray-400 leading-relaxed mb-5">تحليل تكتيكي عميق وبث مباشر تفاعلي يجمع بين الشغف والاحترافية</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag skill-tag-green"><i class="fas fa-broadcast-tower text-xs"></i> Kick Streaming</span>
+              <span class="skill-tag skill-tag-green"><i class="fas fa-desktop text-xs"></i> OBS Studio</span>
+              <span class="skill-tag skill-tag-green"><i class="fas fa-chess-knight text-xs"></i> Tactical Analysis</span>
+            </div>
+          </div>
+
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ════════════════ PLATFORM VISION SECTION ════════════════ -->
-  <section class="relative z-10 py-20 px-4">
-    <div class="max-w-6xl mx-auto">
-      <!-- Section Title -->
-      <div class="text-center mb-12">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-4">
-          <i class="fa-solid fa-eye text-xs" style="color: #00ff88;"></i>
-          <span class="text-xs text-gray-400">الرؤية</span>
+    <!-- ═══════════════════════════════════════════════════════
+         PLATFORM VISION — رؤية المنصة
+         ═══════════════════════════════════════════════════════ -->
+    <section class="relative z-10 py-20 px-4">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- Section Title -->
+        <div class="text-center mb-14 animate-fade-in-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4" style="background: rgba(0,255,136,0.06); border: 1px solid rgba(0,255,136,0.12);">
+            <i class="fas fa-eye text-neon-green text-xs"></i>
+            <span class="text-xs font-bold text-neon-green">رؤية المنصة</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-3">
+            <span class="gradient-text">لماذا Kings Tech؟</span>
+          </h2>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-black mb-3">
-          <span class="gradient-text">رؤية المنصة</span>
-        </h2>
-        <p class="text-gray-400 max-w-xl mx-auto">نؤمن بأن التعليم التقني يجب أن يكون متاحاً للجميع بجودة عالية وطرق مبتكرة</p>
+
+        <!-- Vision Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <div class="glass rounded-2xl p-6 text-center transition-all duration-300 hover:border-neon-blue/20 hover:shadow-lg hover:shadow-neon-blue/5 animate-fade-in-up" style="animation-delay: 0.1s;">
+            <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center" style="background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15);">
+              <i class="fas fa-bullseye text-2xl text-neon-blue"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">تعليم احترافي</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">محتوى عالي الجودة مبني على خبرة عملية حقيقية في سوق العمل التقني</p>
+          </div>
+
+          <div class="glass rounded-2xl p-6 text-center transition-all duration-300 hover:border-neon-purple/20 hover:shadow-lg hover:shadow-neon-purple/5 animate-fade-in-up" style="animation-delay: 0.2s;">
+            <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center" style="background: rgba(180,74,255,0.08); border: 1px solid rgba(180,74,255,0.15);">
+              <i class="fas fa-route text-2xl text-neon-purple"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">مسارات واضحة</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">خرائط طريق مفصلة من الصفر وحتى الاحتراف لكل مجال تقني وإبداعي</p>
+          </div>
+
+          <div class="glass rounded-2xl p-6 text-center transition-all duration-300 hover:border-neon-green/20 hover:shadow-lg hover:shadow-neon-green/5 animate-fade-in-up" style="animation-delay: 0.3s;">
+            <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center" style="background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.15);">
+              <i class="fas fa-users text-2xl text-neon-green"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">مجتمع داعم</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">انضم لمجتمع من المتعلمين والمحترفين وتبادل الخبرات والأفكار</p>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-      <!-- Vision Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Card 1: Professional Education -->
-        <div class="glass rounded-2xl p-6 card-hover text-center">
-          <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center vision-icon" style="background: rgba(0,212,255,0.1); color: #00d4ff;">
-            <i class="fa-solid fa-bullseye text-2xl"></i>
+    <!-- ═══════════════════════════════════════════════════════
+         CTA SECTION
+         ═══════════════════════════════════════════════════════ -->
+    <section class="relative z-10 py-16 px-4">
+      <div class="max-w-2xl mx-auto text-center animate-fade-in-up">
+        <div class="glass rounded-2xl p-8 sm:p-10" style="border: 1px solid rgba(0,212,255,0.1);">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 border border-neon-blue/20 flex items-center justify-center">
+            <i class="fas fa-rocket text-3xl text-neon-blue"></i>
           </div>
-          <h3 class="text-xl font-bold text-white mb-3">تعليم احترافي</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">محتوى عالي الجودة مبني على خبرة عملية في سوق العمل</p>
-        </div>
-
-        <!-- Card 2: Clear Paths -->
-        <div class="glass rounded-2xl p-6 card-hover text-center">
-          <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center vision-icon" style="background: rgba(180,74,255,0.1); color: #b44aff;">
-            <i class="fa-solid fa-route text-2xl"></i>
+          <h2 class="text-2xl sm:text-3xl font-black mb-3">
+            <span class="gradient-text">جاهز تبدأ رحلتك؟</span>
+          </h2>
+          <p class="text-gray-400 mb-8 text-base">اكتشف مسارك المهني المثالي وابدأ التعلم بخطوات واضحة ومنظمة</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="quiz.html" class="neon-link" style="background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(180,74,255,0.15)); border: 1px solid rgba(0,212,255,0.3); color: #00d4ff; box-shadow: 0 0 30px rgba(0,212,255,0.15);">
+              <i class="fas fa-compass"></i>
+              <span>اختبار المسار المهني</span>
+            </a>
+            <a href="index.html" class="neon-link" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); color: #e4e4ef;">
+              <i class="fas fa-map"></i>
+              <span>استكشف المجالات</span>
+            </a>
           </div>
-          <h3 class="text-xl font-bold text-white mb-3">مسارات واضحة</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">خوارط طريق مفصلة من البداية حتى الاحتراف لكل مجال تقني</p>
-        </div>
-
-        <!-- Card 3: Supportive Community -->
-        <div class="glass rounded-2xl p-6 card-hover text-center">
-          <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center vision-icon" style="background: rgba(0,255,136,0.1); color: #00ff88;">
-            <i class="fa-solid fa-users text-2xl"></i>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-3">مجتمع داعم</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">انضم لمجتمع من المتعلمين والمحترفين وتبادل الخبرات</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ════════════════ CONTACT SECTION ════════════════ -->
-  <section id="contact" class="relative z-10 py-20 px-4">
-    <div class="max-w-2xl mx-auto">
-      <!-- Section Title -->
-      <div class="text-center mb-12">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-4">
-          <i class="fa-solid fa-envelope text-xs" style="color: #ff2d95;"></i>
-          <span class="text-xs text-gray-400">تواصل</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-black mb-3">
-          <span class="gradient-text-purple">تواصل معنا</span>
-        </h2>
-        <p class="text-gray-400">نسعد بتلقي رسائلكم واستفساراتكم</p>
-      </div>
+  </main>
 
-      <!-- Contact Form -->
-      <div class="glass rounded-2xl p-6 sm:p-8 card-hover">
-        <form id="contact-form" novalidate>
-          <!-- Name Field -->
-          <div class="mb-5">
-            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
-              <i class="fa-solid fa-user text-xs ml-1" style="color: #b44aff;"></i>
-              الاسم
-            </label>
-            <input type="text" id="name" name="name" placeholder="أدخل اسمك الكامل"
-                   class="w-full px-4 py-3 rounded-xl text-white text-sm transition-all duration-300"
-                   style="background: rgba(10,10,20,0.8); border: 1px solid rgba(255,255,255,0.08);">
-            <p class="field-error" id="name-error">يرجى إدخال اسمك</p>
+  <!-- ═══════ Footer ═══════ -->
+  <footer class="relative z-10 border-t border-white/5 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2 no-underline">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+            <i class="fas fa-crown text-white text-xs"></i>
           </div>
-
-          <!-- Email Field -->
-          <div class="mb-5">
-            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
-              <i class="fa-solid fa-at text-xs ml-1" style="color: #00d4ff;"></i>
-              البريد الإلكتروني
-            </label>
-            <input type="email" id="email" name="email" placeholder="example@email.com" dir="ltr"
-                   class="w-full px-4 py-3 rounded-xl text-white text-sm transition-all duration-300 text-right"
-                   style="background: rgba(10,10,20,0.8); border: 1px solid rgba(255,255,255,0.08);">
-            <p class="field-error" id="email-error">يرجى إدخال بريد إلكتروني صحيح</p>
-          </div>
-
-          <!-- Message Field -->
-          <div class="mb-6">
-            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">
-              <i class="fa-solid fa-message text-xs ml-1" style="color: #00ff88;"></i>
-              الرسالة
-            </label>
-            <textarea id="message" name="message" rows="5" placeholder="اكتب رسالتك هنا..."
-                      class="w-full px-4 py-3 rounded-xl text-white text-sm transition-all duration-300 resize-none"
-                      style="background: rgba(10,10,20,0.8); border: 1px solid rgba(255,255,255,0.08);"></textarea>
-            <p class="field-error" id="message-error">يرجى كتابة رسالتك</p>
-          </div>
-
-          <!-- Submit Button -->
-          <button type="submit"
-                  class="btn-glow w-full py-3.5 rounded-xl text-white font-bold text-base transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-                  style="background: linear-gradient(135deg, #00d4ff, #b44aff); border: none;">
-            <i class="fa-solid fa-paper-plane ml-2"></i>
-            إرسال الرسالة
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════ FOOTER ════════════════ -->
-  <footer class="relative z-10 border-t border-white/5 py-10 px-4">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        <!-- Logo -->
-        <a href="index.html" class="flex items-center gap-2">
-          <div class="relative">
-            <i class="fa-solid fa-crown text-lg" style="color: #00d4ff;"></i>
-            <i class="fa-solid fa-link text-[8px] absolute -bottom-0.5 -left-0.5" style="color: #b44aff;"></i>
-          </div>
-          <span class="text-lg font-bold">
-            <span style="color: #00d4ff;">Kings</span>
-            <span class="text-white"> Tech</span>
-          </span>
+          <span class="text-base font-bold gradient-text-dual">Kings Tech</span>
         </a>
-
-        <!-- Social Links -->
-        <div class="flex items-center gap-4">
-          <a href="https://www.youtube.com/@omarhmadi1" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
-            <i class="fa-brands fa-youtube"></i>
+        <p class="text-gray-600 text-sm">
+          © 2025 <span class="gradient-text-dual font-bold">Kings Tech</span> — by المهندس عمر حمدي محمود
+        </p>
+        <div class="flex items-center gap-3">
+          <a href="https://github.com/OmarHamdu" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-white transition-colors no-underline" aria-label="GitHub">
+            <i class="fa-brands fa-github text-lg"></i>
           </a>
-          <a href="https://github.com/OmarHamdu" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
+          <a href="https://www.linkedin.com/in/omar-hamdi-mahmoud-6735963b9" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-blue-400 transition-colors no-underline" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin text-lg"></i>
           </a>
-          <a href="https://www.linkedin.com/in/omar-hamdi-mahmoud-6735963b9" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin"></i>
+          <a href="https://www.youtube.com/@omarhmadi1" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-red-400 transition-colors no-underline" aria-label="YouTube">
+            <i class="fa-brands fa-youtube text-lg"></i>
+          </a>
+          <a href="https://kick.com" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-green-400 transition-colors no-underline" aria-label="Kick">
+            <i class="fa-brands fa-kick text-lg"></i>
           </a>
         </div>
-
-        <!-- Copyright -->
-        <p class="text-sm text-gray-500">صنع بحب بواسطة <strong class="text-gray-300">عمر حمدي محمود</strong> &copy; Kings Tech 2026</p>
       </div>
     </div>
   </footer>
 
-  <!-- ════════════════ JAVASCRIPT ════════════════ -->
+  <!-- ═══════ JavaScript ═══════ -->
   <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', function() {
 
-    // ─── Header Scroll Effect ───
-    const header = document.getElementById('main-header');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) {
+    /* ─── Header Scroll Effect ─── */
+    var header = document.getElementById('main-header');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
         header.classList.add('glass-header');
         header.style.background = '';
       } else {
@@ -587,13 +687,13 @@
       }
     });
 
-    // ─── Mobile Menu Toggle ───
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-      const icon = mobileMenuBtn.querySelector('i');
-      if (mobileMenu.classList.contains('open')) {
+    /* ─── Mobile Menu ─── */
+    var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      var icon = mobileMenuBtn.querySelector('i');
+      if (!mobileMenu.classList.contains('hidden')) {
         icon.classList.remove('fa-bars');
         icon.classList.add('fa-xmark');
       } else {
@@ -602,99 +702,25 @@
       }
     });
 
-    // ─── Contact Form Validation & Submission ───
-    const form = document.getElementById('contact-form');
-    const nameInput = document.getElementById('name');
-    const emailInput = document.getElementById('email');
-    const messageInput = document.getElementById('message');
-
-    const nameError = document.getElementById('name-error');
-    const emailError = document.getElementById('email-error');
-    const messageError = document.getElementById('message-error');
-
-    function validateEmail(email) {
-      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      return re.test(email);
+    /* ─── Background Particles (deterministic) ─── */
+    var particlesContainer = document.getElementById('particles-container');
+    var symbols = ['</>', '{ }', '01', '#', '&&', '||', '=>', '++', '**', 'fn', '::', '🎨', '⚽'];
+    for (var i = 0; i < 16; i++) {
+      var p = document.createElement('div');
+      p.className = 'particle';
+      var hash = (i * 2654435761) >>> 0;
+      p.textContent = symbols[hash % symbols.length];
+      p.style.left = (hash % 100) + '%';
+      p.style.fontSize = ((hash % 10) + 10) + 'px';
+      p.style.animationDuration = ((hash % 15) + 15) + 's';
+      p.style.animationDelay = ((hash % 15)) + 's';
+      particlesContainer.appendChild(p);
     }
 
-    function clearErrors() {
-      nameError.classList.remove('visible');
-      emailError.classList.remove('visible');
-      messageError.classList.remove('visible');
-      nameInput.classList.remove('error');
-      emailInput.classList.remove('error');
-      messageInput.classList.remove('error');
-    }
-
-    function showFieldError(input, errorEl) {
-      input.classList.add('error');
-      errorEl.classList.add('visible');
-    }
-
-    // Clear error on input
-    nameInput.addEventListener('input', () => {
-      if (nameInput.value.trim()) {
-        nameInput.classList.remove('error');
-        nameError.classList.remove('visible');
-      }
-    });
-    emailInput.addEventListener('input', () => {
-      if (validateEmail(emailInput.value.trim())) {
-        emailInput.classList.remove('error');
-        emailError.classList.remove('visible');
-      }
-    });
-    messageInput.addEventListener('input', () => {
-      if (messageInput.value.trim()) {
-        messageInput.classList.remove('error');
-        messageError.classList.remove('visible');
-      }
-    });
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      clearErrors();
-
-      let isValid = true;
-
-      if (!nameInput.value.trim()) {
-        showFieldError(nameInput, nameError);
-        isValid = false;
-      }
-
-      if (!emailInput.value.trim() || !validateEmail(emailInput.value.trim())) {
-        showFieldError(emailInput, emailError);
-        isValid = false;
-      }
-
-      if (!messageInput.value.trim()) {
-        showFieldError(messageInput, messageError);
-        isValid = false;
-      }
-
-      if (!isValid) return;
-
-      // Show toast
-      const toast = document.getElementById('toast');
-      toast.classList.add('show');
-
-      // Reset form
-      form.reset();
-
-      // Hide toast after 4 seconds
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 4000);
-    });
-
-    // ─── Scroll Reveal Animation ───
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+    /* ─── Scroll Reveal Animation ─── */
+    var observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
         if (entry.isIntersecting) {
           entry.target.style.opacity = '1';
           entry.target.style.transform = 'translateY(0)';
@@ -703,14 +729,16 @@
       });
     }, observerOptions);
 
-    document.querySelectorAll('section > div').forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(30px)';
-      el.style.transition = 'all 0.6s ease-out';
-      observer.observe(el);
+    document.querySelectorAll('.skill-card, .stat-card, .glass').forEach(function(el) {
+      if (!el.closest('header') && !el.closest('footer')) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+      }
     });
 
-  });
+  }); // end DOMContentLoaded
   </script>
 
 </body>
