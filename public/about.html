@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kings Tech - عن المنصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'neon-blue': '#00d4ff',
+            'neon-purple': '#b44aff',
+            'neon-green': '#00ff88',
+            'neon-pink': '#ff2d95',
+            'neon-yellow': '#ffe156',
+            'neon-orange': '#ff6b2b',
+            'neon-red': '#ff3355',
+            'neon-ice': '#7dd3fc',
+            'neon-navy': '#6366f1',
+            'cyber-dark': '#050505',
+            'cyber-darker': '#030308',
+            'cyber-card': '#0a0a15',
+            'cyber-card-hover': '#0f0f1e',
+            'cyber-border': '#1a1a2e',
+          },
+          fontFamily: {
+            'tajawal': ['Tajawal', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: #050505;
+      color: #e4e4ef;
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .glass {
+      background: rgba(10, 10, 20, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .glass-header {
+      background: rgba(10, 10, 20, 0.8);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #00d4ff, #b44aff, #00ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gradient-text-purple {
+      background: linear-gradient(135deg, #b44aff, #ff2d95);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-blur-blue {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: float1 8s ease-in-out infinite;
+    }
+
+    .hero-blur-purple {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(180,74,255,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: float2 10s ease-in-out infinite;
+    }
+
+    .hero-blur-green {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(0,255,136,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: float3 12s ease-in-out infinite;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -40px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-40px, 30px) scale(0.9); }
+      66% { transform: translate(25px, -35px) scale(1.05); }
+    }
+
+    @keyframes float3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, 25px) scale(1.1); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #1a1a2e; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2a2a4e; }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    .mobile-menu.open {
+      max-height: 300px;
+    }
+
+    /* Social link hover effects */
+    .social-link-github:hover {
+      color: #00ff88 !important;
+      border-color: rgba(0,255,136,0.3) !important;
+      box-shadow: 0 0 20px rgba(0,255,136,0.15);
+    }
+    .social-link-linkedin:hover {
+      color: #00d4ff !important;
+      border-color: rgba(0,212,255,0.3) !important;
+      box-shadow: 0 0 20px rgba(0,212,255,0.15);
+    }
+    .social-link-youtube:hover {
+      color: #ff3355 !important;
+      border-color: rgba(255,51,85,0.3) !important;
+      box-shadow: 0 0 20px rgba(255,51,85,0.15);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Form validation */
+    .field-error {
+      color: #ff3355;
+      font-size: 0.8rem;
+      margin-top: 4px;
+      display: none;
+    }
+    .field-error.visible {
+      display: block;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: rgba(180,74,255,0.5) !important;
+      box-shadow: 0 0 0 2px rgba(180,74,255,0.15);
+    }
+    input.error, textarea.error {
+      border-color: rgba(255,51,85,0.5) !important;
+      box-shadow: 0 0 0 2px rgba(255,51,85,0.15);
+    }
+
+    /* Founder avatar ring animation */
+    @keyframes avatarRingSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .avatar-ring {
+      animation: avatarRingSpin 6s linear infinite;
+    }
+
+    /* Vision card icon glow */
+    .vision-icon {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover .vision-icon {
+      filter: drop-shadow(0 0 12px currentColor);
+    }
+
+    /* Button glow */
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(135deg, #00d4ff, #b44aff, #00d4ff);
+      border-radius: inherit;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      filter: blur(8px);
+    }
+    .btn-glow:hover::before {
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════ FIXED HEADER ════════════════ -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: transparent;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 group">
+          <div class="relative">
+            <i class="fa-solid fa-crown text-xl" style="color: #00d4ff; filter: drop-shadow(0 0 6px rgba(0,212,255,0.5));"></i>
+            <i class="fa-solid fa-link text-[10px] absolute -bottom-1 -left-1" style="color: #b44aff;"></i>
+          </div>
+          <span class="text-xl font-bold">
+            <span style="color: #00d4ff; text-shadow: 0 0 10px rgba(0,212,255,0.4);">Kings</span>
+            <span class="text-white"> Tech</span>
+          </span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="text-sm text-gray-300 hover:text-white transition-colors">الرئيسية</a>
+          <a href="index.html#fields" class="text-sm text-gray-300 hover:text-white transition-colors">المسارات</a>
+          <a href="quiz.html" class="text-sm text-gray-300 hover:text-white transition-colors">الاختبار المهني</a>
+          <a href="about.html" class="text-sm text-white transition-colors" style="color: #00d4ff !important;">عن المنصة</a>
+        </nav>
+
+        <!-- User Badge -->
+        <div class="hidden md:flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: linear-gradient(135deg, #00d4ff, #b44aff);">ع</div>
+          <span class="text-sm text-gray-300">عمر حمدي محمود</span>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu md:hidden">
+        <div class="py-3 space-y-2 border-t border-white/5">
+          <a href="index.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">الرئيسية</a>
+          <a href="index.html#fields" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">المسارات</a>
+          <a href="quiz.html" class="block px-3 py-2 text-sm text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors">الاختبار المهني</a>
+          <a href="about.html" class="block px-3 py-2 text-sm rounded-lg hover:bg-white/5 transition-colors" style="color: #00d4ff;">عن المنصة</a>
+          <div class="flex items-center gap-2 px-3 py-2">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: linear-gradient(135deg, #00d4ff, #b44aff);">ع</div>
+            <span class="text-sm text-gray-300">عمر حمدي محمود</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════ TOAST NOTIFICATION ════════════════ -->
+  <div id="toast" class="toast">
+    <div class="glass rounded-xl px-6 py-4 flex items-center gap-3" style="border-color: rgba(180,74,255,0.3); box-shadow: 0 0 30px rgba(180,74,255,0.2);">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #b44aff, #ff2d95);">
+        <i class="fa-solid fa-check text-white"></i>
+      </div>
+      <p class="text-sm font-medium text-white">تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════ HERO SECTION ════════════════ -->
+  <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-16">
+    <!-- Background Blur Circles -->
+    <div class="hero-blur-blue" style="top: 10%; right: 10%;"></div>
+    <div class="hero-blur-purple" style="top: 40%; left: 5%;"></div>
+
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-4 py-20">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+        <i class="fa-solid fa-info-circle text-xs" style="color: #00d4ff;"></i>
+        <span class="text-sm text-gray-300">مقدمة لكم بواسطة <strong class="text-white">عمر حمدي محمود</strong></span>
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight animate-fade-in-up" style="animation-delay: 0.2s;">
+        <span class="gradient-text">عن المنصة</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto animate-fade-in-up" style="animation-delay: 0.3s;">
+        تعرّف على القصة خلف <span class="text-white font-semibold">Kings Tech</span>
+      </p>
+
+      <!-- Scroll Indicator -->
+      <div class="mt-12 animate-fade-in-up" style="animation-delay: 0.5s;">
+        <a href="#founder" class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-300 transition-colors">
+          <i class="fa-solid fa-chevron-down text-sm animate-bounce"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FOUNDER SECTION ════════════════ -->
+  <section id="founder" class="relative z-10 py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <!-- Section Title -->
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-4">
+          <i class="fa-solid fa-user-tie text-xs" style="color: #b44aff;"></i>
+          <span class="text-xs text-gray-400">المؤسس</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+          <span class="gradient-text-purple">مؤسس المنصة</span>
+        </h2>
+      </div>
+
+      <!-- Founder Card -->
+      <div class="glass rounded-2xl p-6 sm:p-10 card-hover">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <!-- Avatar -->
+          <div class="flex-shrink-0">
+            <div class="relative">
+              <!-- Rotating ring -->
+              <div class="absolute inset-0 rounded-full avatar-ring" style="background: conic-gradient(from 0deg, #00d4ff, #b44aff, #00ff88, #ff2d95, #00d4ff); padding: 3px; width: 140px; height: 140px; border-radius: 50%;"></div>
+              <div class="relative w-[140px] h-[140px] rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #0a0a15, #0f0f1e);">
+                <div class="w-[128px] h-[128px] rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(180,74,255,0.2));">
+                  <span class="text-5xl font-black gradient-text">ع</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="flex-1 text-center md:text-right">
+            <!-- Arabic Name -->
+            <h3 class="text-3xl sm:text-4xl font-black text-white mb-1">م. عمر حمدي محمود</h3>
+            <!-- English Name -->
+            <p class="text-sm text-gray-500 mb-3 font-mono" dir="ltr">Eng. Omar Hamdi Mahmoud</p>
+            <!-- Title -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-5">
+              <i class="fa-solid fa-code text-xs" style="color: #00d4ff;"></i>
+              <span class="text-sm" style="color: #00d4ff;">Full-Stack Web Developer & Tech Content Creator</span>
+            </div>
+            <!-- Bio -->
+            <p class="text-gray-400 leading-relaxed text-base sm:text-lg mb-6">
+              مطور ويب متكامل وصانع محتوى تقني، أسّس منصة Kings Tech بهدف تسهيل التعليم التقني للناطقين بالعربية. يمتلك خبرة عملية واسعة في تطوير تطبيقات الويب الحديثة باستخدام أحدث التقنيات، ويسعى لبناء جسر بين المعرفة النظرية والتطبيق العملي من خلال محتوى عربي احترافي يرتقي بجودة التعليم التقني في المنطقة العربية.
+            </p>
+
+            <!-- Social Links -->
+            <div class="flex items-center justify-center md:justify-start gap-4">
+              <!-- GitHub -->
+              <a href="https://github.com/OmarHamdu" target="_blank" rel="noopener noreferrer"
+                 class="social-link-github w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 transition-all duration-300"
+                 aria-label="GitHub">
+                <i class="fa-brands fa-github text-xl"></i>
+              </a>
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/omar-hamdi-mahmoud-6735963b9" target="_blank" rel="noopener noreferrer"
+                 class="social-link-linkedin w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 transition-all duration-300"
+                 aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin text-xl"></i>
+              </a>
+              <!-- YouTube -->
+              <a href="https://www.youtube.com/@omarhmadi1" target="_blank" rel="noopener noreferrer"
+                 class="social-link-youtube w-12 h-12 rounded-xl glass flex items-center justify-center text-gray-400 transition-all duration-300"
+                 aria-label="YouTube">
+                <i class="fa-brands fa-youtube text-xl"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ PLATFORM VISION SECTION ════════════════ -->
+  <section class="relative z-10 py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Title -->
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-4">
+          <i class="fa-solid fa-eye text-xs" style="color: #00ff88;"></i>
+          <span class="text-xs text-gray-400">الرؤية</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+          <span class="gradient-text">رؤية المنصة</span>
+        </h2>
+        <p class="text-gray-400 max-w-xl mx-auto">نؤمن بأن التعليم التقني يجب أن يكون متاحاً للجميع بجودة عالية وطرق مبتكرة</p>
+      </div>
+
+      <!-- Vision Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Professional Education -->
+        <div class="glass rounded-2xl p-6 card-hover text-center">
+          <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center vision-icon" style="background: rgba(0,212,255,0.1); color: #00d4ff;">
+            <i class="fa-solid fa-bullseye text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">تعليم احترافي</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">محتوى عالي الجودة مبني على خبرة عملية في سوق العمل</p>
+        </div>
+
+        <!-- Card 2: Clear Paths -->
+        <div class="glass rounded-2xl p-6 card-hover text-center">
+          <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center vision-icon" style="background: rgba(180,74,255,0.1); color: #b44aff;">
+            <i class="fa-solid fa-route text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">مسارات واضحة</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">خوارط طريق مفصلة من البداية حتى الاحتراف لكل مجال تقني</p>
+        </div>
+
+        <!-- Card 3: Supportive Community -->
+        <div class="glass rounded-2xl p-6 card-hover text-center">
+          <div class="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center vision-icon" style="background: rgba(0,255,136,0.1); color: #00ff88;">
+            <i class="fa-solid fa-users text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">مجتمع داعم</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">انضم لمجتمع من المتعلمين والمحترفين وتبادل الخبرات</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ CONTACT SECTION ════════════════ -->
+  <section id="contact" class="relative z-10 py-20 px-4">
+    <div class="max-w-2xl mx-auto">
+      <!-- Section Title -->
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-4">
+          <i class="fa-solid fa-envelope text-xs" style="color: #ff2d95;"></i>
+          <span class="text-xs text-gray-400">تواصل</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+          <span class="gradient-text-purple">تواصل معنا</span>
+        </h2>
+        <p class="text-gray-400">نسعد بتلقي رسائلكم واستفساراتكم</p>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="glass rounded-2xl p-6 sm:p-8 card-hover">
+        <form id="contact-form" novalidate>
+          <!-- Name Field -->
+          <div class="mb-5">
+            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
+              <i class="fa-solid fa-user text-xs ml-1" style="color: #b44aff;"></i>
+              الاسم
+            </label>
+            <input type="text" id="name" name="name" placeholder="أدخل اسمك الكامل"
+                   class="w-full px-4 py-3 rounded-xl text-white text-sm transition-all duration-300"
+                   style="background: rgba(10,10,20,0.8); border: 1px solid rgba(255,255,255,0.08);">
+            <p class="field-error" id="name-error">يرجى إدخال اسمك</p>
+          </div>
+
+          <!-- Email Field -->
+          <div class="mb-5">
+            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
+              <i class="fa-solid fa-at text-xs ml-1" style="color: #00d4ff;"></i>
+              البريد الإلكتروني
+            </label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" dir="ltr"
+                   class="w-full px-4 py-3 rounded-xl text-white text-sm transition-all duration-300 text-right"
+                   style="background: rgba(10,10,20,0.8); border: 1px solid rgba(255,255,255,0.08);">
+            <p class="field-error" id="email-error">يرجى إدخال بريد إلكتروني صحيح</p>
+          </div>
+
+          <!-- Message Field -->
+          <div class="mb-6">
+            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">
+              <i class="fa-solid fa-message text-xs ml-1" style="color: #00ff88;"></i>
+              الرسالة
+            </label>
+            <textarea id="message" name="message" rows="5" placeholder="اكتب رسالتك هنا..."
+                      class="w-full px-4 py-3 rounded-xl text-white text-sm transition-all duration-300 resize-none"
+                      style="background: rgba(10,10,20,0.8); border: 1px solid rgba(255,255,255,0.08);"></textarea>
+            <p class="field-error" id="message-error">يرجى كتابة رسالتك</p>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit"
+                  class="btn-glow w-full py-3.5 rounded-xl text-white font-bold text-base transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                  style="background: linear-gradient(135deg, #00d4ff, #b44aff); border: none;">
+            <i class="fa-solid fa-paper-plane ml-2"></i>
+            إرسال الرسالة
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FOOTER ════════════════ -->
+  <footer class="relative z-10 border-t border-white/5 py-10 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="relative">
+            <i class="fa-solid fa-crown text-lg" style="color: #00d4ff;"></i>
+            <i class="fa-solid fa-link text-[8px] absolute -bottom-0.5 -left-0.5" style="color: #b44aff;"></i>
+          </div>
+          <span class="text-lg font-bold">
+            <span style="color: #00d4ff;">Kings</span>
+            <span class="text-white"> Tech</span>
+          </span>
+        </a>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-4">
+          <a href="https://www.youtube.com/@omarhmadi1" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://github.com/OmarHamdu" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/omar-hamdi-mahmoud-6735963b9" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+        </div>
+
+        <!-- Copyright -->
+        <p class="text-sm text-gray-500">صنع بحب بواسطة <strong class="text-gray-300">عمر حمدي محمود</strong> &copy; Kings Tech 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════ JAVASCRIPT ════════════════ -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    // ─── Header Scroll Effect ───
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header.classList.add('glass-header');
+        header.style.background = '';
+      } else {
+        header.classList.remove('glass-header');
+        header.style.background = 'transparent';
+      }
+    });
+
+    // ─── Mobile Menu Toggle ───
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      const icon = mobileMenuBtn.querySelector('i');
+      if (mobileMenu.classList.contains('open')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // ─── Contact Form Validation & Submission ───
+    const form = document.getElementById('contact-form');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+
+    const nameError = document.getElementById('name-error');
+    const emailError = document.getElementById('email-error');
+    const messageError = document.getElementById('message-error');
+
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function clearErrors() {
+      nameError.classList.remove('visible');
+      emailError.classList.remove('visible');
+      messageError.classList.remove('visible');
+      nameInput.classList.remove('error');
+      emailInput.classList.remove('error');
+      messageInput.classList.remove('error');
+    }
+
+    function showFieldError(input, errorEl) {
+      input.classList.add('error');
+      errorEl.classList.add('visible');
+    }
+
+    // Clear error on input
+    nameInput.addEventListener('input', () => {
+      if (nameInput.value.trim()) {
+        nameInput.classList.remove('error');
+        nameError.classList.remove('visible');
+      }
+    });
+    emailInput.addEventListener('input', () => {
+      if (validateEmail(emailInput.value.trim())) {
+        emailInput.classList.remove('error');
+        emailError.classList.remove('visible');
+      }
+    });
+    messageInput.addEventListener('input', () => {
+      if (messageInput.value.trim()) {
+        messageInput.classList.remove('error');
+        messageError.classList.remove('visible');
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      let isValid = true;
+
+      if (!nameInput.value.trim()) {
+        showFieldError(nameInput, nameError);
+        isValid = false;
+      }
+
+      if (!emailInput.value.trim() || !validateEmail(emailInput.value.trim())) {
+        showFieldError(emailInput, emailError);
+        isValid = false;
+      }
+
+      if (!messageInput.value.trim()) {
+        showFieldError(messageInput, messageError);
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      // Show toast
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+
+      // Reset form
+      form.reset();
+
+      // Hide toast after 4 seconds
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4000);
+    });
+
+    // ─── Scroll Reveal Animation ───
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section > div').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'all 0.6s ease-out';
+      observer.observe(el);
+    });
+
+  });
+  </script>
+
+</body>
+</html>

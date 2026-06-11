@@ -1,0 +1,599 @@
+     1→import {
+     2→  faShieldHalved, faCode, faBrain, faChartLine,
+     3→  faCloud, faMobileScreen, faWifi, faLink,
+     4→  faCodeBranch, faMicrochip, faRobot, faDatabase,
+     5→  faBug, faServer, faPalette, faGamepad,
+     6→  faWandMagicSparkles, faGears, faSitemap,
+     7→  faCubes, faVial
+     8→} from '@fortawesome/free-solid-svg-icons'
+     9→import {
+    10→  faReact, faPython, faAws, faDocker, faEthereum
+    11→} from '@fortawesome/free-brands-svg-icons'
+    12→
+    13→/* ──────────────────────────────────────────────
+    14→   1. FontAwesome Icon Map
+    15→   ────────────────────────────────────────────── */
+    16→export const iconMap: Record<string, any> = {
+    17→  faShieldHalved, faCode, faBrain, faChartLine, faCloud,
+    18→  faMobileScreen, faWifi, faLink, faCodeBranch, faMicrochip,
+    19→  faRobot, faDatabase, faBug, faServer, faPalette, faGamepad,
+    20→  faWandMagicSparkles, faGears, faSitemap, faCubes, faVial,
+    21→  faReact, faPython, faAws, faDocker, faEthereum,
+    22→}
+    23→
+    24→/* ──────────────────────────────────────────────
+    25→   2. Color Theme Map
+    26→   ────────────────────────────────────────────── */
+    27→export interface ColorTheme {
+    28→  accent: string
+    29→  gradient: string
+    30→  glowShadow: string
+    31→  tagBg: string
+    32→  hoverBorder: string
+    33→  btnBg: string
+    34→  btnText: string
+    35→  btnBorder: string
+    36→  btnHoverBg: string
+    37→  btnHoverBorder: string
+    38→  btnGlow: string
+    39→  neonHex: string
+    40→  neonRgb: string
+    41→}
+    42→
+    43→export const colorThemes: Record<string, ColorTheme> = {
+    44→  neonBlue: {
+    45→    accent: 'text-neon-blue',
+    46→    gradient: 'from-neon-blue to-cyan-400',
+    47→    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(0,212,255,0.3)]',
+    48→    tagBg: 'bg-neon-blue/10',
+    49→    hoverBorder: 'group-hover:border-neon-blue/30',
+    50→    btnBg: 'bg-neon-blue/10',
+    51→    btnText: 'text-neon-blue',
+    52→    btnBorder: 'border-neon-blue/20',
+    53→    btnHoverBg: 'hover:bg-neon-blue/20',
+    54→    btnHoverBorder: 'hover:border-neon-blue/40',
+    55→    btnGlow: 'hover:glow-blue',
+    56→    neonHex: '#00d4ff',
+    57→    neonRgb: '0,212,255',
+    58→  },
+    59→  neonPurple: {
+    60→    accent: 'text-neon-purple',
+    61→    gradient: 'from-neon-purple to-purple-400',
+    62→    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(180,74,255,0.3)]',
+    63→    tagBg: 'bg-neon-purple/10',
+    64→    hoverBorder: 'group-hover:border-neon-purple/30',
+    65→    btnBg: 'bg-neon-purple/10',
+    66→    btnText: 'text-neon-purple',
+    67→    btnBorder: 'border-neon-purple/20',
+    68→    btnHoverBg: 'hover:bg-neon-purple/20',
+    69→    btnHoverBorder: 'hover:border-neon-purple/40',
+    70→    btnGlow: 'hover:glow-purple',
+    71→    neonHex: '#b44aff',
+    72→    neonRgb: '180,74,255',
+    73→  },
+    74→  neonGreen: {
+    75→    accent: 'text-neon-green',
+    76→    gradient: 'from-neon-green to-emerald-400',
+    77→    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(0,255,136,0.3)]',
+    78→    tagBg: 'bg-neon-green/10',
+    79→    hoverBorder: 'group-hover:border-neon-green/30',
+    80→    btnBg: 'bg-neon-green/10',
+    81→    btnText: 'text-neon-green',
+    82→    btnBorder: 'border-neon-green/20',
+    83→    btnHoverBg: 'hover:bg-neon-green/20',
+    84→    btnHoverBorder: 'hover:border-neon-green/40',
+    85→    btnGlow: '',
+    86→    neonHex: '#00ff88',
+    87→    neonRgb: '0,255,136',
+    88→  },
+    89→  neonRed: {
+    90→    accent: 'text-neon-red',
+    91→    gradient: 'from-red-500 to-neon-red',
+    92→    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(255,51,85,0.3)]',
+    93→    tagBg: 'bg-neon-red/10',
+    94→    hoverBorder: 'group-hover:border-neon-red/30',
+    95→    btnBg: 'bg-neon-red/10',
+    96→    btnText: 'text-neon-red',
+    97→    btnBorder: 'border-neon-red/20',
+    98→    btnHoverBg: 'hover:bg-neon-red/20',
+    99→    btnHoverBorder: 'hover:border-neon-red/40',
+   100→    btnGlow: '',
+   101→    neonHex: '#ff3355',
+   102→    neonRgb: '255,51,85',
+   103→  },
+   104→  neonOrange: {
+   105→    accent: 'text-neon-orange',
+   106→    gradient: 'from-neon-orange to-orange-400',
+   107→    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(255,107,43,0.3)]',
+   108→    tagBg: 'bg-neon-orange/10',
+   109→    hoverBorder: 'group-hover:border-neon-orange/30',
+   110→    btnBg: 'bg-neon-orange/10',
+   111→    btnText: 'text-neon-orange',
+   112→    btnBorder: 'border-neon-orange/20',
+   113→    btnHoverBg: 'hover:bg-neon-orange/20',
+   114→    btnHoverBorder: 'hover:border-neon-orange/40',
+   115→    btnGlow: '',
+   116→    neonHex: '#ff6b2b',
+   117→    neonRgb: '255,107,43',
+   118→  },
+   119→  neonPink: {
+   120→    accent: 'text-neon-pink',
+   121→    gradient: 'from-neon-pink to-pink-400',
+   122→    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(255,45,149,0.3)]',
+   123→    tagBg: 'bg-neon-pink/10',
+   124→    hoverBorder: 'group-hover:border-neon-pink/30',
+   125→    btnBg: 'bg-neon-pink/10',
+   126→    btnText: 'text-neon-pink',
+   127→    btnBorder: 'border-neon-pink/20',
+   128→    btnHoverBg: 'hover:bg-neon-pink/20',
+   129→    btnHoverBorder: 'hover:border-neon-pink/40',
+   130→    btnGlow: '',
+   131→    neonHex: '#ff2d95',
+   132→    neonRgb: '255,45,149',
+   133→  },
+   134→  neonYellow: {
+   135→    accent: 'text-neon-yellow',
+   136→    gradient: 'from-neon-yellow to-yellow-400',
+   137→    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(255,225,86,0.3)]',
+   138→    tagBg: 'bg-neon-yellow/10',
+   139→    hoverBorder: 'group-hover:border-neon-yellow/30',
+   140→    btnBg: 'bg-neon-yellow/10',
+   141→    btnText: 'text-neon-yellow',
+   142→    btnBorder: 'border-neon-yellow/20',
+   143→    btnHoverBg: 'hover:bg-neon-yellow/20',
+   144→    btnHoverBorder: 'hover:border-neon-yellow/40',
+   145→    btnGlow: '',
+   146→    neonHex: '#ffe156',
+   147→    neonRgb: '255,225,86',
+   148→  },
+   149→  neonIce: {
+   150→    accent: 'text-neon-ice',
+   151→    gradient: 'from-neon-ice to-cyan-200',
+   152→    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(125,211,252,0.3)]',
+   153→    tagBg: 'bg-neon-ice/10',
+   154→    hoverBorder: 'group-hover:border-neon-ice/30',
+   155→    btnBg: 'bg-neon-ice/10',
+   156→    btnText: 'text-neon-ice',
+   157→    btnBorder: 'border-neon-ice/20',
+   158→    btnHoverBg: 'hover:bg-neon-ice/20',
+   159→    btnHoverBorder: 'hover:border-neon-ice/40',
+   160→    btnGlow: '',
+   161→    neonHex: '#7dd3fc',
+   162→    neonRgb: '125,211,252',
+   163→  },
+   164→  neonNavy: {
+   165→    accent: 'text-neon-navy',
+   166→    gradient: 'from-neon-navy to-indigo-400',
+   167→    glowShadow: 'group-hover:shadow-[0_0_25px_rgba(99,102,241,0.3)]',
+   168→    tagBg: 'bg-neon-navy/10',
+   169→    hoverBorder: 'group-hover:border-neon-navy/30',
+   170→    btnBg: 'bg-neon-navy/10',
+   171→    btnText: 'text-neon-navy',
+   172→    btnBorder: 'border-neon-navy/20',
+   173→    btnHoverBg: 'hover:bg-neon-navy/20',
+   174→    btnHoverBorder: 'hover:border-neon-navy/40',
+   175→    btnGlow: '',
+   176→    neonHex: '#6366f1',
+   177→    neonRgb: '99,102,241',
+   178→  },
+   179→}
+   180→
+   181→/* ──────────────────────────────────────────────
+   182→   3. Field Data Interface (JSON Schema)
+   183→   ────────────────────────────────────────────── */
+   184→export interface RoadmapStep {
+   185→  step: number
+   186→  title: string
+   187→  description: string
+   188→  topics: string[]
+   189→}
+   190→
+   191→export interface FieldData {
+   192→  id: number
+   193→  title: string
+   194→  description: string
+   195→  difficulty_level: number
+   196→  difficulty_label: string
+   197→  icon: string
+   198→  color_theme: string
+   199→  students: string
+   200→  duration: string
+   201→  modules: number
+   202→  tag: string
+   203→  badge?: string
+   204→  roadmap: RoadmapStep[]
+   205→}
+   206→
+   207→/* ──────────────────────────────────────────────
+   208→   4. fieldsData — 15 Comprehensive Fields
+   209→   ────────────────────────────────────────────── */
+   210→export const initialFieldsData: FieldData[] = [
+   211→  {
+   212→    id: 1,
+   213→    title: 'تطوير واجهات الويب',
+   214→    description: 'إتقان بناء واجهات مستخدم حديثة وتفاعلية باستخدام أحدث تقنيات الـ Front-end',
+   215→    difficulty_level: 5,
+   216→    difficulty_label: 'متوسط',
+   217→    icon: 'faPalette',
+   218→    color_theme: 'neonBlue',
+   219→    students: '12.3K',
+   220→    duration: '7 أشهر',
+   221→    modules: 72,
+   222→    tag: 'Front-end',
+   223→    roadmap: [
+   224→      { step: 1, title: 'أساسيات الويب', description: 'تأسيس قوي في HTML5 و CSS3 وفهم بنية صفحات الويب والدلالات Semantic.', topics: ['HTML5 & Semantic Markup', 'CSS3 Fundamentals', 'Browser DevTools', 'Accessibility (a11y)'] },
+   225→      { step: 2, title: 'CSS المتقدم والتخطيط', description: 'إتقان Flexbox و Grid والتصميم المتجاوب والـ Animations والحركات.', topics: ['Flexbox & CSS Grid', 'Responsive Design', 'CSS Animations & Transitions', 'CSS Variables & Custom Properties'] },
+   226→      { step: 3, title: 'JavaScript العميق', description: 'فهم عميق لـ JS من الأساسيات إلى الـ Async والموديولات والـ DOM.', topics: ['ES6+ Features', 'DOM Manipulation & Events', 'Async/Await & Promises', 'Modules & Bundling'] },
+   227→      { step: 4, title: 'React الأساسي', description: 'بناء مكونات React وإدارة الحالة المحلية والـ Hooks الأساسية.', topics: ['JSX & Components', 'useState & useEffect', 'Props & Component Composition', 'Conditional Rendering & Lists'] },
+   228→      { step: 5, title: 'React المتقدم', description: 'إدارة الحالة المعقدة والـ Custom Hooks وتحسين الأداء.', topics: ['useReducer & useContext', 'Custom Hooks', 'React.memo & useMemo', 'Zustand / Redux Toolkit'] },
+   229→      { step: 6, title: 'Next.js والتقديم', description: 'بناء تطبيقات SSR/SSG مع Next.js والـ App Router والتحسين.', topics: ['App Router & Layouts', 'SSR / SSG / ISR', 'API Routes & Server Actions', 'Image & Font Optimization'] },
+   230→      { step: 7, title: 'الاختبار والنشر', description: 'كتابة الاختبارات وإعداد CI/CD ونشر التطبيقات ومراقبة الأداء.', topics: ['Jest & React Testing Library', 'Cypress E2E Tests', 'Vercel / AWS Deployment', 'Lighthouse & Performance Audit'] },
+   231→    ],
+   232→  },
+   233→  {
+   234→    id: 2,
+   235→    title: 'تطوير خوادم الويب',
+   236→    description: 'بناء خوادم و APIs قوية وقابلة للتوسع باستخدام Node.js أو Python',
+   237→    difficulty_level: 6,
+   238→    difficulty_label: 'متوسط-متقدم',
+   239→    icon: 'faServer',
+   240→    color_theme: 'neonOrange',
+   241→    students: '9.5K',
+   242→    duration: '8 أشهر',
+   243→    modules: 84,
+   244→    tag: 'Back-end',
+   245→    roadmap: [
+   246→      { step: 1, title: 'أساسيات البرمجة', description: 'اختر مسارك: Node.js أو Python وتعلم الأساسيات الصلبة.', topics: ['Node.js / Python Basics', 'Data Structures & Algorithms', 'Package Managers (npm/pip)', 'CLI & Scripting'] },
+   247→      { step: 2, title: 'قواعد البيانات', description: 'إتقان SQL و NoSQL ونمذجة البيانات والعلاقات.', topics: ['PostgreSQL & MySQL', 'MongoDB & Document DBs', 'ORMs (Prisma / SQLAlchemy)', 'Database Design & Normalization'] },
+   248→      { step: 3, title: 'تصميم REST APIs', description: 'بناء APIs احترافية مع توثيق ورسائل خطأ واضحة.', topics: ['REST Principles & Best Practices', 'Express.js / FastAPI', 'Input Validation & Error Handling', 'Swagger / OpenAPI Documentation'] },
+   249→      { step: 4, title: 'المصادقة والتفويض', description: 'تأمين الـ APIs مع JWT و OAuth وإدارة الصلاحيات.', topics: ['JWT & Session Management', 'OAuth 2.0 & Social Login', 'Role-Based Access Control', 'Password Hashing & Security'] },
+   250→      { step: 5, title: 'التخزين المؤقت والطوابير', description: 'تحسين الأداء مع Redis و Message Queues.', topics: ['Redis Caching Strategies', 'Message Queues (RabbitMQ / Bull)', 'Rate Limiting & Throttling', 'WebSocket & Real-time'] },
+   251→      { step: 6, title: 'الخدمات المصغرة والحاويات', description: 'بناء معمارية Microservices مع Docker و Kubernetes.', topics: ['Docker & Containerization', 'Kubernetes Basics', 'Microservices Patterns', 'gRPC & Event-Driven Architecture'] },
+   252→      { step: 7, title: 'CI/CD والمراقبة', description: 'أتمتة النشر ومراقبة الخوادم والتنبيهات.', topics: ['GitHub Actions / GitLab CI', 'Logging & Monitoring (Grafana)', 'Auto-scaling & Load Balancing', 'Incident Response & On-call'] },
+   253→    ],
+   254→  },
+   255→  {
+   256→    id: 3,
+   257→    title: 'تطوير الويب المتكامل',
+   258→    description: 'الجمع بين Front-end و Back-end لبناء تطبيقات ويب كاملة من الصفر حتى الإنتاج',
+   259→    difficulty_level: 7,
+   260→    difficulty_label: 'متقدم',
+   261→    icon: 'faCodeBranch',
+   262→    color_theme: 'neonBlue',
+   263→    students: '7.8K',
+   264→    duration: '10 أشهر',
+   265→    modules: 96,
+   266→    tag: 'Full-Stack',
+   267→    roadmap: [
+   268→      { step: 1, title: 'أساسيات الويب الشاملة', description: 'تأسيس قوي في كل من Front-end و Back-end مع فهم HTTP والويب.', topics: ['HTML/CSS/JS Deep Dive', 'HTTP Protocol & REST', 'Git & Version Control', 'Command Line Mastery'] },
+   269→      { step: 2, title: 'أطر عمل الواجهة', description: 'إتقان React مع إدارة الحالة والتوجيه.', topics: ['React + TypeScript', 'State Management (Zustand)', 'Client-side Routing', 'API Integration & Fetching'] },
+   270→      { step: 3, title: 'الخوادم و APIs', description: 'بناء APIs قوية مع Node.js وقواعد البيانات.', topics: ['Express.js / Fastify', 'Database Design with Prisma', 'Authentication (JWT/OAuth)', 'File Upload & Processing'] },
+   271→      { step: 4, title: 'قواعد البيانات والتخزين', description: 'إتقان SQL و NoSQL والـ Caching والـ Migration.', topics: ['PostgreSQL Advanced Queries', 'Redis for Caching & Sessions', 'Database Migrations', 'Data Modeling Patterns'] },
+   272→      { step: 5, title: 'DevOps والنشر', description: 'إعداد بيئات الإنتاج مع Docker والـ CI/CD والمراقبة.', topics: ['Docker & Docker Compose', 'CI/CD Pipelines', 'Cloud Providers (AWS/Vercel)', 'Monitoring & Error Tracking'] },
+   273→      { step: 6, title: 'تصميم النظم والمشاريع', description: 'بناء مشاريع كاملة وتعلم تصميم النظم والتحجيم.', topics: ['System Design Fundamentals', 'Scalability Patterns', 'Full-Stack Capstone Project', 'Code Review & Best Practices'] },
+   274→    ],
+   275→  },
+   276→  {
+   277→    id: 4,
+   278→    title: 'تطوير تطبيقات الموبايل',
+   279→    description: 'بناء تطبيقات موبايل متعددة المنصات باستخدام React Native أو Flutter',
+   280→    difficulty_level: 6,
+   281→    difficulty_label: 'متوسط-متقدم',
+   282→    icon: 'faMobileScreen',
+   283→    color_theme: 'neonGreen',
+   284→    students: '6.4K',
+   285→    duration: '7 أشهر',
+   286→    modules: 64,
+   287→    tag: 'Mobile',
+   288→    roadmap: [
+   289→      { step: 1, title: 'أساسيات البرمجة والموبايل', description: 'فهم بيئات تطوير الموبايل والفرق بين المنصات المختلفة.', topics: ['Mobile Dev Landscape', 'JavaScript/TypeScript Refresher', 'React Fundamentals', 'Mobile UI/UX Principles'] },
+   290→      { step: 2, title: 'React Native الأساسي', description: 'بناء واجهات مع React Native ومكوناتها الأساسية.', topics: ['Expo & React Native Setup', 'Core Components (View, Text, Image)', 'StyleSheet & Flexbox', 'Navigation (React Navigation)'] },
+   291→      { step: 3, title: 'التصميم وتجربة المستخدم', description: 'تصميم واجهات جذابة ومتجاوبة لمنصات iOS و Android.', topics: ['Platform-specific Design', 'Responsive Layouts', 'Custom Animations (Reanimated)', 'Dark Mode & Theming'] },
+   292→      { step: 4, title: 'إدارة الحالة والبيانات', description: 'إدارة حالة التطبيق والاتصال بالـ APIs والتخزين المحلي.', topics: ['State Management (Zustand/MobX)', 'API Integration & Fetching', 'AsyncStorage & SQLite', 'Offline-first Architecture'] },
+   293→      { step: 5, title: 'الميزات الأصلية', description: 'الوصول لميزات الجهاز مثل الكاميرا والـ GPS والإشعارات.', topics: ['Camera & Image Picker', 'Geolocation & Maps', 'Push Notifications', 'Biometric Authentication'] },
+   294→      { step: 6, title: 'الاختبار والنشر', description: 'اختبار التطبيق ونشره على متجري App Store و Google Play.', topics: ['Unit & Integration Testing', 'E2E Testing (Detox)', 'App Store Submission', 'OTA Updates & Analytics'] },
+   295→    ],
+   296→  },
+   297→  {
+   298→    id: 5,
+   299→    title: 'تعلم الآلة والشبكات العصبية',
+   300→    description: 'تعمق في تعلم الآلة والشبكات العصبية ومعالجة اللغات ورؤية الحاسوب لبناء أنظمة ذكية',
+   301→    difficulty_level: 9,
+   302→    difficulty_label: 'خبير',
+   303→    icon: 'faBrain',
+   304→    color_theme: 'neonPurple',
+   305→    students: '5.7K',
+   306→    duration: '12 شهر',
+   307→    modules: 92,
+   308→    tag: 'AI/ML',
+   309→    roadmap: [
+   310→      { step: 1, title: 'الرياضيات لتعلم الآلة', description: 'بناء أساس رياضي قوي في الجبر الخطي والاحتمالات والتفاضل.', topics: ['Linear Algebra & Matrices', 'Probability & Bayes Theorem', 'Calculus & Gradient Descent', 'Optimization Techniques'] },
+   311→      { step: 2, title: 'Python لعلوم البيانات', description: 'إتقان Python والأدوات الأساسية لتحليل البيانات.', topics: ['Python Advanced Concepts', 'NumPy & Pandas', 'Jupyter Notebooks', 'Data Cleaning & Preprocessing'] },
+   312→      { step: 3, title: 'تعلم الآلة الكلاسيكي', description: 'فهم خوارزميات التعلم التقليدية والتدريب والتقييم.', topics: ['Supervised Learning (SVM, RF)', 'Unsupervised Learning (K-Means)', 'Cross-Validation & Metrics', 'Scikit-learn Pipelines'] },
+   313→      { step: 4, title: 'التعلم العميق', description: 'بناء شبكات عصبية عميقة مع PyTorch أو TensorFlow.', topics: ['Neural Networks Fundamentals', 'CNN & Image Classification', 'RNN & LSTM Sequences', 'PyTorch / TensorFlow'] },
+   314→      { step: 5, title: 'معالجة اللغات الطبيعية', description: 'تقنيات NLP المتقدمة ونماذج Transformers و LLMs.', topics: ['Text Processing & Tokenization', 'Word Embeddings & Transformers', 'Fine-tuning LLMs', 'Prompt Engineering & RAG'] },
+   315→      { step: 6, title: 'رؤية الحاسوب', description: 'تطبيقات CV من الكشف عن الأجسام إلى التوليد.', topics: ['Object Detection (YOLO)', 'Image Segmentation', 'GANs & Image Generation', 'Video Analysis'] },
+   316→      { step: 7, title: 'MLOps والإنتاج', description: 'نشر نماذج تعلم الآلة في الإنتاج ومراقبتها وتحديثها.', topics: ['Model Serving & APIs', 'MLflow & Experiment Tracking', 'Model Monitoring & Drift', 'Responsible ML & Ethics'] },
+   317→    ],
+   318→  },
+   319→  {
+   320→    id: 6,
+   321→    title: 'علم البيانات والتحليلات',
+   322→    description: 'تحليل البيانات الضخمة وبناء النماذج التنبؤية واستخراج الرؤى القيمة',
+   323→    difficulty_level: 7,
+   324→    difficulty_label: 'متقدم',
+   325→    icon: 'faChartLine',
+   326→    color_theme: 'neonGreen',
+   327→    students: '8.2K',
+   328→    duration: '8 أشهر',
+   329→    modules: 68,
+   330→    tag: 'بيانات',
+   331→    roadmap: [
+   332→      { step: 1, title: 'الإحصاء والاحتمالات', description: 'بناء أساس إحصائي قوي لفهم البيانات واستخلاص النتائج.', topics: ['Descriptive Statistics', 'Probability Distributions', 'Hypothesis Testing', 'Confidence Intervals'] },
+   333→      { step: 2, title: 'معالجة البيانات مع Python', description: 'إتقان أدوات تحليل ومعالجة البيانات.', topics: ['Python & Pandas Mastery', 'Data Wrangling & Cleaning', 'SQL Advanced Queries', 'Data Types & Schema Design'] },
+   334→      { step: 3, title: 'التصوير البياني', description: 'بناء تصورات متقدمة تفاعلية لتمثيل البيانات.', topics: ['Matplotlib & Seaborn', 'Plotly & Interactive Charts', 'Dashboarding with Streamlit', 'Geospatial Visualization'] },
+   335→      { step: 4, title: 'تعلم الآلة للتحليلات', description: 'تطبيق خوارزميات ML على مشاكل أعمال واقعية.', topics: ['Regression & Classification', 'Clustering & Segmentation', 'Time Series Forecasting', 'A/B Testing & Experimentation'] },
+   336→      { step: 5, title: 'البيانات الضخمة', description: 'معالجة كميات ضخمة من البيانات مع أدوات Big Data.', topics: ['Apache Spark & PySpark', 'Data Lake Architecture', 'ETL Pipelines', 'Cloud Data (AWS/GCP)'] },
+   337→      { step: 6, title: 'ذكاء الأعمال والسرد', description: 'تحويل البيانات لقرارات أعمال مع Storytelling و BI.', topics: ['Business Intelligence Tools', 'Data Storytelling', 'KPI Design & Metrics', 'Executive Reporting & Dashboards'] },
+   338→    ],
+   339→  },
+   340→  {
+   341→    id: 7,
+   342→    title: 'الأمن السيبراني الهجومي',
+   343→    description: 'تعلم تقنيات الاختراق الأخلاقي والاستغلال واختبار الأمان من منظور المهاجم',
+   344→    difficulty_level: 9,
+   345→    difficulty_label: 'خبير',
+   346→    icon: 'faBug',
+   347→    color_theme: 'neonRed',
+   348→    students: '3.1K',
+   349→    duration: '9 أشهر',
+   350→    modules: 78,
+   351→    tag: 'Red Team',
+   352→    roadmap: [
+   353→      { step: 1, title: 'أساسيات الشبكات والأنظمة', description: 'فهم عميق لبنية الشبكات والبروتوكولات ونظام Linux.', topics: ['OSI & TCP/IP Models', 'Network Protocols & Ports', 'Linux Administration & CLI', 'Bash Scripting'] },
+   354→      { step: 2, title: 'الاستطلاع وجمع المعلومات', description: 'تقنيات OSINT والفحص لاكتشاف الأهداف ونقاط الضعف.', topics: ['Passive & Active Recon', 'OSINT Techniques & Tools', 'Nmap & Network Scanning', 'DNS & Subdomain Enumeration'] },
+   355→      { step: 3, title: 'تقييم الثغرات', description: 'اكتشاف وتصنيف الثغرات الأمنية وتقييم خطورتها.', topics: ['Vulnerability Scanning (Nessus)', 'CVE Analysis & Exploit-DB', 'Web Vulnerability Scanning', 'Misconfiguration Detection'] },
+   356→      { step: 4, title: 'تقنيات الاستغلال', description: 'تعلم استغلال الثغرات مع Metasploit وأدوات أخرى.', topics: ['Metasploit Framework', 'Privilege Escalation (Linux/Win)', 'Buffer Overflow Basics', 'Password Attacks & Cracking'] },
+   357→      { step: 5, title: 'أمان تطبيقات الويب', description: 'اختبار أمان تطبيقات الويب و OWASP Top 10.', topics: ['SQL Injection & XSS', 'CSRF & SSRF Attacks', 'API Security Testing', 'Burp Suite & OWASP ZAP'] },
+   358→      { step: 6, title: 'عمليات الفريق الأحمر', description: 'تنفيذ عمليات Red Team كاملة وكتابة التقارير.', topics: ['Active Directory Attacks', 'Social Engineering', 'Red Team Engagement Planning', 'Reporting & Remediation Guidance'] },
+   359→    ],
+   360→  },
+   361→  {
+   362→    id: 8,
+   363→    title: 'الأمن السيبراني الدفاعي',
+   364→    description: 'بناء وتشغيل أنظمة الدفاع السيبراني ومراقبة التهديدات والاستجابة للحوادث',
+   365→    difficulty_level: 8,
+   366→    difficulty_label: 'متقدم جداً',
+   367→    icon: 'faShieldHalved',
+   368→    color_theme: 'neonBlue',
+   369→    students: '2.8K',
+   370→    duration: '8 أشهر',
+   371→    modules: 72,
+   372→    tag: 'Blue Team',
+   373→    roadmap: [
+   374→      { step: 1, title: 'أساسيات الأمن والشبكات', description: 'تأسيس قوي في مبادئ الأمن والشبكات والتهديدات.', topics: ['Security Fundamentals (CIA)', 'Network Architecture & Firewalls', 'Linux & Windows Security', 'Security Frameworks (NIST)'] },
+   375→      { step: 2, title: 'المراقبة الأمنية و SIEM', description: 'إعداد أنظمة مراقبة الأمن وجمع وتحليل السجلات.', topics: ['SIEM Architecture & Setup', 'Log Collection & Parsing', 'Security Alerts & Correlation', 'Splunk / ELK Stack'] },
+   376→      { step: 3, title: 'الاستجابة للحوادث', description: 'التعامل مع الحوادث الأمنية والتحقيق الجنائي الرقمي.', topics: ['Incident Response Lifecycle', 'Digital Forensics Techniques', 'Memory & Disk Analysis', 'Evidence Collection & Chain of Custody'] },
+   377→      { step: 4, title: 'الاستخبارات التهديدية', description: 'تتبع التهديدات المتقدمة والبحث عنها (Threat Hunting).', topics: ['Threat Intelligence Platforms', 'IOC & TTP Analysis', 'MITRE ATT&CK Framework', 'Proactive Threat Hunting'] },
+   378→      { step: 5, title: 'أمان السحابة والتحصين', description: 'تأمين البنية التحتية السحابية وتحصين الأنظمة.', topics: ['AWS/Azure Security', 'Container Security (Docker/K8s)', 'Hardening Benchmarks (CIS)', 'Zero Trust Architecture'] },
+   379→      { step: 6, title: 'هندسة الأمن والامتثال', description: 'تصميم بنية أمنية شاملة وضمان الامتثال التنظيمي.', topics: ['Security Architecture Design', 'Compliance (GDPR, PCI-DSS)', 'Risk Assessment & Management', 'Security Awareness Programs'] },
+   380→    ],
+   381→  },
+   382→  {
+   383→    id: 9,
+   384→    title: 'تصميم واجهات وتجربة المستخدم',
+   385→    description: 'إتقان تصميم واجهات المستخدم وتجربة الاستخدام من البحث إلى النماذج التفاعلية',
+   386→    difficulty_level: 4,
+   387→    difficulty_label: 'متوسط',
+   388→    icon: 'faWandMagicSparkles',
+   389→    color_theme: 'neonPink',
+   390→    students: '10.1K',
+   391→    duration: '6 أشهر',
+   392→    modules: 56,
+   393→    tag: 'UI/UX',
+   394→    badge: 'مطلوب',
+   395→    roadmap: [
+   396→      { step: 1, title: 'أساسيات التصميم', description: 'تأسيس قوي في مبادئ التصميم البصري ونظرية الألوان والطباعة والتكوين.', topics: ['Design Principles & Gestalt', 'Color Theory & Psychology', 'Typography & Hierarchy', 'Composition & Layout'] },
+   397→      { step: 2, title: 'أبحاث المستخدمين', description: 'تعلم منهجيات البحث لفهم احتياجات المستخدمين وسلوكياتهم ودوافعهم.', topics: ['User Interviews & Surveys', 'Personas & Empathy Maps', 'Journey Mapping', 'Competitive Analysis'] },
+   398→      { step: 3, title: 'تصميم واجهات المستخدم (UI)', description: 'إتقان أدوات التصميم وبناء أنظمة مكونات متسقة واحترافية.', topics: ['Figma Mastery', 'Component Libraries & Design Systems', 'Responsive & Adaptive Design', 'Accessibility Standards (WCAG)'] },
+   399→      { step: 4, title: 'تصميم تجربة المستخدم (UX)', description: 'تصميم تدفقات المستخدم وهيكلة المعلومات والسلكفرام والنماذج الأولية.', topics: ['Information Architecture', 'Wireframing & User Flows', 'Interaction Design Patterns', 'Heuristic Evaluation'] },
+   400→      { step: 5, title: 'النماذج التفاعلية والحركات', description: 'بناء نماذج تفاعلية متقدمة مع حركات دقيقة وانتقالات سلسة.', topics: ['High-fidelity Prototyping', 'Micro-interactions & Animations', 'Figma Prototyping & Smart Animate', 'Lottie & Motion Design'] },
+   401→      { step: 6, title: 'اختبار الاستخدام والتحليل', description: 'إجراء اختبارات الاستخدام وتحليل البيانات لتحسين التصميم.', topics: ['Usability Testing Methods', 'A/B Testing & Analytics', 'Heatmaps & Session Recording', 'Data-driven Design Decisions'] },
+   402→      { step: 7, title: 'بناء معرض الأعمال', description: 'توثيق المشاريع في دراسات حالة احترافية والاستعداد لسوق العمل.', topics: ['Case Study Writing', 'Portfolio Website Design', 'Design Presentation Skills', 'Freelancing & Job Hunting'] },
+   403→    ],
+   404→  },
+   405→  {
+   406→    id: 10,
+   407→    title: 'هندسة العمليات والحوسبة السحابية',
+   408→    description: 'إتقان DevOps والبنية التحتية ككود والحاويات والتنسيق والخدمات السحابية',
+   409→    difficulty_level: 7,
+   410→    difficulty_label: 'متقدم',
+   411→    icon: 'faGears',
+   412→    color_theme: 'neonGreen',
+   413→    students: '4.9K',
+   414→    duration: '9 أشهر',
+   415→    modules: 82,
+   416→    tag: 'DevOps',
+   417→    badge: 'متقدم',
+   418→    roadmap: [
+   419→      { step: 1, title: 'أساسيات Linux والشبكات', description: 'بناء أساس قوي في إدارة Linux والشبكات وسطر الأوامر.', topics: ['Linux Administration & CLI', 'Networking & DNS & HTTP', 'Bash Scripting & Automation', 'SSH & Security Basics'] },
+   420→      { step: 2, title: 'Git وتحكم الإصدارات', description: 'إتقان Git واستراتيجيات التفريع وسير عمل الفرق.', topics: ['Git Advanced Workflows', 'Branching Strategies (GitFlow/Trunk)', 'Code Review Practices', 'Monorepo vs Polyrepo'] },
+   421→      { step: 3, title: 'الحاويات و Docker', description: 'بناء وإدارة الحاويات مع Docker و Docker Compose.', topics: ['Docker Fundamentals & Dockerfile', 'Multi-stage Builds & Optimization', 'Docker Compose & Networking', 'Container Registry & Security'] },
+   422→      { step: 4, title: 'التنسيق مع Kubernetes', description: 'نشر وإدارة التطبيقات الموزعة باستخدام Kubernetes.', topics: ['K8s Architecture & Core Concepts', 'Pods, Services & Deployments', 'ConfigMaps, Secrets & Ingress', 'Helm Charts & Operators'] },
+   423→      { step: 5, title: 'CI/CD والبنية التحتية ككود', description: 'أتمتة خطوط الأنابيب وإدارة البنية التحتية بالكود.', topics: ['GitHub Actions / GitLab CI', 'Terraform & IaC Principles', 'ArgoCD & GitOps', 'Pipeline Security & Scanning'] },
+   424→      { step: 6, title: 'الخدمات السحابية', description: 'تصميم وإدارة البنية التحتية على AWS أو GCP أو Azure.', topics: ['AWS Core Services (EC2, S3, RDS)', 'Cloud Architecture Patterns', 'Cost Optimization Strategies', 'Serverless & Lambda Functions'] },
+   425→      { step: 7, title: 'المراقبة والاستجابة للحوادث', description: 'إعداد أنظمة المراقبة والتنبيهات والاستجابة الفعالة للحوادث.', topics: ['Prometheus & Grafana', 'ELK Stack & Log Management', 'Alerting & On-call Practices', 'SLOs, SLIs & Error Budgets'] },
+   426→      { step: 8, title: 'أمان DevOps والامتثال', description: 'دمج الأمان في خطوط الأنابيب وضمان الامتثال التنظيمي.', topics: ['DevSecOps Practices', 'Container Image Scanning', 'Secrets Management (Vault)', 'Compliance Automation & Audit'] },
+   427→    ],
+   428→  },
+   429→  {
+   430→    id: 11,
+   431→    title: 'تطوير الألعاب',
+   432→    description: 'تعلم بناء الألعاب ثنائية وثلاثية الأبعاد باستخدام Unity و Unreal',
+   433→    difficulty_level: 8,
+   434→    difficulty_label: 'متقدم جداً',
+   435→    icon: 'faGamepad',
+   436→    color_theme: 'neonYellow',
+   437→    students: '3.6K',
+   438→    duration: '10 أشهر',
+   439→    modules: 88,
+   440→    tag: 'Game Dev',
+   441→    badge: 'جديد',
+   442→    roadmap: [
+   443→      { step: 1, title: 'أساسيات تطوير الألعاب', description: 'فهم مبادئ تطوير الألعاب وحلقة اللعبة والرياضيات الأساسية.', topics: ['Game Design Fundamentals', 'Game Loop & Architecture', 'Math for Games (Vectors, Matrices)', 'Game Engines Landscape'] },
+   444→      { step: 2, title: 'محرك Unity و C#', description: 'بناء ألعاب مع Unity وإتقان البرمجة بـ C#.', topics: ['Unity Editor & Workflow', 'C# Scripting in Unity', 'GameObjects & Components', 'Scenes & Prefabs'] },
+   445→      { step: 3, title: 'الفيزياء والرسومات', description: 'تطبيق الفيزياء الواقعية والشيدرز والمواد في الألعاب.', topics: ['Physics Engine & Colliders', 'Rigidbodies & Raycasting', 'Shader Graph & Materials', 'Lighting & Post-processing'] },
+   446→      { step: 4, title: 'تصميم المستويات والعوالم', description: 'بناء مستويات ممتعة وبيئات لعب جذابة.', topics: ['Level Design Principles', 'Procedural Generation', 'Environment Art & Terrain', 'Navigation & Pathfinding'] },
+   447→      { step: 5, title: 'الذكاء الآلي في الألعاب', description: 'برمجة سلوك الشخصيات والأعداء بشجرة السلوك والحالات.', topics: ['Behavior Trees & FSM', 'NPC AI & Pathfinding (A*)', 'Flocking & Group Behaviors', 'Machine Learning in Games (ML-Agents)'] },
+   448→      { step: 6, title: 'اللعب الجماعي والشبكات', description: 'بناء أنظمة متعددة اللاعبين ومعماريات الخوادم.', topics: ['Multiplayer Architecture', 'Netcode & State Synchronization', 'Server-authoritative Design', 'Matchmaking & Lobbies'] },
+   449→      { step: 7, title: 'الصوت والتأثيرات البصرية', description: 'إضافة مؤثرات صوتية وبصرية احترافية للعبة.', topics: ['Audio Design & Mixing', 'Particle Systems & VFX', 'Cinematics & Cutscenes', 'UI/UX for Games'] },
+   450→      { step: 8, title: 'النشر والتحسين والتوزيع', description: 'تحسين الأداء ونشر اللعبة على المنصات المختلفة.', topics: ['Performance Profiling & Optimization', 'Platform-specific Builds', 'Monetization Strategies', 'Steam / Mobile Store Publishing'] },
+   451→    ],
+   452→  },
+   453→  {
+   454→    id: 12,
+   455→    title: 'إدارة المنتجات الرقمية',
+   456→    description: 'تعلم قيادة المنتجات الرقمية من الفكرة إلى الإطلاق والنمو',
+   457→    difficulty_level: 6,
+   458→    difficulty_label: 'متوسط-متقدم',
+   459→    icon: 'faSitemap',
+   460→    color_theme: 'neonIce',
+   461→    students: '5.3K',
+   462→    duration: '6 أشهر',
+   463→    modules: 52,
+   464→    tag: 'Product',
+   465→    badge: 'شائع',
+   466→    roadmap: [
+   467→      { step: 1, title: 'أساسيات إدارة المنتجات', description: 'فهم دور مدير المنتج ودورة حياة المنتج وأساسيات السوق.', topics: ['Product Manager Role & Responsibilities', 'Product Lifecycle Management', 'Market Research & Competitor Analysis', 'Business Model Canvas'] },
+   468→      { step: 2, title: 'استراتيجية المنتج', description: 'بناء رؤية واستراتيجية واضحة للمنتج وتحديد الأهداف.', topics: ['Product Vision & Strategy', 'OKRs & KPIs Setting', 'Roadmap Planning & Prioritization', 'Stakeholder Management'] },
+   469→      { step: 3, title: 'اكتشاف المنتج والتحقق', description: 'التحقق من فرضيات المنتج وبناء ما يحتاجه المستخدمون فعلاً.', topics: ['Product Discovery Frameworks', 'User Interviews & Validation', 'MVP & Lean Startup Methodology', 'Problem-Solution Fit'] },
+   470→      { step: 4, title: 'تخطيط وتصميم التجربة', description: 'التعاون مع فريق التصميم وكتابة متطلبات المستخدم بوضوح.', topics: ['User Stories & Acceptance Criteria', 'Wireframes & UX Collaboration', 'PRD Writing (Product Requirements)', 'Backlog Grooming & Sprint Planning'] },
+   471→      { step: 5, title: 'التحليل والبيانات', description: 'اتخاذ قرارات مبنية على البيانات وتحليل المقاييس الرئيسية.', topics: ['Product Analytics Tools (Amplitude, Mixpanel)', 'A/B Testing & Experimentation', 'Funnel Analysis & Retention', 'Data-driven Decision Making'] },
+   472→      { step: 6, title: 'إطلاق المنتج', description: 'التخطيط للاطلاق والتنسيق بين الفرق وضمان النجاح.', topics: ['Go-to-Market Strategy', 'Launch Checklist & Coordination', 'Marketing & Growth Collaboration', 'Post-launch Monitoring'] },
+   473→      { step: 7, title: 'النمو والتحسين المستمر', description: 'قياس النجاح وتحسين المنتج باستمرار واستراتيجيات النمو.', topics: ['Growth Hacking Strategies', 'Churn Analysis & Retention', 'Feature Prioritization (RICE, ICE)', 'Product-Led Growth'] },
+   474→    ],
+   475→  },
+   476→  {
+   477→    id: 13,
+   478→    title: 'هندسة البيانات',
+   479→    description: 'بناء وإدارة أنابيب البيانات ومستودعاتها ومعالجة البيانات الضخمة',
+   480→    difficulty_level: 7,
+   481→    difficulty_label: 'متقدم',
+   482→    icon: 'faCubes',
+   483→    color_theme: 'neonPurple',
+   484→    students: '3.8K',
+   485→    duration: '9 أشهر',
+   486→    modules: 76,
+   487→    tag: 'Data Eng',
+   488→    badge: 'متقدم',
+   489→    roadmap: [
+   490→      { step: 1, title: 'أساسيات البيانات والبرمجة', description: 'بناء أساس قوي في Python و SQL وتنسيقات البيانات المختلفة.', topics: ['Python for Data Engineering', 'SQL Deep Dive (Joins, Window Functions)', 'Data Formats (CSV, JSON, Parquet)', 'Linux & CLI for Data Pipelines'] },
+   491→      { step: 2, title: 'قواعد البيانات المتقدمة', description: 'إتقان قواعد البيانات العلائقية وغير العلائقية ونمذجة البيانات.', topics: ['PostgreSQL Advanced & Partitioning', 'MongoDB & Document Databases', 'Data Modeling & Schema Design', 'Database Performance Tuning'] },
+   492→      { step: 3, title: 'معالجة البيانات و ETL', description: 'بناء أنابيب استخراج وتحويل وتحميل البيانات بأدوات احترافية.', topics: ['ETL/ELT Pipeline Design', 'Apache Airflow & Orchestration', 'Data Transformation (dbt)', 'Error Handling & Idempotency'] },
+   493→      { step: 4, title: 'معالجة البيانات الضخمة', description: 'التعامل مع كميات ضخمة من البيانات باستخدام أدوات Big Data.', topics: ['Apache Spark & PySpark', 'Hadoop Ecosystem (HDFS, Hive)', 'Distributed Computing Concepts', 'Batch vs Stream Processing'] },
+   494→      { step: 5, title: 'مستودعات البيانات وبحيراتها', description: 'تصميم مستودعات بيانات وبحيرات بيانات على السحابة.', topics: ['Data Warehouse Design (Snowflake, BigQuery)', 'Data Lake Architecture (S3, ADLS)', 'Dimensional Modeling (Star Schema)', 'Lakehouse Pattern (Databricks)'] },
+   495→      { step: 6, title: 'البث والمعالجة الآنية', description: 'معالجة البيانات في الوقت الحقيقي مع Kafka وأنظمة البث.', topics: ['Apache Kafka & Event Streaming', 'Stream Processing (Flink, Spark Streaming)', 'Change Data Capture (CDC)', 'Real-time Dashboarding'] },
+   496→      { step: 7, title: 'هندسة البنية التحتية للبيانات', description: 'تصميم بنية تحتية متكاملة للبيانات مع DataOps والحوكمة.', topics: ['Cloud Data Infrastructure (AWS/GCP)', 'DataOps & CI/CD for Data', 'Data Governance & Cataloging', 'Data Quality & Lineage'] },
+   497→      { step: 8, title: 'أمن وخصوصية البيانات', description: 'تأمين البيانات وضمان الخصوصية والامتثال التنظيمي.', topics: ['Data Encryption & Masking', 'Access Control & RBAC', 'Privacy Regulations (GDPR, CCPA)', 'Data Compliance Automation'] },
+   498→    ],
+   499→  },
+   500→  {
+   501→    id: 14,
+   502→    title: 'اختبار البرمجيات وضمان الجودة',
+   503→    description: 'إتقان منهجيات اختبار البرمجيات من الاختبار اليدوي إلى الأتمتة',
+   504→    difficulty_level: 5,
+   505→    difficulty_label: 'متوسط',
+   506→    icon: 'faVial',
+   507→    color_theme: 'neonOrange',
+   508→    students: '4.2K',
+   509→    duration: '7 أشهر',
+   510→    modules: 62,
+   511→    tag: 'QA',
+   512→    badge: 'مطلوب',
+   513→    roadmap: [
+   514→      { step: 1, title: 'أساسيات اختبار البرمجيات', description: 'فهم مبادئ الاختبار وأنواعه ودورة حياة تطوير البرمجيات.', topics: ['Testing Fundamentals & Principles', 'Test Types (Unit, Integration, E2E)', 'SDLC & Testing Lifecycle', 'Bug Lifecycle & Defect Tracking'] },
+   515→      { step: 2, title: 'الاختبار اليدوي وتصميم الاختبارات', description: 'كتابة حالات اختبار فعالة وإجراء اختبارات استكشافية شاملة.', topics: ['Test Case Design Techniques', 'Equivalence & Boundary Value Analysis', 'Exploratory Testing & Session-based', 'Test Planning & Strategy Documents'] },
+   516→      { step: 3, title: 'أتمتة الاختبار الوظيفي', description: 'بناء أطر اختبار آلي باستخدام Playwright أو Cypress.', topics: ['Playwright / Cypress Setup', 'Page Object Model Pattern', 'Test Data Management', 'Parallel Execution & Reporting'] },
+   517→      { step: 4, title: 'اختبار APIs والأداء', description: 'اختبار واجهات البرمجة وقياس أداء التطبيقات تحت الضغط.', topics: ['API Testing (Postman, REST Client)', 'Contract Testing (Pact)', 'Performance Testing (k6, JMeter)', 'Load & Stress Testing Strategies'] },
+   518→      { step: 5, title: 'الاختبار في CI/CD', description: 'دمج الاختبارات الآلية في خطوط الأنابيب وضمان الجودة المستمرة.', topics: ['CI/CD Test Pipeline Integration', 'Test Gates & Quality Policies', 'Flaky Test Management', 'Test Coverage & Reporting (Allure)'] },
+   519→      { step: 6, title: 'اختبار الموبايل والأمان', description: 'اختبار تطبيقات الموبايل واختبارات الأمان الأساسية.', topics: ['Mobile Testing (Appium, Detox)', 'Cross-browser & Cross-device Testing', 'Security Testing Basics (OWASP)', 'Accessibility Testing'] },
+   520→      { step: 7, title: 'إدارة الجودة والعمليات', description: 'بناء ثقافة جودة وقياس فعالية الاختبار وتحسين العمليات.', topics: ['QA Metrics & Dashboards', 'Shift-left Testing Culture', 'Risk-based Testing', 'Quality Process Improvement'] },
+   521→    ],
+   522→  },
+   523→  {
+   524→    id: 15,
+   525→    title: 'تطوير البلوك تشين و Web3',
+   526→    description: 'تعلم بناء تطبيقات لامركزية وعقود ذكية على Ethereum',
+   527→    difficulty_level: 8,
+   528→    difficulty_label: 'متقدم جداً',
+   529→    icon: 'faEthereum',
+   530→    color_theme: 'neonNavy',
+   531→    students: '2.1K',
+   532→    duration: '8 أشهر',
+   533→    modules: 70,
+   534→    tag: 'Web3',
+   535→    badge: 'جديد',
+   536→    roadmap: [
+   537→      { step: 1, title: 'أساسيات البلوكتشين', description: 'فهم تقنية البلوكتشين وآليات الإجماع والتشفير الأساسي.', topics: ['Blockchain Architecture & Mechanics', 'Consensus Mechanisms (PoW, PoS)', 'Cryptographic Hashing & Signatures', 'Ethereum Ecosystem & EVM'] },
+   538→      { step: 2, title: 'العقود الذكية مع Solidity', description: 'كتابة ونشر عقود ذكية احترافية باستخدام Solidity.', topics: ['Solidity Fundamentals & Syntax', 'Remix IDE & Hardhat Setup', 'Contract Structure & Data Types', 'Events, Modifiers & Error Handling'] },
+   539→      { step: 3, title: 'تطوير DApps', description: 'بناء تطبيقات لامركزية تتواصل مع العقود الذكية عبر المتصفح.', topics: ['ethers.js / viem & web3.js', 'Wallet Integration (MetaMask, WalletConnect)', 'Frontend DApp Architecture', 'The Graph & Data Indexing'] },
+   540→      { step: 4, title: 'معايير الرموز و DeFi', description: 'إنشاء رموز قابلة للاستبدال وغير قابلة للاستبدال وبناء بروتوكولات مالية.', topics: ['ERC-20 Token Development', 'ERC-721 & ERC-1155 (NFTs)', 'DeFi Protocols (AMM, Lending)', 'Yield Farming & Staking Contracts'] },
+   541→      { step: 5, title: 'أمن العقود الذكية', description: 'كشف وإصلاح الثغرات الأمنية وإجراء عمليات التدقيق.', topics: ['Common Vulnerabilities (Reentrancy, Overflow)', 'OpenZeppelin Security Libraries', 'Static Analysis (Slither, Mythril)', 'Audit Methodology & Best Practices'] },
+   542→      { step: 6, title: 'حلول التوسع و Layer 2', description: 'فهم حلول الطبقة الثانية وتقنيات التوسع لتحسين الأداء.', topics: ['Rollups (Optimistic, ZK)', 'Sidechains & AppChains', 'Cross-chain Bridges & Interoperability', 'Gas Optimization Techniques'] },
+   543→      { step: 7, title: 'بناء وإطلاق المشاريع', description: 'اختبار ونشر المشاريع على الشبكة الرئيسية وبناء الحوكمة.', topics: ['Testing (Foundry, Waffle)', 'Testnet to Mainnet Deployment', 'DAO Governance & Tokenomics', 'Legal & Compliance Considerations'] },
+   544→    ],
+   545→  },
+   546→]
+   547→
+   548→/* ──────────────────────────────────────────────
+   549→   5. topicBadgeColors
+   550→   ────────────────────────────────────────────── */
+   551→export const topicBadgeColors = [
+   552→  { bg: 'bg-neon-blue/15', text: 'text-neon-blue', border: 'border-neon-blue/20' },
+   553→  { bg: 'bg-neon-purple/15', text: 'text-neon-purple', border: 'border-neon-purple/20' },
+   554→  { bg: 'bg-neon-green/15', text: 'text-neon-green', border: 'border-neon-green/20' },
+   555→  { bg: 'bg-neon-orange/15', text: 'text-neon-orange', border: 'border-neon-orange/20' },
+   556→  { bg: 'bg-neon-pink/15', text: 'text-neon-pink', border: 'border-neon-pink/20' },
+   557→  { bg: 'bg-neon-red/15', text: 'text-neon-red', border: 'border-neon-red/20' },
+   558→  { bg: 'bg-neon-yellow/15', text: 'text-neon-yellow', border: 'border-neon-yellow/20' },
+   559→  { bg: 'bg-neon-ice/15', text: 'text-neon-ice', border: 'border-neon-ice/20' },
+   560→  { bg: 'bg-neon-navy/15', text: 'text-neon-navy', border: 'border-neon-navy/20' },
+   561→]
+   562→
+   563→/* ──────────────────────────────────────────────
+   564→   6. Helper Functions
+   565→   ────────────────────────────────────────────── */
+   566→export function getDifficultyGradient(level: number): string {
+   567→  if (level >= 8) return 'from-red-500 to-neon-red'
+   568→  if (level >= 6) return 'from-neon-orange to-orange-400'
+   569→  if (level >= 4) return 'from-neon-blue to-cyan-400'
+   570→  return 'from-neon-green to-emerald-400'
+   571→}
+   572→
+   573→export function getDifficultyColorTag(level: number): string {
+   574→  if (level >= 8) return 'text-neon-red'
+   575→  if (level >= 6) return 'text-neon-orange'
+   576→  if (level >= 4) return 'text-neon-blue'
+   577→  return 'text-neon-green'
+   578→}
+   579→
+   580→export function getBadgeStyle(badge: string) {
+   581→  switch (badge) {
+   582→    case 'مطلوب': return 'bg-neon-red/15 text-neon-red border-neon-red/20'
+   583→    case 'متقدم': return 'bg-neon-orange/15 text-neon-orange border-neon-orange/20'
+   584→    case 'جديد': return 'bg-neon-green/15 text-neon-green border-neon-green/20'
+   585→    case 'شائع': return 'bg-neon-blue/15 text-neon-blue border-neon-blue/20'
+   586→    default: return 'bg-neon-purple/15 text-neon-purple border-neon-purple/20'
+   587→  }
+   588→}
+   589→
+   590→/* ──────────────────────────────────────────────
+   591→   7. Stats Data (kept for potential future use)
+   592→   ────────────────────────────────────────────── */
+   593→export const stats = [
+   594→  { label: 'متعلّم نشط', value: '50K+' },
+   595→  { label: 'وحدة تعليمية', value: '400+' },
+   596→  { label: 'تقييم المتعلمين', value: '9.2' },
+   597→  { label: 'نسبة التوظيف', value: '92%' },
+   598→]
+   599→

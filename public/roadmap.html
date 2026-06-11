@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>خريطة الطريق - Kings Tech</title>
+  <title>Kings Tech - خارطة الطريق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
@@ -20,262 +23,316 @@
             'neon-red': '#ff3355',
             'neon-ice': '#7dd3fc',
             'neon-navy': '#6366f1',
-            'cyber-dark': '#0a0a12',
-            'cyber-darker': '#06060c',
-            'cyber-card': '#0f0f1a',
-            'cyber-card-hover': '#141425',
+            'cyber-dark': '#050505',
+            'cyber-darker': '#030308',
+            'cyber-card': '#0a0a15',
+            'cyber-card-hover': '#0f0f1e',
             'cyber-border': '#1a1a2e',
+          },
+          fontFamily: {
+            'tajawal': ['Tajawal', 'sans-serif'],
           }
         }
       }
     }
   </script>
   <style>
+    * { box-sizing: border-box; }
     body {
-      background: #0a0a12;
+      background: #050505;
       color: #e4e4ef;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Tajawal', sans-serif;
       overflow-x: hidden;
+      margin: 0;
+      padding: 0;
     }
 
-    .frozen-glass {
-      background: rgba(15, 15, 26, 0.5);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    .glass {
+      background: rgba(10, 10, 20, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.06);
     }
 
-    .frozen-glass-strong {
-      background: rgba(15, 15, 26, 0.75);
+    .glass-header {
+      background: rgba(10, 10, 20, 0.85);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
     }
 
-    .text-glow-blue {
-      text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.3);
+    .gradient-text {
+      background: linear-gradient(135deg, #00d4ff, #b44aff, #00ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .text-glow-purple {
-      text-shadow: 0 0 10px rgba(180, 74, 255, 0.5), 0 0 20px rgba(180, 74, 255, 0.3);
-    }
-
-    .glow-blue {
-      box-shadow: 0 0 15px rgba(0, 212, 255, 0.3), 0 0 30px rgba(0, 212, 255, 0.1);
-    }
-
-    .glow-purple {
-      box-shadow: 0 0 15px rgba(180, 74, 255, 0.3), 0 0 30px rgba(180, 74, 255, 0.1);
-    }
-
-    .cyber-grid {
-      background-image:
-        linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-
-    .scanlines {
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0, 0, 0, 0.03) 2px,
-        rgba(0, 0, 0, 0.03) 4px
-      );
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0a0a12;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(0, 212, 255, 0.2);
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(0, 212, 255, 0.4);
-    }
-
-    /* Particle Animation */
-    .particle {
-      position: fixed;
+    /* Hero blur orbs */
+    .hero-blur {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
       pointer-events: none;
-      z-index: 0;
-      opacity: 0.15;
-      color: #00d4ff;
-      font-size: 14px;
-      animation: floatUp linear infinite;
     }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.15;
-      }
-      90% {
-        opacity: 0.15;
-      }
-      100% {
-        transform: translateY(-100vh) rotate(360deg);
-        opacity: 0;
-      }
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -40px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-40px, 30px) scale(0.9); }
+      66% { transform: translate(25px, -35px) scale(1.05); }
     }
 
-    /* Step card expand/collapse */
-    .step-content {
-      max-height: 600px;
-      overflow: hidden;
-      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
-      opacity: 1;
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
     }
 
-    .step-content.collapsed {
-      max-height: 0;
-      opacity: 0;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes lineFlow {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 60px; }
+    }
+
+    /* Timeline */
+    .timeline-container {
+      position: relative;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, transparent, var(--neon-color), transparent);
+      background-size: 100% 60px;
+      animation: lineFlow 2s linear infinite;
+      border-radius: 2px;
+    }
+
+    .timeline-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: -4px;
+      width: 11px;
+      background: linear-gradient(180deg, transparent, var(--neon-color), transparent);
+      background-size: 100% 60px;
+      animation: lineFlow 2s linear infinite;
+      filter: blur(8px);
+      opacity: 0.5;
+      border-radius: 2px;
+    }
+
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -4px;
+      width: 11px;
+      background: linear-gradient(180deg, transparent, var(--neon-color), transparent);
+      background-size: 100% 60px;
+      animation: lineFlow 2s linear infinite;
+      filter: blur(8px);
+      opacity: 0.5;
+      border-radius: 2px;
+    }
+
+    .step-node {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .step-node:hover {
+      transform: scale(1.15);
     }
 
     .step-card {
+      background: rgba(10, 10, 20, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+      cursor: pointer;
       transition: all 0.3s ease;
     }
 
     .step-card:hover {
-      transform: translateX(-4px);
+      border-color: rgba(255,255,255,0.12);
+      transform: translateY(-2px);
     }
 
-    .step-card .chevron-icon {
+    .step-card .topics-container {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    .step-card.expanded .topics-container {
+      max-height: 400px;
+      opacity: 1;
+      margin-top: 16px;
+    }
+
+    .step-card .expand-icon {
       transition: transform 0.3s ease;
     }
 
-    .step-card.expanded .chevron-icon {
+    .step-card.expanded .expand-icon {
       transform: rotate(180deg);
     }
 
-    /* Timeline connector dot */
-    .connector-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid;
-      background: #0a0a12;
-      transition: all 0.3s ease;
-      position: absolute;
-      right: -40px;
-      top: 24px;
-      z-index: 2;
+    .topic-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      margin: 4px;
+      transition: all 0.2s ease;
+      border: 1px solid;
     }
 
-    .connector-dot.filled {
-      background: currentColor;
+    .topic-pill:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.2);
     }
 
-    /* Header */
-    .fixed-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: rgba(10, 10, 18, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    /* Difficulty bar */
+    .difficulty-track {
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
     }
 
-    /* Neon text helper */
-    .neon-text {
-      text-shadow: 0 0 7px currentColor, 0 0 15px currentColor;
+    .difficulty-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1.2s ease-out;
     }
 
-    /* Pulse animation for end marker */
-    @keyframes neonPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
+    /* Error state */
+    .error-state {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 40px;
     }
 
-    .neon-pulse {
-      animation: neonPulse 2s ease-in-out infinite;
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #1a1a2e; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2a2a4e; }
+
+    /* End marker */
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px var(--neon-color)) drop-shadow(0 0 20px var(--neon-color)); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 15px var(--neon-color)) drop-shadow(0 0 30px var(--neon-color)) drop-shadow(0 0 45px var(--neon-color)); }
     }
 
-    /* Badge styles */
-    .badge-required {
-      background: rgba(255, 51, 85, 0.15);
-      color: #ff3355;
-      border: 1px solid rgba(255, 51, 85, 0.3);
+    .end-star {
+      animation: starPulse 2s ease-in-out infinite;
     }
-    .badge-new {
-      background: rgba(0, 255, 136, 0.15);
-      color: #00ff88;
-      border: 1px solid rgba(0, 255, 136, 0.3);
+
+    /* Responsive zigzag layout */
+    @media (min-width: 768px) {
+      .timeline-step { display: flex; align-items: flex-start; gap: 32px; }
+      .timeline-step:nth-child(odd) { flex-direction: row; }
+      .timeline-step:nth-child(even) { flex-direction: row-reverse; }
+      .timeline-step:nth-child(odd) .step-card { text-align: right; }
+      .timeline-step:nth-child(even) .step-card { text-align: left; }
+      .step-card { flex: 1; }
     }
-    .badge-popular {
-      background: rgba(0, 212, 255, 0.15);
-      color: #00d4ff;
-      border: 1px solid rgba(0, 212, 255, 0.3);
+
+    @media (max-width: 767px) {
+      .timeline-step { display: flex; align-items: flex-start; gap: 20px; }
+      .step-card { flex: 1; }
     }
-    .badge-advanced {
-      background: rgba(180, 74, 255, 0.15);
-      color: #b44aff;
-      border: 1px solid rgba(180, 74, 255, 0.3);
+
+    /* Info bar items */
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
     }
+
+    /* Smooth page entrance */
+    @keyframes pageIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    main { animation: pageIn 0.5s ease-out; }
   </style>
 </head>
-<body class="cyber-grid scanlines min-h-screen">
+<body class="font-tajawal">
 
-  <!-- Fixed Header -->
-  <header class="fixed-header">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-crown text-neon-blue text-xl"></i>
-          <i class="fa-solid fa-link text-neon-purple text-sm"></i>
-        </div>
-        <span class="text-lg font-bold text-white">Kings Tech</span>
+  <!-- ════════════════ HEADER ════════════════ -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 group">
+          <div class="relative">
+            <i class="fa-solid fa-crown text-xl" style="color: #00d4ff; filter: drop-shadow(0 0 6px rgba(0,212,255,0.5));"></i>
+            <i class="fa-solid fa-link text-[10px] absolute -bottom-1 -left-1" style="color: #b44aff;"></i>
+          </div>
+          <span class="text-xl font-bold">
+            <span style="color: #00d4ff; text-shadow: 0 0 10px rgba(0,212,255,0.4);">Kings</span>
+            <span class="text-white"> Tech</span>
+          </span>
+        </a>
+
+        <!-- Back Button -->
+        <a href="index.html" class="glass px-5 py-2.5 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 flex items-center gap-2">
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+          العودة للرئيسية
+        </a>
       </div>
-      <a href="/" class="frozen-glass px-4 py-2 rounded-lg text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2">
-        <i class="fa-solid fa-arrow-right"></i>
-        العودة للرئيسية
-      </a>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main id="app" class="relative z-10 pt-20 pb-16"></main>
+  <!-- ════════════════ MAIN CONTENT ════════════════ -->
+  <main id="main-content" class="pt-20"></main>
 
-  <!-- Footer -->
-  <footer id="footer" class="relative z-10 border-t border-cyber-border" style="display:none;">
-    <div class="max-w-6xl mx-auto px-4 py-8">
-      <div class="flex flex-col items-center gap-4">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-crown text-neon-blue text-lg"></i>
-          <i class="fa-solid fa-link text-neon-purple text-xs"></i>
-          <span class="font-bold text-white">Kings Tech</span>
-        </div>
-        <div class="flex items-center gap-4">
-          <a href="#" class="text-gray-500 hover:text-neon-blue transition-colors"><i class="fa-brands fa-twitter text-lg"></i></a>
-          <a href="#" class="text-gray-500 hover:text-neon-purple transition-colors"><i class="fa-brands fa-discord text-lg"></i></a>
-          <a href="#" class="text-gray-500 hover:text-neon-green transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
-          <a href="#" class="text-gray-500 hover:text-neon-pink transition-colors"><i class="fa-brands fa-youtube text-lg"></i></a>
-          <a href="#" class="text-gray-500 hover:text-neon-orange transition-colors"><i class="fa-brands fa-telegram text-lg"></i></a>
-        </div>
-        <p class="text-gray-500 text-sm text-center">صنع بحب بواسطة عمر حمدي محمود &copy; Kings Tech 2026</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Particles Container -->
-  <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
-
+  <!-- ════════════════ JAVASCRIPT ════════════════ -->
   <script>
-    // Icon Map
+  document.addEventListener('DOMContentLoaded', () => {
+
+    /* ──────────────────────────────────────────────
+       1. Icon Map
+       ────────────────────────────────────────────── */
     const iconMap = {
       faShieldHalved: 'fa-solid fa-shield-halved',
       faCode: 'fa-solid fa-code',
@@ -305,7 +362,9 @@
       faEthereum: 'fa-brands fa-ethereum',
     };
 
-    // Color Theme Map
+    /* ──────────────────────────────────────────────
+       2. Color Theme Map
+       ────────────────────────────────────────────── */
     const colorThemes = {
       neonBlue: { hex: '#00d4ff', rgb: '0,212,255' },
       neonPurple: { hex: '#b44aff', rgb: '180,74,255' },
@@ -318,25 +377,27 @@
       neonNavy: { hex: '#6366f1', rgb: '99,102,241' },
     };
 
-    // Topic Badge Colors
-    const topicBadgeColors = [
-      { hex: '#00d4ff' },
-      { hex: '#b44aff' },
-      { hex: '#00ff88' },
-      { hex: '#ff6b2b' },
-      { hex: '#ff2d95' },
-      { hex: '#ff3355' },
-      { hex: '#ffe156' },
-      { hex: '#7dd3fc' },
-      { hex: '#6366f1' },
-    ];
+    /* ──────────────────────────────────────────────
+       3. Topic Tag Color Palette
+       ────────────────────────────────────────────── */
+    const topicColors = ['#00d4ff', '#b44aff', '#00ff88', '#ff6b2b', '#ff2d95', '#ff3355', '#ffe156', '#7dd3fc', '#6366f1'];
 
-    // Complete Fields Data
+    /* ──────────────────────────────────────────────
+       4. fieldsData — 15 Comprehensive Fields
+       ────────────────────────────────────────────── */
     const fieldsData = [
       {
-        id: 1, title: 'تطوير واجهات الويب', description: 'إتقان بناء واجهات مستخدم حديثة وتفاعلية باستخدام أحدث تقنيات الـ Front-end',
-        difficulty_level: 5, difficulty_label: 'متوسط', icon: 'faPalette', color_theme: 'neonBlue',
-        students: '12.3K', duration: '7 أشهر', modules: 72, tag: 'Front-end',
+        id: 1,
+        title: 'تطوير واجهات الويب',
+        description: 'إتقان بناء واجهات مستخدم حديثة وتفاعلية باستخدام أحدث تقنيات الـ Front-end',
+        difficulty_level: 5,
+        difficulty_label: 'متوسط',
+        icon: 'faPalette',
+        color_theme: 'neonBlue',
+        students: '12.3K',
+        duration: '7 أشهر',
+        modules: 72,
+        tag: 'Front-end',
         roadmap: [
           { step: 1, title: 'أساسيات الويب', description: 'تأسيس قوي في HTML5 و CSS3 وفهم بنية صفحات الويب والدلالات Semantic.', topics: ['HTML5 & Semantic Markup', 'CSS3 Fundamentals', 'Browser DevTools', 'Accessibility (a11y)'] },
           { step: 2, title: 'CSS المتقدم والتخطيط', description: 'إتقان Flexbox و Grid والتصميم المتجاوب والـ Animations والحركات.', topics: ['Flexbox & CSS Grid', 'Responsive Design', 'CSS Animations & Transitions', 'CSS Variables & Custom Properties'] },
@@ -348,9 +409,17 @@
         ],
       },
       {
-        id: 2, title: 'تطوير خوادم الويب', description: 'بناء خوادم و APIs قوية وقابلة للتوسع باستخدام Node.js أو Python',
-        difficulty_level: 6, difficulty_label: 'متوسط-متقدم', icon: 'faServer', color_theme: 'neonOrange',
-        students: '9.5K', duration: '8 أشهر', modules: 84, tag: 'Back-end',
+        id: 2,
+        title: 'تطوير خوادم الويب',
+        description: 'بناء خوادم و APIs قوية وقابلة للتوسع باستخدام Node.js أو Python',
+        difficulty_level: 6,
+        difficulty_label: 'متوسط-متقدم',
+        icon: 'faServer',
+        color_theme: 'neonOrange',
+        students: '9.5K',
+        duration: '8 أشهر',
+        modules: 84,
+        tag: 'Back-end',
         roadmap: [
           { step: 1, title: 'أساسيات البرمجة', description: 'اختر مسارك: Node.js أو Python وتعلم الأساسيات الصلبة.', topics: ['Node.js / Python Basics', 'Data Structures & Algorithms', 'Package Managers (npm/pip)', 'CLI & Scripting'] },
           { step: 2, title: 'قواعد البيانات', description: 'إتقان SQL و NoSQL ونمذجة البيانات والعلاقات.', topics: ['PostgreSQL & MySQL', 'MongoDB & Document DBs', 'ORMs (Prisma / SQLAlchemy)', 'Database Design & Normalization'] },
@@ -362,9 +431,17 @@
         ],
       },
       {
-        id: 3, title: 'تطوير الويب المتكامل', description: 'الجمع بين Front-end و Back-end لبناء تطبيقات ويب كاملة من الصفر حتى الإنتاج',
-        difficulty_level: 7, difficulty_label: 'متقدم', icon: 'faCodeBranch', color_theme: 'neonBlue',
-        students: '7.8K', duration: '10 أشهر', modules: 96, tag: 'Full-Stack',
+        id: 3,
+        title: 'تطوير الويب المتكامل',
+        description: 'الجمع بين Front-end و Back-end لبناء تطبيقات ويب كاملة من الصفر حتى الإنتاج',
+        difficulty_level: 7,
+        difficulty_label: 'متقدم',
+        icon: 'faCodeBranch',
+        color_theme: 'neonBlue',
+        students: '7.8K',
+        duration: '10 أشهر',
+        modules: 96,
+        tag: 'Full-Stack',
         roadmap: [
           { step: 1, title: 'أساسيات الويب الشاملة', description: 'تأسيس قوي في كل من Front-end و Back-end مع فهم HTTP والويب.', topics: ['HTML/CSS/JS Deep Dive', 'HTTP Protocol & REST', 'Git & Version Control', 'Command Line Mastery'] },
           { step: 2, title: 'أطر عمل الواجهة', description: 'إتقان React مع إدارة الحالة والتوجيه.', topics: ['React + TypeScript', 'State Management (Zustand)', 'Client-side Routing', 'API Integration & Fetching'] },
@@ -375,9 +452,17 @@
         ],
       },
       {
-        id: 4, title: 'تطوير تطبيقات الموبايل', description: 'بناء تطبيقات موبايل متعددة المنصات باستخدام React Native أو Flutter',
-        difficulty_level: 6, difficulty_label: 'متوسط-متقدم', icon: 'faMobileScreen', color_theme: 'neonGreen',
-        students: '6.4K', duration: '7 أشهر', modules: 64, tag: 'Mobile',
+        id: 4,
+        title: 'تطوير تطبيقات الموبايل',
+        description: 'بناء تطبيقات موبايل متعددة المنصات باستخدام React Native أو Flutter',
+        difficulty_level: 6,
+        difficulty_label: 'متوسط-متقدم',
+        icon: 'faMobileScreen',
+        color_theme: 'neonGreen',
+        students: '6.4K',
+        duration: '7 أشهر',
+        modules: 64,
+        tag: 'Mobile',
         roadmap: [
           { step: 1, title: 'أساسيات البرمجة والموبايل', description: 'فهم بيئات تطوير الموبايل والفرق بين المنصات المختلفة.', topics: ['Mobile Dev Landscape', 'JavaScript/TypeScript Refresher', 'React Fundamentals', 'Mobile UI/UX Principles'] },
           { step: 2, title: 'React Native الأساسي', description: 'بناء واجهات مع React Native ومكوناتها الأساسية.', topics: ['Expo & React Native Setup', 'Core Components (View, Text, Image)', 'StyleSheet & Flexbox', 'Navigation (React Navigation)'] },
@@ -388,9 +473,17 @@
         ],
       },
       {
-        id: 5, title: 'تعلم الآلة والشبكات العصبية', description: 'تعمق في تعلم الآلة والشبكات العصبية ومعالجة اللغات ورؤية الحاسوب لبناء أنظمة ذكية',
-        difficulty_level: 9, difficulty_label: 'خبير', icon: 'faBrain', color_theme: 'neonPurple',
-        students: '5.7K', duration: '12 شهر', modules: 92, tag: 'AI/ML',
+        id: 5,
+        title: 'تعلم الآلة والشبكات العصبية',
+        description: 'تعمق في تعلم الآلة والشبكات العصبية ومعالجة اللغات ورؤية الحاسوب لبناء أنظمة ذكية',
+        difficulty_level: 9,
+        difficulty_label: 'خبير',
+        icon: 'faBrain',
+        color_theme: 'neonPurple',
+        students: '5.7K',
+        duration: '12 شهر',
+        modules: 92,
+        tag: 'AI/ML',
         roadmap: [
           { step: 1, title: 'الرياضيات لتعلم الآلة', description: 'بناء أساس رياضي قوي في الجبر الخطي والاحتمالات والتفاضل.', topics: ['Linear Algebra & Matrices', 'Probability & Bayes Theorem', 'Calculus & Gradient Descent', 'Optimization Techniques'] },
           { step: 2, title: 'Python لعلوم البيانات', description: 'إتقان Python والأدوات الأساسية لتحليل البيانات.', topics: ['Python Advanced Concepts', 'NumPy & Pandas', 'Jupyter Notebooks', 'Data Cleaning & Preprocessing'] },
@@ -402,9 +495,17 @@
         ],
       },
       {
-        id: 6, title: 'علم البيانات والتحليلات', description: 'تحليل البيانات الضخمة وبناء النماذج التنبؤية واستخراج الرؤى القيمة',
-        difficulty_level: 7, difficulty_label: 'متقدم', icon: 'faChartLine', color_theme: 'neonGreen',
-        students: '8.2K', duration: '8 أشهر', modules: 68, tag: 'بيانات',
+        id: 6,
+        title: 'علم البيانات والتحليلات',
+        description: 'تحليل البيانات الضخمة وبناء النماذج التنبؤية واستخراج الرؤى القيمة',
+        difficulty_level: 7,
+        difficulty_label: 'متقدم',
+        icon: 'faChartLine',
+        color_theme: 'neonGreen',
+        students: '8.2K',
+        duration: '8 أشهر',
+        modules: 68,
+        tag: 'بيانات',
         roadmap: [
           { step: 1, title: 'الإحصاء والاحتمالات', description: 'بناء أساس إحصائي قوي لفهم البيانات واستخلاص النتائج.', topics: ['Descriptive Statistics', 'Probability Distributions', 'Hypothesis Testing', 'Confidence Intervals'] },
           { step: 2, title: 'معالجة البيانات مع Python', description: 'إتقان أدوات تحليل ومعالجة البيانات.', topics: ['Python & Pandas Mastery', 'Data Wrangling & Cleaning', 'SQL Advanced Queries', 'Data Types & Schema Design'] },
@@ -415,9 +516,17 @@
         ],
       },
       {
-        id: 7, title: 'الأمن السيبراني الهجومي', description: 'تعلم تقنيات الاختراق الأخلاقي والاستغلال واختبار الأمان من منظور المهاجم',
-        difficulty_level: 9, difficulty_label: 'خبير', icon: 'faBug', color_theme: 'neonRed',
-        students: '3.1K', duration: '9 أشهر', modules: 78, tag: 'Red Team',
+        id: 7,
+        title: 'الأمن السيبراني الهجومي',
+        description: 'تعلم تقنيات الاختراق الأخلاقي والاستغلال واختبار الأمان من منظور المهاجم',
+        difficulty_level: 9,
+        difficulty_label: 'خبير',
+        icon: 'faBug',
+        color_theme: 'neonRed',
+        students: '3.1K',
+        duration: '9 أشهر',
+        modules: 78,
+        tag: 'Red Team',
         roadmap: [
           { step: 1, title: 'أساسيات الشبكات والأنظمة', description: 'فهم عميق لبنية الشبكات والبروتوكولات ونظام Linux.', topics: ['OSI & TCP/IP Models', 'Network Protocols & Ports', 'Linux Administration & CLI', 'Bash Scripting'] },
           { step: 2, title: 'الاستطلاع وجمع المعلومات', description: 'تقنيات OSINT والفحص لاكتشاف الأهداف ونقاط الضعف.', topics: ['Passive & Active Recon', 'OSINT Techniques & Tools', 'Nmap & Network Scanning', 'DNS & Subdomain Enumeration'] },
@@ -428,9 +537,17 @@
         ],
       },
       {
-        id: 8, title: 'الأمن السيبراني الدفاعي', description: 'بناء وتشغيل أنظمة الدفاع السيبراني ومراقبة التهديدات والاستجابة للحوادث',
-        difficulty_level: 8, difficulty_label: 'متقدم جداً', icon: 'faShieldHalved', color_theme: 'neonBlue',
-        students: '2.8K', duration: '8 أشهر', modules: 72, tag: 'Blue Team',
+        id: 8,
+        title: 'الأمن السيبراني الدفاعي',
+        description: 'بناء وتشغيل أنظمة الدفاع السيبراني ومراقبة التهديدات والاستجابة للحوادث',
+        difficulty_level: 8,
+        difficulty_label: 'متقدم جداً',
+        icon: 'faShieldHalved',
+        color_theme: 'neonBlue',
+        students: '2.8K',
+        duration: '8 أشهر',
+        modules: 72,
+        tag: 'Blue Team',
         roadmap: [
           { step: 1, title: 'أساسيات الأمن والشبكات', description: 'تأسيس قوي في مبادئ الأمن والشبكات والتهديدات.', topics: ['Security Fundamentals (CIA)', 'Network Architecture & Firewalls', 'Linux & Windows Security', 'Security Frameworks (NIST)'] },
           { step: 2, title: 'المراقبة الأمنية و SIEM', description: 'إعداد أنظمة مراقبة الأمن وجمع وتحليل السجلات.', topics: ['SIEM Architecture & Setup', 'Log Collection & Parsing', 'Security Alerts & Correlation', 'Splunk / ELK Stack'] },
@@ -441,9 +558,18 @@
         ],
       },
       {
-        id: 9, title: 'تصميم واجهات وتجربة المستخدم', description: 'إتقان تصميم واجهات المستخدم وتجربة الاستخدام من البحث إلى النماذج التفاعلية',
-        difficulty_level: 4, difficulty_label: 'متوسط', icon: 'faWandMagicSparkles', color_theme: 'neonPink',
-        students: '10.1K', duration: '6 أشهر', modules: 56, tag: 'UI/UX', badge: 'مطلوب',
+        id: 9,
+        title: 'تصميم واجهات وتجربة المستخدم',
+        description: 'إتقان تصميم واجهات المستخدم وتجربة الاستخدام من البحث إلى النماذج التفاعلية',
+        difficulty_level: 4,
+        difficulty_label: 'متوسط',
+        icon: 'faWandMagicSparkles',
+        color_theme: 'neonPink',
+        students: '10.1K',
+        duration: '6 أشهر',
+        modules: 56,
+        tag: 'UI/UX',
+        badge: 'مطلوب',
         roadmap: [
           { step: 1, title: 'أساسيات التصميم', description: 'تأسيس قوي في مبادئ التصميم البصري ونظرية الألوان والطباعة والتكوين.', topics: ['Design Principles & Gestalt', 'Color Theory & Psychology', 'Typography & Hierarchy', 'Composition & Layout'] },
           { step: 2, title: 'أبحاث المستخدمين', description: 'تعلم منهجيات البحث لفهم احتياجات المستخدمين وسلوكياتهم ودوافعهم.', topics: ['User Interviews & Surveys', 'Personas & Empathy Maps', 'Journey Mapping', 'Competitive Analysis'] },
@@ -455,9 +581,18 @@
         ],
       },
       {
-        id: 10, title: 'هندسة العمليات والحوسبة السحابية', description: 'إتقان DevOps والبنية التحتية ككود والحاويات والتنسيق والخدمات السحابية',
-        difficulty_level: 7, difficulty_label: 'متقدم', icon: 'faGears', color_theme: 'neonGreen',
-        students: '4.9K', duration: '9 أشهر', modules: 82, tag: 'DevOps', badge: 'متقدم',
+        id: 10,
+        title: 'هندسة العمليات والحوسبة السحابية',
+        description: 'إتقان DevOps والبنية التحتية ككود والحاويات والتنسيق والخدمات السحابية',
+        difficulty_level: 7,
+        difficulty_label: 'متقدم',
+        icon: 'faGears',
+        color_theme: 'neonGreen',
+        students: '4.9K',
+        duration: '9 أشهر',
+        modules: 82,
+        tag: 'DevOps',
+        badge: 'متقدم',
         roadmap: [
           { step: 1, title: 'أساسيات Linux والشبكات', description: 'بناء أساس قوي في إدارة Linux والشبكات وسطر الأوامر.', topics: ['Linux Administration & CLI', 'Networking & DNS & HTTP', 'Bash Scripting & Automation', 'SSH & Security Basics'] },
           { step: 2, title: 'Git وتحكم الإصدارات', description: 'إتقان Git واستراتيجيات التفريع وسير عمل الفرق.', topics: ['Git Advanced Workflows', 'Branching Strategies (GitFlow/Trunk)', 'Code Review Practices', 'Monorepo vs Polyrepo'] },
@@ -470,9 +605,18 @@
         ],
       },
       {
-        id: 11, title: 'تطوير الألعاب', description: 'تعلم بناء الألعاب ثنائية وثلاثية الأبعاد باستخدام Unity و Unreal',
-        difficulty_level: 8, difficulty_label: 'متقدم جداً', icon: 'faGamepad', color_theme: 'neonYellow',
-        students: '3.6K', duration: '10 أشهر', modules: 88, tag: 'Game Dev', badge: 'جديد',
+        id: 11,
+        title: 'تطوير الألعاب',
+        description: 'تعلم بناء الألعاب ثنائية وثلاثية الأبعاد باستخدام Unity و Unreal',
+        difficulty_level: 8,
+        difficulty_label: 'متقدم جداً',
+        icon: 'faGamepad',
+        color_theme: 'neonYellow',
+        students: '3.6K',
+        duration: '10 أشهر',
+        modules: 88,
+        tag: 'Game Dev',
+        badge: 'جديد',
         roadmap: [
           { step: 1, title: 'أساسيات تطوير الألعاب', description: 'فهم مبادئ تطوير الألعاب وحلقة اللعبة والرياضيات الأساسية.', topics: ['Game Design Fundamentals', 'Game Loop & Architecture', 'Math for Games (Vectors, Matrices)', 'Game Engines Landscape'] },
           { step: 2, title: 'محرك Unity و C#', description: 'بناء ألعاب مع Unity وإتقان البرمجة بـ C#.', topics: ['Unity Editor & Workflow', 'C# Scripting in Unity', 'GameObjects & Components', 'Scenes & Prefabs'] },
@@ -485,9 +629,18 @@
         ],
       },
       {
-        id: 12, title: 'إدارة المنتجات الرقمية', description: 'تعلم قيادة المنتجات الرقمية من الفكرة إلى الإطلاق والنمو',
-        difficulty_level: 6, difficulty_label: 'متوسط-متقدم', icon: 'faSitemap', color_theme: 'neonIce',
-        students: '5.3K', duration: '6 أشهر', modules: 52, tag: 'Product', badge: 'شائع',
+        id: 12,
+        title: 'إدارة المنتجات الرقمية',
+        description: 'تعلم قيادة المنتجات الرقمية من الفكرة إلى الإطلاق والنمو',
+        difficulty_level: 6,
+        difficulty_label: 'متوسط-متقدم',
+        icon: 'faSitemap',
+        color_theme: 'neonIce',
+        students: '5.3K',
+        duration: '6 أشهر',
+        modules: 52,
+        tag: 'Product',
+        badge: 'شائع',
         roadmap: [
           { step: 1, title: 'أساسيات إدارة المنتجات', description: 'فهم دور مدير المنتج ودورة حياة المنتج وأساسيات السوق.', topics: ['Product Manager Role & Responsibilities', 'Product Lifecycle Management', 'Market Research & Competitor Analysis', 'Business Model Canvas'] },
           { step: 2, title: 'استراتيجية المنتج', description: 'بناء رؤية واستراتيجية واضحة للمنتج وتحديد الأهداف.', topics: ['Product Vision & Strategy', 'OKRs & KPIs Setting', 'Roadmap Planning & Prioritization', 'Stakeholder Management'] },
@@ -499,9 +652,18 @@
         ],
       },
       {
-        id: 13, title: 'هندسة البيانات', description: 'بناء وإدارة أنابيب البيانات ومستودعاتها ومعالجة البيانات الضخمة',
-        difficulty_level: 7, difficulty_label: 'متقدم', icon: 'faCubes', color_theme: 'neonPurple',
-        students: '3.8K', duration: '9 أشهر', modules: 76, tag: 'Data Eng', badge: 'متقدم',
+        id: 13,
+        title: 'هندسة البيانات',
+        description: 'بناء وإدارة أنابيب البيانات ومستودعاتها ومعالجة البيانات الضخمة',
+        difficulty_level: 7,
+        difficulty_label: 'متقدم',
+        icon: 'faCubes',
+        color_theme: 'neonPurple',
+        students: '3.8K',
+        duration: '9 أشهر',
+        modules: 76,
+        tag: 'Data Eng',
+        badge: 'متقدم',
         roadmap: [
           { step: 1, title: 'أساسيات البيانات والبرمجة', description: 'بناء أساس قوي في Python و SQL وتنسيقات البيانات المختلفة.', topics: ['Python for Data Engineering', 'SQL Deep Dive (Joins, Window Functions)', 'Data Formats (CSV, JSON, Parquet)', 'Linux & CLI for Data Pipelines'] },
           { step: 2, title: 'قواعد البيانات المتقدمة', description: 'إتقان قواعد البيانات العلائقية وغير العلائقية ونمذجة البيانات.', topics: ['PostgreSQL Advanced & Partitioning', 'MongoDB & Document Databases', 'Data Modeling & Schema Design', 'Database Performance Tuning'] },
@@ -514,9 +676,18 @@
         ],
       },
       {
-        id: 14, title: 'اختبار البرمجيات وضمان الجودة', description: 'إتقان منهجيات اختبار البرمجيات من الاختبار اليدوي إلى الأتمتة',
-        difficulty_level: 5, difficulty_label: 'متوسط', icon: 'faVial', color_theme: 'neonOrange',
-        students: '4.2K', duration: '7 أشهر', modules: 62, tag: 'QA', badge: 'مطلوب',
+        id: 14,
+        title: 'اختبار البرمجيات وضمان الجودة',
+        description: 'إتقان منهجيات اختبار البرمجيات من الاختبار اليدوي إلى الأتمتة',
+        difficulty_level: 5,
+        difficulty_label: 'متوسط',
+        icon: 'faVial',
+        color_theme: 'neonOrange',
+        students: '4.2K',
+        duration: '7 أشهر',
+        modules: 62,
+        tag: 'QA',
+        badge: 'مطلوب',
         roadmap: [
           { step: 1, title: 'أساسيات اختبار البرمجيات', description: 'فهم مبادئ الاختبار وأنواعه ودورة حياة تطوير البرمجيات.', topics: ['Testing Fundamentals & Principles', 'Test Types (Unit, Integration, E2E)', 'SDLC & Testing Lifecycle', 'Bug Lifecycle & Defect Tracking'] },
           { step: 2, title: 'الاختبار اليدوي وتصميم الاختبارات', description: 'كتابة حالات اختبار فعالة وإجراء اختبارات استكشافية شاملة.', topics: ['Test Case Design Techniques', 'Equivalence & Boundary Value Analysis', 'Exploratory Testing & Session-based', 'Test Planning & Strategy Documents'] },
@@ -528,9 +699,18 @@
         ],
       },
       {
-        id: 15, title: 'تطوير البلوك تشين و Web3', description: 'تعلم بناء تطبيقات لامركزية وعقود ذكية على Ethereum',
-        difficulty_level: 8, difficulty_label: 'متقدم جداً', icon: 'faEthereum', color_theme: 'neonNavy',
-        students: '2.1K', duration: '8 أشهر', modules: 70, tag: 'Web3', badge: 'جديد',
+        id: 15,
+        title: 'تطوير البلوك تشين و Web3',
+        description: 'تعلم بناء تطبيقات لامركزية وعقود ذكية على Ethereum',
+        difficulty_level: 8,
+        difficulty_label: 'متقدم جداً',
+        icon: 'faEthereum',
+        color_theme: 'neonNavy',
+        students: '2.1K',
+        duration: '8 أشهر',
+        modules: 70,
+        tag: 'Web3',
+        badge: 'جديد',
         roadmap: [
           { step: 1, title: 'أساسيات البلوكتشين', description: 'فهم تقنية البلوكتشين وآليات الإجماع والتشفير الأساسي.', topics: ['Blockchain Architecture & Mechanics', 'Consensus Mechanisms (PoW, PoS)', 'Cryptographic Hashing & Signatures', 'Ethereum Ecosystem & EVM'] },
           { step: 2, title: 'العقود الذكية مع Solidity', description: 'كتابة ونشر عقود ذكية احترافية باستخدام Solidity.', topics: ['Solidity Fundamentals & Syntax', 'Remix IDE & Hardhat Setup', 'Contract Structure & Data Types', 'Events, Modifiers & Error Handling'] },
@@ -538,288 +718,344 @@
           { step: 4, title: 'معايير الرموز و DeFi', description: 'إنشاء رموز قابلة للاستبدال وغير قابلة للاستبدال وبناء بروتوكولات مالية.', topics: ['ERC-20 Token Development', 'ERC-721 & ERC-1155 (NFTs)', 'DeFi Protocols (AMM, Lending)', 'Yield Farming & Staking Contracts'] },
           { step: 5, title: 'أمن العقود الذكية', description: 'كشف وإصلاح الثغرات الأمنية وإجراء عمليات التدقيق.', topics: ['Common Vulnerabilities (Reentrancy, Overflow)', 'OpenZeppelin Security Libraries', 'Static Analysis (Slither, Mythril)', 'Audit Methodology & Best Practices'] },
           { step: 6, title: 'حلول التوسع و Layer 2', description: 'فهم حلول الطبقة الثانية وتقنيات التوسع لتحسين الأداء.', topics: ['Rollups (Optimistic, ZK)', 'Sidechains & AppChains', 'Cross-chain Bridges & Interoperability', 'Gas Optimization Techniques'] },
-          { step: 7, title: 'بناء وإطلاق المشاريع', description: 'اختبار ونشر المشاريع على الشبكة الرئيسية وبناء مجتمع حول المشروع.', topics: ['Testnet Deployment & Verification', 'Mainnet Launch Strategies', 'Community Building & Tokenomics', 'Legal & Regulatory Considerations'] },
+          { step: 7, title: 'بناء وإطلاق المشاريع', description: 'اختبار ونشر المشاريع على الشبكة الرئيسية وبناء الحوكمة.', topics: ['Testing (Foundry, Waffle)', 'Testnet to Mainnet Deployment', 'DAO Governance & Tokenomics', 'Legal & Compliance Considerations'] },
         ],
       },
     ];
 
-    // Parse URL query parameter
-    function getQueryParam(name) {
-      const params = new URLSearchParams(window.location.search);
-      return params.get(name);
-    }
+    /* ──────────────────────────────────────────────
+       5. URL Parsing & Field Lookup
+       ────────────────────────────────────────────── */
+    const params = new URLSearchParams(window.location.search);
+    const fieldId = parseInt(params.get('id'));
+    const field = fieldsData.find(f => f.id === fieldId);
 
-    // Get difficulty emoji
-    function getDifficultyEmoji(level) {
-      if (level <= 3) return '🟢';
-      if (level <= 5) return '🔵';
-      if (level <= 7) return '🟠';
-      return '🔴';
-    }
+    const mainContent = document.getElementById('main-content');
 
-    // Get badge class
-    function getBadgeClass(badge) {
-      switch(badge) {
-        case 'مطلوب': return 'badge-required';
-        case 'جديد': return 'badge-new';
-        case 'شائع': return 'badge-popular';
-        case 'متقدم': return 'badge-advanced';
-        default: return 'badge-popular';
-      }
-    }
-
-    // Render Not Found
-    function renderNotFound() {
-      document.getElementById('footer').style.display = 'block';
-      return `
-        <div class="max-w-2xl mx-auto px-4 py-20 text-center">
-          <div class="frozen-glass-strong rounded-2xl p-12">
-            <div class="text-6xl mb-6">🔍</div>
-            <h1 class="text-3xl font-bold text-white mb-4">المجال غير متوفر</h1>
-            <p class="text-gray-400 mb-8 text-lg">لم نتمكن من العثور على المجال المطلوب. تأكد من الرابط وحاول مرة أخرى.</p>
-            <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-medium transition-all" style="background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.3);">
+    /* ──────────────────────────────────────────────
+       6. Error State
+       ────────────────────────────────────────────── */
+    if (!field) {
+      mainContent.innerHTML = `
+        <div class="error-state">
+          <div class="glass rounded-3xl p-10 sm:p-14 max-w-lg mx-auto">
+            <div class="text-6xl mb-6" style="color: #ff3355; filter: drop-shadow(0 0 15px rgba(255,51,85,0.4));">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h1 class="text-3xl font-black mb-4 text-white">المسار غير موجود</h1>
+            <p class="text-gray-400 mb-8 text-lg">لم يتم العثور على المسار المطلوب. تأكد من صحة الرابط وحاول مرة أخرى.</p>
+            <a href="index.html" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white text-lg transition-all duration-300 hover:scale-105" style="background: linear-gradient(135deg, #00d4ff, #b44aff); box-shadow: 0 0 30px rgba(0,212,255,0.3), 0 0 30px rgba(180,74,255,0.2);">
               <i class="fa-solid fa-arrow-right"></i>
-              العودة للمجالات
+              العودة للرئيسية
             </a>
           </div>
         </div>
       `;
+      return;
     }
 
-    // Render Field Page
-    function renderField(field) {
-      document.getElementById('footer').style.display = 'block';
-      const theme = colorThemes[field.color_theme];
-      const faIcon = iconMap[field.icon] || 'fa-solid fa-code';
-      const totalTopics = field.roadmap.reduce((sum, s) => sum + s.topics.length, 0);
+    /* ──────────────────────────────────────────────
+       7. Get Theme Colors
+       ────────────────────────────────────────────── */
+    const theme = colorThemes[field.color_theme] || colorThemes.neonBlue;
+    const neonHex = theme.hex;
+    const neonRgb = theme.rgb;
 
-      let timelineSteps = '';
-      field.roadmap.forEach((step, idx) => {
-        const badgeColor = topicBadgeColors[idx % topicBadgeColors.length];
-        let topicTags = '';
-        step.topics.forEach((topic, tIdx) => {
-          const tColor = topicBadgeColors[tIdx % topicBadgeColors.length];
-          topicTags += `<span style="background: ${tColor.hex}15; color: ${tColor.hex}; border: 1px solid ${tColor.hex}30; padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; white-space: nowrap;">${topic}</span>`;
-        });
+    // Update page title
+    document.title = `Kings Tech - ${field.title}`;
 
-        timelineSteps += `
-          <div class="relative step-item" style="padding-right: 48px;">
-            <!-- Connector dot -->
-            <div class="connector-dot filled" style="border-color: ${theme.hex}; color: ${theme.hex}; box-shadow: 0 0 8px rgba(${theme.rgb},0.4);"></div>
-            
-            <!-- Step Card -->
-            <div class="step-card frozen-glass rounded-xl cursor-pointer expanded" onclick="toggleStep(this)" data-step="${idx}">
-              <div class="p-5">
-                <div class="flex items-center justify-between mb-1">
-                  <div class="flex items-center gap-3">
-                    <div class="flex items-center justify-center w-9 h-9 rounded-lg text-sm font-bold" style="background: rgba(${theme.rgb},0.15); color: ${theme.hex}; border: 1px solid rgba(${theme.rgb},0.3);">
-                      ${step.step}
-                    </div>
-                    <h3 class="text-white font-bold text-base">${step.title}</h3>
-                  </div>
-                  <i class="fa-solid fa-chevron-down chevron-icon text-gray-500 text-sm"></i>
-                </div>
-                
-                <!-- Expandable Content -->
-                <div class="step-content mt-3">
-                  <p class="text-gray-400 text-sm mb-4 leading-relaxed">${step.description}</p>
-                  <div class="flex flex-wrap gap-2">
-                    ${topicTags}
-                  </div>
-                </div>
+    /* ──────────────────────────────────────────────
+       8. Build Page HTML
+       ────────────────────────────────────────────── */
+
+    // Difficulty bar color based on level
+    const diffColors = { 1: '#00ff88', 2: '#7dd3fc', 3: '#00d4ff', 4: '#ffe156', 5: '#ff6b2b', 6: '#ff6b2b', 7: '#ff3355', 8: '#ff3355', 9: '#b44aff', 10: '#b44aff' };
+    const diffColor = diffColors[field.difficulty_level] || neonHex;
+    const diffPercent = (field.difficulty_level / 10) * 100;
+
+    // Count total topics
+    const totalTopics = field.roadmap.reduce((sum, step) => sum + step.topics.length, 0);
+
+    // Build timeline steps HTML
+    let timelineStepsHTML = '';
+    field.roadmap.forEach((step, index) => {
+      const isEven = index % 2 === 1;
+      const topicPillsHTML = step.topics.map((topic, ti) => {
+        const color = topicColors[ti % topicColors.length];
+        const rgb = colorThemes[Object.keys(colorThemes).find(k => colorThemes[k].hex === color)]?.rgb || '0,212,255';
+        return `<span class="topic-pill" style="background: rgba(${rgb},0.1); color: ${color}; border-color: rgba(${rgb},0.25);">${topic}</span>`;
+      }).join('');
+
+      timelineStepsHTML += `
+        <div class="timeline-step animate-fade-in-up" style="animation-delay: ${0.15 + index * 0.1}s; opacity: 0;">
+          <!-- Step Node -->
+          <div class="step-node" style="background: ${neonHex}; color: #050505; box-shadow: 0 0 15px rgba(${neonRgb},0.4), 0 0 30px rgba(${neonRgb},0.2);">
+            ${step.step}
+          </div>
+          <!-- Step Card -->
+          <div class="step-card" onclick="this.classList.toggle('expanded')">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1">
+                <h3 class="text-lg font-bold mb-2" style="color: ${neonHex};">
+                  ${step.title}
+                </h3>
+                <p class="text-gray-400 text-sm leading-relaxed">${step.description}</p>
+              </div>
+              <div class="expand-icon flex-shrink-0 mt-1" style="color: ${neonHex};">
+                <i class="fa-solid fa-chevron-down text-sm"></i>
               </div>
             </div>
-          </div>
-        `;
-      });
-
-      return `
-        <!-- Back Button -->
-        <div class="max-w-4xl mx-auto px-4 pt-4 pb-2">
-          <a href="/" class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors text-sm">
-            <i class="fa-solid fa-arrow-right"></i>
-            العودة للمجالات
-          </a>
-        </div>
-
-        <!-- Hero Section -->
-        <div class="max-w-4xl mx-auto px-4 pb-8">
-          <div class="frozen-glass-strong rounded-2xl p-6 md:p-8 relative overflow-hidden">
-            <!-- Background Glow -->
-            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at top right, rgba(${theme.rgb},0.1) 0%, transparent 60%);"></div>
-            
-            <div class="relative z-10">
-              <!-- Icon & Title Row -->
-              <div class="flex items-start gap-4 mb-5">
-                <div class="flex items-center justify-center w-16 h-16 rounded-2xl flex-shrink-0" style="background: rgba(${theme.rgb},0.12); border: 1px solid rgba(${theme.rgb},0.25); box-shadow: 0 0 20px rgba(${theme.rgb},0.15);">
-                  <i class="${faIcon} text-2xl" style="color: ${theme.hex};"></i>
-                </div>
-                <div class="flex-1">
-                  <div class="flex flex-wrap items-center gap-2 mb-2">
-                    <span class="px-3 py-1 rounded-lg text-xs font-medium" style="background: rgba(${theme.rgb},0.12); color: ${theme.hex}; border: 1px solid rgba(${theme.rgb},0.25);">${field.tag}</span>
-                    ${field.badge ? `<span class="px-3 py-1 rounded-lg text-xs font-medium ${getBadgeClass(field.badge)}">${field.badge}</span>` : ''}
-                  </div>
-                  <h1 class="text-2xl md:text-3xl font-bold text-white" style="text-shadow: 0 0 20px rgba(${theme.rgb},0.3);">${field.title}</h1>
-                </div>
+            <div class="topics-container">
+              <div class="flex flex-wrap gap-1 pt-3 border-t border-white/5">
+                ${topicPillsHTML}
               </div>
-
-              <!-- Description -->
-              <p class="text-gray-300 text-base md:text-lg leading-relaxed mb-6">${field.description}</p>
-
-              <!-- Meta Info -->
-              <div class="flex flex-wrap items-center gap-4 text-sm">
-                <div class="flex items-center gap-2 text-gray-400">
-                  <i class="fa-regular fa-clock" style="color: ${theme.hex};"></i>
-                  <span>${field.duration}</span>
-                </div>
-                <div class="flex items-center gap-2 text-gray-400">
-                  <i class="fa-solid fa-layer-group" style="color: ${theme.hex};"></i>
-                  <span>${field.roadmap.length} خطوات</span>
-                </div>
-                <div class="flex items-center gap-2 text-gray-400">
-                  <i class="fa-solid fa-book-open" style="color: ${theme.hex};"></i>
-                  <span>${totalTopics} موضوع</span>
-                </div>
-                <div class="flex items-center gap-2 text-gray-400">
-                  <span>${getDifficultyEmoji(field.difficulty_level)}</span>
-                  <span>${field.difficulty_label}</span>
-                </div>
-                <div class="flex items-center gap-2 text-gray-400">
-                  <i class="fa-solid fa-users" style="color: ${theme.hex};"></i>
-                  <span>${field.students} متعلم</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Timeline Section -->
-        <div class="max-w-4xl mx-auto px-4 pb-8">
-          <!-- Expand/Collapse All Buttons -->
-          <div class="flex items-center justify-between mb-6">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-route" style="color: ${theme.hex};"></i>
-              خريطة الطريق
-            </h2>
-            <div class="flex gap-2">
-              <button onclick="expandAll()" class="px-4 py-2 rounded-lg text-xs font-medium transition-all" style="background: rgba(${theme.rgb},0.12); color: ${theme.hex}; border: 1px solid rgba(${theme.rgb},0.25);">
-                <i class="fa-solid fa-angles-down ml-1"></i>
-                توسيع الكل
-              </button>
-              <button onclick="collapseAll()" class="px-4 py-2 rounded-lg text-xs font-medium transition-all text-gray-400" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
-                <i class="fa-solid fa-angles-up ml-1"></i>
-                طي الكل
-              </button>
-            </div>
-          </div>
-
-          <!-- Timeline Path -->
-          <div class="relative" id="timeline-container">
-            <!-- Vertical Line -->
-            <div class="absolute top-0 bottom-0" style="right: 31px; width: 2px; background: linear-gradient(to bottom, rgba(${theme.rgb},0.3), rgba(${theme.rgb},0.05));"></div>
-            
-            <!-- Steps -->
-            <div class="flex flex-col gap-5">
-              ${timelineSteps}
-            </div>
-          </div>
-        </div>
-
-        <!-- End Marker -->
-        <div class="max-w-4xl mx-auto px-4 pb-12">
-          <div class="frozen-glass-strong rounded-2xl p-8 text-center relative overflow-hidden">
-            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at center, rgba(${theme.rgb},0.08) 0%, transparent 70%);"></div>
-            <div class="relative z-10">
-              <div class="text-4xl mb-4 neon-pulse">🚀</div>
-              <h2 class="text-2xl font-bold text-white mb-2" style="color: ${theme.hex}; text-shadow: 0 0 15px rgba(${theme.rgb},0.5);">ابدأ رحلتك الآن!</h2>
-              <p class="text-gray-400 text-sm">اختر خطوتك الأولى وابدأ التعلم في مجال ${field.title}</p>
             </div>
           </div>
         </div>
       `;
-    }
+    });
 
-    // Toggle Step
-    function toggleStep(card) {
-      const content = card.querySelector('.step-content');
-      const isCollapsed = content.classList.contains('collapsed');
-      
-      if (isCollapsed) {
-        content.classList.remove('collapsed');
-        card.classList.add('expanded');
+    // Badge HTML
+    const badgeHTML = field.badge ? `
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold" style="background: rgba(${neonRgb},0.15); color: ${neonHex}; border: 1px solid rgba(${neonRgb},0.3);">
+        <i class="fa-solid fa-fire text-[10px]"></i>
+        ${field.badge}
+      </span>
+    ` : '';
+
+    // Full page HTML
+    mainContent.innerHTML = `
+      <!-- ════════════════ HERO SECTION ════════════════ -->
+      <section class="relative overflow-hidden pt-24 pb-16 px-4">
+        <!-- Background Blur Orbs -->
+        <div class="hero-blur" style="width: 500px; height: 500px; background: radial-gradient(circle, rgba(${neonRgb},0.12) 0%, transparent 70%); top: -10%; right: 5%; animation: float1 8s ease-in-out infinite;"></div>
+        <div class="hero-blur" style="width: 400px; height: 400px; background: radial-gradient(circle, rgba(180,74,255,0.08) 0%, transparent 70%); top: 20%; left: 0%; animation: float2 10s ease-in-out infinite;"></div>
+
+        <div class="max-w-4xl mx-auto relative z-10">
+          <!-- Icon -->
+          <div class="flex justify-center mb-6 animate-fade-in-up" style="animation-delay: 0.1s; opacity: 0;">
+            <div class="w-24 h-24 rounded-2xl flex items-center justify-center" style="background: rgba(${neonRgb},0.1); border: 1px solid rgba(${neonRgb},0.2); box-shadow: 0 0 30px rgba(${neonRgb},0.2), 0 0 60px rgba(${neonRgb},0.1);">
+              <i class="${iconMap[field.icon] || 'fa-solid fa-code'} text-4xl" style="color: ${neonHex}; filter: drop-shadow(0 0 8px rgba(${neonRgb},0.5));"></i>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-center mb-4 animate-fade-in-up" style="animation-delay: 0.2s; opacity: 0;">
+            <span style="background: linear-gradient(135deg, ${neonHex}, #b44aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+              ${field.title}
+            </span>
+          </h1>
+
+          <!-- Description -->
+          <p class="text-gray-400 text-center text-lg max-w-2xl mx-auto mb-8 leading-relaxed animate-fade-in-up" style="animation-delay: 0.3s; opacity: 0;">
+            ${field.description}
+          </p>
+
+          <!-- Info Bar -->
+          <div class="glass rounded-2xl p-5 max-w-3xl mx-auto animate-fade-in-up" style="animation-delay: 0.4s; opacity: 0;">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-6">
+              <!-- Difficulty -->
+              <div class="flex flex-col items-center gap-2">
+                <span class="text-xs text-gray-500 font-medium">الصعوبة</span>
+                <div class="w-full max-w-[80px]">
+                  <div class="difficulty-track">
+                    <div class="difficulty-fill" style="width: 0%; background: linear-gradient(90deg, ${diffColor}, ${neonHex});" data-width="${diffPercent}%"></div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold" style="color: ${diffColor};">${field.difficulty_label}</span>
+              </div>
+
+              <!-- Duration -->
+              <div class="flex flex-col items-center gap-1">
+                <span class="text-xs text-gray-500 font-medium">المدة</span>
+                <div class="flex items-center gap-1.5">
+                  <i class="fa-regular fa-clock text-sm" style="color: ${neonHex};"></i>
+                  <span class="text-sm font-bold text-white">${field.duration}</span>
+                </div>
+              </div>
+
+              <!-- Modules -->
+              <div class="flex flex-col items-center gap-1">
+                <span class="text-xs text-gray-500 font-medium">الوحدات</span>
+                <div class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-cubes text-sm" style="color: ${neonHex};"></i>
+                  <span class="text-sm font-bold text-white">${field.modules}</span>
+                </div>
+              </div>
+
+              <!-- Students -->
+              <div class="flex flex-col items-center gap-1">
+                <span class="text-xs text-gray-500 font-medium">الطلاب</span>
+                <div class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-users text-sm" style="color: ${neonHex};"></i>
+                  <span class="text-sm font-bold text-white">${field.students}</span>
+                </div>
+              </div>
+
+              <!-- Steps -->
+              <div class="flex flex-col items-center gap-1 col-span-2 sm:col-span-1">
+                <span class="text-xs text-gray-500 font-medium">الخطوات</span>
+                <div class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-list-ol text-sm" style="color: ${neonHex};"></i>
+                  <span class="text-sm font-bold text-white">${field.roadmap.length}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Badge -->
+            ${badgeHTML ? `<div class="flex justify-center mt-4 pt-4 border-t border-white/5">${badgeHTML}</div>` : ''}
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════ TIMELINE SECTION ════════════════ -->
+      <section class="relative z-10 py-10 px-4">
+        <div class="max-w-4xl mx-auto">
+          <!-- Section Title -->
+          <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl font-black mb-3">
+              <i class="fa-solid fa-route ml-2" style="color: ${neonHex}; filter: drop-shadow(0 0 6px rgba(${neonRgb},0.4));"></i>
+              خارطة الطريق
+            </h2>
+            <p class="text-gray-400">اتبع الخطوات بالترتيب لبناء أساس متين في ${field.title}</p>
+          </div>
+
+          <!-- Timeline -->
+          <div class="timeline-container" style="--neon-color: ${neonHex};">
+            <!-- Vertical Glowing Line -->
+            <div class="timeline-line" style="right: 23px; display: none;" id="timeline-line-mobile"></div>
+            <div class="timeline-line" style="right: calc(50% - 1.5px); display: none;" id="timeline-line-desktop"></div>
+
+            <!-- Steps -->
+            <div class="space-y-8" id="timeline-steps">
+              ${timelineStepsHTML}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════ END MARKER ════════════════ -->
+      <section class="relative z-10 py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="end-star inline-block mb-6" style="--neon-color: ${neonHex}; color: ${neonHex}; font-size: 48px; filter: drop-shadow(0 0 10px rgba(${neonRgb},0.5));">
+            <i class="fa-solid fa-flag-checkered"></i>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-black mb-3">
+            <span style="background: linear-gradient(135deg, ${neonHex}, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+              لقد أكملت خارطة الطريق!
+            </span>
+          </h3>
+          <p class="text-gray-400 text-lg">أنت الآن جاهز للبدء في رحلتك المهنية في ${field.title}</p>
+        </div>
+      </section>
+
+      <!-- ════════════════ CTA SECTION ════════════════ -->
+      <section class="relative z-10 py-16 px-4">
+        <div class="max-w-3xl mx-auto text-center glass rounded-3xl p-10 sm:p-14">
+          <h2 class="text-3xl sm:text-4xl font-black mb-4 gradient-text">جاهز لبدء رحلتك التقنية؟</h2>
+          <p class="text-gray-400 mb-8 text-lg">اكتشف المسار المناسب لك من خلال الاختبار المهني</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="quiz.html" class="px-8 py-4 rounded-xl font-bold text-white text-lg transition-all duration-300 hover:scale-105" style="background: linear-gradient(135deg, #00d4ff, #b44aff); box-shadow: 0 0 30px rgba(0,212,255,0.3), 0 0 30px rgba(180,74,255,0.2);">
+              ابدأ الاختبار المهني
+              <i class="fa-solid fa-arrow-left mr-2"></i>
+            </a>
+            <a href="index.html" class="px-8 py-4 rounded-xl font-bold text-white text-lg glass transition-all duration-300 hover:bg-white/10 hover:scale-105">
+              استكشف مجالات أخرى
+              <i class="fa-solid fa-compass mr-2"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════ FOOTER ════════════════ -->
+      <footer class="relative z-10 border-t border-white/5 py-10 px-4">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2">
+              <div class="relative">
+                <i class="fa-solid fa-crown text-lg" style="color: #00d4ff;"></i>
+                <i class="fa-solid fa-link text-[8px] absolute -bottom-0.5 -left-0.5" style="color: #b44aff;"></i>
+              </div>
+              <span class="text-lg font-bold">
+                <span style="color: #00d4ff;">Kings</span>
+                <span class="text-white"> Tech</span>
+              </span>
+            </a>
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-4">
+              <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="Discord">
+                <i class="fa-brands fa-discord"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+            </div>
+
+            <!-- Copyright -->
+            <p class="text-sm text-gray-500">صنع بحب بواسطة <strong class="text-gray-300">عمر حمدي محمود</strong> &copy; Kings Tech 2026</p>
+          </div>
+        </div>
+      </footer>
+    `;
+
+    /* ──────────────────────────────────────────────
+       9. Post-render Setup
+       ────────────────────────────────────────────── */
+
+    // Animate difficulty bar
+    setTimeout(() => {
+      document.querySelectorAll('.difficulty-fill').forEach(el => {
+        el.style.width = el.dataset.width;
+      });
+    }, 500);
+
+    // Show the correct timeline line based on viewport
+    function updateTimelineLine() {
+      const mobileLine = document.getElementById('timeline-line-mobile');
+      const desktopLine = document.getElementById('timeline-line-desktop');
+      if (window.innerWidth >= 768) {
+        if (desktopLine) desktopLine.style.display = 'block';
+        if (mobileLine) mobileLine.style.display = 'none';
       } else {
-        content.classList.add('collapsed');
-        card.classList.remove('expanded');
+        if (mobileLine) mobileLine.style.display = 'block';
+        if (desktopLine) desktopLine.style.display = 'none';
       }
     }
+    updateTimelineLine();
+    window.addEventListener('resize', updateTimelineLine);
 
-    // Expand All
-    function expandAll() {
-      document.querySelectorAll('.step-content').forEach(el => {
-        el.classList.remove('collapsed');
+    // Intersection observer for step animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.animation = `fadeInUp 0.6s ease-out forwards`;
+          observer.unobserve(entry.target);
+        }
       });
-      document.querySelectorAll('.step-card').forEach(el => {
-        el.classList.add('expanded');
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.timeline-step').forEach(step => {
+      observer.observe(step);
+    });
+
+    // Expand/collapse step cards
+    document.querySelectorAll('.step-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        // The toggle is handled via onclick in HTML, but we also add smooth scroll
       });
-    }
+    });
 
-    // Collapse All
-    function collapseAll() {
-      document.querySelectorAll('.step-content').forEach(el => {
-        el.classList.add('collapsed');
-      });
-      document.querySelectorAll('.step-card').forEach(el => {
-        el.classList.remove('expanded');
-      });
-    }
-
-    // Create Particles
-    function createParticles() {
-      const container = document.getElementById('particles');
-      const symbols = ['{ }', '< />', '//', '=>', '( )', '[ ]', '•', '◆', '{ }', '< />', '//', '=>', '•', '( )', '[ ]', '◆', '{ }', '< />', '•', '◆'];
-      
-      for (let i = 0; i < 20; i++) {
-        // Knuth hash for deterministic positions
-        let hash = ((i + 1) * 2654435761) >>> 0;
-        const x = (hash % 100);
-        hash = ((hash * 2654435761) >>> 0);
-        const delay = (hash % 20);
-        hash = ((hash * 2654435761) >>> 0);
-        const duration = 15 + (hash % 20);
-        hash = ((hash * 2654435761) >>> 0);
-        const size = 10 + (hash % 8);
-
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.textContent = symbols[i];
-        particle.style.left = x + '%';
-        particle.style.bottom = '-20px';
-        particle.style.fontSize = size + 'px';
-        particle.style.animationDuration = duration + 's';
-        particle.style.animationDelay = delay + 's';
-        container.appendChild(particle);
-      }
-    }
-
-    // Initialize
-    function init() {
-      createParticles();
-      
-      const idStr = getQueryParam('id');
-      const id = idStr ? parseInt(idStr) : null;
-      const field = fieldsData.find(f => f.id === id);
-      
-      const app = document.getElementById('app');
-      
-      if (!field) {
-        app.innerHTML = renderNotFound();
-      } else {
-        app.innerHTML = renderField(field);
-      }
-    }
-
-    // Run on load
-    document.addEventListener('DOMContentLoaded', init);
+  }); // end DOMContentLoaded
   </script>
+
 </body>
 </html>
