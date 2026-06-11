@@ -503,3 +503,84 @@ Stage Summary:
 - All 10 quiz questions updated to include scoring for the 6 new fields
 - iconMap expanded with 6 new FontAwesome icon mappings
 - initScores correctly initializes all 25 field scores
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Update roadmap.html with search-optimized course titles, YouTube search buttons, and enhanced CSS
+
+Work Log:
+- Read worklog.md for previous context
+- Read full roadmap.html (1304 lines) to understand structure
+- CHANGE 1: Updated ALL step titles in fieldsData array for all 25 fields (~160 titles)
+  - Used a Node.js script to systematically replace all title values with search-optimized course names
+  - Field 1 (Front-end): 7 titles updated (e.g., "أساسيات الويب" → "كورس HTML5 و CSS3 الشامل للمبتدئين")
+  - Field 2 (Back-end): 7 titles updated
+  - Field 3 (Full-Stack): 6 titles updated
+  - Field 4 (Mobile): 6 titles updated
+  - Field 5 (AI/ML): 7 titles updated
+  - Field 6 (Data Science): 6 titles updated
+  - Fields 7-15: All titles updated per specification
+  - Fields 16-25: All titles updated per specification
+  - Fields with step count mismatches handled gracefully (excess steps kept original titles)
+- CHANGE 2: Added YouTube search button to each step card
+  - Added `ytSearchUrl` variable using `encodeURIComponent(step.title)` 
+  - Updated step card HTML to include `<a>` tag with YouTube icon (fa-brands fa-youtube)
+  - Button opens YouTube search in new tab with `target="_blank"` and `rel="noopener noreferrer"`
+  - Changed flex container from `gap-3` to `justify-between gap-3` for proper alignment
+- CHANGE 3: Added CSS for YouTube search button and module-style card enhancements
+  - `.yt-search-btn`: red-tinted button with hover effects (background glow, translateY, box-shadow)
+  - `.yt-search-btn i`: red YouTube icon styling
+  - `.step-card::before`: gradient accent bar on right side (4px, uses --neon-color CSS variable)
+  - `.step-node::after`: "الخطوة" label below step number
+- Verified `--neon-color` CSS variable already present on timeline-container
+- Dev server running without errors
+
+Stage Summary:
+- ~160 step titles replaced with search-optimized course names across 25 fields
+- YouTube search button added to every step card with proper URL encoding
+- CSS enhancements: YouTube button styles, step card accent bar, step node label
+- All changes applied to /home/z/my-project/public/roadmap.html
+
+---
+Task ID: 3
+Agent: Sub Agent
+Task: Update ALL step titles in fieldsData array to match search-optimized course titles
+
+Work Log:
+- Read worklog.md for previous context
+- Read /home/z/my-project/public/index.html to locate fieldsData array
+- Updated ALL 25 fields' step titles in the fieldsData array:
+  - Field 1 (Front-end): 7 steps updated
+  - Field 2 (Back-end): 7 steps updated
+  - Field 3 (Full-Stack): 6 steps updated
+  - Field 4 (Mobile): 6 steps updated
+  - Field 5 (AI/ML): 7 steps updated
+  - Field 6 (Data Science): 6 steps updated (step 1 already matched)
+  - Field 7 (Cybersecurity): 6 steps updated
+  - Field 8 (Cloud): 6 steps updated
+  - Field 9 (IoT): 6 steps updated
+  - Field 10 (Blockchain): 6 steps updated
+  - Field 11 (GenAI): 7 steps updated
+  - Field 12 (Bioinformatics): 7 steps updated
+  - Field 13 (Software Engineering): 6 steps updated
+  - Field 14 (QA & Testing): 6 steps updated
+  - Field 15 (DevOps): 6 steps updated
+  - Field 16 (Video Editing): 6 steps updated
+  - Field 17 (Short Videos): 6 steps updated
+  - Field 18 (Graphic Design): 6 steps updated
+  - Field 19 (Digital Marketing): 6 steps updated (step 5 already matched)
+  - Field 20 (Networking): 7 steps updated
+  - Field 21 (No-Code): 6 steps updated (step 1 already matched)
+  - Field 22 (BI): 7 steps updated
+  - Field 23 (IoT & Embedded): 7 steps updated
+  - Field 24 (3D Design): 7 steps updated
+  - Field 25 (VR/AR): 7 steps updated
+- Only title values were changed; description, topics, and all other data remained untouched
+- Verified all 25 fields have their step titles correctly updated
+
+Stage Summary:
+- All 25 fields updated with search-optimized course titles
+- Total step titles updated: ~160 across all fields
+- No other data modified (descriptions, topics, metadata unchanged)
+- Titles now match the roadmap.html search-optimized course titles exactly

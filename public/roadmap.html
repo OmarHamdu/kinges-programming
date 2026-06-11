@@ -210,6 +210,68 @@
       filter: brightness(1.2);
     }
 
+    /* YouTube Search Button */
+    .yt-search-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 0, 0, 0.12);
+      border: 1px solid rgba(255, 0, 0, 0.25);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .yt-search-btn:hover {
+      background: rgba(255, 0, 0, 0.22);
+      border-color: rgba(255, 0, 0, 0.45);
+      transform: translateY(-1px);
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.15);
+    }
+
+    .yt-search-btn i {
+      color: #ff0000;
+      font-size: 14px;
+    }
+
+    /* Module-style step card enhancements */
+    .step-card {
+      position: relative;
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4px;
+      height: 100%;
+      border-radius: 0 16px 16px 0;
+      background: linear-gradient(180deg, var(--neon-color), transparent);
+      opacity: 0.6;
+    }
+
+    .step-node {
+      position: relative;
+    }
+
+    .step-node::after {
+      content: 'الخطوة';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: rgba(255,255,255,0.35);
+      white-space: nowrap;
+      font-weight: 400;
+    }
+
     /* Timeline step layout - vertical stack RTL: node on right, card on left */
     .timeline-step {
       display: flex;
@@ -387,13 +449,13 @@
         modules: 72,
         tag: 'Front-end',
         roadmap: [
-          { step: 1, title: 'أساسيات الويب', description: 'تأسيس قوي في HTML5 و CSS3 وفهم بنية صفحات الويب والدلالات Semantic.', topics: ['HTML5 & Semantic Markup', 'CSS3 Fundamentals', 'Browser DevTools', 'Accessibility (a11y)', 'SEO Basics', 'Web Standards'] },
-          { step: 2, title: 'CSS المتقدم والتخطيط', description: 'إتقان Flexbox و Grid والتصميم المتجاوب والـ Animations والحركات.', topics: ['Flexbox & CSS Grid', 'Responsive Design', 'CSS Animations & Transitions', 'Tailwind CSS', 'SASS/SCSS', 'CSS Variables & Custom Properties'] },
-          { step: 3, title: 'JavaScript العميق', description: 'فهم عميق لـ JS من الأساسيات إلى الـ Async والموديولات والـ DOM.', topics: ['ES6+ Features', 'DOM Manipulation & Events', 'Async/Await & Promises', 'TypeScript', 'Modules & Bundling (Vite/Webpack)', 'Event Loop & Closures'] },
-          { step: 4, title: 'React الأساسي', description: 'بناء مكونات React وإدارة الحالة المحلية والـ Hooks الأساسية.', topics: ['React & JSX', 'Vue.js', 'Angular', 'Svelte', 'useState & useEffect', 'Component Composition', 'Props & State'] },
-          { step: 5, title: 'React المتقدم', description: 'إدارة الحالة المعقدة والـ Custom Hooks وتحسين الأداء.', topics: ['useReducer & useContext', 'Custom Hooks', 'Redux Toolkit', 'Zustand', 'React Query (TanStack)', 'React.memo & useMemo', 'Next.js Basics'] },
-          { step: 6, title: 'Next.js والتقديم', description: 'بناء تطبيقات SSR/SSG مع Next.js والـ App Router والتحسين.', topics: ['Next.js App Router', 'SSR / SSG / ISR', 'Nuxt.js', 'Remix', 'API Routes & Server Actions', 'Image & Font Optimization', 'SEO & Meta Tags'] },
-          { step: 7, title: 'الاختبار والنشر', description: 'كتابة الاختبارات وإعداد CI/CD ونشر التطبيقات ومراقبة الأداء.', topics: ['Jest & React Testing Library', 'Cypress & Playwright', 'Vercel & Netlify Deployment', 'Lighthouse & Performance', 'CI/CD Pipelines', 'Bundle Analysis'] },
+          { step: 1, title: 'كورس HTML5 و CSS3 الشامل للمبتدئين', description: 'تأسيس قوي في HTML5 و CSS3 وفهم بنية صفحات الويب والدلالات Semantic.', topics: ['HTML5 & Semantic Markup', 'CSS3 Fundamentals', 'Browser DevTools', 'Accessibility (a11y)', 'SEO Basics', 'Web Standards'] },
+          { step: 2, title: 'احتراف CSS المتقدم مع Flexbox و Grid و Responsive Design', description: 'إتقان Flexbox و Grid والتصميم المتجاوب والـ Animations والحركات.', topics: ['Flexbox & CSS Grid', 'Responsive Design', 'CSS Animations & Transitions', 'Tailwind CSS', 'SASS/SCSS', 'CSS Variables & Custom Properties'] },
+          { step: 3, title: 'دورة JavaScript ES6+ العميقة من الصفر للاحتراف', description: 'فهم عميق لـ JS من الأساسيات إلى الـ Async والموديولات والـ DOM.', topics: ['ES6+ Features', 'DOM Manipulation & Events', 'Async/Await & Promises', 'TypeScript', 'Modules & Bundling (Vite/Webpack)', 'Event Loop & Closures'] },
+          { step: 4, title: 'دورة React.js و Vue.js و Angular الكاملة للمبتدئين', description: 'بناء مكونات React وإدارة الحالة المحلية والـ Hooks الأساسية.', topics: ['React & JSX', 'Vue.js', 'Angular', 'Svelte', 'useState & useEffect', 'Component Composition', 'Props & State'] },
+          { step: 5, title: 'احتراف React المتقدم مع Redux Toolkit و Zustand و Next.js', description: 'إدارة الحالة المعقدة والـ Custom Hooks وتحسين الأداء.', topics: ['useReducer & useContext', 'Custom Hooks', 'Redux Toolkit', 'Zustand', 'React Query (TanStack)', 'React.memo & useMemo', 'Next.js Basics'] },
+          { step: 6, title: 'بناء تطبيقات كاملة مع Next.js و Nuxt.js و Remix', description: 'بناء تطبيقات SSR/SSG مع Next.js والـ App Router والتحسين.', topics: ['Next.js App Router', 'SSR / SSG / ISR', 'Nuxt.js', 'Remix', 'API Routes & Server Actions', 'Image & Font Optimization', 'SEO & Meta Tags'] },
+          { step: 7, title: 'اختبار ونشر تطبيقات الويب مع Jest و CI/CD', description: 'كتابة الاختبارات وإعداد CI/CD ونشر التطبيقات ومراقبة الأداء.', topics: ['Jest & React Testing Library', 'Cypress & Playwright', 'Vercel & Netlify Deployment', 'Lighthouse & Performance', 'CI/CD Pipelines', 'Bundle Analysis'] },
         ],
       },
       {
@@ -409,13 +471,13 @@
         modules: 84,
         tag: 'Back-end',
         roadmap: [
-          { step: 1, title: 'أساسيات البرمجة', description: 'اختر مسارك: Node.js أو Python وتعلم الأساسيات الصلبة.', topics: ['Node.js Basics', 'Python Fundamentals', 'Data Structures & Algorithms', 'npm & pip', 'CLI & Scripting', 'Go Basics'] },
-          { step: 2, title: 'قواعد البيانات', description: 'إتقان SQL و NoSQL ونمذجة البيانات والعلاقات.', topics: ['PostgreSQL & MySQL', 'MongoDB & Mongoose', 'Redis', 'Prisma ORM', 'SQLAlchemy / TypeORM', 'Database Design & Normalization'] },
-          { step: 3, title: 'تصميم REST APIs', description: 'بناء APIs احترافية مع توثيق ورسائل خطأ واضحة.', topics: ['Express.js', 'NestJS', 'Django & DRF', 'FastAPI', 'Laravel', 'REST Principles & Best Practices', 'Swagger / OpenAPI'] },
-          { step: 4, title: 'المصادقة والتفويض', description: 'تأمين الـ APIs مع JWT و OAuth وإدارة الصلاحيات.', topics: ['JWT & Sessions', 'OAuth 2.0 & Social Login', 'Passport.js', 'Role-Based Access (RBAC)', 'Password Hashing (bcrypt)', '2FA & TOTP'] },
-          { step: 5, title: 'التخزين المؤقت والطوابير', description: 'تحسين الأداء مع Redis و Message Queues.', topics: ['Redis Caching', 'RabbitMQ & Bull Queues', 'Rate Limiting', 'WebSocket & Socket.io', 'Server-Sent Events', 'CDN Strategies'] },
-          { step: 6, title: 'الخدمات المصغرة والحاويات', description: 'بناء معمارية Microservices مع Docker و Kubernetes.', topics: ['Docker & Compose', 'Kubernetes', 'Microservices Patterns', 'gRPC & Protocol Buffers', 'Event-Driven Architecture', 'Service Mesh (Istio)'] },
-          { step: 7, title: 'CI/CD والمراقبة', description: 'أتمتة النشر ومراقبة الخوادم والتنبيهات.', topics: ['GitHub Actions / GitLab CI', 'Grafana & Prometheus', 'Auto-scaling & Load Balancing', 'ELK Stack', 'Terraform / Pulumi', 'Incident Response'] },
+          { step: 1, title: 'أساسيات Node.js و Python للـ Back-end', description: 'اختر مسارك: Node.js أو Python وتعلم الأساسيات الصلبة.', topics: ['Node.js Basics', 'Python Fundamentals', 'Data Structures & Algorithms', 'npm & pip', 'CLI & Scripting', 'Go Basics'] },
+          { step: 2, title: 'إتقان قواعد البيانات SQL و NoSQL مع Prisma و MongoDB', description: 'إتقان SQL و NoSQL ونمذجة البيانات والعلاقات.', topics: ['PostgreSQL & MySQL', 'MongoDB & Mongoose', 'Redis', 'Prisma ORM', 'SQLAlchemy / TypeORM', 'Database Design & Normalization'] },
+          { step: 3, title: 'بناء REST APIs احترافية مع Express و NestJS و Django', description: 'بناء APIs احترافية مع توثيق ورسائل خطأ واضحة.', topics: ['Express.js', 'NestJS', 'Django & DRF', 'FastAPI', 'Laravel', 'REST Principles & Best Practices', 'Swagger / OpenAPI'] },
+          { step: 4, title: 'المصادقة والتفويض مع JWT و OAuth 2.0', description: 'تأمين الـ APIs مع JWT و OAuth وإدارة الصلاحيات.', topics: ['JWT & Sessions', 'OAuth 2.0 & Social Login', 'Passport.js', 'Role-Based Access (RBAC)', 'Password Hashing (bcrypt)', '2FA & TOTP'] },
+          { step: 5, title: 'تحسين الأداء مع Redis Caching و Message Queues', description: 'تحسين الأداء مع Redis و Message Queues.', topics: ['Redis Caching', 'RabbitMQ & Bull Queues', 'Rate Limiting', 'WebSocket & Socket.io', 'Server-Sent Events', 'CDN Strategies'] },
+          { step: 6, title: 'الخدمات المصغرة والحاويات مع Docker و Kubernetes', description: 'بناء معمارية Microservices مع Docker و Kubernetes.', topics: ['Docker & Compose', 'Kubernetes', 'Microservices Patterns', 'gRPC & Protocol Buffers', 'Event-Driven Architecture', 'Service Mesh (Istio)'] },
+          { step: 7, title: 'CI/CD والمراقبة مع GitHub Actions و Grafana', description: 'أتمتة النشر ومراقبة الخوادم والتنبيهات.', topics: ['GitHub Actions / GitLab CI', 'Grafana & Prometheus', 'Auto-scaling & Load Balancing', 'ELK Stack', 'Terraform / Pulumi', 'Incident Response'] },
         ],
       },
       {
@@ -431,12 +493,12 @@
         modules: 96,
         tag: 'Full-Stack',
         roadmap: [
-          { step: 1, title: 'أساسيات الويب الشاملة', description: 'تأسيس قوي في كل من Front-end و Back-end مع فهم HTTP والويب.', topics: ['HTML5 & CSS3', 'JavaScript ES6+', 'HTTP Protocol & REST', 'Git & GitHub', 'Command Line Mastery', 'Web Security Basics'] },
-          { step: 2, title: 'أطر عمل الواجهة', description: 'إتقان React مع إدارة الحالة والتوجيه.', topics: ['React + TypeScript', 'Next.js App Router', 'Tailwind CSS', 'State Management (Zustand)', 'Client-side Routing', 'API Integration'] },
-          { step: 3, title: 'الخوادم و APIs', description: 'بناء APIs قوية مع Node.js وقواعد البيانات.', topics: ['Express.js / Fastify', 'NestJS', 'Django & DRF', 'Database with Prisma', 'Authentication (JWT/OAuth)', 'File Upload & Processing'] },
-          { step: 4, title: 'قواعد البيانات والتخزين', description: 'إتقان SQL و NoSQL والـ Caching والـ Migration.', topics: ['PostgreSQL Advanced', 'MongoDB & Mongoose', 'Redis for Caching', 'Database Migrations', 'Data Modeling Patterns', 'Connection Pooling'] },
-          { step: 5, title: 'DevOps والنشر', description: 'إعداد بيئات الإنتاج مع Docker والـ CI/CD والمراقبة.', topics: ['Docker & Docker Compose', 'CI/CD with GitHub Actions', 'AWS / Vercel / Railway', 'Nginx & Reverse Proxy', 'SSL & Domain Setup', 'Monitoring & Error Tracking'] },
-          { step: 6, title: 'تصميم النظم والمشاريع', description: 'بناء مشاريع كاملة وتعلم تصميم النظم والتحجيم.', topics: ['System Design Fundamentals', 'Scalability Patterns', 'Load Testing (k6/Artillery)', 'Full-Stack Capstone Project', 'Code Review & Best Practices', 'Technical Documentation'] },
+          { step: 1, title: 'الأساسيات الشاملة لتطوير الويب Full-Stack', description: 'تأسيس قوي في كل من Front-end و Back-end مع فهم HTTP والويب.', topics: ['HTML5 & CSS3', 'JavaScript ES6+', 'HTTP Protocol & REST', 'Git & GitHub', 'Command Line Mastery', 'Web Security Basics'] },
+          { step: 2, title: 'احترام React و TypeScript و Next.js للواجهات', description: 'إتقان React مع إدارة الحالة والتوجيه.', topics: ['React + TypeScript', 'Next.js App Router', 'Tailwind CSS', 'State Management (Zustand)', 'Client-side Routing', 'API Integration'] },
+          { step: 3, title: 'بناء APIs قوية مع Express و NestJS و Django', description: 'بناء APIs قوية مع Node.js وقواعد البيانات.', topics: ['Express.js / Fastify', 'NestJS', 'Django & DRF', 'Database with Prisma', 'Authentication (JWT/OAuth)', 'File Upload & Processing'] },
+          { step: 4, title: 'إتقان قواعد البيانات المتقدمة PostgreSQL و MongoDB', description: 'إتقان SQL و NoSQL والـ Caching والـ Migration.', topics: ['PostgreSQL Advanced', 'MongoDB & Mongoose', 'Redis for Caching', 'Database Migrations', 'Data Modeling Patterns', 'Connection Pooling'] },
+          { step: 5, title: 'DevOps والنشر مع Docker و AWS و CI/CD', description: 'إعداد بيئات الإنتاج مع Docker والـ CI/CD والمراقبة.', topics: ['Docker & Docker Compose', 'CI/CD with GitHub Actions', 'AWS / Vercel / Railway', 'Nginx & Reverse Proxy', 'SSL & Domain Setup', 'Monitoring & Error Tracking'] },
+          { step: 6, title: 'تصميم النظم وبناء مشاريع Full-Stack كاملة', description: 'بناء مشاريع كاملة وتعلم تصميم النظم والتحجيم.', topics: ['System Design Fundamentals', 'Scalability Patterns', 'Load Testing (k6/Artillery)', 'Full-Stack Capstone Project', 'Code Review & Best Practices', 'Technical Documentation'] },
         ],
       },
       {
@@ -452,12 +514,12 @@
         modules: 64,
         tag: 'Mobile',
         roadmap: [
-          { step: 1, title: 'أساسيات البرمجة والموبايل', description: 'فهم بيئات تطوير الموبايل والفرق بين المنصات المختلفة.', topics: ['Mobile Dev Landscape', 'JavaScript/TypeScript Refresher', 'Dart Language Basics', 'React Fundamentals', 'Mobile UI/UX Principles', 'Platform Guidelines (iOS/Android)'] },
-          { step: 2, title: 'React Native و Flutter', description: 'بناء واجهات مع React Native و Flutter ومكوناتها الأساسية.', topics: ['React Native & Expo', 'Flutter & Widgets', 'Navigation (React Navigation / GoRouter)', 'StyleSheet & Flexbox', 'Core Components', 'Hot Reload & Dev Tools'] },
-          { step: 3, title: 'التصميم وتجربة المستخدم', description: 'تصميم واجهات جذابة ومتجاوبة لمنصات iOS و Android.', topics: ['Platform-specific Design', 'Responsive Layouts', 'Reanimated & Animations', 'Dark Mode & Theming', 'Custom UI Components', 'Figma to Code'] },
-          { step: 4, title: 'إدارة الحالة والبيانات', description: 'إدارة حالة التطبيق والاتصال بالـ APIs والتخزين المحلي.', topics: ['Zustand / Riverpod', 'API Integration & Fetching', 'AsyncStorage / Hive', 'Offline-first Architecture', 'GraphQL (Apollo)', 'State Persistence'] },
-          { step: 5, title: 'الميزات الأصلية', description: 'الوصول لميزات الجهاز مثل الكاميرا والـ GPS والإشعارات.', topics: ['Camera & Image Picker', 'Geolocation & Maps', 'Push Notifications (FCM/APNs)', 'Biometric Authentication', 'Background Tasks', 'Deep Linking'] },
-          { step: 6, title: 'الاختبار والنشر', description: 'اختبار التطبيق ونشره على متجري App Store و Google Play.', topics: ['Unit & Integration Testing', 'E2E Testing (Detox)', 'App Store & Google Play Submission', 'OTA Updates (Expo/Codemagic)', 'Analytics & Crashlytics', 'Performance Optimization'] },
+          { step: 1, title: 'أساسيات تطوير تطبيقات الموبايل مع React Native و Flutter', description: 'فهم بيئات تطوير الموبايل والفرق بين المنصات المختلفة.', topics: ['Mobile Dev Landscape', 'JavaScript/TypeScript Refresher', 'Dart Language Basics', 'React Fundamentals', 'Mobile UI/UX Principles', 'Platform Guidelines (iOS/Android)'] },
+          { step: 2, title: 'بناء واجهات الموبايل مع React Native و Expo و Flutter', description: 'بناء واجهات مع React Native و Flutter ومكوناتها الأساسية.', topics: ['React Native & Expo', 'Flutter & Widgets', 'Navigation (React Navigation / GoRouter)', 'StyleSheet & Flexbox', 'Core Components', 'Hot Reload & Dev Tools'] },
+          { step: 3, title: 'تصميم واجهات موبايل احترافية مع Animations و Theming', description: 'تصميم واجهات جذابة ومتجاوبة لمنصات iOS و Android.', topics: ['Platform-specific Design', 'Responsive Layouts', 'Reanimated & Animations', 'Dark Mode & Theming', 'Custom UI Components', 'Figma to Code'] },
+          { step: 4, title: 'إدارة الحالة والبيانات في تطبيقات الموبايل', description: 'إدارة حالة التطبيق والاتصال بالـ APIs والتخزين المحلي.', topics: ['Zustand / Riverpod', 'API Integration & Fetching', 'AsyncStorage / Hive', 'Offline-first Architecture', 'GraphQL (Apollo)', 'State Persistence'] },
+          { step: 5, title: 'الميزات الأصلية للجهاز كاميرا و GPS وإشعارات', description: 'الوصول لميزات الجهاز مثل الكاميرا والـ GPS والإشعارات.', topics: ['Camera & Image Picker', 'Geolocation & Maps', 'Push Notifications (FCM/APNs)', 'Biometric Authentication', 'Background Tasks', 'Deep Linking'] },
+          { step: 6, title: 'اختبار ونشر تطبيقات الموبايل على App Store و Google Play', description: 'اختبار التطبيق ونشره على متجري App Store و Google Play.', topics: ['Unit & Integration Testing', 'E2E Testing (Detox)', 'App Store & Google Play Submission', 'OTA Updates (Expo/Codemagic)', 'Analytics & Crashlytics', 'Performance Optimization'] },
         ],
       },
       {
@@ -473,13 +535,13 @@
         modules: 92,
         tag: 'AI/ML',
         roadmap: [
-          { step: 1, title: 'الرياضيات لتعلم الآلة', description: 'بناء أساس رياضي قوي في الجبر الخطي والاحتمالات والتفاضل.', topics: ['Linear Algebra & Matrices', 'Probability & Bayes Theorem', 'Calculus & Gradient Descent', 'Optimization Techniques', 'Statistics Fundamentals', 'NumPy & Scientific Computing'] },
-          { step: 2, title: 'Python لعلوم البيانات', description: 'إتقان Python والأدوات الأساسية لتحليل البيانات.', topics: ['Python Advanced', 'NumPy & Pandas', 'Jupyter Notebooks', 'Data Cleaning & Preprocessing', 'Matplotlib & Seaborn', 'Feature Engineering'] },
-          { step: 3, title: 'تعلم الآلة الكلاسيكي', description: 'فهم خوارزميات التعلم التقليدية والتدريب والتقييم.', topics: ['Scikit-learn Pipelines', 'SVM & Random Forest', 'K-Means & DBSCAN', 'Cross-Validation & Metrics', 'Ensemble Methods', 'Hyperparameter Tuning'] },
-          { step: 4, title: 'التعلم العميق', description: 'بناء شبكات عصبية عميقة مع PyTorch أو TensorFlow.', topics: ['Neural Networks Fundamentals', 'CNN & Image Classification', 'RNN & LSTM Sequences', 'PyTorch', 'TensorFlow & Keras', 'Transfer Learning'] },
-          { step: 5, title: 'معالجة اللغات الطبيعية', description: 'تقنيات NLP المتقدمة ونماذج Transformers و LLMs.', topics: ['Text Processing & Tokenization', 'Word Embeddings & Transformers', 'BERT & GPT Architecture', 'Fine-tuning LLMs', 'Prompt Engineering & RAG', 'LangChain & LlamaIndex'] },
-          { step: 6, title: 'رؤية الحاسوب', description: 'تطبيقات CV من الكشف عن الأجسام إلى التوليد.', topics: ['Object Detection (YOLO)', 'Image Segmentation (U-Net)', 'GANs & Image Generation', 'Stable Diffusion', 'Video Analysis', 'OpenCV'] },
-          { step: 7, title: 'MLOps والإنتاج', description: 'نشر نماذج تعلم الآلة في الإنتاج ومراقبتها وتحديثها.', topics: ['MLflow & Experiment Tracking', 'Model Serving (FastAPI/BentoML)', 'Model Monitoring & Drift', 'Docker for ML', 'Responsible ML & Ethics', 'AutoML & MLOps'] },
+          { step: 1, title: 'الرياضيات لتعلم الآلة الجبر الخطي والاحتمالات', description: 'بناء أساس رياضي قوي في الجبر الخطي والاحتمالات والتفاضل.', topics: ['Linear Algebra & Matrices', 'Probability & Bayes Theorem', 'Calculus & Gradient Descent', 'Optimization Techniques', 'Statistics Fundamentals', 'NumPy & Scientific Computing'] },
+          { step: 2, title: 'دورة Python لعلوم البيانات مع NumPy و Pandas', description: 'إتقان Python والأدوات الأساسية لتحليل البيانات.', topics: ['Python Advanced', 'NumPy & Pandas', 'Jupyter Notebooks', 'Data Cleaning & Preprocessing', 'Matplotlib & Seaborn', 'Feature Engineering'] },
+          { step: 3, title: 'تعلم الآلة الكلاسيكي مع Scikit-learn', description: 'فهم خوارزميات التعلم التقليدية والتدريب والتقييم.', topics: ['Scikit-learn Pipelines', 'SVM & Random Forest', 'K-Means & DBSCAN', 'Cross-Validation & Metrics', 'Ensemble Methods', 'Hyperparameter Tuning'] },
+          { step: 4, title: 'التعلم العميق مع PyTorch و TensorFlow', description: 'بناء شبكات عصبية عميقة مع PyTorch أو TensorFlow.', topics: ['Neural Networks Fundamentals', 'CNN & Image Classification', 'RNN & LSTM Sequences', 'PyTorch', 'TensorFlow & Keras', 'Transfer Learning'] },
+          { step: 5, title: 'معالجة اللغات الطبيعية NLP و Transformers و LLMs', description: 'تقنيات NLP المتقدمة ونماذج Transformers و LLMs.', topics: ['Text Processing & Tokenization', 'Word Embeddings & Transformers', 'BERT & GPT Architecture', 'Fine-tuning LLMs', 'Prompt Engineering & RAG', 'LangChain & LlamaIndex'] },
+          { step: 6, title: 'رؤية الحاسوب Computer Vision مع YOLO و OpenCV', description: 'تطبيقات CV من الكشف عن الأجسام إلى التوليد.', topics: ['Object Detection (YOLO)', 'Image Segmentation (U-Net)', 'GANs & Image Generation', 'Stable Diffusion', 'Video Analysis', 'OpenCV'] },
+          { step: 7, title: 'MLOps ونشر نماذج تعلم الآلة في الإنتاج', description: 'نشر نماذج تعلم الآلة في الإنتاج ومراقبتها وتحديثها.', topics: ['MLflow & Experiment Tracking', 'Model Serving (FastAPI/BentoML)', 'Model Monitoring & Drift', 'Docker for ML', 'Responsible ML & Ethics', 'AutoML & MLOps'] },
         ],
       },
       {
@@ -495,12 +557,12 @@
         modules: 68,
         tag: 'بيانات',
         roadmap: [
-          { step: 1, title: 'الإحصاء والاحتمالات', description: 'بناء أساس إحصائي قوي لفهم البيانات واستخلاص النتائج.', topics: ['Descriptive Statistics', 'Probability Distributions', 'Hypothesis Testing', 'Confidence Intervals', 'Bayesian Statistics', 'Statistical Software (R/JASP)'] },
-          { step: 2, title: 'معالجة البيانات مع Python', description: 'إتقان أدوات تحليل ومعالجة البيانات.', topics: ['Python & Pandas Mastery', 'Data Wrangling & Cleaning', 'SQL Advanced Queries', 'Data Types & Schema Design', 'Regular Expressions', 'Web Scraping (BeautifulSoup)'] },
-          { step: 3, title: 'التصوير البياني', description: 'بناء تصورات متقدمة تفاعلية لتمثيل البيانات.', topics: ['Matplotlib & Seaborn', 'Plotly & Interactive Charts', 'Streamlit Dashboards', 'Geospatial Visualization', 'D3.js Basics', 'Tableau / Power BI'] },
-          { step: 4, title: 'تعلم الآلة للتحليلات', description: 'تطبيق خوارزميات ML على مشاكل أعمال واقعية.', topics: ['Regression & Classification', 'Clustering & Segmentation', 'Time Series Forecasting', 'A/B Testing & Experimentation', 'Anomaly Detection', 'Recommendation Systems'] },
-          { step: 5, title: 'البيانات الضخمة', description: 'معالجة كميات ضخمة من البيانات مع أدوات Big Data.', topics: ['Apache Spark & PySpark', 'Data Lake Architecture', 'ETL Pipelines (Airflow)', 'Cloud Data (AWS/GCP/Azure)', 'Data Warehouse (Snowflake)', 'Streaming Data (Kafka)'] },
-          { step: 6, title: 'ذكاء الأعمال والسرد', description: 'تحويل البيانات لقرارات أعمال مع Storytelling و BI.', topics: ['Business Intelligence Tools', 'Data Storytelling', 'KPI Design & Metrics', 'Executive Reporting', 'Looker Studio', 'Automated Reporting'] },
+          { step: 1, title: 'الإحصاء والاحتمالات لتحليل البيانات', description: 'بناء أساس إحصائي قوي لفهم البيانات واستخلاص النتائج.', topics: ['Descriptive Statistics', 'Probability Distributions', 'Hypothesis Testing', 'Confidence Intervals', 'Bayesian Statistics', 'Statistical Software (R/JASP)'] },
+          { step: 2, title: 'معالجة البيانات مع Python و Pandas و SQL', description: 'إتقان أدوات تحليل ومعالجة البيانات.', topics: ['Python & Pandas Mastery', 'Data Wrangling & Cleaning', 'SQL Advanced Queries', 'Data Types & Schema Design', 'Regular Expressions', 'Web Scraping (BeautifulSoup)'] },
+          { step: 3, title: 'تصوير البيانات مع Matplotlib و Plotly و Streamlit', description: 'بناء تصورات متقدمة تفاعلية لتمثيل البيانات.', topics: ['Matplotlib & Seaborn', 'Plotly & Interactive Charts', 'Streamlit Dashboards', 'Geospatial Visualization', 'D3.js Basics', 'Tableau / Power BI'] },
+          { step: 4, title: 'تطبيق تعلم الآلة في تحليل البيانات والتنبؤ', description: 'تطبيق خوارزميات ML على مشاكل أعمال واقعية.', topics: ['Regression & Classification', 'Clustering & Segmentation', 'Time Series Forecasting', 'A/B Testing & Experimentation', 'Anomaly Detection', 'Recommendation Systems'] },
+          { step: 5, title: 'البيانات الضخمة مع Apache Spark و Kafka', description: 'معالجة كميات ضخمة من البيانات مع أدوات Big Data.', topics: ['Apache Spark & PySpark', 'Data Lake Architecture', 'ETL Pipelines (Airflow)', 'Cloud Data (AWS/GCP/Azure)', 'Data Warehouse (Snowflake)', 'Streaming Data (Kafka)'] },
+          { step: 6, title: 'ذكاء الأعمال وسرد البيانات Data Storytelling', description: 'تحويل البيانات لقرارات أعمال مع Storytelling و BI.', topics: ['Business Intelligence Tools', 'Data Storytelling', 'KPI Design & Metrics', 'Executive Reporting', 'Looker Studio', 'Automated Reporting'] },
         ],
       },
       {
@@ -516,12 +578,12 @@
         modules: 78,
         tag: 'Red Team',
         roadmap: [
-          { step: 1, title: 'أساسيات الشبكات والأنظمة', description: 'فهم عميق لبنية الشبكات والبروتوكولات ونظام Linux.', topics: ['Networking Fundamentals (TCP/IP)', 'OSI Model', 'Linux Administration', 'Windows Security', 'Security Principles (CIA Triad)', 'Compliance & Standards'] },
-          { step: 2, title: 'الاستطلاع وجمع المعلومات', description: 'تقنيات OSINT والفحص لاكتشاف الأهداف ونقاط الضعف.', topics: ['Nmap & Network Scanning', 'Burp Suite & Web Testing', 'Metasploit Framework', 'Wireshark & Packet Analysis', 'OWASP Top 10', 'Vulnerability Assessment'] },
-          { step: 3, title: 'تقنيات الاستغلال', description: 'تعلم استغلال الثغرات مع Metasploit وأدوات أخرى.', topics: ['Exploit Development', 'Privilege Escalation', 'Active Directory Attacks', 'Wireless Security', 'Social Engineering', 'Red Team Methodology'] },
-          { step: 4, title: 'المراقبة الأمنية والاستجابة', description: 'إعداد أنظمة مراقبة الأمن والتحقيق الجنائي الرقمي.', topics: ['SIEM (Splunk/ELK)', 'Incident Response Frameworks', 'Digital Forensics', 'Malware Analysis', 'Threat Intelligence', 'Blue Team Operations'] },
-          { step: 5, title: 'الامتثال والحوكمة', description: 'فهم معايير الأمن والامتثال وإدارة المخاطر.', topics: ['ISO 27001 & NIST', 'PCI-DSS & GDPR', 'Risk Assessment & Management', 'Security Policies & Procedures', 'Audit & Compliance', 'Vendor Risk Management'] },
-          { step: 6, title: 'أمان السحابة والتحصين', description: 'تأمين البنية التحتية السحابية وتحصين الأنظمة.', topics: ['Cloud Security (AWS/Azure/GCP)', 'Container Security', 'Zero Trust Architecture', 'DevSecOps', 'Identity & Access Management', 'Encryption & PKI'] },
+          { step: 1, title: 'أساسيات الأمن السيبراني والشبكات و Linux', description: 'فهم عميق لبنية الشبكات والبروتوكولات ونظام Linux.', topics: ['Networking Fundamentals (TCP/IP)', 'OSI Model', 'Linux Administration', 'Windows Security', 'Security Principles (CIA Triad)', 'Compliance & Standards'] },
+          { step: 2, title: 'اختبار الاختراق مع Nmap و Burp Suite و Metasploit', description: 'تقنيات OSINT والفحص لاكتشاف الأهداف ونقاط الضعف.', topics: ['Nmap & Network Scanning', 'Burp Suite & Web Testing', 'Metasploit Framework', 'Wireshark & Packet Analysis', 'OWASP Top 10', 'Vulnerability Assessment'] },
+          { step: 3, title: 'الهجمات المتقدمة و Red Team و Active Directory', description: 'تعلم استغلال الثغرات مع Metasploit وأدوات أخرى.', topics: ['Exploit Development', 'Privilege Escalation', 'Active Directory Attacks', 'Wireless Security', 'Social Engineering', 'Red Team Methodology'] },
+          { step: 4, title: 'الدفاع الرقمي مع SIEM و Forensics و Threat Intelligence', description: 'إعداد أنظمة مراقبة الأمن والتحقيق الجنائي الرقمي.', topics: ['SIEM (Splunk/ELK)', 'Incident Response Frameworks', 'Digital Forensics', 'Malware Analysis', 'Threat Intelligence', 'Blue Team Operations'] },
+          { step: 5, title: 'حوكمة الأمن مع ISO 27001 و NIST و GDPR', description: 'فهم معايير الأمن والامتثال وإدارة المخاطر.', topics: ['ISO 27001 & NIST', 'PCI-DSS & GDPR', 'Risk Assessment & Management', 'Security Policies & Procedures', 'Audit & Compliance', 'Vendor Risk Management'] },
+          { step: 6, title: 'أمن السحابة والحاويات و Zero Trust Architecture', description: 'تأمين البنية التحتية السحابية وتحصين الأنظمة.', topics: ['Cloud Security (AWS/Azure/GCP)', 'Container Security', 'Zero Trust Architecture', 'DevSecOps', 'Identity & Access Management', 'Encryption & PKI'] },
         ],
       },
       {
@@ -537,12 +599,12 @@
         modules: 72,
         tag: 'Blue Team',
         roadmap: [
-          { step: 1, title: 'أساسيات الأمن والشبكات', description: 'تأسيس قوي في مبادئ الأمن والشبكات والتهديدات.', topics: ['Networking Fundamentals (TCP/IP)', 'OSI Model', 'Linux Administration', 'Windows Security', 'Security Principles (CIA Triad)', 'Compliance & Standards'] },
-          { step: 2, title: 'المراقبة الأمنية و SIEM', description: 'إعداد أنظمة مراقبة الأمن وجمع وتحليل السجلات.', topics: ['Nmap & Network Scanning', 'Burp Suite & Web Testing', 'Metasploit Framework', 'Wireshark & Packet Analysis', 'OWASP Top 10', 'Vulnerability Assessment'] },
-          { step: 3, title: 'الاستجابة للحوادث', description: 'التعامل مع الحوادث الأمنية والتحقيق الجنائي الرقمي.', topics: ['Exploit Development', 'Privilege Escalation', 'Active Directory Attacks', 'Wireless Security', 'Social Engineering', 'Red Team Methodology'] },
-          { step: 4, title: 'الاستخبارات التهديدية', description: 'تتبع التهديدات المتقدمة والبحث عنها (Threat Hunting).', topics: ['SIEM (Splunk/ELK)', 'Incident Response Frameworks', 'Digital Forensics', 'Malware Analysis', 'Threat Intelligence', 'Blue Team Operations'] },
-          { step: 5, title: 'أمان السحابة والتحصين', description: 'تأمين البنية التحتية السحابية وتحصين الأنظمة.', topics: ['ISO 27001 & NIST', 'PCI-DSS & GDPR', 'Risk Assessment & Management', 'Security Policies & Procedures', 'Audit & Compliance', 'Vendor Risk Management'] },
-          { step: 6, title: 'هندسة الأمن والامتثال', description: 'تصميم بنية أمنية شاملة وضمان الامتثال التنظيمي.', topics: ['Cloud Security (AWS/Azure/GCP)', 'Container Security', 'Zero Trust Architecture', 'DevSecOps', 'Identity & Access Management', 'Encryption & PKI'] },
+          { step: 1, title: 'أساسيات الحوسبة السحابية AWS و Azure و GCP', description: 'تأسيس قوي في مبادئ الأمن والشبكات والتهديدات.', topics: ['Networking Fundamentals (TCP/IP)', 'OSI Model', 'Linux Administration', 'Windows Security', 'Security Principles (CIA Triad)', 'Compliance & Standards'] },
+          { step: 2, title: 'إدارة الحوسبة والتخزين والشبكات في السحابة', description: 'إعداد أنظمة مراقبة الأمن وجمع وتحليل السجلات.', topics: ['Nmap & Network Scanning', 'Burp Suite & Web Testing', 'Metasploit Framework', 'Wireshark & Packet Analysis', 'OWASP Top 10', 'Vulnerability Assessment'] },
+          { step: 3, title: 'بناء تطبيقات Serverless مع Lambda و API Gateway', description: 'التعامل مع الحوادث الأمنية والتحقيق الجنائي الرقمي.', topics: ['Exploit Development', 'Privilege Escalation', 'Active Directory Attacks', 'Wireless Security', 'Social Engineering', 'Red Team Methodology'] },
+          { step: 4, title: 'إدارة البنية التحتية بالكود مع Terraform و Ansible', description: 'تتبع التهديدات المتقدمة والبحث عنها (Threat Hunting).', topics: ['SIEM (Splunk/ELK)', 'Incident Response Frameworks', 'Digital Forensics', 'Malware Analysis', 'Threat Intelligence', 'Blue Team Operations'] },
+          { step: 5, title: 'الحاويات والـ Kubernetes في السحابة', description: 'تأمين البنية التحتية السحابية وتحصين الأنظمة.', topics: ['ISO 27001 & NIST', 'PCI-DSS & GDPR', 'Risk Assessment & Management', 'Security Policies & Procedures', 'Audit & Compliance', 'Vendor Risk Management'] },
+          { step: 6, title: 'تصميم بنية سحابية متقدمة وقابلة للتوسع', description: 'تصميم بنية أمنية شاملة وضمان الامتثال التنظيمي.', topics: ['Cloud Security (AWS/Azure/GCP)', 'Container Security', 'Zero Trust Architecture', 'DevSecOps', 'Identity & Access Management', 'Encryption & PKI'] },
         ],
       },
       {
@@ -559,12 +621,12 @@
         tag: 'UI/UX',
         badge: 'مطلوب',
         roadmap: [
-          { step: 1, title: 'أساسيات التصميم', description: 'تأسيس قوي في مبادئ التصميم البصري ونظرية الألوان والطباعة والتكوين.', topics: ['Design Principles & Gestalt', 'Color Theory & Psychology', 'Typography & Hierarchy', 'Composition & Layout', 'Visual Hierarchy', 'Design Thinking'] },
-          { step: 2, title: 'أبحاث المستخدمين', description: 'تعلم منهجيات البحث لفهم احتياجات المستخدمين وسلوكياتهم ودوافعهم.', topics: ['User Interviews & Surveys', 'Personas & Empathy Maps', 'Journey Mapping', 'Competitive Analysis', 'Usability Testing Methods', 'A/B Testing & Analytics'] },
-          { step: 3, title: 'تصميم واجهات المستخدم (UI)', description: 'إتقان أدوات التصميم وبناء أنظمة مكونات متسقة واحترافية.', topics: ['Figma Mastery', 'Component Libraries & Design Systems', 'Responsive & Adaptive Design', 'Accessibility Standards (WCAG)', 'Auto Layout & Variants', 'Design Tokens'] },
-          { step: 4, title: 'تصميم تجربة المستخدم (UX)', description: 'تصميم تدفقات المستخدم وهيكلة المعلومات والسلكفرام والنماذج الأولية.', topics: ['Information Architecture', 'Wireframing & User Flows', 'Interaction Design Patterns', 'Heuristic Evaluation', 'Mental Models', 'Task Analysis'] },
-          { step: 5, title: 'النماذج التفاعلية والحركات', description: 'بناء نماذج تفاعلية متقدمة مع حركات دقيقة وانتقالات سلسة.', topics: ['High-fidelity Prototyping', 'Micro-interactions & Animations', 'Figma Prototyping & Smart Animate', 'Lottie & Motion Design', 'Principle & Protopie', 'Handoff to Developers'] },
-          { step: 6, title: 'اختبار الاستخدام والتحليل', description: 'إجراء اختبارات الاستخدام وتحليل البيانات لتحسين التصميم.', topics: ['Usability Testing Methods', 'A/B Testing & Analytics', 'Heatmaps & Session Recording', 'Data-driven Design Decisions', 'Accessibility Audits', 'UX Metrics & KPIs'] },
+          { step: 1, title: 'أساسيات الإلكترونيات والمتحكمات Arduino و ESP32', description: 'تأسيس قوي في مبادئ التصميم البصري ونظرية الألوان والطباعة والتكوين.', topics: ['Design Principles & Gestalt', 'Color Theory & Psychology', 'Typography & Hierarchy', 'Composition & Layout', 'Visual Hierarchy', 'Design Thinking'] },
+          { step: 2, title: 'بروتوكولات اتصال IoT مع MQTT و BLE و LoRaWAN', description: 'تعلم منهجيات البحث لفهم احتياجات المستخدمين وسلوكياتهم ودوافعهم.', topics: ['User Interviews & Surveys', 'Personas & Empathy Maps', 'Journey Mapping', 'Competitive Analysis', 'Usability Testing Methods', 'A/B Testing & Analytics'] },
+          { step: 3, title: 'برمجة Raspberry Pi و Python و Node-RED', description: 'إتقان أدوات التصميم وبناء أنظمة مكونات متسقة واحترافية.', topics: ['Figma Mastery', 'Component Libraries & Design Systems', 'Responsive & Adaptive Design', 'Accessibility Standards (WCAG)', 'Auto Layout & Variants', 'Design Tokens'] },
+          { step: 4, title: 'ربط الأجهزة بالسحابة مع AWS IoT و Azure IoT', description: 'تصميم تدفقات المستخدم وهيكلة المعلومات والسلكفرام والنماذج الأولية.', topics: ['Information Architecture', 'Wireframing & User Flows', 'Interaction Design Patterns', 'Heuristic Evaluation', 'Mental Models', 'Task Analysis'] },
+          { step: 5, title: 'مشاريع IoT عملية المنزل الذكي والزراعة الذكية', description: 'بناء نماذج تفاعلية متقدمة مع حركات دقيقة وانتقالات سلسة.', topics: ['High-fidelity Prototyping', 'Micro-interactions & Animations', 'Figma Prototyping & Smart Animate', 'Lottie & Motion Design', 'Principle & Protopie', 'Handoff to Developers'] },
+          { step: 6, title: 'أمن أنظمة إنترنت الأشياء وتحديث الأجهزة', description: 'إجراء اختبارات الاستخدام وتحليل البيانات لتحسين التصميم.', topics: ['Usability Testing Methods', 'A/B Testing & Analytics', 'Heatmaps & Session Recording', 'Data-driven Design Decisions', 'Accessibility Audits', 'UX Metrics & KPIs'] },
           { step: 7, title: 'بناء معرض الأعمال', description: 'توثيق المشاريع في دراسات حالة احترافية والاستعداد لسوق العمل.', topics: ['Case Study Writing', 'Portfolio Website Design', 'Design Presentation Skills', 'Freelancing & Job Hunting', 'Design Leadership', 'DesignOps Basics'] },
         ],
       },
@@ -582,12 +644,12 @@
         tag: 'DevOps',
         badge: 'متقدم',
         roadmap: [
-          { step: 1, title: 'أساسيات Linux والشبكات', description: 'بناء أساس قوي في إدارة Linux والشبكات وسطر الأوامر.', topics: ['Linux Administration', 'Networking Fundamentals', 'Scripting (Bash/Python)', 'Version Control (Git)', 'Infrastructure Overview', 'Cloud Basics'] },
-          { step: 2, title: 'الحاويات و Docker', description: 'بناء وإدارة الحاويات مع Docker و Docker Compose.', topics: ['Docker Fundamentals', 'Docker Compose', 'Container Networking', 'Image Optimization', 'Registry Management', 'Docker Security'] },
-          { step: 3, title: 'التنسيق مع Kubernetes', description: 'نشر وإدارة التطبيقات الموزعة باستخدام Kubernetes.', topics: ['Kubernetes Architecture', 'Pods & Deployments', 'Services & Ingress', 'Helm Charts', 'K8s Monitoring', 'Cluster Management'] },
-          { step: 4, title: 'CI/CD والبنية التحتية ككود', description: 'أتمتة خطوط الأنابيب وإدارة البنية التحتية بالكود.', topics: ['Terraform Fundamentals', 'Ansible Playbooks', 'CloudFormation / Pulumi', 'GitOps (ArgoCD/Flux)', 'Infrastructure Testing', 'State Management'] },
-          { step: 5, title: 'CI/CD المتقدم', description: 'بناء خطوط أنابيب متقدمة مع أدوات CI/CD متنوعة.', topics: ['GitHub Actions', 'Jenkins', 'GitLab CI/CD', 'ArgoCD & Flux', 'Pipeline Design', 'Artifact Management'] },
-          { step: 6, title: 'المراقبة والاستجابة للحوادث', description: 'إعداد أنظمة المراقبة والتنبيهات والاستجابة الفعالة للحوادث.', topics: ['Prometheus & Grafana', 'ELK Stack', 'Distributed Tracing (Jaeger)', 'Alerting & On-call', 'SLO/SLI/SLA Framework', 'Chaos Engineering'] },
+          { step: 1, title: 'أساسيات البلوكتشين والـ DeFi والعقود الذكية', description: 'بناء أساس قوي في إدارة Linux والشبكات وسطر الأوامر.', topics: ['Linux Administration', 'Networking Fundamentals', 'Scripting (Bash/Python)', 'Version Control (Git)', 'Infrastructure Overview', 'Cloud Basics'] },
+          { step: 2, title: 'برمجة العقود الذكية مع Solidity و Hardhat', description: 'بناء وإدارة الحاويات مع Docker و Docker Compose.', topics: ['Docker Fundamentals', 'Docker Compose', 'Container Networking', 'Image Optimization', 'Registry Management', 'Docker Security'] },
+          { step: 3, title: 'تطوير dApps مع Web3.js و Ethers.js و IPFS', description: 'نشر وإدارة التطبيقات الموزعة باستخدام Kubernetes.', topics: ['Kubernetes Architecture', 'Pods & Deployments', 'Services & Ingress', 'Helm Charts', 'K8s Monitoring', 'Cluster Management'] },
+          { step: 4, title: 'بناء تطبيقات لامركزية مع Oracles و Layer 2', description: 'أتمتة خطوط الأنابيب وإدارة البنية التحتية بالكود.', topics: ['Terraform Fundamentals', 'Ansible Playbooks', 'CloudFormation / Pulumi', 'GitOps (ArgoCD/Flux)', 'Infrastructure Testing', 'State Management'] },
+          { step: 5, title: 'تطوير Solana و Polkadot و ZK-Rollups', description: 'بناء خطوط أنابيب متقدمة مع أدوات CI/CD متنوعة.', topics: ['GitHub Actions', 'Jenkins', 'GitLab CI/CD', 'ArgoCD & Flux', 'Pipeline Design', 'Artifact Management'] },
+          { step: 6, title: 'تدقيق عقود ذكية وأمن البلوكتشين', description: 'إعداد أنظمة المراقبة والتنبيهات والاستجابة الفعالة للحوادث.', topics: ['Prometheus & Grafana', 'ELK Stack', 'Distributed Tracing (Jaeger)', 'Alerting & On-call', 'SLO/SLI/SLA Framework', 'Chaos Engineering'] },
         ],
       },
       {
@@ -604,13 +666,13 @@
         tag: 'Game Dev',
         badge: 'جديد',
         roadmap: [
-          { step: 1, title: 'أساسيات تطوير الألعاب', description: 'فهم مبادئ تطوير الألعاب وحلقة اللعبة والرياضيات الأساسية.', topics: ['Game Design Fundamentals', 'Game Loop & Architecture', 'Math for Games (Vectors, Matrices)', 'Game Engines Landscape', '2D vs 3D Development', 'Game Genres & Mechanics'] },
-          { step: 2, title: 'محرك Unity و C#', description: 'بناء ألعاب مع Unity وإتقان البرمجة بـ C#.', topics: ['Unity Editor & Workflow', 'C# Scripting in Unity', 'GameObjects & Components', 'Scenes & Prefabs', 'Scriptable Objects', 'Unity Package Manager'] },
-          { step: 3, title: 'الفيزياء والرسومات', description: 'تطبيق الفيزياء الواقعية والشيدرز والمواد في الألعاب.', topics: ['Physics Engine & Colliders', 'Rigidbodies & Raycasting', 'Shader Graph & Materials', 'Lighting & Post-processing', 'Particle Systems', 'Terrain & Environment'] },
-          { step: 4, title: 'تصميم المستويات والعوالم', description: 'بناء مستويات ممتعة وبيئات لعب جذابة.', topics: ['Level Design Principles', 'Procedural Generation', 'Environment Art & Terrain', 'Navigation & Pathfinding', 'Tilemaps & 2D Levels', 'World Building Tools'] },
-          { step: 5, title: 'الذكاء الآلي في الألعاب', description: 'برمجة سلوك الشخصيات والأعداء بشجرة السلوك والحالات.', topics: ['Behavior Trees & FSM', 'NPC AI & Pathfinding (A*)', 'Flocking & Group Behaviors', 'Machine Learning in Games (ML-Agents)', 'Decision Making Systems', 'Utility AI'] },
-          { step: 6, title: 'اللعب الجماعي والشبكات', description: 'بناء أنظمة متعددة اللاعبين ومعماريات الخوادم.', topics: ['Multiplayer Architecture', 'Netcode & State Synchronization', 'Server-authoritative Design', 'Matchmaking & Lobbies', 'Unity Netcode / Mirror', 'Dedicated Servers'] },
-          { step: 7, title: 'الصوت والتأثيرات البصرية', description: 'إضافة مؤثرات صوتية وبصرية احترافية للعبة.', topics: ['Audio Design & Mixing', 'Particle Systems & VFX', 'Cinematics & Cutscenes', 'UI/UX for Games', 'Post-processing Stack', 'Camera Systems'] },
+          { step: 1, title: 'أساسيات AI والتعلم الآلي للمبتدئين', description: 'فهم مبادئ تطوير الألعاب وحلقة اللعبة والرياضيات الأساسية.', topics: ['Game Design Fundamentals', 'Game Loop & Architecture', 'Math for Games (Vectors, Matrices)', 'Game Engines Landscape', '2D vs 3D Development', 'Game Genres & Mechanics'] },
+          { step: 2, title: 'بناء تطبيقات LLM مع LangChain و OpenAI API', description: 'بناء ألعاب مع Unity وإتقان البرمجة بـ C#.', topics: ['Unity Editor & Workflow', 'C# Scripting in Unity', 'GameObjects & Components', 'Scenes & Prefabs', 'Scriptable Objects', 'Unity Package Manager'] },
+          { step: 3, title: 'بناء أنظمة RAG مع Vector Databases و Embeddings', description: 'تطبيق الفيزياء الواقعية والشيدرز والمواد في الألعاب.', topics: ['Physics Engine & Colliders', 'Rigidbodies & Raycasting', 'Shader Graph & Materials', 'Lighting & Post-processing', 'Particle Systems', 'Terrain & Environment'] },
+          { step: 4, title: 'ضبط نماذج اللغة LoRA و QLoRA و RLHF', description: 'بناء مستويات ممتعة وبيئات لعب جذابة.', topics: ['Level Design Principles', 'Procedural Generation', 'Environment Art & Terrain', 'Navigation & Pathfinding', 'Tilemaps & 2D Levels', 'World Building Tools'] },
+          { step: 5, title: 'توليد الصور بالذكاء الاصطناعي Stable Diffusion و DALL-E', description: 'برمجة سلوك الشخصيات والأعداء بشجرة السلوك والحالات.', topics: ['Behavior Trees & FSM', 'NPC AI & Pathfinding (A*)', 'Flocking & Group Behaviors', 'Machine Learning in Games (ML-Agents)', 'Decision Making Systems', 'Utility AI'] },
+          { step: 6, title: 'بناء وكلاء ذكيين AI Agents مع CrewAI و AutoGen', description: 'بناء أنظمة متعددة اللاعبين ومعماريات الخوادم.', topics: ['Multiplayer Architecture', 'Netcode & State Synchronization', 'Server-authoritative Design', 'Matchmaking & Lobbies', 'Unity Netcode / Mirror', 'Dedicated Servers'] },
+          { step: 7, title: 'تطوير ونشر تطبيقات AI كاملة', description: 'إضافة مؤثرات صوتية وبصرية احترافية للعبة.', topics: ['Audio Design & Mixing', 'Particle Systems & VFX', 'Cinematics & Cutscenes', 'UI/UX for Games', 'Post-processing Stack', 'Camera Systems'] },
           { step: 8, title: 'النشر والتحسين والتوزيع', description: 'تحسين الأداء ونشر اللعبة على المنصات المختلفة.', topics: ['Performance Profiling & Optimization', 'Platform-specific Builds', 'Monetization Strategies', 'Steam / Mobile Store Publishing', 'Quality Assurance & Testing', 'Community & Live Ops'] },
         ],
       },
@@ -628,13 +690,13 @@
         tag: 'Product',
         badge: 'شائع',
         roadmap: [
-          { step: 1, title: 'أساسيات إدارة المنتجات', description: 'فهم دور مدير المنتج ودورة حياة المنتج وأساسيات السوق.', topics: ['Product Manager Role & Responsibilities', 'Product Lifecycle Management', 'Market Research & Competitor Analysis', 'Business Model Canvas', 'Customer Discovery', 'Product Vision & Mission'] },
-          { step: 2, title: 'استراتيجية المنتج', description: 'بناء رؤية واستراتيجية واضحة للمنتج وتحديد الأهداف.', topics: ['Product Vision & Strategy', 'OKRs & KPIs Setting', 'Roadmap Planning & Prioritization', 'Stakeholder Management', 'North Star Metric', 'Strategy Canvas'] },
-          { step: 3, title: 'اكتشاف المنتج والتحقق', description: 'التحقق من فرضيات المنتج وبناء ما يحتاجه المستخدمون فعلاً.', topics: ['Product Discovery Frameworks', 'User Interviews & Validation', 'MVP & Lean Startup Methodology', 'Problem-Solution Fit', 'Rapid Prototyping', 'Pivot vs Persevere'] },
-          { step: 4, title: 'تخطيط وتصميم التجربة', description: 'التعاون مع فريق التصميم وكتابة متطلبات المستخدم بوضوح.', topics: ['User Stories & Acceptance Criteria', 'Wireframes & UX Collaboration', 'PRD Writing (Product Requirements)', 'Backlog Grooming & Sprint Planning', 'Feature Specification', 'Technical Feasibility'] },
-          { step: 5, title: 'التحليل والبيانات', description: 'اتخاذ قرارات مبنية على البيانات وتحليل المقاييس الرئيسية.', topics: ['Product Analytics Tools (Amplitude, Mixpanel)', 'A/B Testing & Experimentation', 'Funnel Analysis & Retention', 'Data-driven Decision Making', 'Cohort Analysis', 'Revenue Analytics'] },
-          { step: 6, title: 'إطلاق المنتج', description: 'التخطيط للاطلاق والتنسيق بين الفرق وضمان النجاح.', topics: ['Go-to-Market Strategy', 'Launch Checklist & Coordination', 'Marketing & Growth Collaboration', 'Post-launch Monitoring', 'Beta Testing & Soft Launch', 'PR & Communication Plan'] },
-          { step: 7, title: 'النمو والتحسين المستمر', description: 'قياس النجاح وتحسين المنتج باستمرار واستراتيجيات النمو.', topics: ['Growth Hacking Strategies', 'Churn Analysis & Retention', 'Feature Prioritization (RICE, ICE)', 'Product-Led Growth', 'Expansion & Upsell Strategies', 'Continuous Discovery'] },
+          { step: 1, title: 'أساسيات البيولوجيا الجزيئية والجينوميات', description: 'فهم دور مدير المنتج ودورة حياة المنتج وأساسيات السوق.', topics: ['Product Manager Role & Responsibilities', 'Product Lifecycle Management', 'Market Research & Competitor Analysis', 'Business Model Canvas', 'Customer Discovery', 'Product Vision & Mission'] },
+          { step: 2, title: 'برمجة المعلوماتية الحيوية مع Python و Biopython', description: 'بناء رؤية واستراتيجية واضحة للمنتج وتحديد الأهداف.', topics: ['Product Vision & Strategy', 'OKRs & KPIs Setting', 'Roadmap Planning & Prioritization', 'Stakeholder Management', 'North Star Metric', 'Strategy Canvas'] },
+          { step: 3, title: 'تحليل التسلسلات الجينومية مع BLAST', description: 'التحقق من فرضيات المنتج وبناء ما يحتاجه المستخدمون فعلاً.', topics: ['Product Discovery Frameworks', 'User Interviews & Validation', 'MVP & Lean Startup Methodology', 'Problem-Solution Fit', 'Rapid Prototyping', 'Pivot vs Persevere'] },
+          { step: 4, title: 'تحليل بيانات RNA-seq و Single-cell', description: 'التعاون مع فريق التصميم وكتابة متطلبات المستخدم بوضوح.', topics: ['User Stories & Acceptance Criteria', 'Wireframes & UX Collaboration', 'PRD Writing (Product Requirements)', 'Backlog Grooming & Sprint Planning', 'Feature Specification', 'Technical Feasibility'] },
+          { step: 5, title: 'تعلم الآلة للجينوميات واكتشاف الأدوية', description: 'اتخاذ قرارات مبنية على البيانات وتحليل المقاييس الرئيسية.', topics: ['Product Analytics Tools (Amplitude, Mixpanel)', 'A/B Testing & Experimentation', 'Funnel Analysis & Retention', 'Data-driven Decision Making', 'Cohort Analysis', 'Revenue Analytics'] },
+          { step: 6, title: 'قواعد بيانات جينومية GEO و Ensembl و NCBI', description: 'التخطيط للاطلاق والتنسيق بين الفرق وضمان النجاح.', topics: ['Go-to-Market Strategy', 'Launch Checklist & Coordination', 'Marketing & Growth Collaboration', 'Post-launch Monitoring', 'Beta Testing & Soft Launch', 'PR & Communication Plan'] },
+          { step: 7, title: 'أتمتة سير العمل مع Nextflow و Snakemake', description: 'قياس النجاح وتحسين المنتج باستمرار واستراتيجيات النمو.', topics: ['Growth Hacking Strategies', 'Churn Analysis & Retention', 'Feature Prioritization (RICE, ICE)', 'Product-Led Growth', 'Expansion & Upsell Strategies', 'Continuous Discovery'] },
         ],
       },
       {
@@ -651,12 +713,12 @@
         tag: 'Data Eng',
         badge: 'متقدم',
         roadmap: [
-          { step: 1, title: 'أساسيات البيانات والبرمجة', description: 'بناء أساس قوي في Python و SQL وتنسيقات البيانات المختلفة.', topics: ['Python for Data Engineering', 'SQL Deep Dive (Joins, Window Functions)', 'Data Formats (CSV, JSON, Parquet)', 'Linux & CLI for Data Pipelines', 'Cloud Computing Basics', 'Version Control (Git)'] },
-          { step: 2, title: 'قواعد البيانات المتقدمة', description: 'إتقان قواعد البيانات العلائقية وغير العلائقية ونمذجة البيانات.', topics: ['PostgreSQL Advanced & Partitioning', 'MongoDB & Document Databases', 'Data Modeling & Schema Design', 'Database Performance Tuning', 'Redis & Caching Strategies', 'NoSQL Landscape'] },
-          { step: 3, title: 'معالجة البيانات و ETL', description: 'بناء أنابيب استخراج وتحويل وتحميل البيانات بأدوات احترافية.', topics: ['ETL/ELT Pipeline Design', 'Apache Airflow & Orchestration', 'Data Transformation (dbt)', 'Error Handling & Idempotency', 'Data Quality Testing', 'Pipeline Monitoring'] },
-          { step: 4, title: 'معالجة البيانات الضخمة', description: 'التعامل مع كميات ضخمة من البيانات باستخدام أدوات Big Data.', topics: ['Apache Spark & PySpark', 'Hadoop Ecosystem (HDFS, Hive)', 'Distributed Computing Concepts', 'Batch vs Stream Processing', 'Data Lake Architecture', 'Delta Lake & Iceberg'] },
-          { step: 5, title: 'مستودعات البيانات وبحيراتها', description: 'تصميم مستودعات بيانات وبحيرات بيانات على السحابة.', topics: ['Data Warehouse Design (Snowflake, BigQuery)', 'Data Lake Architecture (S3, ADLS)', 'Dimensional Modeling (Star Schema)', 'Lakehouse Pattern (Databricks)', 'Data Cataloging & Lineage', 'Cost Optimization'] },
-          { step: 6, title: 'البث والمعالجة الآنية', description: 'معالجة البيانات في الوقت الحقيقي مع Kafka وأنظمة البث.', topics: ['Apache Kafka & Event Streaming', 'Stream Processing (Flink, Spark Streaming)', 'Change Data Capture (CDC)', 'Real-time Dashboarding', 'Event Sourcing', 'Schema Registry'] },
+          { step: 1, title: 'أساسيات البرمجة وهياكل البيانات والخوارزميات', description: 'بناء أساس قوي في Python و SQL وتنسيقات البيانات المختلفة.', topics: ['Python for Data Engineering', 'SQL Deep Dive (Joins, Window Functions)', 'Data Formats (CSV, JSON, Parquet)', 'Linux & CLI for Data Pipelines', 'Cloud Computing Basics', 'Version Control (Git)'] },
+          { step: 2, title: 'تصميم البرمجيات مع Design Patterns و System Design', description: 'إتقان قواعد البيانات العلائقية وغير العلائقية ونمذجة البيانات.', topics: ['PostgreSQL Advanced & Partitioning', 'MongoDB & Document Databases', 'Data Modeling & Schema Design', 'Database Performance Tuning', 'Redis & Caching Strategies', 'NoSQL Landscape'] },
+          { step: 3, title: 'إدارة الكود مع Git و CI/CD والاختبارات الآلية', description: 'بناء أنابيب استخراج وتحويل وتحميل البيانات بأدوات احترافية.', topics: ['ETL/ELT Pipeline Design', 'Apache Airflow & Orchestration', 'Data Transformation (dbt)', 'Error Handling & Idempotency', 'Data Quality Testing', 'Pipeline Monitoring'] },
+          { step: 4, title: 'إدارة المشاريع البرمجية مع Agile و Scrum و Kanban', description: 'التعامل مع كميات ضخمة من البيانات باستخدام أدوات Big Data.', topics: ['Apache Spark & PySpark', 'Hadoop Ecosystem (HDFS, Hive)', 'Distributed Computing Concepts', 'Batch vs Stream Processing', 'Data Lake Architecture', 'Delta Lake & Iceberg'] },
+          { step: 5, title: 'بناء معماريات Microservices و Domain-Driven Design', description: 'تصميم مستودعات بيانات وبحيرات بيانات على السحابة.', topics: ['Data Warehouse Design (Snowflake, BigQuery)', 'Data Lake Architecture (S3, ADLS)', 'Dimensional Modeling (Star Schema)', 'Lakehouse Pattern (Databricks)', 'Data Cataloging & Lineage', 'Cost Optimization'] },
+          { step: 6, title: 'تصميم النظم والقيادة التقنية', description: 'معالجة البيانات في الوقت الحقيقي مع Kafka وأنظمة البث.', topics: ['Apache Kafka & Event Streaming', 'Stream Processing (Flink, Spark Streaming)', 'Change Data Capture (CDC)', 'Real-time Dashboarding', 'Event Sourcing', 'Schema Registry'] },
           { step: 7, title: 'هندسة البنية التحتية للبيانات', description: 'تصميم بنية تحتية متكاملة للبيانات مع DataOps والحوكمة.', topics: ['Cloud Data Infrastructure (AWS/GCP)', 'DataOps & CI/CD for Data', 'Data Governance & Cataloging', 'Data Quality & Lineage', 'Metadata Management', 'Master Data Management'] },
           { step: 8, title: 'أمن وخصوصية البيانات', description: 'تأمين البيانات وضمان الخصوصية والامتثال التنظيمي.', topics: ['Data Encryption & Masking', 'Access Control & RBAC', 'Privacy Regulations (GDPR, CCPA)', 'Data Compliance Automation', 'PII & Sensitive Data Handling', 'Audit Trails & Logging'] },
         ],
@@ -675,12 +737,12 @@
         tag: 'QA',
         badge: 'مطلوب',
         roadmap: [
-          { step: 1, title: 'أساسيات اختبار البرمجيات', description: 'فهم مبادئ الاختبار وأنواعه ودورة حياة تطوير البرمجيات.', topics: ['Testing Fundamentals', 'SDLC & STLC', 'Bug Life Cycle', 'Test Planning & Strategy', 'Test Documentation', 'Quality Standards (ISO)'] },
-          { step: 2, title: 'الاختبار اليدوي وتصميم الاختبارات', description: 'كتابة حالات اختبار فعالة وإجراء اختبارات استكشافية شاملة.', topics: ['Test Case Design', 'Equivalence Partitioning', 'Boundary Value Analysis', 'Decision Tables', 'State Transition Testing', 'Exploratory Testing'] },
-          { step: 3, title: 'أتمتة الاختبار الوظيفي', description: 'بناء أطر اختبار آلي باستخدام Playwright أو Cypress.', topics: ['Selenium WebDriver', 'Playwright', 'Cypress', 'Appium (Mobile)', 'Robot Framework', 'Test Automation Architecture'] },
-          { step: 4, title: 'اختبار الوحدة والتكامل', description: 'كتابة اختبارات الوحدة والتكامل مع أدوات الاختبار المناسبة.', topics: ['Jest & Vitest', 'PyTest & Unittest', 'JUnit & TestNG', 'Mocking & Stubbing', 'Code Coverage Tools', 'TDD & BDD Practices'] },
-          { step: 5, title: 'اختبار الأداء والتحمل', description: 'قياس أداء التطبيقات تحت الضغط واختبارات التحمل.', topics: ['JMeter & Performance Testing', 'Load Testing Strategies', 'Stress & Spike Testing', 'API Performance Testing', 'Monitoring & Profiling', 'Capacity Planning'] },
-          { step: 6, title: 'اختبار APIs والأمان والجودة', description: 'اختبار واجهات البرمجة والأمان وضمان الجودة الشامل.', topics: ['API Testing (Postman/Newman)', 'Security Testing Basics', 'Accessibility Testing', 'Cross-browser Testing', 'Visual Regression Testing', 'CI/CD Integration'] },
+          { step: 1, title: 'أساسيات اختبار البرمجيات وضمان الجودة', description: 'فهم مبادئ الاختبار وأنواعه ودورة حياة تطوير البرمجيات.', topics: ['Testing Fundamentals', 'SDLC & STLC', 'Bug Life Cycle', 'Test Planning & Strategy', 'Test Documentation', 'Quality Standards (ISO)'] },
+          { step: 2, title: 'تصميم اختبارات يدوية شاملة ومتقنة', description: 'كتابة حالات اختبار فعالة وإجراء اختبارات استكشافية شاملة.', topics: ['Test Case Design', 'Equivalence Partitioning', 'Boundary Value Analysis', 'Decision Tables', 'State Transition Testing', 'Exploratory Testing'] },
+          { step: 3, title: 'أتمتة الاختبارات مع Selenium و Playwright و Cypress', description: 'بناء أطر اختبار آلي باستخدام Playwright أو Cypress.', topics: ['Selenium WebDriver', 'Playwright', 'Cypress', 'Appium (Mobile)', 'Robot Framework', 'Test Automation Architecture'] },
+          { step: 4, title: 'الاختبارات الوحدة مع Jest و PyTest و TDD/BDD', description: 'كتابة اختبارات الوحدة والتكامل مع أدوات الاختبار المناسبة.', topics: ['Jest & Vitest', 'PyTest & Unittest', 'JUnit & TestNG', 'Mocking & Stubbing', 'Code Coverage Tools', 'TDD & BDD Practices'] },
+          { step: 5, title: 'اختبار الأداء مع JMeter و Load Testing', description: 'قياس أداء التطبيقات تحت الضغط واختبارات التحمل.', topics: ['JMeter & Performance Testing', 'Load Testing Strategies', 'Stress & Spike Testing', 'API Performance Testing', 'Monitoring & Profiling', 'Capacity Planning'] },
+          { step: 6, title: 'اختبار APIs والأمان وإمكانية الوصول', description: 'اختبار واجهات البرمجة والأمان وضمان الجودة الشامل.', topics: ['API Testing (Postman/Newman)', 'Security Testing Basics', 'Accessibility Testing', 'Cross-browser Testing', 'Visual Regression Testing', 'CI/CD Integration'] },
         ],
       },
       {
@@ -697,12 +759,12 @@
         tag: 'Web3',
         badge: 'جديد',
         roadmap: [
-          { step: 1, title: 'أساسيات البلوكتشين', description: 'فهم تقنية البلوكتشين وآليات الإجماع والتشفير الأساسي.', topics: ['Blockchain Fundamentals', 'Distributed Ledger Technology', 'Consensus Mechanisms (PoW/PoS)', 'Cryptography Basics', 'Smart Contracts Concept', 'DeFi Overview'] },
-          { step: 2, title: 'العقود الذكية مع Solidity', description: 'كتابة ونشر عقود ذكية احترافية باستخدام Solidity.', topics: ['Solidity Language', 'Remix IDE', 'Hardhat & Foundry', 'Ethereum Virtual Machine (EVM)', 'OpenZeppelin Libraries', 'Gas Optimization'] },
-          { step: 3, title: 'تطوير DApps', description: 'بناء تطبيقات لامركزية تتواصل مع العقود الذكية عبر المتصفح.', topics: ['Web3.js & Ethers.js', 'Wallet Integration (MetaMask)', 'IPFS & Decentralized Storage', 'The Graph Protocol', 'DeFi Protocols', 'NFT Standards (ERC-721/1155)'] },
-          { step: 4, title: 'تطبيقات Web3 المتقدمة', description: 'بناء تطبيقات Web3 متقدمة مع oracles وحلول Layer 2.', topics: ['React + Web3 Integration', 'Decentralized Identity (DID)', 'Oracle Integration (Chainlink)', 'Layer 2 Solutions', 'Cross-chain Bridges', 'DAO Governance'] },
-          { step: 5, title: 'سلاسل أخرى متقدمة', description: 'تطوير على سلاسل أخرى مثل Solana و Polkadot.', topics: ['Solana & Rust', 'Polygon Development', 'Substrate & Polkadot', 'Cosmos SDK', 'Move Language (Aptos/Sui)', 'ZK-Rollups'] },
-          { step: 6, title: 'أمن العقود الذكية', description: 'كشف وإصلاح الثغرات الأمنية وإجراء عمليات التدقيق.', topics: ['Smart Contract Auditing', 'Security Best Practices', 'Formal Verification', 'Penetration Testing', 'Bug Bounty Programs', 'Compliance & Regulation'] },
+          { step: 1, title: 'أساسيات Linux والشبكات والـ Scripting', description: 'فهم تقنية البلوكتشين وآليات الإجماع والتشفير الأساسي.', topics: ['Blockchain Fundamentals', 'Distributed Ledger Technology', 'Consensus Mechanisms (PoW/PoS)', 'Cryptography Basics', 'Smart Contracts Concept', 'DeFi Overview'] },
+          { step: 2, title: 'احتراف Docker و Docker Compose', description: 'كتابة ونشر عقود ذكية احترافية باستخدام Solidity.', topics: ['Solidity Language', 'Remix IDE', 'Hardhat & Foundry', 'Ethereum Virtual Machine (EVM)', 'OpenZeppelin Libraries', 'Gas Optimization'] },
+          { step: 3, title: 'إدارة Kubernetes من الصفر للاحتراف', description: 'بناء تطبيقات لامركزية تتواصل مع العقود الذكية عبر المتصفح.', topics: ['Web3.js & Ethers.js', 'Wallet Integration (MetaMask)', 'IPFS & Decentralized Storage', 'The Graph Protocol', 'DeFi Protocols', 'NFT Standards (ERC-721/1155)'] },
+          { step: 4, title: 'إدارة البنية التحتية بالكود مع Terraform و Ansible', description: 'بناء تطبيقات Web3 متقدمة مع oracles وحلول Layer 2.', topics: ['React + Web3 Integration', 'Decentralized Identity (DID)', 'Oracle Integration (Chainlink)', 'Layer 2 Solutions', 'Cross-chain Bridges', 'DAO Governance'] },
+          { step: 5, title: 'بناء خطوط CI/CD مع GitHub Actions و Jenkins', description: 'تطوير على سلاسل أخرى مثل Solana و Polkadot.', topics: ['Solana & Rust', 'Polygon Development', 'Substrate & Polkadot', 'Cosmos SDK', 'Move Language (Aptos/Sui)', 'ZK-Rollups'] },
+          { step: 6, title: 'المراقبة والملاحظة مع Prometheus و Grafana و ELK', description: 'كشف وإصلاح الثغرات الأمنية وإجراء عمليات التدقيق.', topics: ['Smart Contract Auditing', 'Security Best Practices', 'Formal Verification', 'Penetration Testing', 'Bug Bounty Programs', 'Compliance & Regulation'] },
         ],
       },
       {
@@ -718,12 +780,12 @@
         modules: 54,
         tag: 'فيديو',
         roadmap: [
-          { step: 1, title: 'أساسيات الفيديو والإنتاج', description: 'فهم أساسيات الفيديو الرقمي والتصوير والإنتاج المرئي.', topics: ['Video Formats & Codecs', 'Frame Rate & Resolution', 'Camera Settings & Shooting', 'Lighting Fundamentals', 'Audio Recording Basics', 'Storytelling & Storyboarding'] },
-          { step: 2, title: 'Adobe Premiere Pro', description: 'إتقان برنامج Premiere Pro كأداة أساسية لتحرير الفيديو.', topics: ['Timeline & Editing Tools', 'Cuts & Transitions', 'Multi-cam Editing', 'Audio Mixing & Sync', 'Color Correction (Lumetri)', 'Export Settings & Formats'] },
-          { step: 3, title: 'DaVinci Resolve والتدريج اللوني', description: 'احتراف التدريج اللوني والتحرير المتقدم باستخدام DaVinci Resolve.', topics: ['DaVinci Interface & Tools', 'Color Grading Fundamentals', 'Color Wheels & Curves', 'LUTs & Presets', 'Fusion Basics (VFX)', 'Fairlight Audio'] },
-          { step: 4, title: 'المؤثرات البصرية والحركة', description: 'إنشاء مؤثرات بصرية ورسوم متحركة وحركة عنوانات احترافية.', topics: ['After Effects Basics', 'Motion Graphics', 'Keyframe Animation', 'Green Screen & Compositing', 'Particle Effects', '3D Camera Tracking'] },
-          { step: 5, title: 'الصوت والمكساج', description: 'إتقان الصوتيات والمكساج الصوتي وتأثيرات الصوت.', topics: ['Audio Editing & Cleanup', 'Background Music & SFX', 'Voice-over Recording', 'Audio Mixing & Mastering', 'Adobe Audition', 'Podcast Production'] },
-          { step: 6, title: 'سير العمل والنشر', description: 'تنظيم سير العمل والتصدير والنشر على المنصات المختلفة.', topics: ['Project Organization & Proxy', 'Render Settings by Platform', 'YouTube & Social Media', 'Client Delivery Standards', 'Archiving & Backup', 'Portfolio Building'] },
+          { step: 1, title: 'أساسيات إنتاج الفيديو والتصوير والإضاءة', description: 'فهم أساسيات الفيديو الرقمي والتصوير والإنتاج المرئي.', topics: ['Video Formats & Codecs', 'Frame Rate & Resolution', 'Camera Settings & Shooting', 'Lighting Fundamentals', 'Audio Recording Basics', 'Storytelling & Storyboarding'] },
+          { step: 2, title: 'احتراف Adobe Premiere Pro لتحرير الفيديو', description: 'إتقان برنامج Premiere Pro كأداة أساسية لتحرير الفيديو.', topics: ['Timeline & Editing Tools', 'Cuts & Transitions', 'Multi-cam Editing', 'Audio Mixing & Sync', 'Color Correction (Lumetri)', 'Export Settings & Formats'] },
+          { step: 3, title: 'التدريج اللوني مع DaVinci Resolve و Color Grading', description: 'احتراف التدريج اللوني والتحرير المتقدم باستخدام DaVinci Resolve.', topics: ['DaVinci Interface & Tools', 'Color Grading Fundamentals', 'Color Wheels & Curves', 'LUTs & Presets', 'Fusion Basics (VFX)', 'Fairlight Audio'] },
+          { step: 4, title: 'المؤثرات البصرية والموشن جرافيك مع After Effects', description: 'إنشاء مؤثرات بصرية ورسوم متحركة وحركة عنوانات احترافية.', topics: ['After Effects Basics', 'Motion Graphics', 'Keyframe Animation', 'Green Screen & Compositing', 'Particle Effects', '3D Camera Tracking'] },
+          { step: 5, title: 'المكساج الصوتي وإنتاج البودكاست مع Adobe Audition', description: 'إتقان الصوتيات والمكساج الصوتي وتأثيرات الصوت.', topics: ['Audio Editing & Cleanup', 'Background Music & SFX', 'Voice-over Recording', 'Audio Mixing & Mastering', 'Adobe Audition', 'Podcast Production'] },
+          { step: 6, title: 'سير العمل والتصدير والنشر على المنصات', description: 'تنظيم سير العمل والتصدير والنشر على المنصات المختلفة.', topics: ['Project Organization & Proxy', 'Render Settings by Platform', 'YouTube & Social Media', 'Client Delivery Standards', 'Archiving & Backup', 'Portfolio Building'] },
         ],
       },
       {
@@ -739,12 +801,12 @@
         modules: 40,
         tag: 'محتوى',
         roadmap: [
-          { step: 1, title: 'أساسيات المحتوى القصير', description: 'فهم بيئة المحتوى القصير والمنصات المختلفة وأنواع المحتوى.', topics: ['Short-form Content Landscape', 'Platform Differences (Reels/Shorts/TikTok)', 'Content Niches & Personas', 'Trend Analysis', 'Algorithm Understanding', 'Audience Psychology'] },
-          { step: 2, title: 'القصص والـ Hooks', description: 'إتقان فن كتابة الـ Hooks وبناء القصص المشوقة خلال ثوانٍ.', topics: ['Hook Writing (First 3 Seconds)', 'Storytelling Frameworks', 'Script Writing for Shorts', 'CTA Techniques', 'Emotional Triggers', 'Pattern Interruption'] },
-          { step: 3, title: 'التصوير والإنتاج', description: 'تقنيات التصوير والإنتاج المخصصة للمحتوى القصير.', topics: ['Smartphone Cinematography', 'Lighting for Shorts', 'Audio Recording on Phone', 'Ring Light & Microphone Setup', 'B-roll Shooting', 'Green Screen for Shorts'] },
-          { step: 4, title: 'التحرير مع CapCut والهاتف', description: 'تحرير سريع واحترافي باستخدام CapCut وتطبيقات الهاتف.', topics: ['CapCut Masterclass', 'Mobile Editing Apps', 'Auto-captions & Subtitles', 'Transitions & Effects', 'Speed Ramping', 'Trending Templates'] },
-          { step: 5, title: 'Viral Loops والاستراتيجية', description: 'بناء استراتيجية نمو مستدامة وفهم الـ Viral Loops.', topics: ['Viral Loop Design', 'Posting Strategy & Timing', 'Hashtag Strategy', 'Cross-platform Repurposing', 'Analytics & Insights', 'A/B Testing Content'] },
-          { step: 6, title: 'التحويل وبناء العلامة', description: 'تحويل المتابعين إلى عملاء وبناء علامة شخصية قوية.', topics: ['Personal Branding', 'Bio & Profile Optimization', 'Monetization Strategies', 'Brand Deals & Sponsorships', 'Email List Building', 'Long-form to Short-funnel'] },
+          { step: 1, title: 'أساسيات صناعة المحتوى القصير Reels و TikTok', description: 'فهم بيئة المحتوى القصير والمنصات المختلفة وأنواع المحتوى.', topics: ['Short-form Content Landscape', 'Platform Differences (Reels/Shorts/TikTok)', 'Content Niches & Personas', 'Trend Analysis', 'Algorithm Understanding', 'Audience Psychology'] },
+          { step: 2, title: 'كتابة الـ Hooks وبناء القصص المشوقة للفيديوهات القصيرة', description: 'إتقان فن كتابة الـ Hooks وبناء القصص المشوقة خلال ثوانٍ.', topics: ['Hook Writing (First 3 Seconds)', 'Storytelling Frameworks', 'Script Writing for Shorts', 'CTA Techniques', 'Emotional Triggers', 'Pattern Interruption'] },
+          { step: 3, title: 'تقنيات التصوير والإنتاج للمحتوى القصير', description: 'تقنيات التصوير والإنتاج المخصصة للمحتوى القصير.', topics: ['Smartphone Cinematography', 'Lighting for Shorts', 'Audio Recording on Phone', 'Ring Light & Microphone Setup', 'B-roll Shooting', 'Green Screen for Shorts'] },
+          { step: 4, title: 'تحرير الفيديو القصير مع CapCut وتطبيقات الهاتف', description: 'تحرير سريع واحترافي باستخدام CapCut وتطبيقات الهاتف.', topics: ['CapCut Masterclass', 'Mobile Editing Apps', 'Auto-captions & Subtitles', 'Transitions & Effects', 'Speed Ramping', 'Trending Templates'] },
+          { step: 5, title: 'بناء استراتيجية نمو Viral Loops للمحتوى القصير', description: 'بناء استراتيجية نمو مستدامة وفهم الـ Viral Loops.', topics: ['Viral Loop Design', 'Posting Strategy & Timing', 'Hashtag Strategy', 'Cross-platform Repurposing', 'Analytics & Insights', 'A/B Testing Content'] },
+          { step: 6, title: 'بناء علامة شخصية وتحويل المتابعين لعملاء', description: 'تحويل المتابعين إلى عملاء وبناء علامة شخصية قوية.', topics: ['Personal Branding', 'Bio & Profile Optimization', 'Monetization Strategies', 'Brand Deals & Sponsorships', 'Email List Building', 'Long-form to Short-funnel'] },
         ],
       },
       {
@@ -760,12 +822,12 @@
         modules: 62,
         tag: 'تصميم',
         roadmap: [
-          { step: 1, title: 'أساسيات التصميم', description: 'تأسيس قوي في مبادئ التصميم والنظرية اللونية والتكوين.', topics: ['Design Principles (CRAP)', 'Color Theory & Psychology', 'Typography Basics', 'Composition & Layout', 'Visual Hierarchy', 'Design Thinking'] },
-          { step: 2, title: 'Adobe Photoshop', description: 'إتقان فوتوشوب للتعديل الصوري والتصميم الرقمي.', topics: ['Layers & Masks', 'Photo Retouching', 'Compositing', 'Brushes & Custom Shapes', 'Smart Objects & Filters', 'Web & Social Media Design'] },
-          { step: 3, title: 'Adobe Illustrator', description: 'إتقان الإليستريتور للرسم المتجهي والشعارات.', topics: ['Pen Tool & Paths', 'Vector Illustration', 'Logo Design', 'Icon Design', 'Pattern Creation', 'Print Design (CMYK)'] },
-          { step: 4, title: 'الطباعة وفن الخط', description: 'إتقان Typography والخط العربي وتطبيقاتهما في التصميم.', topics: ['Font Pairing', 'Arabic Typography', 'Custom Lettering', 'Type Hierarchy', 'Variable Fonts', 'Calligraphy Integration'] },
-          { step: 5, title: 'الهوية البصرية والبراندينج', description: 'بناء هويات بصرية متكاملة ودليل علامة تجارية.', topics: ['Brand Strategy', 'Visual Identity Design', 'Brand Guidelines', 'Stationery & Collateral', 'Brand Voice & Tone', 'Case Study Presentation'] },
-          { step: 6, title: 'التصميم للمنصات والنشر', description: 'تصميم للمنصات الرقمية وطباعة وإعداد ملفات للإنتاج.', topics: ['Social Media Templates', 'UI/UX Basics (Figma)', 'Packaging Design', 'Prepress & Print Production', 'Motion Graphics Basics', 'Portfolio & Freelancing'] },
+          { step: 1, title: 'أساسيات التصميم الجرافيكي والنظرية اللونية', description: 'تأسيس قوي في مبادئ التصميم والنظرية اللونية والتكوين.', topics: ['Design Principles (CRAP)', 'Color Theory & Psychology', 'Typography Basics', 'Composition & Layout', 'Visual Hierarchy', 'Design Thinking'] },
+          { step: 2, title: 'احتراف Adobe Photoshop للتصميم الرقمي', description: 'إتقان فوتوشوب للتعديل الصوري والتصميم الرقمي.', topics: ['Layers & Masks', 'Photo Retouching', 'Compositing', 'Brushes & Custom Shapes', 'Smart Objects & Filters', 'Web & Social Media Design'] },
+          { step: 3, title: 'احتراف Adobe Illustrator للرسم المتجهي والشعارات', description: 'إتقان الإليستريتور للرسم المتجهي والشعارات.', topics: ['Pen Tool & Paths', 'Vector Illustration', 'Logo Design', 'Icon Design', 'Pattern Creation', 'Print Design (CMYK)'] },
+          { step: 4, title: 'فن الطباعة Typography والخط العربي في التصميم', description: 'إتقان Typography والخط العربي وتطبيقاتهما في التصميم.', topics: ['Font Pairing', 'Arabic Typography', 'Custom Lettering', 'Type Hierarchy', 'Variable Fonts', 'Calligraphy Integration'] },
+          { step: 5, title: 'بناء الهوية البصرية والبراندينج الاحترافي', description: 'بناء هويات بصرية متكاملة ودليل علامة تجارية.', topics: ['Brand Strategy', 'Visual Identity Design', 'Brand Guidelines', 'Stationery & Collateral', 'Brand Voice & Tone', 'Case Study Presentation'] },
+          { step: 6, title: 'التصميم للمنصات الرقمية والطباعة مع Figma', description: 'تصميم للمنصات الرقمية وطباعة وإعداد ملفات للإنتاج.', topics: ['Social Media Templates', 'UI/UX Basics (Figma)', 'Packaging Design', 'Prepress & Print Production', 'Motion Graphics Basics', 'Portfolio & Freelancing'] },
         ],
       },
       {
@@ -781,12 +843,12 @@
         modules: 58,
         tag: 'تسويق',
         roadmap: [
-          { step: 1, title: 'أساسيات التسويق الرقمي', description: 'فهم المنظومة التسويقية الرقمية وقنواتها واستراتيجياتها.', topics: ['Digital Marketing Ecosystem', 'Customer Journey Mapping', 'Marketing Funnel (AIDA)', 'Buyer Persona Creation', 'KPIs & Marketing Metrics', 'Competitive Analysis'] },
-          { step: 2, title: 'تحسين محركات البحث (SEO)', description: 'إتقان SEO الداخلي والخارجي والفني لترتيب المحتوى.', topics: ['On-page SEO', 'Off-page SEO & Link Building', 'Technical SEO', 'Keyword Research (Ahrefs/SEMrush)', 'Content Strategy', 'Local SEO & Google Business'] },
-          { step: 3, title: 'إعلانات Meta (فيسبوك وإنستغرام)', description: 'إتقان إنشاء وإدارة حملات إعلانية على منصات Meta.', topics: ['Meta Ads Manager', 'Campaign Objectives', 'Targeting & Custom Audiences', 'Ad Creative & Copywriting', 'Pixel & Conversion Tracking', 'A/B Testing & Optimization'] },
-          { step: 4, title: 'إعلانات Google Ads', description: 'بناء حملات بحث وعرض وتسوق على Google Ads.', topics: ['Google Ads Structure', 'Search Campaigns', 'Display & Shopping Ads', 'YouTube Ads', 'Keyword Match Types', 'Bidding Strategies & Budget'] },
+          { step: 1, title: 'أساسيات التسويق الرقمي وقنواته واستراتيجياته', description: 'فهم المنظومة التسويقية الرقمية وقنواتها واستراتيجياتها.', topics: ['Digital Marketing Ecosystem', 'Customer Journey Mapping', 'Marketing Funnel (AIDA)', 'Buyer Persona Creation', 'KPIs & Marketing Metrics', 'Competitive Analysis'] },
+          { step: 2, title: 'تحسين محركات البحث SEO الشامل', description: 'إتقان SEO الداخلي والخارجي والفني لترتيب المحتوى.', topics: ['On-page SEO', 'Off-page SEO & Link Building', 'Technical SEO', 'Keyword Research (Ahrefs/SEMrush)', 'Content Strategy', 'Local SEO & Google Business'] },
+          { step: 3, title: 'إعلانات Meta Ads Manager احترافية', description: 'إتقان إنشاء وإدارة حملات إعلانية على منصات Meta.', topics: ['Meta Ads Manager', 'Campaign Objectives', 'Targeting & Custom Audiences', 'Ad Creative & Copywriting', 'Pixel & Conversion Tracking', 'A/B Testing & Optimization'] },
+          { step: 4, title: 'إعلانات Google Ads للحملات البحثية والعرضية', description: 'بناء حملات بحث وعرض وتسوق على Google Ads.', topics: ['Google Ads Structure', 'Search Campaigns', 'Display & Shopping Ads', 'YouTube Ads', 'Keyword Match Types', 'Bidding Strategies & Budget'] },
           { step: 5, title: 'التسويق بالمحتوى والبريد الإلكتروني', description: 'بناء استراتيجية محتوى وبريد إلكتروني لتحويل الجمهور.', topics: ['Content Marketing Strategy', 'Blog Writing & SEO Content', 'Email Marketing (Mailchimp)', 'Automation & Sequences', 'Lead Magnets & Landing Pages', 'Newsletter Design'] },
-          { step: 6, title: 'التحليلات والنمو', description: 'تحليل البيانات التسويقية واستخدامها لتحسين الأداء والنمو.', topics: ['Google Analytics 4', 'Data Studio / Looker', 'Conversion Rate Optimization', 'Growth Hacking Techniques', 'Marketing Attribution', 'ROI Calculation & Reporting'] },
+          { step: 6, title: 'التحليلات والنمو مع Google Analytics و Growth Hacking', description: 'تحليل البيانات التسويقية واستخدامها لتحسين الأداء والنمو.', topics: ['Google Analytics 4', 'Data Studio / Looker', 'Conversion Rate Optimization', 'Growth Hacking Techniques', 'Marketing Attribution', 'ROI Calculation & Reporting'] },
         ],
       },
       {
@@ -802,13 +864,13 @@
         modules: 74,
         tag: 'شبكات',
         roadmap: [
-          { step: 1, title: 'أساسيات الشبكات', description: 'فهم مبادئ الشبكات والبروتوكولات ونماذج الاتصال.', topics: ['OSI & TCP/IP Models', 'Network Topologies', 'IP Addressing & Subnetting', 'Network Devices (Routers/Switches)', 'Cabling & Physical Layer', 'Network Troubleshooting'] },
-          { step: 2, title: 'التوجيه والتبديل', description: 'إتقان بروتوكولات التوجيه والتبديل وإعداد أجهزة Cisco.', topics: ['CCNA Certification', 'Routing Protocols (OSPF/EIGRP/BGP)', 'VLANs & Trunking', 'STP & EtherChannel', 'Cisco IOS Configuration', 'GNS3 & Packet Tracer'] },
-          { step: 3, title: 'إدارة السيرفرات', description: 'إعداد وإدارة سيرفرات Linux و Windows والخدمات الأساسية.', topics: ['Linux Administration (RHEL/Ubuntu)', 'Windows Server', 'Active Directory & LDAP', 'DNS & DHCP Services', 'Shell Scripting & Automation', 'Virtualization (Proxmox/ESXi)'] },
-          { step: 4, title: 'أمن الشبكات', description: 'حماية الشبكات من التهديدات وتطبيق سياسات الأمان.', topics: ['Firewalls (Palo Alto/Fortinet)', 'VPN & IPsec Tunneling', 'IDS/IPS Systems', 'Wireshark & Packet Analysis', 'Network Access Control (NAC)', 'Zero Trust Architecture'] },
-          { step: 5, title: 'الشبكات السحابية والـ SDN', description: 'إدارة الشبكات في البيئات السحابية والشبكات المعرفة برمجياً.', topics: ['AWS VPC & Networking', 'Azure Virtual Networks', 'Software-Defined Networking (SDN)', 'Cloud Load Balancers', 'CDN Configuration', 'CloudFirewall & Security Groups'] },
-          { step: 6, title: 'المراقبة والتحليل', description: 'مراقبة أداء الشبكات وتحليل المشكلات.', topics: ['SNMP & NetFlow', 'Nagios & Zabbix', 'Grafana Dashboards', 'Network Performance Monitoring', 'Log Analysis (ELK)', 'Capacity Planning'] },
-          { step: 7, title: 'الشهادات المهنية المتقدمة', description: 'الحصول على شهادات مهنية معتمدة في الشبكات والسيرفرات.', topics: ['CCNP Enterprise', 'CompTIA Network+', 'RHCSA / RHCE', 'AWS Networking Specialty', 'CISSP Security', 'CCIE Lab Preparation'] },
+          { step: 1, title: 'أساسيات الشبكات وبروتوكولات TCP/IP', description: 'فهم مبادئ الشبكات والبروتوكولات ونماذج الاتصال.', topics: ['OSI & TCP/IP Models', 'Network Topologies', 'IP Addressing & Subnetting', 'Network Devices (Routers/Switches)', 'Cabling & Physical Layer', 'Network Troubleshooting'] },
+          { step: 2, title: 'التوجيه والتبديل مع CCNA و Cisco IOS', description: 'إتقان بروتوكولات التوجيه والتبديل وإعداد أجهزة Cisco.', topics: ['CCNA Certification', 'Routing Protocols (OSPF/EIGRP/BGP)', 'VLANs & Trunking', 'STP & EtherChannel', 'Cisco IOS Configuration', 'GNS3 & Packet Tracer'] },
+          { step: 3, title: 'إدارة السيرفرات Linux و Windows Server', description: 'إعداد وإدارة سيرفرات Linux و Windows والخدمات الأساسية.', topics: ['Linux Administration (RHEL/Ubuntu)', 'Windows Server', 'Active Directory & LDAP', 'DNS & DHCP Services', 'Shell Scripting & Automation', 'Virtualization (Proxmox/ESXi)'] },
+          { step: 4, title: 'أمن الشبكات مع Firewalls و VPN و Wireshark', description: 'حماية الشبكات من التهديدات وتطبيق سياسات الأمان.', topics: ['Firewalls (Palo Alto/Fortinet)', 'VPN & IPsec Tunneling', 'IDS/IPS Systems', 'Wireshark & Packet Analysis', 'Network Access Control (NAC)', 'Zero Trust Architecture'] },
+          { step: 5, title: 'الشبكات السحابية و SDN مع AWS VPC', description: 'إدارة الشبكات في البيئات السحابية والشبكات المعرفة برمجياً.', topics: ['AWS VPC & Networking', 'Azure Virtual Networks', 'Software-Defined Networking (SDN)', 'Cloud Load Balancers', 'CDN Configuration', 'CloudFirewall & Security Groups'] },
+          { step: 6, title: 'مراقبة الشبكات مع Nagios و Zabbix و Grafana', description: 'مراقبة أداء الشبكات وتحليل المشكلات.', topics: ['SNMP & NetFlow', 'Nagios & Zabbix', 'Grafana Dashboards', 'Network Performance Monitoring', 'Log Analysis (ELK)', 'Capacity Planning'] },
+          { step: 7, title: 'الشهادات المهنية CCNP و RHCSA و CISSP', description: 'الحصول على شهادات مهنية معتمدة في الشبكات والسيرفرات.', topics: ['CCNP Enterprise', 'CompTIA Network+', 'RHCSA / RHCE', 'AWS Networking Specialty', 'CISSP Security', 'CCIE Lab Preparation'] },
         ],
       },
       {
@@ -824,12 +886,12 @@
         modules: 36,
         tag: 'No-Code',
         roadmap: [
-          { step: 1, title: 'أساسيات التطوير بدون كود', description: 'فهم فلسفة الـ No-Code والمفاهيم الأساسية لبناء التطبيقات.', topics: ['No-Code Movement & Landscape', 'Web Fundamentals', 'Database & Logic Concepts', 'API Basics & Integration', 'Project Planning & MVP', 'Design Thinking for No-Code'] },
-          { step: 2, title: 'بناء المواقع الإلكترونية', description: 'إنشاء مواقع ويب احترافية باستخدام منصات الـ No-Code.', topics: ['WordPress & Themes', 'Webflow Designer', 'Wix & Squarespace', 'Framer & Animations', 'SEO Optimization', 'Domain & Hosting Setup'] },
-          { step: 3, title: 'المتاجر الإلكترونية', description: 'بناء وإدارة متاجر إلكترونية متكاملة.', topics: ['Shopify Store Setup', 'WooCommerce Configuration', 'BigCommerce', 'Payment Gateways (Stripe/PayPal)', 'Product Management & Inventory', 'Shipping & Fulfillment'] },
-          { step: 4, title: 'تطوير تطبيقات الويب', description: 'بناء تطبيقات ويب تفاعلية باستخدام منصات الـ No-Code المتقدمة.', topics: ['Bubble App Builder', 'Softr & Airtable', 'Glide Apps', 'Webflow Logic', 'Backend-less Architecture', 'User Authentication & Databases'] },
-          { step: 5, title: 'الأتمتة والتكامل', description: 'أتمتة سير العمل وربط التطبيقات ببعضها.', topics: ['Zapier Automation', 'Make (Integromat)', 'IFTTT Recipes', 'API Connectors & Webhooks', 'Email Automation', 'CRM Integration'] },
-          { step: 6, title: 'منصات Low-Code المتقدمة', description: 'استخدام منصات Low-Code لبناء تطبيقات أعمال معقدة.', topics: ['Retool Dashboards', 'Appsmith Internal Tools', 'OutSystems Enterprise', 'Mendix Low-Code', 'Microsoft Power Apps', 'Salesforce Lightning'] },
+          { step: 1, title: 'أساسيات التطوير بدون كود No-Code', description: 'فهم فلسفة الـ No-Code والمفاهيم الأساسية لبناء التطبيقات.', topics: ['No-Code Movement & Landscape', 'Web Fundamentals', 'Database & Logic Concepts', 'API Basics & Integration', 'Project Planning & MVP', 'Design Thinking for No-Code'] },
+          { step: 2, title: 'بناء مواقع احترافية مع WordPress و Webflow', description: 'إنشاء مواقع ويب احترافية باستخدام منصات الـ No-Code.', topics: ['WordPress & Themes', 'Webflow Designer', 'Wix & Squarespace', 'Framer & Animations', 'SEO Optimization', 'Domain & Hosting Setup'] },
+          { step: 3, title: 'بناء متاجر إلكترونية مع Shopify و WooCommerce', description: 'بناء وإدارة متاجر إلكترونية متكاملة.', topics: ['Shopify Store Setup', 'WooCommerce Configuration', 'BigCommerce', 'Payment Gateways (Stripe/PayPal)', 'Product Management & Inventory', 'Shipping & Fulfillment'] },
+          { step: 4, title: 'تطوير تطبيقات ويب مع Bubble و Softr', description: 'بناء تطبيقات ويب تفاعلية باستخدام منصات الـ No-Code المتقدمة.', topics: ['Bubble App Builder', 'Softr & Airtable', 'Glide Apps', 'Webflow Logic', 'Backend-less Architecture', 'User Authentication & Databases'] },
+          { step: 5, title: 'الأتمتة والتكامل مع Zapier و Make', description: 'أتمتة سير العمل وربط التطبيقات ببعضها.', topics: ['Zapier Automation', 'Make (Integromat)', 'IFTTT Recipes', 'API Connectors & Webhooks', 'Email Automation', 'CRM Integration'] },
+          { step: 6, title: 'منصات Low-Code المتقدمة Retool و Power Apps', description: 'استخدام منصات Low-Code لبناء تطبيقات أعمال معقدة.', topics: ['Retool Dashboards', 'Appsmith Internal Tools', 'OutSystems Enterprise', 'Mendix Low-Code', 'Microsoft Power Apps', 'Salesforce Lightning'] },
         ],
       },
       {
@@ -845,13 +907,13 @@
         modules: 56,
         tag: 'BI',
         roadmap: [
-          { step: 1, title: 'أساسيات ذكاء الأعمال', description: 'فهم مفاهيم BI وأهميته في دعم القرارات.', topics: ['BI Concepts & Architecture', 'Data-Driven Decision Making', 'KPIs & Metrics Design', 'Data Warehousing Overview', 'ETL Process Fundamentals', 'Business Analytics Lifecycle'] },
-          { step: 2, title: 'SQL وقواعد البيانات التحليلية', description: 'إتقان SQL للاستعلامات التحليلية المتقدمة.', topics: ['SQL Advanced Queries', 'Window Functions & CTEs', 'PostgreSQL & BigQuery', 'Snowflake Data Cloud', 'Data Modeling for BI (Star Schema)', 'Query Optimization'] },
-          { step: 3, title: 'Microsoft Power BI', description: 'بناء لوحات معلومات وتقارير تفاعلية باستخدام Power BI.', topics: ['Power BI Desktop & Service', 'DAX Formulas & Measures', 'Power Query (M Language)', 'Data Visualization Best Practices', 'Interactive Dashboards', 'Row-Level Security & Sharing'] },
-          { step: 4, title: 'Tableau', description: 'إتقان Tableau لإنشاء تصورات بيانات متقدمة.', topics: ['Tableau Desktop', 'Calculated Fields & LOD Expressions', 'Tableau Prep Builder', 'Interactive Dashboards & Stories', 'Tableau Server / Online', 'Tableau Certifications'] },
-          { step: 5, title: 'Excel المتقدم والتحليلات', description: 'الاستخدام المتقدم لـ Excel في التحليل المالي والبياني.', topics: ['Pivot Tables & Power Pivot', 'VBA & Macros Automation', 'Advanced Charting', 'What-If & Sensitivity Analysis', 'Financial Modeling', 'Excel to BI Integration'] },
-          { step: 6, title: 'مستودعات البيانات و ETL', description: 'تصميم وبناء مستودعات البيانات وخطوط ETL.', topics: ['Data Warehouse Design (Kimball)', 'ETL Pipelines (SSIS / dbt)', 'Data Lake vs Data Warehouse', 'Data Quality & Governance', 'Slowly Changing Dimensions', 'Incremental Loading'] },
-          { step: 7, title: 'التحليلات المتقدمة والاستراتيجية', description: 'تطبيق التحليلات المتقدمة وبناء استراتيجية BI مؤسسية.', topics: ['Predictive Analytics Basics', 'Statistical Analysis Methods', 'A/B Testing Frameworks', 'Executive Dashboards', 'BI Strategy & Roadmap', 'Data Governance & Compliance'] },
+          { step: 1, title: 'أساسيات ذكاء الأعمال BI ومستودعات البيانات', description: 'فهم مفاهيم BI وأهميته في دعم القرارات.', topics: ['BI Concepts & Architecture', 'Data-Driven Decision Making', 'KPIs & Metrics Design', 'Data Warehousing Overview', 'ETL Process Fundamentals', 'Business Analytics Lifecycle'] },
+          { step: 2, title: 'SQL المتقدم لتحليل البيانات مع BigQuery و Snowflake', description: 'إتقان SQL للاستعلامات التحليلية المتقدمة.', topics: ['SQL Advanced Queries', 'Window Functions & CTEs', 'PostgreSQL & BigQuery', 'Snowflake Data Cloud', 'Data Modeling for BI (Star Schema)', 'Query Optimization'] },
+          { step: 3, title: 'احتراف Microsoft Power BI مع DAX و Power Query', description: 'بناء لوحات معلومات وتقارير تفاعلية باستخدام Power BI.', topics: ['Power BI Desktop & Service', 'DAX Formulas & Measures', 'Power Query (M Language)', 'Data Visualization Best Practices', 'Interactive Dashboards', 'Row-Level Security & Sharing'] },
+          { step: 4, title: 'تصور البيانات مع Tableau Desktop و Prep Builder', description: 'إتقان Tableau لإنشاء تصورات بيانات متقدمة.', topics: ['Tableau Desktop', 'Calculated Fields & LOD Expressions', 'Tableau Prep Builder', 'Interactive Dashboards & Stories', 'Tableau Server / Online', 'Tableau Certifications'] },
+          { step: 5, title: 'Excel المتقدم مع Pivot Tables و VBA و Financial Modeling', description: 'الاستخدام المتقدم لـ Excel في التحليل المالي والبياني.', topics: ['Pivot Tables & Power Pivot', 'VBA & Macros Automation', 'Advanced Charting', 'What-If & Sensitivity Analysis', 'Financial Modeling', 'Excel to BI Integration'] },
+          { step: 6, title: 'مستودعات البيانات و ETL مع SSIS و dbt', description: 'تصميم وبناء مستودعات البيانات وخطوط ETL.', topics: ['Data Warehouse Design (Kimball)', 'ETL Pipelines (SSIS / dbt)', 'Data Lake vs Data Warehouse', 'Data Quality & Governance', 'Slowly Changing Dimensions', 'Incremental Loading'] },
+          { step: 7, title: 'التحليلات المتقدمة واستراتيجية BI المؤسسية', description: 'تطبيق التحليلات المتقدمة وبناء استراتيجية BI مؤسسية.', topics: ['Predictive Analytics Basics', 'Statistical Analysis Methods', 'A/B Testing Frameworks', 'Executive Dashboards', 'BI Strategy & Roadmap', 'Data Governance & Compliance'] },
         ],
       },
       {
@@ -867,13 +929,13 @@
         modules: 70,
         tag: 'IoT/Embedded',
         roadmap: [
-          { step: 1, title: 'أساسيات الأنظمة المدمجة', description: 'فهم معمارية الأنظمة المدمجة والبرمجة على مستوى الأجهزة.', topics: ['Embedded Systems Overview', 'Microcontroller Architecture (ARM/AVR)', 'C Programming for Embedded', 'Digital Electronics & Logic', 'Binary & Hexadecimal Systems', 'Circuit Fundamentals'] },
-          { step: 2, title: 'برمجة المتحكمات الدقيقة', description: 'برمجة المتحكمات الدقيقة والتعامل مع المنافذ والمقاطعات.', topics: ['Arduino IDE & Framework', 'ESP32 / ESP8266 Programming', 'STM32 & HAL Library', 'GPIO & Timer Configuration', 'Interrupt Handling', 'Serial Communication (UART/SPI/I2C)'] },
-          { step: 3, title: 'أنظمة التشغيل المدمجة (RTOS)', description: 'استخدام أنظمة التشغيل في الوقت الحقيقي للتطبيقات المعقدة.', topics: ['RTOS Concepts & Scheduling', 'FreeRTOS', 'Zephyr OS', 'Task Management & Priorities', 'Inter-Task Communication', 'Memory Management in RTOS'] },
-          { step: 4, title: 'بروتوكولات الاتصال والـ IoT', description: 'إتقان بروتوكولات الاتصال اللاسلكية والسحابية.', topics: ['MQTT & CoAP Protocols', 'LoRaWAN & NB-IoT', 'Bluetooth Low Energy (BLE)', 'Wi-Fi & ESP-NOW', 'Cellular IoT (4G/5G)', 'Gateway & Edge Architecture'] },
-          { step: 5, title: 'تصميم الدوائر والـ PCB', description: 'تصميم الدوائر الإلكترونية ولوحات الدوائر المطبوعة.', topics: ['KiCad Schematic & PCB Design', 'Circuit Simulation (SPICE)', 'PCB Layout & Routing', 'Soldering & Assembly Techniques', 'Power Management Circuits', 'Signal Integrity & EMC'] },
-          { step: 6, title: 'السحابة والتحليلات', description: 'ربط الأجهزة بالسحابة وبناء لوحات مراقبة.', topics: ['AWS IoT Core', 'Azure IoT Hub', 'Edge Computing & Gateway', 'InfluxDB & Time Series Data', 'Grafana IoT Dashboards', 'OTA Firmware Updates'] },
-          { step: 7, title: 'الشهادات والمشاريع المهنية', description: 'الحصول على شهادات مهنية وبناء مشاريع تخرج احترافية.', topics: ['ARM Accredited Engineer', 'CompTIA IoT+', 'Embedded Linux (Yocto/Buildroot)', 'Safety Standards (IEC 61508)', 'Debugging (JTAG/SWD)', 'Capstone IoT Project'] },
+          { step: 1, title: 'أساسيات الأنظمة المدمجة والبرمجة بلغة C', description: 'فهم معمارية الأنظمة المدمجة والبرمجة على مستوى الأجهزة.', topics: ['Embedded Systems Overview', 'Microcontroller Architecture (ARM/AVR)', 'C Programming for Embedded', 'Digital Electronics & Logic', 'Binary & Hexadecimal Systems', 'Circuit Fundamentals'] },
+          { step: 2, title: 'برمجة المتحكمات الدقيقة Arduino و ESP32 و STM32', description: 'برمجة المتحكمات الدقيقة والتعامل مع المنافذ والمقاطعات.', topics: ['Arduino IDE & Framework', 'ESP32 / ESP8266 Programming', 'STM32 & HAL Library', 'GPIO & Timer Configuration', 'Interrupt Handling', 'Serial Communication (UART/SPI/I2C)'] },
+          { step: 3, title: 'أنظمة التشغيل المدمجة RTOS مع FreeRTOS', description: 'استخدام أنظمة التشغيل في الوقت الحقيقي للتطبيقات المعقدة.', topics: ['RTOS Concepts & Scheduling', 'FreeRTOS', 'Zephyr OS', 'Task Management & Priorities', 'Inter-Task Communication', 'Memory Management in RTOS'] },
+          { step: 4, title: 'بروتوكولات اتصال IoT مع MQTT و BLE و LoRaWAN', description: 'إتقان بروتوكولات الاتصال اللاسلكية والسحابية.', topics: ['MQTT & CoAP Protocols', 'LoRaWAN & NB-IoT', 'Bluetooth Low Energy (BLE)', 'Wi-Fi & ESP-NOW', 'Cellular IoT (4G/5G)', 'Gateway & Edge Architecture'] },
+          { step: 5, title: 'تصميم الدوائر والـ PCB مع KiCad', description: 'تصميم الدوائر الإلكترونية ولوحات الدوائر المطبوعة.', topics: ['KiCad Schematic & PCB Design', 'Circuit Simulation (SPICE)', 'PCB Layout & Routing', 'Soldering & Assembly Techniques', 'Power Management Circuits', 'Signal Integrity & EMC'] },
+          { step: 6, title: 'ربط الأجهزة بالسحابة مع AWS IoT و InfluxDB', description: 'ربط الأجهزة بالسحابة وبناء لوحات مراقبة.', topics: ['AWS IoT Core', 'Azure IoT Hub', 'Edge Computing & Gateway', 'InfluxDB & Time Series Data', 'Grafana IoT Dashboards', 'OTA Firmware Updates'] },
+          { step: 7, title: 'الشهادات المهنية ومشاريع IoT التخرج', description: 'الحصول على شهادات مهنية وبناء مشاريع تخرج احترافية.', topics: ['ARM Accredited Engineer', 'CompTIA IoT+', 'Embedded Linux (Yocto/Buildroot)', 'Safety Standards (IEC 61508)', 'Debugging (JTAG/SWD)', 'Capstone IoT Project'] },
         ],
       },
       {
@@ -889,13 +951,13 @@
         modules: 66,
         tag: '3D/Motion',
         roadmap: [
-          { step: 1, title: 'أساسيات التصميم ثلاثي الأبعاد', description: 'فهم مبادئ النمذجة ثلاثية الأبعاد والفضاء الافتراضي.', topics: ['3D Concepts & Terminology', 'Coordinate Systems & Transforms', 'Polygon & NURBS Modeling', 'Rendering Basics', 'Design Principles for 3D', 'Industry Applications Overview'] },
-          { step: 2, title: 'Blender الأساسي', description: 'إتقان Blender كأداة أساسية للنمذجة والتصيير.', topics: ['Blender Interface & Navigation', 'Modeling Tools & Modifiers', 'UV Unwrapping', 'Materials & Shaders (Principled BSDF)', 'Lighting Setup (HDRI/Studio)', 'Rendering (Cycles & Eevee)'] },
-          { step: 3, title: 'النمذجة المتقدمة', description: 'تقنيات النمذجة المتقدمة من النحت إلى الشخصيات.', topics: ['Sculpting & Brushes', 'Retopology Techniques', 'Hard Surface Modeling', 'Character Modeling Pipeline', 'Procedural Modeling', 'Geometry Nodes'] },
-          { step: 4, title: 'Texturing والمواد', description: 'إنشاء مواد ونسيجات واقعية باستخدام أدوات الـ Texturing.', topics: ['Substance Painter', 'PBR Material Workflow', 'Texture Baking & Maps', 'Advanced UV Mapping', 'Substance Designer (Procedural)', 'Material Libraries & Management'] },
-          { step: 5, title: 'الرسوم المتحركة والموشن جرافيك', description: 'إنشاء رسوم متحركة وموشن جرافيك احترافية.', topics: ['Keyframe Animation Principles', 'Rigging & Skinning', 'Motion Graphics in Blender', 'After Effects Integration', 'Cinema 4D MoGraph', 'Particle Systems & Dynamics'] },
-          { step: 6, title: 'المحاكاة والمؤثرات البصرية', description: 'إنشاء محاكاة سوائل وأقمشة ومؤثرات بصرية.', topics: ['Fluid Simulation (Mantaflow)', 'Cloth Simulation', 'Rigid Body Dynamics', 'Particle Effects & Volumes', 'Compositing (Node-based)', 'VFX Pipeline & Matchmoving'] },
-          { step: 7, title: 'الإنتاج والمحفظة المهنية', description: 'إعداد المشاريع للإنتاج النهائي وبناء محفظة أعمال.', topics: ['Render Farms & Optimization', 'Video Editing & Color Grading', 'Portfolio Building (ArtStation)', 'Freelancing & Client Workflow', 'Industry Standards & Formats', 'Demo Reel Production'] },
+          { step: 1, title: 'أساسيات التصميم ثلاثي الأبعاد والنمذجة', description: 'فهم مبادئ النمذجة ثلاثية الأبعاد والفضاء الافتراضي.', topics: ['3D Concepts & Terminology', 'Coordinate Systems & Transforms', 'Polygon & NURBS Modeling', 'Rendering Basics', 'Design Principles for 3D', 'Industry Applications Overview'] },
+          { step: 2, title: 'احتراف Blender للنمذجة والتصيير', description: 'إتقان Blender كأداة أساسية للنمذجة والتصيير.', topics: ['Blender Interface & Navigation', 'Modeling Tools & Modifiers', 'UV Unwrapping', 'Materials & Shaders (Principled BSDF)', 'Lighting Setup (HDRI/Studio)', 'Rendering (Cycles & Eevee)'] },
+          { step: 3, title: 'النمذجة المتقدمة النحت والشخصيات و Geometry Nodes', description: 'تقنيات النمذجة المتقدمة من النحت إلى الشخصيات.', topics: ['Sculpting & Brushes', 'Retopology Techniques', 'Hard Surface Modeling', 'Character Modeling Pipeline', 'Procedural Modeling', 'Geometry Nodes'] },
+          { step: 4, title: 'Texturing والمواد مع Substance Painter و PBR', description: 'إنشاء مواد ونسيجات واقعية باستخدام أدوات الـ Texturing.', topics: ['Substance Painter', 'PBR Material Workflow', 'Texture Baking & Maps', 'Advanced UV Mapping', 'Substance Designer (Procedural)', 'Material Libraries & Management'] },
+          { step: 5, title: 'الرسوم المتحركة والموشن جرافيك مع Cinema 4D', description: 'إنشاء رسوم متحركة وموشن جرافيك احترافية.', topics: ['Keyframe Animation Principles', 'Rigging & Skinning', 'Motion Graphics in Blender', 'After Effects Integration', 'Cinema 4D MoGraph', 'Particle Systems & Dynamics'] },
+          { step: 6, title: 'المحاكاة والمؤثرات البصرية VFX', description: 'إنشاء محاكاة سوائل وأقمشة ومؤثرات بصرية.', topics: ['Fluid Simulation (Mantaflow)', 'Cloth Simulation', 'Rigid Body Dynamics', 'Particle Effects & Volumes', 'Compositing (Node-based)', 'VFX Pipeline & Matchmoving'] },
+          { step: 7, title: 'الإنتاج وبناء المحفظة المهنية على ArtStation', description: 'إعداد المشاريع للإنتاج النهائي وبناء محفظة أعمال.', topics: ['Render Farms & Optimization', 'Video Editing & Color Grading', 'Portfolio Building (ArtStation)', 'Freelancing & Client Workflow', 'Industry Standards & Formats', 'Demo Reel Production'] },
         ],
       },
       {
@@ -911,13 +973,13 @@
         modules: 78,
         tag: 'AR/VR',
         roadmap: [
-          { step: 1, title: 'أساسيات الواقع الممتد (XR)', description: 'فهم مفاهيم الواقع الافتراضي والمعزز والمختلط.', topics: ['XR Concepts (VR/AR/MR)', 'Headset Hardware Overview', '3D Math (Vectors/Quaternions)', 'Spatial Computing Principles', 'UX in Immersive Environments', 'XR Industry Applications'] },
-          { step: 2, title: 'محرك Unity للـ XR', description: 'إتقان Unity كأداة أساسية لتطوير تطبيقات XR.', topics: ['Unity Interface & Workflow', 'C# Scripting Fundamentals', 'GameObjects & Components', 'Unity XR Interaction Toolkit', 'Physics & Collisions', 'Asset Pipeline & Optimization'] },
-          { step: 3, title: 'محرك Unreal Engine للـ XR', description: 'استخدام Unreal Engine لتطوير تجارب XR عالية الجودة.', topics: ['Unreal Editor & Navigation', 'Blueprints Visual Scripting', 'C++ for Unreal', 'Lumen & Nanite Rendering', 'Unreal XR Framework (OpenXR)', 'Performance Optimization'] },
-          { step: 4, title: 'تطوير تطبيقات الواقع الافتراضي (VR)', description: 'بناء تطبيقات VR تفاعلية مع تصميم تفاعل مناسب.', topics: ['VR Interaction Design', 'Locomotion & Movement Systems', 'Hand Tracking & Grab Mechanics', 'VR UI/UX Patterns', 'SteamVR & Oculus SDK', 'VR Performance Profiling'] },
-          { step: 5, title: 'تطوير تطبيقات الواقع المعزز (AR)', description: 'بناء تطبيقات AR تعمل على الأجهزة المحمولة والنظارات الذكية.', topics: ['ARKit (iOS Development)', 'ARCore (Android Development)', 'AR Foundation (Cross-platform)', 'Plane Detection & Anchors', 'Image & Object Tracking', 'AR Cloud & Persistent Anchors'] },
-          { step: 6, title: 'تقنيات XR المتقدمة', description: 'تقنيات متقدمة مثل الـ Spatial Mapping والـ Haptics.', topics: ['Spatial Mapping & Meshing', 'Eye & Hand Tracking', 'Haptic Feedback Integration', 'Passthrough & Mixed Reality', 'WebXR & Browser-based XR', 'Multiplayer XR Networking'] },
-          { step: 7, title: 'النشر والمحفظة المهنية', description: 'نشر التطبيقات على المتاجر وبناء محفظة أعمال احترافية.', topics: ['Meta Quest Store Publishing', 'SteamVR Distribution', 'App Lab & SideQuest', '3D Asset Optimization for XR', 'XR Certification Programs', 'Demo Reel & Portfolio'] },
+          { step: 1, title: 'أساسيات الواقع الممتد XR و VR و AR', description: 'فهم مفاهيم الواقع الافتراضي والمعزز والمختلط.', topics: ['XR Concepts (VR/AR/MR)', 'Headset Hardware Overview', '3D Math (Vectors/Quaternions)', 'Spatial Computing Principles', 'UX in Immersive Environments', 'XR Industry Applications'] },
+          { step: 2, title: 'تطوير XR مع Unity و C# و XR Interaction Toolkit', description: 'إتقان Unity كأداة أساسية لتطوير تطبيقات XR.', topics: ['Unity Interface & Workflow', 'C# Scripting Fundamentals', 'GameObjects & Components', 'Unity XR Interaction Toolkit', 'Physics & Collisions', 'Asset Pipeline & Optimization'] },
+          { step: 3, title: 'تطوير XR مع Unreal Engine و Blueprints', description: 'استخدام Unreal Engine لتطوير تجارب XR عالية الجودة.', topics: ['Unreal Editor & Navigation', 'Blueprints Visual Scripting', 'C++ for Unreal', 'Lumen & Nanite Rendering', 'Unreal XR Framework (OpenXR)', 'Performance Optimization'] },
+          { step: 4, title: 'بناء تطبيقات الواقع الافتراضي VR التفاعلية', description: 'بناء تطبيقات VR تفاعلية مع تصميم تفاعل مناسب.', topics: ['VR Interaction Design', 'Locomotion & Movement Systems', 'Hand Tracking & Grab Mechanics', 'VR UI/UX Patterns', 'SteamVR & Oculus SDK', 'VR Performance Profiling'] },
+          { step: 5, title: 'بناء تطبيقات الواقع المعزز AR مع ARKit و ARCore', description: 'بناء تطبيقات AR تعمل على الأجهزة المحمولة والنظارات الذكية.', topics: ['ARKit (iOS Development)', 'ARCore (Android Development)', 'AR Foundation (Cross-platform)', 'Plane Detection & Anchors', 'Image & Object Tracking', 'AR Cloud & Persistent Anchors'] },
+          { step: 6, title: 'تقنيات XR المتقدمة Spatial Mapping و WebXR', description: 'تقنيات متقدمة مثل الـ Spatial Mapping والـ Haptics.', topics: ['Spatial Mapping & Meshing', 'Eye & Hand Tracking', 'Haptic Feedback Integration', 'Passthrough & Mixed Reality', 'WebXR & Browser-based XR', 'Multiplayer XR Networking'] },
+          { step: 7, title: 'نشر تطبيقات XR على Meta Quest و SteamVR', description: 'نشر التطبيقات على المتاجر وبناء محفظة أعمال احترافية.', topics: ['Meta Quest Store Publishing', 'SteamVR Distribution', 'App Lab & SideQuest', '3D Asset Optimization for XR', 'XR Certification Programs', 'Demo Reel & Portfolio'] },
         ],
       },
     ];
@@ -984,6 +1046,8 @@
         return `<span class="topic-pill" style="background: rgba(${rgb},0.1); color: ${color}; border-color: rgba(${rgb},0.25);">${topic}</span>`;
       }).join('');
 
+      const ytSearchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(step.title);
+
       timelineStepsHTML += `
         <div class="timeline-step animate-fade-in-up" style="animation-delay: ${0.15 + index * 0.1}s; opacity: 0;">
           <!-- Step Node (on the right in RTL) -->
@@ -992,13 +1056,17 @@
           </div>
           <!-- Step Card (on the left in RTL, always expanded) -->
           <div class="step-card">
-            <div class="flex items-start gap-3">
+            <div class="flex items-start justify-between gap-3">
               <div class="flex-1">
                 <h3 class="text-lg font-bold mb-2" style="color: ${neonHex};">
                   ${step.title}
                 </h3>
                 <p class="text-gray-400 text-sm leading-relaxed">${step.description}</p>
               </div>
+              <a href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer" class="yt-search-btn flex-shrink-0 mt-1" title="ابحث عن الكورس على يوتيوب">
+                <i class="fa-brands fa-youtube"></i>
+                <span>ابحث عن الكورس</span>
+              </a>
             </div>
             <div class="topics-container">
               <div class="flex flex-wrap gap-1 pt-3 border-t border-white/5">
