@@ -1,37 +1,21 @@
 ---
 Task ID: 1
-Agent: Chief Technical Architect
-Task: Complete overhaul of Kings Tech platform - 21 fields, 8 steps each, search-optimized titles, YouTube buttons, vertical timeline, 404 handling
+Agent: Main Agent
+Task: Create fieldsData for 4 fields with 15 steps each and update roadmap.html + index.html
 
 Work Log:
-- Read and analyzed existing roadmap.html (1304 lines), index.html, and quiz.html structures
-- Designed the complete 21-field data architecture with 8 steps per field and search-optimized course titles
-- Wrote complete roadmap.html from scratch (900+ lines) with:
-  - 21 fields × 8 steps = 168 total roadmap steps
-  - Search-optimized Arabic course titles (e.g., "كورس HTML5 و CSS3 الشامل للمبتدئين")
-  - 6-8 framework/tool tags per step
-  - YouTube auto-search button with glassmorphism red styling
-  - Vertical timeline with neon glowing step numbers
-  - Fancy footer with "عمر حمدي محمود" and Kings Tech branding
-  - 404 error page for invalid IDs
-  - Deterministic particles using Knuth hash
-  - Intersection observer for scroll animations
-- Updated index.html via subagent: fieldsData (21 fields), iconMap (21 icons), filter chips
-- Updated quiz.html: fields array (21 fields), iconMap (21 icons), questions (remapped to IDs 1-21), initScores (1-21)
-- Verified all pages with Agent Browser:
-  - index.html: 21 field cards rendering correctly
-  - roadmap.html?id=1: Front-end roadmap with 8 steps, YouTube buttons, vertical timeline
-  - roadmap.html?id=7: Cybersecurity roadmap verified
-  - roadmap.html?id=15: Graphic Design roadmap verified  
-  - roadmap.html?id=21: AR/VR roadmap verified
-  - roadmap.html?id=999: 404 error page working
-  - quiz.html: Full quiz flow completed, result linked to correct roadmap
-- Lint check passed with no errors
+- Read current roadmap.html structure (21 fields × 8 steps)
+- Designed 15-step roadmap for 4 fields: Full-Stack Web Dev, AI/ML, Offensive Cybersecurity (Red Team), Mobile App Dev
+- Wrote complete roadmap.html with new fieldsData, phase labels, vertical timeline
+- Fixed duplicate step 4 in Mobile field
+- Updated index.html via subagent: replaced fieldsData, iconMap, filter chips, grid layout
+- Tested all 4 roadmap pages with Agent Browser
+- Tested 404 error handling
+- Verified YouTube search button links are correct
+- Verified all 15 steps render with phase labels (مرحلة التأسيس/الاحتراف/الإنتاج)
 
 Stage Summary:
-- All 3 HTML files (index.html, roadmap.html, quiz.html) are fully synchronized with 21 fields
-- Each field has exactly 8 roadmap steps with search-optimized course titles
-- YouTube search buttons work with proper URL encoding of Arabic titles
-- 404 error page renders correctly for invalid IDs
-- Founder name "عمر حمدي محمود" appears in footer
-- Platform is fully functional and verified
+- roadmap.html: 4 fields × 15 steps with vertical timeline, phase labels, YouTube search buttons
+- index.html: 4 field cards matching roadmap data
+- All pages render correctly in browser
+- 404 handling works for invalid IDs

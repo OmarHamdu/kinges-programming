@@ -1,0 +1,1400 @@
+     1→<!DOCTYPE html>
+     2→<html lang="ar" dir="rtl">
+     3→<head>
+     4→  <meta charset="UTF-8">
+     5→  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     6→  <title>Kings Tech - خارطة الطريق</title>
+     7→  <link rel="preconnect" href="https://fonts.googleapis.com">
+     8→  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     9→  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    10→  <script src="https://cdn.tailwindcss.com"></script>
+    11→  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    12→  <script>
+    13→    tailwind.config = {
+    14→      theme: {
+    15→        extend: {
+    16→          colors: {
+    17→            'neon-blue': '#00d4ff',
+    18→            'neon-purple': '#b44aff',
+    19→            'neon-green': '#00ff88',
+    20→            'neon-pink': '#ff2d95',
+    21→            'neon-yellow': '#ffe156',
+    22→            'neon-orange': '#ff6b2b',
+    23→            'neon-red': '#ff3355',
+    24→            'neon-ice': '#7dd3fc',
+    25→            'neon-navy': '#6366f1',
+    26→            'cyber-dark': '#050505',
+    27→            'cyber-darker': '#030308',
+    28→            'cyber-card': '#0a0a15',
+    29→            'cyber-card-hover': '#0f0f1e',
+    30→            'cyber-border': '#1a1a2e',
+    31→          },
+    32→          fontFamily: {
+    33→            'tajawal': ['Tajawal', 'sans-serif'],
+    34→          }
+    35→        }
+    36→      }
+    37→    }
+    38→  </script>
+    39→  <style>
+    40→    * { box-sizing: border-box; }
+    41→    body {
+    42→      background: #050505;
+    43→      color: #e4e4ef;
+    44→      font-family: 'Tajawal', sans-serif;
+    45→      overflow-x: hidden;
+    46→      margin: 0;
+    47→      padding: 0;
+    48→    }
+    49→
+    50→    .glass {
+    51→      background: rgba(10, 10, 20, 0.6);
+    52→      backdrop-filter: blur(20px);
+    53→      -webkit-backdrop-filter: blur(20px);
+    54→      border: 1px solid rgba(255,255,255,0.06);
+    55→    }
+    56→
+    57→    .glass-header {
+    58→      background: rgba(10, 10, 20, 0.9);
+    59→      backdrop-filter: blur(24px);
+    60→      -webkit-backdrop-filter: blur(24px);
+    61→      border-bottom: 1px solid rgba(255,255,255,0.06);
+    62→    }
+    63→
+    64→    .gradient-text {
+    65→      background: linear-gradient(135deg, #00d4ff, #b44aff, #00ff88);
+    66→      -webkit-background-clip: text;
+    67→      -webkit-text-fill-color: transparent;
+    68→      background-clip: text;
+    69→    }
+    70→
+    71→    /* Hero blur orbs */
+    72→    .hero-blur {
+    73→      position: absolute;
+    74→      border-radius: 50%;
+    75→      filter: blur(80px);
+    76→      pointer-events: none;
+    77→    }
+    78→
+    79→    @keyframes float1 {
+    80→      0%, 100% { transform: translate(0, 0) scale(1); }
+    81→      33% { transform: translate(30px, -40px) scale(1.1); }
+    82→      66% { transform: translate(-20px, 20px) scale(0.95); }
+    83→    }
+    84→    @keyframes float2 {
+    85→      0%, 100% { transform: translate(0, 0) scale(1); }
+    86→      33% { transform: translate(-40px, 30px) scale(0.9); }
+    87→      66% { transform: translate(25px, -35px) scale(1.05); }
+    88→    }
+    89→
+    90→    @keyframes fadeInUp {
+    91→      from { opacity: 0; transform: translateY(30px); }
+    92→      to { opacity: 1; transform: translateY(0); }
+    93→    }
+    94→    .animate-fade-in-up {
+    95→      animation: fadeInUp 0.6s ease-out forwards;
+    96→    }
+    97→
+    98→    @keyframes glowPulse {
+    99→      0%, 100% { opacity: 0.4; }
+   100→      50% { opacity: 1; }
+   101→    }
+   102→
+   103→    @keyframes lineFlow {
+   104→      0% { background-position: 0 0; }
+   105→      100% { background-position: 0 60px; }
+   106→    }
+   107→
+   108→    @keyframes neonFlicker {
+   109→      0%, 100% { opacity: 1; }
+   110→      50% { opacity: 0.85; }
+   111→    }
+   112→
+   113→    /* Timeline */
+   114→    .timeline-container {
+   115→      position: relative;
+   116→    }
+   117→
+   118→    .timeline-line {
+   119→      position: absolute;
+   120→      top: 0;
+   121→      bottom: 0;
+   122→      right: 23px;
+   123→      width: 3px;
+   124→      background: linear-gradient(180deg, transparent, var(--neon-color), transparent);
+   125→      background-size: 100% 60px;
+   126→      animation: lineFlow 2s linear infinite;
+   127→      border-radius: 2px;
+   128→    }
+   129→
+   130→    .timeline-line::after {
+   131→      content: '';
+   132→      position: absolute;
+   133→      top: 0;
+   134→      bottom: 0;
+   135→      left: -4px;
+   136→      width: 11px;
+   137→      background: linear-gradient(180deg, transparent, var(--neon-color), transparent);
+   138→      background-size: 100% 60px;
+   139→      animation: lineFlow 2s linear infinite;
+   140→      filter: blur(8px);
+   141→      opacity: 0.5;
+   142→      border-radius: 2px;
+   143→    }
+   144→
+   145→    .timeline-line::before {
+   146→      content: '';
+   147→      position: absolute;
+   148→      top: 0;
+   149→      bottom: 0;
+   150→      right: -4px;
+   151→      width: 11px;
+   152→      background: linear-gradient(180deg, transparent, var(--neon-color), transparent);
+   153→      background-size: 100% 60px;
+   154→      animation: lineFlow 2s linear infinite;
+   155→      filter: blur(8px);
+   156→      opacity: 0.5;
+   157→      border-radius: 2px;
+   158→    }
+   159→
+   160→    /* Timeline Step Row */
+   161→    .timeline-step {
+   162→      display: flex;
+   163→      align-items: flex-start;
+   164→      gap: 20px;
+   165→      position: relative;
+   166→      padding-right: 0;
+   167→    }
+   168→
+   169→    .step-node {
+   170→      width: 48px;
+   171→      height: 48px;
+   172→      border-radius: 50%;
+   173→      display: flex;
+   174→      align-items: center;
+   175→      justify-content: center;
+   176→      font-weight: 800;
+   177→      font-size: 18px;
+   178→      position: relative;
+   179→      z-index: 10;
+   180→      flex-shrink: 0;
+   181→      transition: transform 0.3s ease, box-shadow 0.3s ease;
+   182→      animation: neonFlicker 3s ease-in-out infinite;
+   183→    }
+   184→
+   185→    .step-node:hover {
+   186→      transform: scale(1.2);
+   187→    }
+   188→
+   189→    .step-card {
+   190→      background: rgba(10, 10, 20, 0.6);
+   191→      backdrop-filter: blur(20px);
+   192→      -webkit-backdrop-filter: blur(20px);
+   193→      border: 1px solid rgba(255,255,255,0.06);
+   194→      border-radius: 16px;
+   195→      padding: 24px;
+   196→      transition: all 0.3s ease;
+   197→      flex: 1;
+   198→      position: relative;
+   199→      overflow: hidden;
+   200→    }
+   201→
+   202→    .step-card::before {
+   203→      content: '';
+   204→      position: absolute;
+   205→      top: 0;
+   206→      right: 0;
+   207→      width: 4px;
+   208→      height: 100%;
+   209→      background: var(--neon-color, #00d4ff);
+   210→      border-radius: 0 16px 16px 0;
+   211→      opacity: 0.6;
+   212→      transition: opacity 0.3s ease;
+   213→    }
+   214→
+   215→    .step-card:hover {
+   216→      border-color: rgba(255,255,255,0.12);
+   217→      transform: translateY(-2px);
+   218→      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+   219→    }
+   220→
+   221→    .step-card:hover::before {
+   222→      opacity: 1;
+   223→    }
+   224→
+   225→    /* Topics always visible */
+   226→    .step-card .topics-container {
+   227→      max-height: none;
+   228→      opacity: 1;
+   229→      margin-top: 16px;
+   230→    }
+   231→
+   232→    .topic-pill {
+   233→      display: inline-block;
+   234→      padding: 6px 14px;
+   235→      border-radius: 999px;
+   236→      font-size: 13px;
+   237→      font-weight: 500;
+   238→      margin: 4px;
+   239→      transition: all 0.2s ease;
+   240→      border: 1px solid;
+   241→    }
+   242→
+   243→    .topic-pill:hover {
+   244→      transform: translateY(-1px);
+   245→      filter: brightness(1.2);
+   246→    }
+   247→
+   248→    /* YouTube Search Button - Premium Glassmorphism Red */
+   249→    .yt-search-btn {
+   250→      display: inline-flex;
+   251→      align-items: center;
+   252→      gap: 8px;
+   253→      padding: 10px 18px;
+   254→      border-radius: 12px;
+   255→      font-size: 13px;
+   256→      font-weight: 700;
+   257→      color: #fff;
+   258→      background: rgba(255, 0, 0, 0.1);
+   259→      backdrop-filter: blur(12px);
+   260→      -webkit-backdrop-filter: blur(12px);
+   261→      border: 1px solid rgba(255, 0, 0, 0.2);
+   262→      text-decoration: none;
+   263→      transition: all 0.3s ease;
+   264→      white-space: nowrap;
+   265→      position: relative;
+   266→      overflow: hidden;
+   267→    }
+   268→
+   269→    .yt-search-btn::before {
+   270→      content: '';
+   271→      position: absolute;
+   272→      top: 0;
+   273→      left: 0;
+   274→      right: 0;
+   275→      bottom: 0;
+   276→      background: linear-gradient(135deg, rgba(255,0,0,0.15), rgba(255,50,50,0.05));
+   277→      opacity: 0;
+   278→      transition: opacity 0.3s ease;
+   279→    }
+   280→
+   281→    .yt-search-btn:hover {
+   282→      background: rgba(255, 0, 0, 0.2);
+   283→      border-color: rgba(255, 0, 0, 0.45);
+   284→      transform: translateY(-2px) scale(1.02);
+   285→      box-shadow: 0 0 20px rgba(255, 0, 0, 0.2), 0 0 40px rgba(255, 0, 0, 0.08), inset 0 0 20px rgba(255, 0, 0, 0.05);
+   286→    }
+   287→
+   288→    .yt-search-btn:hover::before {
+   289→      opacity: 1;
+   290→    }
+   291→
+   292→    .yt-search-btn i {
+   293→      color: #ff0000;
+   294→      font-size: 16px;
+   295→      filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.5));
+   296→      position: relative;
+   297→      z-index: 1;
+   298→    }
+   299→
+   300→    .yt-search-btn span {
+   301→      position: relative;
+   302→      z-index: 1;
+   303→    }
+   304→
+   305→    /* Difficulty Bar */
+   306→    .difficulty-track {
+   307→      width: 100%;
+   308→      height: 6px;
+   309→      background: rgba(255,255,255,0.06);
+   310→      border-radius: 3px;
+   311→      overflow: hidden;
+   312→    }
+   313→    .difficulty-fill {
+   314→      height: 100%;
+   315→      border-radius: 3px;
+   316→      transition: width 1s ease-out;
+   317→    }
+   318→
+   319→    /* End Star */
+   320→    .end-star {
+   321→      animation: glowPulse 2s ease-in-out infinite;
+   322→    }
+   323→
+   324→    /* 404 Error State */
+   325→    .error-state {
+   326→      min-height: 80vh;
+   327→      display: flex;
+   328→      align-items: center;
+   329→      justify-content: center;
+   330→      padding: 40px 20px;
+   331→    }
+   332→
+   333→    /* Custom Scrollbar */
+   334→    ::-webkit-scrollbar { width: 6px; }
+   335→    ::-webkit-scrollbar-track { background: #050505; }
+   336→    ::-webkit-scrollbar-thumb { background: #1a1a2e; border-radius: 3px; }
+   337→    ::-webkit-scrollbar-thumb:hover { background: #2a2a4e; }
+   338→
+   339→    /* Particle styles */
+   340→    .particle {
+   341→      position: fixed;
+   342→      pointer-events: none;
+   343→      z-index: 0;
+   344→      opacity: 0;
+   345→      animation: particleFloat linear infinite;
+   346→      font-family: 'Fira Code', monospace, 'Tajawal';
+   347→    }
+   348→
+   349→    @keyframes particleFloat {
+   350→      0% {
+   351→        opacity: 0;
+   352→        transform: translateY(100vh) rotate(0deg);
+   353→      }
+   354→      10% { opacity: 0.4; }
+   355→      90% { opacity: 0.2; }
+   356→      100% {
+   357→        opacity: 0;
+   358→        transform: translateY(-100px) rotate(360deg);
+   359→      }
+   360→    }
+   361→
+   362→    /* Fancy Footer Glow Line */
+   363→    .footer-glow-line {
+   364→      height: 1px;
+   365→      background: linear-gradient(90deg, transparent, var(--neon-color, #00d4ff), rgba(180,74,255,0.5), var(--neon-color, #00d4ff), transparent);
+   366→      opacity: 0.4;
+   367→    }
+   368→
+   369→    /* Crown shimmer animation */
+   370→    @keyframes crownShimmer {
+   371→      0%, 100% { filter: drop-shadow(0 0 4px rgba(0,212,255,0.4)); }
+   372→      50% { filter: drop-shadow(0 0 12px rgba(0,212,255,0.8)) drop-shadow(0 0 20px rgba(180,74,255,0.4)); }
+   373→    }
+   374→    .crown-shimmer {
+   375→      animation: crownShimmer 3s ease-in-out infinite;
+   376→    }
+   377→
+   378→    /* Step number glow ring */
+   379→    @keyframes ringPulse {
+   380→      0%, 100% { box-shadow: 0 0 15px rgba(var(--neon-rgb),0.3), 0 0 30px rgba(var(--neon-rgb),0.15); }
+   381→      50% { box-shadow: 0 0 20px rgba(var(--neon-rgb),0.5), 0 0 40px rgba(var(--neon-rgb),0.25), 0 0 60px rgba(var(--neon-rgb),0.1); }
+   382→    }
+   383→  </style>
+   384→</head>
+   385→<body class="min-h-screen flex flex-col">
+   386→
+   387→  <!-- ════════════════ HEADER ════════════════ -->
+   388→  <header class="glass-header sticky top-0 z-50">
+   389→    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+   390→      <a href="index.html" class="flex items-center gap-3 group">
+   391→        <div class="relative">
+   392→          <i class="fa-solid fa-crown text-xl crown-shimmer" style="color: #00d4ff;"></i>
+   393→          <i class="fa-solid fa-link text-[8px] absolute -bottom-0.5 -left-0.5" style="color: #b44aff;"></i>
+   394→        </div>
+   395→        <span class="text-xl font-black tracking-wide">
+   396→          <span style="color: #00d4ff;">Kings</span><span class="text-white"> Tech</span>
+   397→        </span>
+   398→      </a>
+   399→      <div class="flex items-center gap-3">
+   400→        <a href="index.html" class="text-gray-400 hover:text-white transition-colors text-sm font-medium flex items-center gap-1.5">
+   401→          <i class="fa-solid fa-compass text-xs"></i>
+   402→          المجالات
+   403→        </a>
+   404→        <a href="quiz.html" class="text-gray-400 hover:text-white transition-colors text-sm font-medium flex items-center gap-1.5">
+   405→          <i class="fa-solid fa-brain text-xs"></i>
+   406→          الاختبار
+   407→        </a>
+   408→      </div>
+   409→    </div>
+   410→  </header>
+   411→
+   412→  <!-- ════════════════ MAIN CONTENT ════════════════ -->
+   413→  <main id="main-content" class="flex-1 relative z-10">
+   414→    <!-- Loading State -->
+   415→    <div class="flex items-center justify-center min-h-[60vh]">
+   416→      <div class="text-center">
+   417→        <div class="w-12 h-12 border-2 border-t-transparent rounded-full animate-spin mx-auto mb-4" style="border-color: #00d4ff; border-top-color: transparent;"></div>
+   418→        <p class="text-gray-400">جارٍ تحميل خارطة الطريق...</p>
+   419→      </div>
+   420→    </div>
+   421→  </main>
+   422→
+   423→  <!-- ════════════════ JAVASCRIPT ════════════════ -->
+   424→  <script>
+   425→  document.addEventListener('DOMContentLoaded', function() {
+   426→
+   427→    /* ──────────────────────────────────────────────
+   428→       1. Color Themes
+   429→       ────────────────────────────────────────────── */
+   430→    const colorThemes = {
+   431→      neonBlue:   { hex: '#00d4ff', rgb: '0,212,255' },
+   432→      neonPurple: { hex: '#b44aff', rgb: '180,74,255' },
+   433→      neonGreen:  { hex: '#00ff88', rgb: '0,255,136' },
+   434→      neonRed:    { hex: '#ff3355', rgb: '255,51,85' },
+   435→      neonOrange: { hex: '#ff6b2b', rgb: '255,107,43' },
+   436→      neonPink:   { hex: '#ff2d95', rgb: '255,45,149' },
+   437→      neonYellow: { hex: '#ffe156', rgb: '255,225,86' },
+   438→      neonIce:    { hex: '#7dd3fc', rgb: '125,211,252' },
+   439→      neonNavy:   { hex: '#6366f1', rgb: '99,102,241' },
+   440→    };
+   441→
+   442→    const topicColors = ['#00d4ff','#b44aff','#00ff88','#ff6b2b','#ff2d95','#ffe156','#7dd3fc','#6366f1'];
+   443→
+   444→    const iconMap = {
+   445→      faPalette: 'fa-solid fa-palette',
+   446→      faServer: 'fa-solid fa-server',
+   447→      faCodeBranch: 'fa-solid fa-code-branch',
+   448→      faMobileScreen: 'fa-solid fa-mobile-screen',
+   449→      faBrain: 'fa-solid fa-brain',
+   450→      faChartLine: 'fa-solid fa-chart-line',
+   451→      faShieldHalved: 'fa-solid fa-shield-halved',
+   452→      faCloud: 'fa-solid fa-cloud',
+   453→      faMicrochip: 'fa-solid fa-microchip',
+   454→      faLink: 'fa-solid fa-link',
+   455→      faWandMagicSparkles: 'fa-solid fa-wand-magic-sparkles',
+   456→      faPenNib: 'fa-solid fa-pen-nib',
+   457→      faVideo: 'fa-solid fa-video',
+   458→      faClapperboard: 'fa-solid fa-clapperboard',
+   459→      faPaintbrush: 'fa-solid fa-paintbrush',
+   460→      faBullhorn: 'fa-solid fa-bullhorn',
+   461→      faNetworkWired: 'fa-solid fa-network-wired',
+   462→      faPuzzlePiece: 'fa-solid fa-puzzle-piece',
+   463→      faChartPie: 'fa-solid fa-chart-pie',
+   464→      faCube: 'fa-solid fa-cube',
+   465→      faVrCardboard: 'fa-solid fa-vr-cardboard',
+   466→    };
+   467→
+   468→    /* ──────────────────────────────────────────────
+   469→       2. MEGA FIELDS DATA — 21 Fields × 8 Steps
+   470→       ────────────────────────────────────────────── */
+   471→    const fieldsData = [
+   472→      // ═══════════════════════════════════════════
+   473→      // FIELD 1: Front-end Development
+   474→      // ═══════════════════════════════════════════
+   475→      {
+   476→        id: 1,
+   477→        title: 'تطوير واجهات الويب',
+   478→        description: 'إتقان بناء واجهات مستخدم حديثة وتفاعلية باستخدام أحدث تقنيات الـ Front-end',
+   479→        difficulty_level: 5,
+   480→        difficulty_label: 'متوسط',
+   481→        icon: 'faPalette',
+   482→        color_theme: 'neonBlue',
+   483→        students: '15.7K',
+   484→        duration: '8 أشهر',
+   485→        modules: 84,
+   486→        tag: 'Front-end',
+   487→        badge: 'الأكثر طلباً',
+   488→        roadmap: [
+   489→          { step: 1, title: 'كورس HTML5 و CSS3 الشامل للمبتدئين', description: 'تأسيس قوي في بنية صفحات الويب والعناصر الدلالية وتنسيق CSS3.', topics: ['HTML5 & Semantic Markup', 'CSS3 Fundamentals', 'Browser DevTools', 'Accessibility (a11y)', 'SEO Basics', 'Web Standards', 'CSS Box Model'] },
+   490→          { step: 2, title: 'احتراف CSS المتقدم مع Flexbox و Grid و Responsive Design', description: 'إتقان التخطيطات المتقدمة والتصميم المتجاوب والـ Animations.', topics: ['Flexbox & CSS Grid', 'Responsive Design', 'CSS Animations & Transitions', 'Tailwind CSS', 'SASS/SCSS', 'CSS Variables', 'Container Queries'] },
+   491→          { step: 3, title: 'دورة JavaScript ES6+ العميقة من الصفر للاحتراف', description: 'فهم عميق لـ JS من الأساسيات إلى الـ Async والموديولات.', topics: ['ES6+ Features', 'DOM Manipulation & Events', 'Async/Await & Promises', 'Modules & Bundling (Vite)', 'Event Loop & Closures', 'TypeScript Basics', 'Error Handling'] },
+   492→          { step: 4, title: 'دورة React.js الكاملة من الصفر حتى بناء المشاريع', description: 'بناء مكونات React وإدارة الحالة والـ Hooks والمكونات المتقدمة.', topics: ['React & JSX', 'Hooks (useState, useEffect, useContext)', 'React Router', 'Component Composition', 'Props & State', 'Custom Hooks', 'React DevTools'] },
+   493→          { step: 5, title: 'إتقان Next.js و TypeScript لتطبيقات الويب الحديثة', description: 'بناء تطبيقات SSR و SSG مع Next.js وتنسيق TypeScript.', topics: ['Next.js App Router', 'TypeScript Advanced', 'SSR & SSG & ISR', 'API Routes', 'NextAuth.js', 'Image Optimization', 'Middleware'] },
+   494→          { step: 6, title: 'إدارة الحالة المتقدمة مع Redux Toolkit و Zustand', description: 'إدارة الحالة العالمية والسيرفر ستيت بطرق احترافية.', topics: ['Redux Toolkit', 'Zustand', 'TanStack Query', 'Context API', 'Form State (React Hook Form)', 'Optimistic Updates', 'State Persistence'] },
+   495→          { step: 7, title: 'دورة Testing و Debugging الشامل لتطبيقات الويب', description: 'كتابة اختبارات شاملة وتتبع الأخطاء وتحسين الأداء.', topics: ['Jest & Vitest', 'React Testing Library', 'Cypress & Playwright', 'Lighthouse & Web Vitals', 'Debugging Techniques', 'TDD Methodology', 'Code Coverage'] },
+   496→          { step: 8, title: 'بناء Portfolio احترافي ونشر المشاريع على Vercel', description: 'تجميع خبراتك في مشاريع حقيقية ونشرها والاستعداد للسوق.', topics: ['Portfolio Design', 'Vercel & Netlify Deployment', 'CI/CD Pipelines', 'Performance Optimization', 'SEO & Meta Tags', 'Git & GitHub', 'Technical Interview Prep'] },
+   497→        ]
+   498→      },
+   499→
+   500→      // ═══════════════════════════════════════════
+   501→      // FIELD 2: Back-end Development
+   502→      // ═══════════════════════════════════════════
+   503→      {
+   504→        id: 2,
+   505→        title: 'تطوير الخوادم والـ APIs',
+   506→        description: 'بناء خوادم قوية و APIs آمنة مع إتقان قواعد البيانات والبنية التحتية',
+   507→        difficulty_level: 6,
+   508→        difficulty_label: 'متوسط-متقدم',
+   509→        icon: 'faServer',
+   510→        color_theme: 'neonPurple',
+   511→        students: '11.2K',
+   512→        duration: '8 أشهر',
+   513→        modules: 88,
+   514→        tag: 'Back-end',
+   515→        badge: 'طلب مرتفع',
+   516→        roadmap: [
+   517→          { step: 1, title: 'كورس Node.js و Express.js الشامل من الصفر', description: 'تأسيس قوي في بناء سيرفرات Node.js مع Express.', topics: ['Node.js Runtime', 'Express.js Framework', 'REST API Design', 'Middleware & Error Handling', 'NPM & Package Management', 'Environment Variables', 'File System & Streams'] },
+   518→          { step: 2, title: 'دورة Python و Django لبناء APIs قوية', description: 'بناء APIs مع Django و Django REST Framework.', topics: ['Python Advanced', 'Django Framework', 'Django REST Framework', 'ORM & Models', 'Authentication & Permissions', 'Celery & Redis', 'Django Admin'] },
+   519→          { step: 3, title: 'احتراف قواعد البيانات مع PostgreSQL و MongoDB', description: 'إتقان قواعد البيانات العلائقية وغير العلائقية.', topics: ['PostgreSQL Advanced', 'MongoDB & Mongoose', 'Database Design & Normalization', 'Indexing & Query Optimization', 'Prisma ORM', 'Redis Caching', 'Database Migrations'] },
+   520→          { step: 4, title: 'بناء RESTful APIs احترافية مع المصادقة والأمان', description: 'تأمين الـ APIs والمصادقة والصلاحيات.', topics: ['JWT & OAuth2', 'bcrypt & Password Hashing', 'Rate Limiting', 'CORS & Security Headers', 'Input Validation (Zod/Joi)', 'Role-Based Access Control', 'API Documentation (Swagger)'] },
+   521→          { step: 5, title: 'دورة GraphQL العميقة من الصفر للاحتراف', description: 'بناء APIs مرنة مع GraphQL و Apollo.', topics: ['GraphQL Schema & Resolvers', 'Apollo Server & Client', 'Queries & Mutations', 'Subscriptions (Real-time)', 'Schema Stitching', 'DataLoader & N+1 Problem', 'GraphQL Security'] },
+   522→          { step: 6, title: 'Microservices و Message Queues مع RabbitMQ', description: 'بنية الخدمات المصغرة والتواصل بين الخدمات.', topics: ['Microservices Architecture', 'RabbitMQ & Message Queuing', 'gRPC & Protocol Buffers', 'Event-Driven Architecture', 'Docker Compose', 'Service Discovery', 'Circuit Breaker Pattern'] },
+   523→          { step: 7, title: 'إتقان Caching و Redis لتحسين الأداء', description: 'تحسين أداء الخوادم بالتخزين المؤقت والأدوات المتقدمة.', topics: ['Redis Data Structures', 'Cache Strategies (LRU/TTL)', 'CDN & Edge Caching', 'Connection Pooling', 'Load Balancing', 'Logging & Monitoring (Winston)', 'Performance Profiling'] },
+   524→          { step: 8, title: 'نشر ومراقبة الخوادم على AWS و Linux', description: 'نشر التطبيقات وإدارتها ومراقبتها في بيئة الإنتاج.', topics: ['AWS EC2 & S3 & RDS', 'Linux Server Admin', 'Nginx & PM2', 'Docker & Kubernetes Basics', 'CI/CD with GitHub Actions', 'Monitoring (Datadog/New Relic)', 'SSL & Domain Management'] },
+   525→        ]
+   526→      },
+   527→
+   528→      // ═══════════════════════════════════════════
+   529→      // FIELD 3: Full-stack Development
+   530→      // ═══════════════════════════════════════════
+   531→      {
+   532→        id: 3,
+   533→        title: 'تطوير الويب المتكامل',
+   534→        description: 'إتقان تطوير الويب من الواجهة للخادم لبناء تطبيقات كاملة',
+   535→        difficulty_level: 7,
+   536→        difficulty_label: 'متقدم',
+   537→        icon: 'faCodeBranch',
+   538→        color_theme: 'neonGreen',
+   539→        students: '9.8K',
+   540→        duration: '10 أشهر',
+   541→        modules: 96,
+   542→        tag: 'Full-stack',
+   543→        badge: 'الأكثر شمولاً',
+   544→        roadmap: [
+   545→          { step: 1, title: 'كورس أساسيات الويب الشامل HTML و CSS و JavaScript', description: 'تأسيس شامل في تقنيات الويب الثلاثة الأساسية.', topics: ['HTML5 & Semantic Web', 'CSS3 & Responsive Design', 'JavaScript ES6+ Fundamentals', 'DOM & Events', 'Browser APIs', 'Web Accessibility', 'Git & GitHub'] },
+   546→          { step: 2, title: 'دورة React.js و Node.js لبناء تطبيقات Full-stack', description: 'ربط الواجهة بالخادم وبناء تطبيقات متكاملة.', topics: ['React.js & Hooks', 'Node.js & Express', 'REST API Integration', 'Axios & Fetch API', 'State Management', 'Form Handling', 'Error Boundaries'] },
+   547→          { step: 3, title: 'إتقان Next.js كـ Full-stack Framework', description: 'بناء تطبيقات SSR كاملة مع Next.js.', topics: ['Next.js App Router', 'Server Components', 'API Routes & Server Actions', 'Middleware & Edge Functions', 'Data Fetching Patterns', 'NextAuth.js', 'Image & Font Optimization'] },
+   548→          { step: 4, title: 'بناء APIs مع Prisma ORM و PostgreSQL', description: 'إدارة قواعد البيانات مع Prisma وبناء APIs قوية.', topics: ['Prisma Schema & Models', 'PostgreSQL Advanced', 'CRUD Operations', 'Relations & Joins', 'Migrations & Seeding', 'Transactions', 'Prisma Studio'] },
+   549→          { step: 5, title: 'نظام المصادقة والصلاحيات مع NextAuth و JWT', description: 'بناء أنظمة مصادقة آمنة ومتعددة المزودين.', topics: ['NextAuth.js Setup', 'OAuth Providers (Google/GitHub)', 'JWT & Sessions', 'Role-Based Access', 'Email Verification', 'Password Reset Flow', 'Two-Factor Authentication'] },
+   550→          { step: 6, title: 'Real-time Apps مع WebSockets و Socket.io', description: 'بناء تطبيقات تفاعلية لحظية.', topics: ['WebSocket Protocol', 'Socket.io Events', 'Real-time Chat', 'Live Notifications', 'Room Management', 'Presence Detection', 'Scaling WebSockets'] },
+   551→          { step: 7, title: 'دورة Testing و CI/CD للمشاريع المتكاملة', description: 'اختبار ونشر التطبيقات المتكاملة تلقائياً.', topics: ['Jest & Vitest', 'Playwright E2E', 'GitHub Actions CI/CD', 'Docker & Docker Compose', 'Vercel/Railway Deployment', 'Environment Management', 'Database CI Migrations'] },
+   552→          { step: 8, title: 'بناء ونشر مشروع Full-stack كامل من الصفر', description: 'مشروع تخرج شامل يجمع كل المهارات.', topics: ['Project Architecture', 'SaaS App Design', 'Stripe/Paymob Integration', 'Admin Dashboard', 'Analytics & Monitoring', 'SEO & Performance', 'Launch Strategy'] },
+   553→        ]
+   554→      },
+   555→
+   556→      // ═══════════════════════════════════════════
+   557→      // FIELD 4: Mobile Development
+   558→      // ═══════════════════════════════════════════
+   559→      {
+   560→        id: 4,
+   561→        title: 'تطوير تطبيقات الموبايل',
+   562→        description: 'بناء تطبيقات موبايل أصلية ومتعددة المنصات لنظامي iOS و Android',
+   563→        difficulty_level: 6,
+   564→        difficulty_label: 'متوسط-متقدم',
+   565→        icon: 'faMobileScreen',
+   566→        color_theme: 'neonOrange',
+   567→        students: '8.4K',
+   568→        duration: '8 أشهر',
+   569→        modules: 80,
+   570→        tag: 'Mobile',
+   571→        badge: 'مستقبل التقنية',
+   572→        roadmap: [
+   573→          { step: 1, title: 'كورس أساسيات تطوير تطبيقات الموبايل للمبتدئين', description: 'فهم بيئات تطوير الموبايل والفرق بين المنصات.', topics: ['Mobile Dev Landscape', 'iOS vs Android', 'Native vs Cross-platform', 'Expo & React Native Intro', 'Flutter Intro', 'Mobile UI Principles', 'App Store Guidelines'] },
+   574→          { step: 2, title: 'دورة React Native من الصفر حتى نشر التطبيق', description: 'بناء تطبيقات iOS و Android مع React Native.', topics: ['React Native Core', 'Expo CLI & Workflow', 'Navigation (React Navigation)', 'Native Components', 'StyleSheet & Flexbox', 'Platform-specific Code', 'React Native Reanimated'] },
+   575→          { step: 3, title: 'احتراف Flutter و Dart لبناء تطبيقات متعددة المنصات', description: 'بناء تطبيقات سلسة مع Flutter و Dart.', topics: ['Dart Language', 'Flutter Widgets', 'Stateful & Stateless', 'Provider & Riverpod', 'Flutter Animations', 'Custom Paint & Shaders', 'Flutter DevTools'] },
+   576→          { step: 4, title: 'بناء UI/UX متقدم للموبايل مع Animations', description: 'تصميم واجهات جذابة مع حركات سلسة.', topics: ['Advanced Animations', 'Gesture Detection', 'Shared Element Transitions', 'Lottie Animations', 'Responsive Layouts', 'Dark Mode & Theming', 'Accessibility'] },
+   577→          { step: 5, title: 'إدارة الحالة والبيانات مع Redux و SQLite', description: 'إدارة حالة التطبيق والتخزين المحلي.', topics: ['Redux Toolkit (Mobile)', 'MobX & SignalR', 'SQLite & Realm', 'AsyncStorage & SecureStore', 'Offline-first Architecture', 'Data Sync Strategies', 'Background Tasks'] },
+   578→          { step: 6, title: 'التكامل مع APIs و Firebase للموبايل', description: 'ربط التطبيقات بالخدمات السحابية و APIs.', topics: ['Firebase Auth & Firestore', 'Push Notifications (FCM/APNs)', 'REST API Integration', 'GraphQL on Mobile', 'Cloud Functions', 'Firebase Analytics', 'Crashlytics'] },
+   579→          { step: 7, title: 'دورة النشر على App Store و Google Play', description: 'تجهيز ونشر التطبيقات على المتاجر.', topics: ['App Store Connect', 'Google Play Console', 'App Signing & Certificates', 'Screenshots & Descriptions', 'ASO (App Store Optimization)', 'Review Guidelines', 'OTA Updates (CodePush)'] },
+   580→          { step: 8, title: 'بناء مشروع موبايل كامل من الفكرة للنشر', description: 'مشروع تخرج شامل من الفكرة حتى المتجر.', topics: ['App Architecture Design', 'Feature Prioritization', 'CI/CD (Fastlane/EAS)', 'Automated Testing', 'Performance Profiling', 'User Feedback Loop', 'Monetization Strategies'] },
+   581→        ]
+   582→      },
+   583→
+   584→      // ═══════════════════════════════════════════
+   585→      // FIELD 5: AI & Machine Learning
+   586→      // ═══════════════════════════════════════════
+   587→      {
+   588→        id: 5,
+   589→        title: 'الذكاء الاصطناعي وتعلم الآلة',
+   590→        description: 'بناء أنظمة ذكية ونماذج تعلم آلة من الصفر حتى الإنتاج',
+   591→        difficulty_level: 8,
+   592→        difficulty_label: 'متقدم',
+   593→        icon: 'faBrain',
+   594→        color_theme: 'neonPink',
+   595→        students: '7.1K',
+   596→        duration: '10 أشهر',
+   597→        modules: 92,
+   598→        tag: 'AI/ML',
+   599→        badge: 'ثورة التقنية',
+   600→        roadmap: [
+   601→          { step: 1, title: 'كورس Python للذكاء الاصطناعي من الصفر', description: 'تأسيس قوي في Python مع مكتبات البيانات.', topics: ['Python Advanced', 'NumPy & Pandas', 'Jupyter Notebooks', 'Matplotlib & Seaborn', 'File I/O & APIs', 'OOP in Python', 'Virtual Environments'] },
+   602→          { step: 2, title: 'دورة الرياضيات والإحصاء للتعلم الآلي', description: 'الرياضيات الأساسية لفهم خوارزميات ML.', topics: ['Linear Algebra', 'Calculus & Optimization', 'Probability & Statistics', 'Gradient Descent', 'Matrix Operations', 'Bayes Theorem', 'Information Theory'] },
+   603→          { step: 3, title: 'احتراف Machine Learning مع Scikit-learn', description: 'بناء نماذج ML تقليدية وتقييمها.', topics: ['Supervised Learning', 'Unsupervised Learning', 'Feature Engineering', 'Model Evaluation (CV)', 'Scikit-learn Pipelines', 'Ensemble Methods', 'Hyperparameter Tuning'] },
+   604→          { step: 4, title: 'دورة Deep Learning مع TensorFlow و Keras', description: 'بناء شبكات عصبية عميقة.', topics: ['Neural Networks Basics', 'TensorFlow & Keras', 'CNN for Images', 'RNN & LSTM', 'Transfer Learning', 'Regularization & Dropout', 'GPU Training'] },
+   605→          { step: 5, title: 'معالجة اللغات الطبيعية NLP مع Hugging Face', description: 'فهم وتحليل النصوص واللغات البشرية.', topics: ['Text Preprocessing', 'Word Embeddings', 'Transformers Architecture', 'Hugging Face Library', 'BERT & GPT Models', 'Sentiment Analysis', 'Text Generation'] },
+   606→          { step: 6, title: 'Computer Vision و OpenCV من الصفر للاحتراف', description: 'فهم الصور والفيديو بالحاسوب.', topics: ['OpenCV Fundamentals', 'Image Processing', 'Object Detection (YOLO)', 'Image Segmentation', 'Face Recognition', 'OCR & Text Detection', 'Video Analysis'] },
+   607→          { step: 7, title: 'بناء نماذج LLM و Fine-tuning مع PyTorch', description: 'تدريب وضبط النماذج اللغوية الضخمة.', topics: ['PyTorch Framework', 'Transformer Fine-tuning', 'LoRA & QLoRA', 'RLHF & DPO', 'LangChain & LlamaIndex', 'Prompt Engineering', 'RAG Architecture'] },
+   608→          { step: 8, title: 'نشر نماذج AI على السحابة مع MLOps', description: 'تشغيل نماذج الذكاء الاصطناعي في الإنتاج.', topics: ['Model Serving (FastAPI)', 'Docker for ML', 'MLflow & Experiment Tracking', 'AWS SageMaker / GCP Vertex', 'Model Monitoring', 'A/B Testing Models', 'Pipeline Orchestration (Airflow)'] },
+   609→        ]
+   610→      },
+   611→
+   612→      // ═══════════════════════════════════════════
+   613→      // FIELD 6: Data Science & Analytics
+   614→      // ═══════════════════════════════════════════
+   615→      {
+   616→        id: 6,
+   617→        title: 'علم البيانات والتحليلات',
+   618→        description: 'تحويل البيانات الخام إلى رؤى قابلة للتنفيذ باستخدام التحليلات المتقدمة',
+   619→        difficulty_level: 6,
+   620→        difficulty_label: 'متوسط-متقدم',
+   621→        icon: 'faChartLine',
+   622→        color_theme: 'neonYellow',
+   623→        students: '6.3K',
+   624→        duration: '8 أشهر',
+   625→        modules: 76,
+   626→        tag: 'Data Science',
+   627→        roadmap: [
+   628→          { step: 1, title: 'كورس Python لتحليل البيانات من الصفر', description: 'تأسيس في Python مع التركيز على تحليل البيانات.', topics: ['Python Basics & OOP', 'Jupyter Notebooks', 'NumPy Arrays', 'Pandas DataFrames', 'Data Cleaning', 'File Formats (CSV/Excel/JSON)', 'API Data Extraction'] },
+   629→          { step: 2, title: 'إتقان Pandas و NumPy لمعالجة البيانات', description: 'معالجة وتحويل البيانات باحترافية.', topics: ['Advanced Pandas', 'GroupBy & Aggregation', 'Merge & Join', 'Pivot Tables', 'Time Series Analysis', 'Missing Data Handling', 'NumPy Vectorization'] },
+   630→          { step: 3, title: 'دورة التصور البياني مع Matplotlib و Seaborn', description: 'إنشاء رسوم بيانية احترافية وجذابة.', topics: ['Matplotlib Plots', 'Seaborn Statistical Plots', 'Plotly Interactive Charts', 'Dashboard Design', 'Color Theory for Data', 'Storytelling with Data', 'Export & Presentation'] },
+   631→          { step: 4, title: 'الإحصاء التطبيقي والاحتمالات لعلوم البيانات', description: 'الأسس الإحصائية لتحليل البيانات.', topics: ['Descriptive Statistics', 'Probability Distributions', 'Hypothesis Testing', 'Confidence Intervals', 'Correlation & Regression', 'A/B Testing', 'Bayesian Statistics'] },
+   632→          { step: 5, title: 'احتراف SQL وقواعد البيانات التحليلية', description: 'استخراج البيانات من قواعد البيانات الضخمة.', topics: ['SQL Advanced Queries', 'Window Functions', 'CTEs & Subqueries', 'Query Optimization', 'BigQuery & Data Warehouses', 'ETL Pipelines', 'Database Design'] },
+   633→          { step: 6, title: 'Machine Learning لتحليل البيانات مع Scikit-learn', description: 'تطبيق ML لاستخلاص الأنماط والتنبؤات.', topics: ['Classification Models', 'Regression Analysis', 'Clustering (K-Means)', 'Dimensionality Reduction (PCA)', 'Feature Selection', 'Model Validation', 'Scikit-learn Pipelines'] },
+   634→          { step: 7, title: 'دورة Power BI و Tableau لتحليل الأعمال', description: 'بناء لوحات معلومات تفاعلية لصناع القرار.', topics: ['Power BI Desktop', 'DAX Formulas', 'Tableau Visualizations', 'Dashboard Best Practices', 'Data Modeling', 'Row-Level Security', 'Publishing & Sharing'] },
+   635→          { step: 8, title: 'بناء مشروع Data Science كامل من البيانات للرؤى', description: 'مشروع تخرج شامل يغطي دورة حياة البيانات.', topics: ['Problem Framing', 'Data Collection & Cleaning', 'EDA & Visualization', 'Model Building', 'Insights Presentation', 'Stakeholder Communication', 'Portfolio Documentation'] },
+   636→        ]
+   637→      },
+   638→
+   639→      // ═══════════════════════════════════════════
+   640→      // FIELD 7: Cybersecurity
+   641→      // ═══════════════════════════════════════════
+   642→      {
+   643→        id: 7,
+   644→        title: 'الأمن السيبراني',
+   645→        description: 'حماية الأنظمة والشبكات والبيانات من التهديدات والاختراقات',
+   646→        difficulty_level: 8,
+   647→        difficulty_label: 'متقدم',
+   648→        icon: 'faShieldHalved',
+   649→        color_theme: 'neonRed',
+   650→        students: '5.9K',
+   651→        duration: '9 أشهر',
+   652→        modules: 86,
+   653→        tag: 'Cybersecurity',
+   654→        badge: 'حرج وأساسي',
+   655→        roadmap: [
+   656→          { step: 1, title: 'كورس أساسيات الأمن السيبراني والشبكات', description: 'تأسيس شامل في مفاهيم الأمن والشبكات.', topics: ['CIA Triad', 'Network Fundamentals', 'TCP/IP & OSI Model', 'Security Principles', 'Threat Landscape', 'Security Frameworks (NIST)', 'Risk Management'] },
+   657→          { step: 2, title: 'دورة Ethical Hacking و Penetration Testing', description: 'تعلم اختبار الاختراق الأخلاقي.', topics: ['Reconnaissance & OSINT', 'Vulnerability Scanning', 'Exploitation Techniques', 'Post-Exploitation', 'Privilege Escalation', 'Reporting & Documentation', 'Legal & Ethics'] },
+   658→          { step: 3, title: 'احتراف أدوات الفحص Kali Linux و Nmap', description: 'إتقان أدوات الفحص والاختراق.', topics: ['Kali Linux Setup', 'Nmap & Network Scanning', 'Metasploit Framework', 'Burp Suite', 'Wireshark & Packet Analysis', 'John the Ripper & Hashcat', 'Gobuster & Dirb'] },
+   659→          { step: 4, title: 'أمن تطبيقات الويب و OWASP Top 10', description: 'حماية تطبيقات الويب من الثغرات الشائعة.', topics: ['SQL Injection', 'XSS & CSRF', 'Authentication Flaws', 'Broken Access Control', 'Security Misconfiguration', 'SSRF & Deserialization', 'Secure Coding Practices'] },
+   660→          { step: 5, title: 'دورة Digital Forensics و Incident Response', description: 'التحقيق الجنائي الرقمي والاستجابة للحوادث.', topics: ['Digital Forensics Tools', 'Disk & Memory Forensics', 'Network Forensics', 'Incident Response Plan', 'Evidence Collection', 'Chain of Custody', 'Autopsy & FTK'] },
+   661→          { step: 6, title: 'أمن السحابة و DevSecOps على AWS و Azure', description: 'تأمين البنية التحتية السحابية.', topics: ['AWS Security (IAM/VPC)', 'Azure Security Center', 'Container Security', 'IaC Security (Terraform)', 'SAST & DAST Tools', 'Secret Management', 'Compliance (SOC2/ISO27001)'] },
+   662→          { step: 7, title: 'احتراف التحليل اللحظي مع SIEM و Splunk', description: 'مراقبة وتحليل الأحداث الأمنية لحظياً.', topics: ['Splunk Enterprise', 'SIEM Architecture', 'Log Collection & Parsing', 'Alert Rules & Correlation', 'Threat Hunting', 'SOAR Integration', 'MITRE ATT&CK Framework'] },
+   663→          { step: 8, title: 'بناء مختبر اختراق شخصي والحصول على شهادات CEH', description: 'تجهيز بيئة تدريب والاستعداد للشهادات.', topics: ['Home Lab Setup', 'CTF Practice', 'CEH Preparation', 'CompTIA Security+', 'OSCP Path', 'Bug Bounty Hunting', 'Security Career Path'] },
+   664→        ]
+   665→      },
+   666→
+   667→      // ═══════════════════════════════════════════
+   668→      // FIELD 8: Cloud & DevOps
+   669→      // ═══════════════════════════════════════════
+   670→      {
+   671→        id: 8,
+   672→        title: 'الحوسبة السحابية و DevOps',
+   673→        description: 'بناء وإدارة البنية التحتية السحابية وتنسيق عمليات التطوير والنشر',
+   674→        difficulty_level: 7,
+   675→        difficulty_label: 'متقدم',
+   676→        icon: 'faCloud',
+   677→        color_theme: 'neonIce',
+   678→        students: '6.7K',
+   679→        duration: '9 أشهر',
+   680→        modules: 82,
+   681→        tag: 'Cloud/DevOps',
+   682→        badge: 'بنية المستقبل',
+   683→        roadmap: [
+   684→          { step: 1, title: 'كورس أساسيات الحوسبة السحابية AWS للمبتدئين', description: 'تأسيس في خدمات AWS الأساسية.', topics: ['AWS Core Services', 'EC2 & S3 & RDS', 'VPC & Networking', 'IAM & Security', 'CloudFormation Intro', 'AWS CLI & SDK', 'Cost Management'] },
+   685→          { step: 2, title: 'إتقان Linux و Bash Scripting للمهندسين', description: 'إدارة أنظمة Linux والسكريبت.', topics: ['Linux Administration', 'Bash Scripting', 'SSH & Key Management', 'Systemd & Services', 'Cron Jobs', 'Package Management', 'Process Management'] },
+   686→          { step: 3, title: 'Docker و Containerization من الصفر للاحتراف', description: 'بناء وإدارة الحاويات مع Docker.', topics: ['Docker Fundamentals', 'Dockerfile Best Practices', 'Docker Compose', 'Multi-stage Builds', 'Container Networking', 'Volume Management', 'Docker Registry'] },
+   687→          { step: 4, title: 'Kubernetes وتنسيق الحاويات المتقدم', description: 'إدارة الحاويات على مستوى الإنتاج.', topics: ['K8s Architecture', 'Pods & Deployments', 'Services & Ingress', 'ConfigMaps & Secrets', 'Helm Charts', 'K8s Monitoring', 'RBAC & Security'] },
+   688→          { step: 5, title: 'CI/CD Pipelines مع GitHub Actions و Jenkins', description: 'بناء خطوط أنابيب نشر تلقائية.', topics: ['GitHub Actions', 'Jenkins Pipelines', 'ArgoCD & GitOps', 'Build & Test Automation', 'Deployment Strategies', 'Artifact Management', 'Pipeline Security'] },
+   689→          { step: 6, title: 'Infrastructure as Code مع Terraform و Ansible', description: 'إدارة البنية التحتية بالكود.', topics: ['Terraform HCL', 'State Management', 'Ansible Playbooks', 'Idempotent Operations', 'Module Design', 'Multi-cloud IaC', 'IaC Testing'] },
+   690→          { step: 7, title: 'المراقبة والسجلات مع Prometheus و Grafana', description: 'مراقبة الأنظمة والتنبيهات.', topics: ['Prometheus Metrics', 'Grafana Dashboards', 'Alertmanager', 'ELK Stack', 'Distributed Tracing', 'SLA/SLO/SLI', 'Incident Management'] },
+   691→          { step: 8, title: 'بناء بيئة إنتاج كاملة على السحابة', description: 'مشروع شامل لبناء بيئة إنتاج.', topics: ['Production Architecture', 'Multi-region Setup', 'Disaster Recovery', 'Auto-scaling', 'Cost Optimization', 'Security Hardening', 'AWS/Azure Certifications'] },
+   692→        ]
+   693→      },
+   694→
+   695→      // ═══════════════════════════════════════════
+   696→      // FIELD 9: Embedded Systems & IoT
+   697→      // ═══════════════════════════════════════════
+   698→      {
+   699→        id: 9,
+   700→        title: 'الأنظمة المدمجة وإنترنت الأشياء',
+   701→        description: 'بناء أنظمة إلكترونية ذكية وتوصيلها بالإنترنت',
+   702→        difficulty_level: 7,
+   703→        difficulty_label: 'متقدم',
+   704→        icon: 'faMicrochip',
+   705→        color_theme: 'neonNavy',
+   706→        students: '3.8K',
+   707→        duration: '9 أشهر',
+   708→        modules: 78,
+   709→        tag: 'IoT/Embedded',
+   710→        roadmap: [
+   711→          { step: 1, title: 'كورس أساسيات الإلكترونيات و Arduino للمبتدئين', description: 'تأسيس في الإلكترونيات والبرمجة مع Arduino.', topics: ['Basic Electronics', 'Arduino IDE & Programming', 'Digital & Analog I/O', 'Sensors & Actuators', 'Breadboard & Circuits', 'Serial Communication', 'Arduino Libraries'] },
+   712→          { step: 2, title: 'برمجة ESP32 و NodeMCU لمشاريع IoT', description: 'بناء مشاريع IoT مع WiFi و Bluetooth.', topics: ['ESP32 Architecture', 'WiFi & HTTP Requests', 'Bluetooth/BLE', 'MQTT Protocol', 'OTA Updates', 'Deep Sleep Modes', 'ESP-IDF Framework'] },
+   713→          { step: 3, title: 'بروتوكولات IoT: MQTT و CoAP و HTTP', description: 'فهم بروتوكولات تواصل الأجهزة.', topics: ['MQTT Broker & Topics', 'CoAP Protocol', 'HTTP/REST for IoT', 'WebSocket for IoT', 'Protocol Buffers', 'Security (TLS/DTLS)', 'Edge Computing'] },
+   714→          { step: 4, title: 'دورة Raspberry Pi من الصفر للاحتراف', description: 'استخدام Raspberry Pi في مشاريع IoT.', topics: ['Raspberry Pi Setup', 'Raspbian/Linux', 'GPIO Programming', 'Python on RPi', 'Camera Module', 'RPi as Gateway', 'RPi Cluster'] },
+   715→          { step: 5, title: 'إتقان Sensors و Actuators مع MicroPython', description: 'التعامل مع المستشعرات والمحركات.', topics: ['MicroPython', 'Temperature/Humidity Sensors', 'Motion & Gyro Sensors', 'Servo & Stepper Motors', 'Relay Modules', 'ADC/DAC Conversion', 'Sensor Calibration'] },
+   716→          { step: 6, title: 'بناء منصة IoT Cloud مع AWS IoT و Firebase', description: 'ربط الأجهزة بالسحابة وعرض البيانات.', topics: ['AWS IoT Core', 'Firebase Realtime DB', 'ThingSpeak', 'Node-RED', 'Dashboard Design', 'Data Visualization', 'Alert System'] },
+   717→          { step: 7, title: 'دورة Embedded C و RTOS للأنظمة الحقيقية', description: 'برمجة الأنظمة المدمجة بلغة C.', topics: ['Embedded C Programming', 'FreeRTOS', 'Task Scheduling', 'Interrupt Handling', 'Memory Management', 'Watchdog Timer', 'Debugging with JTAG'] },
+   718→          { step: 8, title: 'بناء مشروع IoT كامل من المكونات للسحابة', description: 'مشروع تخرج شامل يربط الأجهزة بالسحابة.', topics: ['System Architecture', 'PCB Design Basics', '3D Printed Enclosures', 'Power Management', 'Firmware OTA', 'Mobile App Integration', 'Documentation & Portfolio'] },
+   719→        ]
+   720→      },
+   721→
+   722→      // ═══════════════════════════════════════════
+   723→      // FIELD 10: Blockchain & Web3
+   724→      // ═══════════════════════════════════════════
+   725→      {
+   726→        id: 10,
+   727→        title: 'البلوك تشين والويب 3',
+   728→        description: 'بناء التطبيقات اللامركزية والعقود الذكية على شبكات البلوك تشين',
+   729→        difficulty_level: 8,
+   730→        difficulty_label: 'متقدم',
+   731→        icon: 'faLink',
+   732→        color_theme: 'neonPurple',
+   733→        students: '3.1K',
+   734→        duration: '8 أشهر',
+   735→        modules: 72,
+   736→        tag: 'Blockchain/Web3',
+   737→        badge: 'الويب اللامركزي',
+   738→        roadmap: [
+   739→          { step: 1, title: 'كورس أساسيات البلوك تشين والعملات الرقمية', description: 'فهم تقنية البلوك تشين والعملات المشفرة.', topics: ['Blockchain Fundamentals', 'Consensus Mechanisms', 'Public vs Private Chains', 'Wallets & Transactions', 'Cryptography Basics', 'Token Standards', 'DeFi Overview'] },
+   740→          { step: 2, title: 'برمجة Smart Contracts مع Solidity و Ethereum', description: 'كتابة ونشر العقود الذكية.', topics: ['Solidity Language', 'Ethereum Virtual Machine', 'Remix IDE', 'Contract Structure', 'Data Types & Mappings', 'Events & Modifiers', 'Gas Optimization'] },
+   741→          { step: 3, title: 'إتقان Hardhat و Foundry لتطوير العقود الذكية', description: 'أدوات تطوير واختبار العقود.', topics: ['Hardhat Framework', 'Foundry Toolkit', 'Testing Smart Contracts', 'Deployment Scripts', 'Verification (Etherscan)', 'Plugin System', 'Forking Mainnet'] },
+   742→          { step: 4, title: 'بناء dApps مع Web3.js و Ethers.js', description: 'ربط الواجهات بالعقود الذكية.', topics: ['Ethers.js v6', 'Web3.js', 'Wallet Connection (RainbowKit)', 'Transaction Handling', 'Event Listening', 'IPFS Storage', 'The Graph Protocol'] },
+   743→          { step: 5, title: 'دورة DeFi و NFTs من التأسيس للتطبيق', description: 'بناء تطبيقات مالية لامركزية و NFTs.', topics: ['ERC-20 & ERC-721', 'Uniswap Mechanics', 'Lending Protocols', 'NFT Marketplace', 'Staking Contracts', 'Flash Loans', 'Oracles (Chainlink)'] },
+   744→          { step: 6, title: 'Layer 2 و Scaling Solutions مع Polygon و Arbitrum', description: 'حلول التوسع والشبكات من الطبقة الثانية.', topics: ['Rollups (Optimistic/ZK)', 'Polygon SDK', 'Arbitrum Nitro', 'Bridge Protocols', 'Cross-chain Messaging', 'Gasless Transactions', 'Account Abstraction'] },
+   745→          { step: 7, title: 'أمن العقود الذكية والتدقيق Security Auditing', description: 'تأمين وتدقيق العقود الذكية.', topics: ['Common Vulnerabilities', 'Reentrancy Attacks', 'Slither & Mythril', 'Formal Verification', 'Audit Methodology', 'Bug Bounty Programs', 'Emergency Response'] },
+   746→          { step: 8, title: 'بناء مشروع Web3 كامل ونشره على Mainnet', description: 'مشروع تخرج شامل من الفكرة للنشر.', topics: ['dApp Architecture', 'Full-stack Web3', 'Next.js + Wagmi', 'CI/CD for Contracts', 'Mainnet Deployment', 'Token Launch', 'Community Building'] },
+   747→        ]
+   748→      },
+   749→
+   750→      // ═══════════════════════════════════════════
+   751→      // FIELD 11: Game Development
+   752→      // ═══════════════════════════════════════════
+   753→      {
+   754→        id: 11,
+   755→        title: 'تطوير الألعاب',
+   756→        description: 'بناء ألعاب ثنائية وثلاثية الأبعاد باستخدام Unity و Unreal Engine',
+   757→        difficulty_level: 7,
+   758→        difficulty_label: 'متقدم',
+   759→        icon: 'faWandMagicSparkles',
+   760→        color_theme: 'neonGreen',
+   761→        students: '4.5K',
+   762→        duration: '10 أشهر',
+   763→        modules: 90,
+   764→        tag: 'Game Dev',
+   765→        badge: 'اصنع عالمك',
+   766→        roadmap: [
+   767→          { step: 1, title: 'كورس أساسيات تطوير الألعاب مع Unity', description: 'البدء مع Unity وفهم محرك الألعاب.', topics: ['Unity Editor', 'Game Objects & Components', 'Transform & Physics', 'Unity C# Basics', 'Scene Management', 'Prefabs & Instantiation', 'Unity Asset Store'] },
+   768→          { step: 2, title: 'برمجة الألعاب بلغة C# من الصفر للاحتراف', description: 'إتقان C# لبرمجة الألعاب.', topics: ['C# Fundamentals', 'OOP in C#', 'Unity Scripting API', 'Coroutines & Async', 'Delegates & Events', 'ScriptableObjects', 'Design Patterns (Singleton/State)'] },
+   769→          { step: 3, title: 'تصميم مراحل الألعاب Level Design و Game Mechanics', description: 'تصميم مراحل ممتعة وميكانيكيات اللعب.', topics: ['Level Design Principles', 'Player Progression', 'Game Loops & Core Mechanics', 'Procedural Generation', 'Tilemaps & 2D Levels', '3D Environment Design', 'Playtesting'] },
+   770→          { step: 4, title: 'الرسومات والأبعاد في Unity مع Shader Graph', description: 'تحسين الرسومات والـ Shaders.', topics: ['Shader Graph', 'Post-Processing', 'Lighting & Shadows', 'Particle Systems', 'Material & Texture', 'URP/HDRP Pipelines', 'VFX Graph'] },
+   771→          { step: 5, title: 'الذكاء الاصطناعي للألعاب و Pathfinding', description: 'برمجة سلوك الشخصيات والعدو.', topics: ['NavMesh & Pathfinding', 'State Machines', 'Behavior Trees', 'Flocking & Steering', 'A* Algorithm', 'Procedural Content', 'ML-Agents'] },
+   772→          { step: 6, title: 'Multiplayer و Networking في الألعاب', description: 'بناء ألعاب متعددة اللاعبين.', topics: ['Netcode for GameObjects', 'Mirror Networking', 'Client-Server Model', 'Lag Compensation', 'Room & Matchmaking', 'Player Sync', 'Dedicated Servers'] },
+   773→          { step: 7, title: 'دورة Unreal Engine و C++ لتطوير الألعاب', description: 'مقدمة في Unreal Engine و Blueprint.', topics: ['Unreal Editor', 'Blueprint Visual Scripting', 'C++ in Unreal', 'Lumen & Nanite', 'Blueprint Communication', 'Animation Blueprint', 'Unreal Marketplace'] },
+   774→          { step: 8, title: 'نشر اللعبة على Steam والمتاجر وتسويقها', description: 'نشر اللعبة وتسويقها.', topics: ['Steamworks SDK', 'Build & Package', 'Platform-specific Requirements', 'Game Trailer & Marketing', 'Community Management', 'Monetization (IAP/Ads)', 'Post-launch Updates'] },
+   775→        ]
+   776→      },
+   777→
+   778→      // ═══════════════════════════════════════════
+   779→      // FIELD 12: UI/UX Design
+   780→      // ═══════════════════════════════════════════
+   781→      {
+   782→        id: 12,
+   783→        title: 'تصميم واجهات وتجربة المستخدم',
+   784→        description: 'تصميم تجارب مستخدم استثنائية وواجهات جذابة وسهلة الاستخدام',
+   785→        difficulty_level: 4,
+   786→        difficulty_label: 'مبتدئ-متوسط',
+   787→        icon: 'faPenNib',
+   788→        color_theme: 'neonPink',
+   789→        students: '9.2K',
+   790→        duration: '7 أشهر',
+   791→        modules: 70,
+   792→        tag: 'UI/UX',
+   793→        badge: 'التصميم والتجربة',
+   794→        roadmap: [
+   795→          { step: 1, title: 'كورس أساسيات UI/UX Design للمبتدئين', description: 'فهم مبادئ التصميم وتجربة المستخدم.', topics: ['UI vs UX', 'Design Thinking', 'User-Centered Design', 'Gestalt Principles', 'Color Theory', 'Typography Basics', 'Design Process'] },
+   796→          { step: 2, title: 'احتراف Figma لتصميم الواجهات من الصفر', description: 'إتقان Figma أداة التصميم الأولى.', topics: ['Figma Interface', 'Frames & Auto Layout', 'Components & Variants', 'Design Tokens', 'Figma Plugins', 'Collaboration & Comments', 'Figma to Code'] },
+   797→          { step: 3, title: 'User Research و Personas و User Journey Mapping', description: 'فهم المستخدم وبناء الشخصيات وخرائط الرحلة.', topics: ['User Interviews', 'Surveys & Questionnaires', 'Persona Creation', 'Journey Mapping', 'Empathy Maps', 'Affinity Diagrams', 'Jobs-to-be-Done Framework'] },
+   798→          { step: 4, title: 'تصميم الـ Wireframes و Prototypes التفاعلية', description: 'بناء النماذج الأولية والتفاعلية.', topics: ['Low-fidelity Wireframes', 'High-fidelity Mockups', 'Interactive Prototyping', 'Micro-interactions', 'Figma Prototyping', 'Principle App', 'Framer'] },
+   799→          { step: 5, title: 'Design Systems و Component Libraries', description: 'بناء أنظمة تصميم متكاملة.', topics: ['Atomic Design', 'Design Tokens', 'Component Documentation', 'Storybook Integration', 'Style Guides', 'Version Control for Design', 'Accessibility Standards'] },
+   800→          { step: 6, title: 'اختبار الاستخدام Usability Testing و A/B Testing', description: 'اختبار وتحسين التصاميم مع المستخدمين.', topics: ['Usability Testing Methods', 'A/B Test Design', 'Heatmaps & Session Recording', 'Analytics Integration', 'Heuristic Evaluation', 'Task Analysis', 'Conversion Optimization'] },
+   801→          { step: 7, title: 'دورة Interaction Design و Micro-interactions', description: 'تصميم تفاعلات متقدمة وحركات دقيقة.', topics: ['Animation Principles', 'Timing & Easing', 'State Transitions', 'Hover & Focus States', 'Loading States', 'Lottie Animations', 'GSAP for Web'] },
+   802→          { step: 8, title: 'بناء Portfolio احترافي والعمل كـ Freelancer', description: 'تجهيز معرض أعمال والبدء كمصمم حر.', topics: ['Portfolio Website', 'Case Study Writing', 'Client Acquisition', 'Pricing Strategy', 'Freelance Platforms', 'Contract & Invoicing', 'Design Career Paths'] },
+   803→        ]
+   804→      },
+   805→
+   806→      // ═══════════════════════════════════════════
+   807→      // FIELD 13: Video Editing & Production
+   808→      // ═══════════════════════════════════════════
+   809→      {
+   810→        id: 13,
+   811→        title: 'المونتاج والإنتاج المرئي',
+   812→        description: 'إتقان المونتاج والإنتاج المرئي من التصوير للنشر الاحترافي',
+   813→        difficulty_level: 4,
+   814→        difficulty_label: 'مبتدئ-متوسط',
+   815→        icon: 'faVideo',
+   816→        color_theme: 'neonRed',
+   817→        students: '10.5K',
+   818→        duration: '7 أشهر',
+   819→        modules: 68,
+   820→        tag: 'Video Editing',
+   821→        badge: 'الصناعة الإبداعية',
+   822→        roadmap: [
+   823→          { step: 1, title: 'كورس Adobe Premiere Pro الاحترافي من الصفر', description: 'تعلم المونتاج مع Premiere Pro.', topics: ['Premiere Pro Interface', 'Timeline & Editing', 'Cuts & Transitions', 'Audio Editing', 'Title & Graphics', 'Export Settings', 'Keyboard Shortcuts'] },
+   824→          { step: 2, title: 'إتقان After Effects للموشن جرافيك و VFX', description: 'بناء حركات وموشن جرافيك احترافية.', topics: ['After Effects Basics', 'Keyframe Animation', 'Shape Layers', 'Text Animation', 'Compositing', 'Expression Engine', '3D Layers & Camera'] },
+   825→          { step: 3, title: 'دورة DaVinci Resolve لتصحيح الألوان والمونتاج', description: 'التصحيح اللوني والمونتاج مع DaVinci.', topics: ['DaVinci Interface', 'Color Grading', 'Color Wheels & Curves', 'LUTs & Presets', 'Fairlight Audio', 'Fusion VFX', 'Delivery & Export'] },
+   826→          { step: 4, title: 'أساسيات الصوت والميكساج مع Adobe Audition', description: 'معالجة وتحرير الصوت الاحترافي.', topics: ['Audio Fundamentals', 'Noise Reduction', 'EQ & Compression', 'Voice-over Recording', 'Sound Design', 'Podcast Editing', 'Adobe Audition Workflow'] },
+   827→          { step: 5, title: 'تصميم العناوين والمقدمة مع After Effects', description: 'بناء عناوين ومقدمات احترافية.', topics: ['Kinetic Typography', 'Logo Animation', 'Lower Thirds', 'Intro/Outro Templates', 'Particle Effects', 'Element 3D', 'Template Customization'] },
+   828→          { step: 6, title: 'دورة Cinematography وتصوير الفيديو', description: 'فن التصوير السينمائي والإضاءة.', topics: ['Camera Settings', 'Composition Rules', 'Lighting Techniques', 'Framing & Movement', 'Lens Selection', 'Color Temperature', 'Shooting Log Profiles'] },
+   829→          { step: 7, title: 'إدارة مشاريع الفيديو وسير العمل Production Pipeline', description: 'تنظيم وإدارة مشاريع الفيديو.', topics: ['Project Organization', 'Asset Management', 'Proxy Workflow', 'Team Collaboration', 'Client Revision Process', 'File Formats & Codecs', 'Backup Strategies'] },
+   830→          { step: 8, title: 'بناء Portfolio مونتاج احترافي والعمل الحر', description: 'تجهيز معرض أعمال والبدء كمونتير حر.', topics: ['Demo Reel Creation', 'Portfolio Website', 'Freelance Platforms', 'Pricing & Quoting', 'Client Management', 'Legal & Contracts', 'Social Media Marketing'] },
+   831→        ]
+   832→      },
+   833→
+   834→      // ═══════════════════════════════════════════
+   835→      // FIELD 14: Short-form Content
+   836→      // ═══════════════════════════════════════════
+   837→      {
+   838→        id: 14,
+   839→        title: 'صناعة المحتوى القصير',
+   840→        description: 'إتقان صناعة الريلز والـ Shorts والمحتوى القصير الجذاب',
+   841→        difficulty_level: 3,
+   842→        difficulty_label: 'مبتدئ',
+   843→        icon: 'faClapperboard',
+   844→        color_theme: 'neonOrange',
+   845→        students: '13.8K',
+   846→        duration: '5 أشهر',
+   847→        modules: 52,
+   848→        tag: 'Short-form',
+   849→        badge: 'صناع المحتوى',
+   850→        roadmap: [
+   851→          { step: 1, title: 'كورس صناعة الريلز والـ Shorts للمبتدئين', description: 'البدء في صناعة المحتوى القصير.', topics: ['Content Formats', 'Platform Differences', 'Aspect Ratios', 'Basic Shooting', 'CapCut Intro', 'Storytelling Structure', 'Hook Psychology'] },
+   852→          { step: 2, title: 'احتراف CapCut و Premiere Rush للفيديو القصير', description: 'تحرير سريع واحترافي للمحتوى القصير.', topics: ['CapCut Advanced', 'Premiere Rush', 'Auto-captions', 'Speed Ramping', 'Templates & Presets', 'Green Screen', 'Mobile Workflow'] },
+   853→          { step: 3, title: 'كتابة السيناريو و Hook لكسب الانتباه', description: 'كتابة محتوى يجذب المشاهد من الثواني الأولى.', topics: ['Script Writing', 'Hook Techniques', 'CTA Strategies', 'Story Arcs (3-act)', 'Emotional Triggers', 'Tone & Voice', 'Batch Scripting'] },
+   854→          { step: 4, title: 'دورة TikTok و Instagram Reels Algorithms', description: 'فهم خوارزميات المنصات للوصول الأكبر.', topics: ['TikTok Algorithm', 'Reels Algorithm', 'YouTube Shorts', 'Posting Time Strategy', 'Hashtag Research', 'Content Pillars', 'Trend Jacking'] },
+   855→          { step: 5, title: 'التصوير بالهاتف وإضاءة المحتوى القصير', description: 'تحسين جودة التصوير بالهاتف.', topics: ['Phone Camera Settings', 'Ring Light & Softbox', 'Audio Recording (Mic)', 'Stabilization (Gimbal)', 'Background Setup', 'Natural Lighting', 'Product Shots'] },
+   856→          { step: 6, title: 'إتقان Trending Audio و Transitions', description: 'استخدام الصوت الرائج والانتقالات المبتكرة.', topics: ['Trending Sounds', 'Beat Syncing', 'Transition Techniques', 'Split Screen', 'Zoom Effects', 'Before/After Reveals', 'Green Screen Trends'] },
+   857→          { step: 7, title: 'تحليل الأداء ونمو الحساب Analytics و Growth', description: 'قياس الأداء وتنمية الحساب.', topics: ['Analytics Dashboard', 'Key Metrics (CTR/Retention)', 'A/B Testing Content', 'Community Engagement', 'Cross-platform Strategy', 'Monetization Eligibility', 'Growth Hacking'] },
+   858→          { step: 8, title: 'بناء علامة شخصية Brand والربح من المحتوى', description: 'تحويل المحتوى إلى مصدر دخل.', topics: ['Personal Branding', 'Content Calendar', 'Sponsorship & Deals', 'Affiliate Marketing', 'Digital Products', 'Course Creation', 'Long-term Strategy'] },
+   859→        ]
+   860→      },
+   861→
+   862→      // ═══════════════════════════════════════════
+   863→      // FIELD 15: Graphic Design
+   864→      // ═══════════════════════════════════════════
+   865→      {
+   866→        id: 15,
+   867→        title: 'التصميم الجرافيكي',
+   868→        description: 'إتقان التصميم الجرافيكي والفنون البصرية من الشعار للهوية البصرية',
+   869→        difficulty_level: 4,
+   870→        difficulty_label: 'مبتدئ-متوسط',
+   871→        icon: 'faPaintbrush',
+   872→        color_theme: 'neonYellow',
+   873→        students: '11.4K',
+   874→        duration: '7 أشهر',
+   875→        modules: 66,
+   876→        tag: 'Graphic Design',
+   877→        badge: 'الإبداع البصري',
+   878→        roadmap: [
+   879→          { step: 1, title: 'كورس Adobe Photoshop الشامل من الصفر', description: 'إتقان فوتوشوب للتصميم والتحرير.', topics: ['Photoshop Interface', 'Layers & Masks', 'Selection Tools', 'Photo Retouching', 'Text Effects', 'Smart Objects', 'Actions & Automation'] },
+   880→          { step: 2, title: 'احتراف Illustrator لتصميم الشعارات والفيكتور', description: 'تصميم شعارات ورسومات فيكتور.', topics: ['Illustrator Tools', 'Pen Tool Mastery', 'Logo Design', 'Vector Illustration', 'Color Modes (RGB/CMYK)', 'Artboards & Export', 'Pattern Design'] },
+   881→          { step: 3, title: 'دورة تصميم الهوية البصرية Brand Identity', description: 'بناء هوية بصرية متكاملة للعلامات.', topics: ['Brand Strategy', 'Logo Variations', 'Color Palette Design', 'Typography System', 'Brand Guidelines', 'Stationery Design', 'Social Media Kit'] },
+   882→          { step: 4, title: 'إتقان InDesign للطباعة والمطبوعات', description: 'تصميم مطبوعات احترافية.', topics: ['InDesign Workspace', 'Master Pages', 'Text & Paragraph Styles', 'Grid Systems', 'Magazine Layout', 'Book Layout', 'Print-ready PDF'] },
+   883→          { step: 5, title: 'أساسيات نظرية الألوان والتايبوجرافي', description: 'فهم نظرية الألوان وفن الخط.', topics: ['Color Wheel & Harmony', 'Color Psychology', 'Contrast & Hierarchy', 'Font Pairing', 'Arabic Typography', 'Readability Rules', 'Accessibility in Design'] },
+   884→          { step: 6, title: 'تصميم سوشيال ميديا مع Canva و Figma', description: 'تصميم سريع لمنصات التواصل.', topics: ['Canva Pro', 'Social Media Templates', 'Instagram Posts & Stories', 'YouTube Thumbnails', 'Facebook Covers', 'Figma for Social', 'Batch Design'] },
+   885→          { step: 7, title: 'دورة Packaging Design و Mockup الاحترافي', description: 'تصميم تغليف المنتجات والـ Mockups.', topics: ['Packaging Basics', 'Die-cut Templates', '3D Mockups', 'Product Photography Prep', 'Material Considerations', 'Sustainability Design', 'Label Design'] },
+   886→          { step: 8, title: 'بناء Portfolio جرافيك والعمل كـ Freelancer', description: 'تجهيز معرض أعمال والانطلاق.', topics: ['Portfolio Curation', 'Behance Showcase', 'Client Pitching', 'Pricing & Quoting', 'Revision Handling', 'Freelance Platforms', 'Design Career Paths'] },
+   887→        ]
+   888→      },
+   889→
+   890→      // ═══════════════════════════════════════════
+   891→      // FIELD 16: Digital Marketing
+   892→      // ═══════════════════════════════════════════
+   893→      {
+   894→        id: 16,
+   895→        title: 'التسويق الرقمي',
+   896→        description: 'إتقان استراتيجيات التسويق الرقمي والإعلانات وتحليل البيانات',
+   897→        difficulty_level: 4,
+   898→        difficulty_label: 'مبتدئ-متوسط',
+   899→        icon: 'faBullhorn',
+   900→        color_theme: 'neonBlue',
+   901→        students: '12.1K',
+   902→        duration: '6 أشهر',
+   903→        modules: 64,
+   904→        tag: 'Digital Marketing',
+   905→        badge: 'نمو الأعمال',
+   906→        roadmap: [
+   907→          { step: 1, title: 'كورس أساسيات التسويق الرقمي الشامل', description: 'تأسيس في مفاهيم التسويق الرقمي.', topics: ['Marketing Funnel', 'Digital Channels', 'Buyer Personas', 'KPIs & Metrics', 'Marketing Strategy', 'Competitor Analysis', 'Budget Planning'] },
+   908→          { step: 2, title: 'احتراف SEO لمحركات البحث من الصفر', description: 'تحسين ظهور المواقع في نتائج البحث.', topics: ['On-page SEO', 'Off-page SEO', 'Technical SEO', 'Keyword Research', 'Link Building', 'SEO Tools (Ahrefs/SEMrush)', 'Local SEO'] },
+   909→          { step: 3, title: 'دورة Google Ads و Facebook Ads المتقدمة', description: 'بناء وإدارة حملات إعلانية فعالة.', topics: ['Google Ads Campaigns', 'Facebook Ads Manager', 'Audience Targeting', 'Ad Copywriting', 'A/B Testing Ads', 'Retargeting & Lookalike', 'ROAS Optimization'] },
+   910→          { step: 4, title: 'إتقان Email Marketing و Automation', description: 'بناء قوائم بريدية وتسويق آلي.', topics: ['Email Platform Setup', 'List Building Strategies', 'Segmentation', 'Automation Workflows', 'Drip Campaigns', 'A/B Subject Lines', 'GDPR Compliance'] },
+   911→          { step: 5, title: 'التسويق عبر المحتوى Content Marketing و Blogging', description: 'إنشاء محتوى يجذب ويحول.', topics: ['Content Strategy', 'Blog Writing & SEO', 'Content Calendar', 'Lead Magnets', 'Video Content Marketing', 'Podcast Marketing', 'Content Repurposing'] },
+   912→          { step: 6, title: 'تحليل البيانات التسويقية مع Google Analytics', description: 'قياس وتحليل أداء الحملات.', topics: ['GA4 Setup', 'Event Tracking', 'Conversion Goals', 'Custom Reports', 'Attribution Models', 'Data Studio / Looker', 'Marketing Mix Modeling'] },
+   913→          { step: 7, title: 'دورة Social Media Marketing و Influencer Marketing', description: 'التسويق عبر المؤثرين والمنصات.', topics: ['Platform Strategy', 'Influencer Outreach', 'UGC Campaigns', 'Community Management', 'Social Listening Tools', 'Crisis Management', 'Brand Advocacy'] },
+   914→          { step: 8, title: 'بناء استراتيجية تسويقية شاملة وقياس ROI', description: 'تجميع كل المهارات في خطة متكاملة.', topics: ['Growth Strategy', 'Marketing Budget', 'Attribution & ROI', 'Customer Lifetime Value', 'Churn Reduction', 'Case Study Creation', 'Marketing Certifications'] },
+   915→        ]
+   916→      },
+   917→
+   918→      // ═══════════════════════════════════════════
+   919→      // FIELD 17: Network Engineering
+   920→      // ═══════════════════════════════════════════
+   921→      {
+   922→        id: 17,
+   923→        title: 'هندسة الشبكات',
+   924→        description: 'تصميم وإدارة الشبكات المؤسسية وتأمين البنية التحتية للاتصالات',
+   925→        difficulty_level: 6,
+   926→        difficulty_label: 'متوسط-متقدم',
+   927→        icon: 'faNetworkWired',
+   928→        color_theme: 'neonIce',
+   929→        students: '4.2K',
+   930→        duration: '8 أشهر',
+   931→        modules: 74,
+   932→        tag: 'Networking',
+   933→        roadmap: [
+   934→          { step: 1, title: 'كورس أساسيات الشبكات وبروتوكولات TCP/IP', description: 'تأسيس في مفاهيم الشبكات.', topics: ['OSI Model', 'TCP/IP Stack', 'IP Addressing (IPv4/IPv6)', 'Subnetting', 'DNS & DHCP', 'Network Topologies', 'Cabling & Connectors'] },
+   935→          { step: 2, title: 'دورة Cisco CCNA الشاملة من الصفر', description: 'التحضير لشهادة CCNA.', topics: ['Cisco IOS', 'Router Configuration', 'Switch Configuration', 'VLANs & Trunking', 'Static & Dynamic Routing', 'Access Control Lists', 'NAT & PAT'] },
+   936→          { step: 3, title: 'إتقان Routing و Switching المتقدم', description: 'بروتوكولات التوجيه المتقدمة.', topics: ['OSPF & EIGRP', 'BGP Protocol', 'STP & EtherChannel', 'Layer 3 Switching', 'HSRP/VRRP/GLBP', 'Multi-area OSPF', 'Route Redistribution'] },
+   937→          { step: 4, title: 'أمن الشبكات مع Firewalls و VPNs', description: 'تأمين الشبكات والاتصالات.', topics: ['Firewall Concepts', 'Cisco ASA', 'VPN (IPsec/SSL)', 'IDS/IPS Systems', 'Zero Trust Architecture', 'Network Access Control', 'Port Security'] },
+   938→          { step: 5, title: 'Software-Defined Networking (SDN) و NFV', description: 'الشبكات المعرفة بالبرمجيات.', topics: ['SDN Architecture', 'OpenFlow Protocol', 'Cisco SD-Access', 'NFV Concepts', 'VXLAN & Fabric', 'SD-WAN', 'Network Automation'] },
+   939→          { step: 6, title: 'المراقبة وإدارة الشبكات مع Wireshark و SolarWinds', description: 'مراقبة وتحليل أداء الشبكات.', topics: ['Wireshark Analysis', 'SolarWinds NPM', 'SNMP & NetFlow', 'Syslog & Monitoring', 'Capacity Planning', 'SLA Management', 'Troubleshooting Methodology'] },
+   940→          { step: 7, title: 'دورة Cloud Networking على AWS و Azure', description: 'الشبكات في السحابة.', topics: ['AWS VPC Design', 'Azure Virtual Networks', 'Cloud Load Balancers', 'Direct Connect/ExpressRoute', 'DNS & CDN', 'Peering & Transit', 'Hybrid Cloud Networking'] },
+   941→          { step: 8, title: 'التحضير لشهادات Cisco والعمل في المؤسسات', description: 'الاستعداد للشهادات المهنية.', topics: ['CCNA Exam Prep', 'CCNP Path', 'Network+ CompTIA', 'Lab Practice (GNS3/EVE-NG)', 'Enterprise Architecture', 'Documentation Standards', 'Interview Preparation'] },
+   942→        ]
+   943→      },
+   944→
+   945→      // ═══════════════════════════════════════════
+   946→      // FIELD 18: No-Code/Low-Code
+   947→      // ═══════════════════════════════════════════
+   948→      {
+   949→        id: 18,
+   950→        title: 'بدون كود / كود منخفض',
+   951→        description: 'بناء تطبيقات ومواقع ومتاجر إلكترونية بدون كتابة كود برمجي',
+   952→        difficulty_level: 2,
+   953→        difficulty_label: 'مبتدئ',
+   954→        icon: 'faPuzzlePiece',
+   955→        color_theme: 'neonGreen',
+   956→        students: '8.9K',
+   957→        duration: '5 أشهر',
+   958→        modules: 50,
+   959→        tag: 'No-Code',
+   960→        badge: 'ابدأ بدون كود',
+   961→        roadmap: [
+   962→          { step: 1, title: 'كورس أساسيات No-Code للمبتدئين', description: 'مقدمة في عالم البناء بدون كود.', topics: ['No-Code Movement', 'Platform Landscape', 'Database Basics', 'Logic & Workflows', 'UI Builders', 'API Integration Concepts', 'Limitations & Workarounds'] },
+   963→          { step: 2, title: 'بناء تطبيقات ويب مع Bubble من الصفر', description: 'بناء تطبيقات ويب كاملة مع Bubble.', topics: ['Bubble Editor', 'Workflow Engine', 'Database Design', 'Responsive Design', 'Plugin Ecosystem', 'User Authentication', 'Bubble API Connector'] },
+   964→          { step: 3, title: 'إتقان Webflow لتصميم المواقع بدون كود', description: 'تصميم مواقع احترافية مع Webflow.', topics: ['Webflow Designer', 'CMS & Collections', 'Interactions & Animations', 'Responsive Breakpoints', 'SEO Settings', 'E-commerce Setup', 'Custom Code Embeds'] },
+   965→          { step: 4, title: 'بناء تطبيقات الموبايل مع FlutterFlow', description: 'بناء تطبيقات موبايل بدون كود.', topics: ['FlutterFlow Interface', 'Widget System', 'Firebase Integration', 'Navigation & Routing', 'Custom Functions', 'Push Notifications', 'App Store Deployment'] },
+   966→          { step: 5, title: 'أتمتة العمليات مع Zapier و Make', description: 'ربط الخدمات والأتمتة.', topics: ['Zapier Workflows', 'Make (Integromat)', 'Webhooks', 'Data Transformation', 'Error Handling', 'Multi-step Zaps', 'API Webhooks'] },
+   967→          { step: 6, title: 'إدارة قواعد البيانات مع Airtable و Notion', description: 'تنظيم البيانات والمشاريع.', topics: ['Airtable Bases', 'Views & Filters', 'Automations', 'Notion Databases', 'Templates & Relations', 'Softr + Airtable', 'API Access'] },
+   968→          { step: 7, title: 'دورة Shopify و WordPress للتجارة الإلكترونية', description: 'بناء متاجر إلكترونية بدون كود.', topics: ['Shopify Store Setup', 'Theme Customization', 'Product Management', 'Payment Gateways', 'WordPress + WooCommerce', 'SEO for E-commerce', 'Analytics & Reporting'] },
+   969→          { step: 8, title: 'بناء مشروع SaaS كامل بدون كود', description: 'مشروع تخرج شامل.', topics: ['SaaS Architecture', 'User Onboarding', 'Payment Integration (Stripe)', 'Customer Support', 'Analytics Setup', 'Launch Strategy', 'Scaling No-Code Apps'] },
+   970→        ]
+   971→      },
+   972→
+   973→      // ═══════════════════════════════════════════
+   974→      // FIELD 19: Business Intelligence
+   975→      // ═══════════════════════════════════════════
+   976→      {
+   977→        id: 19,
+   978→        title: 'ذكاء الأعمال',
+   979→        description: 'تحويل البيانات الخام إلى قرارات أعمال استراتيجية باستخدام أدوات BI',
+   980→        difficulty_level: 5,
+   981→        difficulty_label: 'متوسط',
+   982→        icon: 'faChartPie',
+   983→        color_theme: 'neonYellow',
+   984→        students: '5.4K',
+   985→        duration: '7 أشهر',
+   986→        modules: 68,
+   987→        tag: 'BI',
+   988→        roadmap: [
+   989→          { step: 1, title: 'كورس أساسيات Business Intelligence و Data Warehousing', description: 'تأسيس في مفاهيم ذكاء الأعمال.', topics: ['BI Concepts', 'Data Warehouse Architecture', 'ETL vs ELT', 'Data Lakes', 'OLAP vs OLTP', 'BI Tools Landscape', 'Business Metrics'] },
+   990→          { step: 2, title: 'إتقان SQL لتحليل البيانات المتقدم', description: 'استعلامات SQL المتقدمة للتحليل.', topics: ['Advanced SQL Queries', 'Window Functions', 'CTEs & Recursive Queries', 'Query Optimization', 'Stored Procedures', 'Database Indexing', 'BigQuery SQL'] },
+   991→          { step: 3, title: 'دورة Power BI الشاملة من الصفر للاحتراف', description: 'بناء لوحات معلومات تفاعلية.', topics: ['Power BI Desktop', 'Data Modeling', 'DAX Formulas', 'Power Query Editor', 'Visualizations', 'Row-level Security', 'Power BI Service'] },
+   992→          { step: 4, title: 'التصور البياني المتقدم مع Tableau', description: 'إنشاء تصورات متقدمة مع Tableau.', topics: ['Tableau Desktop', 'Calculated Fields', 'LOD Expressions', 'Dashboard Actions', 'Tableau Prep', 'Parameter Controls', 'Tableau Server/Cloud'] },
+   993→          { step: 5, title: 'ETL و Data Integration مع SSIS و Talend', description: 'بناء خطوط أنابيب بيانات.', topics: ['SSIS Packages', 'Talend Open Studio', 'Data Cleansing', 'Incremental Loading', 'Error Handling', 'Scheduling & Orchestration', 'Data Quality Rules'] },
+   994→          { step: 6, title: 'تصميم Dashboards و KPIs للأعمال', description: 'تصميم لوحات مؤشرات أداء.', topics: ['KPI Framework', 'Dashboard UX', 'Chart Selection', 'Color & Layout', 'Drill-down & Filters', 'Mobile Dashboards', 'Executive Reporting'] },
+   995→          { step: 7, title: 'دورة Data Modeling و OLAP Cubes', description: 'نمذجة البيانات وبناء المكعبات.', topics: ['Star Schema', 'Snowflake Schema', 'Dimensional Modeling', 'Slowly Changing Dimensions', 'SSAS Cubes', 'Data Vault', 'Data Lineage'] },
+   996→          { step: 8, title: 'بناء نظام BI كامل للشركات', description: 'مشروع تخرج شامل.', topics: ['BI Strategy', 'Requirements Gathering', 'Data Governance', 'Self-service BI', 'Change Management', 'BI Team Structure', 'Microsoft PL-300 Certification'] },
+   997→        ]
+   998→      },
+   999→
+  1000→      // ═══════════════════════════════════════════
+  1001→      // FIELD 20: 3D & Motion Graphics
+  1002→      // ═══════════════════════════════════════════
+  1003→      {
+  1004→        id: 20,
+  1005→        title: 'الـ 3D والموشن جرافيك',
+  1006→        description: 'إتقان التصميم ثلاثي الأبعاد والموشن جرافيك والإنتاج المرئي المتقدم',
+  1007→        difficulty_level: 6,
+  1008→        difficulty_label: 'متوسط-متقدم',
+  1009→        icon: 'faCube',
+  1010→        color_theme: 'neonPurple',
+  1011→        students: '4.8K',
+  1012→        duration: '9 أشهر',
+  1013→        modules: 80,
+  1014→        tag: '3D/Motion',
+  1015→        roadmap: [
+  1016→          { step: 1, title: 'كورس Blender الشامل للـ 3D من الصفر', description: 'تعلم Blender أداة الـ 3D المجانية.', topics: ['Blender Interface', '3D Navigation', 'Modeling Basics', 'UV Unwrapping', 'Texturing & Materials', 'Camera & Lighting', 'Rendering (Cycles/Eevee)'] },
+  1017→          { step: 2, title: 'دورة Cinema 4D للموشن جرافيك', description: 'إتقان Cinema 4D للحركات الجرافيكية.', topics: ['C4D Interface', 'MoGraph Module', 'Cloner & Effectors', 'Dynamics & Physics', 'Xpresso', 'C4D + After Effects', 'Render Settings'] },
+  1018→          { step: 3, title: 'إتقان 3D Modeling و Sculpting', description: 'بناء نماذج ثلاثية الأبعاد احترافية.', topics: ['Hard Surface Modeling', 'Organic Modeling', 'Sculpting Tools', 'Retopology', 'Normal Maps', 'Boolean Operations', 'Add-ons & Plugins'] },
+  1019→          { step: 4, title: 'الإضاءة والتصيير Rendering مع Octane و Cycles', description: 'إضاءة وتصيير واقعي.', topics: ['HDRI Lighting', 'Three-point Lighting', 'Octane Render', 'Cycles Optimization', 'Caustics & SSS', 'Compositing Nodes', 'Render Passes'] },
+  1020→          { step: 5, title: 'دورة After Effects و 3D Integration', description: 'دمج الـ 3D مع After Effects.', topics: ['3D Camera Tracker', 'Cineware (C4D Link)', 'Element 3D', 'Compositing 3D Passes', 'Matchmoving', 'Alpha Channels', 'Post-processing'] },
+  1021→          { step: 6, title: 'الأنيميشن و Rigging للشخصيات ثلاثية الأبعاد', description: 'تحريك الشخصيات وربطها.', topics: ['Keyframe Animation', 'Rigging Basics', 'Inverse Kinematics', 'Weight Painting', 'Shape Keys', 'Animation Principles', 'Mixamo & Auto-rig'] },
+  1022→          { step: 7, title: 'Particle Systems و VFX المتقدمة', description: 'تأثيرات بصرية وجسيمات.', topics: ['Particle Systems', 'Fluid Simulation', 'Smoke & Fire', 'Cloth Simulation', 'Destruction FX', 'Geometry Nodes', 'Real-time Engines'] },
+  1023→          { step: 8, title: 'بناء Portfolio 3D/Motion والعمل الحر', description: 'تجهيز معرض أعمال والانطلاق.', topics: ['Showreel Production', 'Artstation Portfolio', 'Client Workflows', 'Pricing 3D Projects', 'Freelance Platforms', 'Industry Networking', 'Specialization Paths'] },
+  1024→        ]
+  1025→      },
+  1026→
+  1027→      // ═══════════════════════════════════════════
+  1028→      // FIELD 21: AR/VR Development
+  1029→      // ═══════════════════════════════════════════
+  1030→      {
+  1031→        id: 21,
+  1032→        title: 'تطوير الواقع المعزز والافتراضي',
+  1033→        description: 'بناء تجارب واقع معزز وافتراضي غامرة ومبتكرة',
+  1034→        difficulty_level: 8,
+  1035→        difficulty_label: 'متقدم',
+  1036→        icon: 'faVrCardboard',
+  1037→        color_theme: 'neonNavy',
+  1038→        students: '2.9K',
+  1039→        duration: '9 أشهر',
+  1040→        modules: 76,
+  1041→        tag: 'AR/VR',
+  1042→        badge: 'واقع المستقبل',
+  1043→        roadmap: [
+  1044→          { step: 1, title: 'كورس أساسيات AR/VR وتقنيات الامتداد', description: 'فهم تقنيات الواقع المعزز والافتراضي.', topics: ['AR vs VR vs MR', 'XR Hardware Landscape', '3D Math Basics', 'Rendering Pipeline', 'Immersive Design Principles', 'Platform Options', 'Industry Use Cases'] },
+  1045→          { step: 2, title: 'تطوير AR مع ARKit و ARCore', description: 'بناء تجارب واقع معزز للهواتف.', topics: ['ARKit (iOS)', 'ARCore (Android)', 'Plane Detection', 'Image Tracking', 'Face Tracking', 'Light Estimation', 'AR Foundation (Unity)'] },
+  1046→          { step: 3, title: 'بناء تجارب VR مع Unity XR Toolkit', description: 'تطوير تطبيقات واقع افتراضي.', topics: ['Unity XR Interaction Toolkit', 'VR Locomotion', 'Hand Tracking', 'Haptic Feedback', 'VR UI Patterns', 'Oculus/Meta SDK', 'SteamVR'] },
+  1047→          { step: 4, title: 'دورة WebXR و A-Frame لتطبيقات الويب', description: 'بناء تجارب XR على المتصفح.', topics: ['WebXR API', 'A-Frame Framework', 'Three.js for WebXR', 'Model Viewer', 'WebAR.js', 'Browser Compatibility', 'Performance Optimization'] },
+  1048→          { step: 5, title: 'تصميم واجهات ثلاثية الأبعاد و Spatial UI', description: 'تصميم واجهات مكانية.', topics: ['Spatial UI Design', 'Gaze-based Interaction', 'Hand & Controller UI', 'Floating Panels', 'Diegetic UI', 'Accessibility in XR', 'Figma for XR'] },
+  1049→          { step: 6, title: 'Interaction Design في بيئات AR/VR', description: 'تصميم تفاعلات غامرة.', topics: ['Grab & Manipulate', 'Physics Interactions', 'Multi-user Interaction', 'Voice Commands', 'Eye Tracking', 'Gesture Recognition', 'Comfort Guidelines'] },
+  1050→          { step: 7, title: '360° Video و Photogrammetry للواقع الافتراضي', description: 'إنتاج محتوى 360 ونمذجة ثلاثية الأبعاد.', topics: ['360° Camera Shooting', 'Stitching Software', 'Photogrammetry (RealityCapture)', 'LiDAR Scanning', 'Asset Optimization', 'Spatial Audio', 'Video Stitching'] },
+  1051→          { step: 8, title: 'بناء مشروع AR/VR كامل ونشره', description: 'مشروع تخرج شامل.', topics: ['Project Architecture', 'Performance Profiling', 'Device Testing', 'App Store Submission', 'User Testing', 'Marketing XR Apps', 'XR Career Paths'] },
+  1052→        ]
+  1053→      },
+  1054→    ]; // end fieldsData
+  1055→
+  1056→    /* ──────────────────────────────────────────────
+  1057→       3. Deterministic Particles
+  1058→       ────────────────────────────────────────────── */
+  1059→    const particleChars = ['</>','{ }','01','( )','[ ]','< >','fn','=>','++','**','if','#','&&','||','::'];
+  1060→    for (let i = 0; i < 18; i++) {
+  1061→      const hash = (i * 2654435761) >>> 0;
+  1062→      const p = document.createElement('div');
+  1063→      p.className = 'particle';
+  1064→      p.textContent = particleChars[i % particleChars.length];
+  1065→      p.style.left = (hash % 95) + '%';
+  1066→      p.style.animationDuration = (15 + (hash % 20)) + 's';
+  1067→      p.style.animationDelay = (hash % 15) + 's';
+  1068→      p.style.fontSize = (10 + (hash % 8)) + 'px';
+  1069→      document.body.appendChild(p);
+  1070→    }
+  1071→
+  1072→    /* ──────────────────────────────────────────────
+  1073→       4. URL Param Extraction
+  1074→       ────────────────────────────────────────────── */
+  1075→    const urlParams = new URLSearchParams(window.location.search);
+  1076→    const fieldId = parseInt(urlParams.get('id'));
+  1077→    const mainContent = document.getElementById('main-content');
+  1078→
+  1079→    /* ──────────────────────────────────────────────
+  1080→       5. Find Field
+  1081→       ────────────────────────────────────────────── */
+  1082→    const field = fieldsData.find(f => f.id === fieldId);
+  1083→
+  1084→    /* ──────────────────────────────────────────────
+  1085→       6. 404 Handling
+  1086→       ────────────────────────────────────────────── */
+  1087→    if (!field) {
+  1088→      mainContent.innerHTML = `
+  1089→        <div class="error-state">
+  1090→          <div class="glass rounded-3xl p-10 sm:p-14 max-w-lg mx-auto text-center">
+  1091→            <div class="text-7xl mb-6" style="color: #ff3355; filter: drop-shadow(0 0 20px rgba(255,51,85,0.5));">
+  1092→              <i class="fa-solid fa-triangle-exclamation"></i>
+  1093→            </div>
+  1094→            <h1 class="text-4xl font-black mb-4 text-white">خطأ 404</h1>
+  1095→            <p class="text-gray-400 mb-2 text-xl">المسار غير موجود</p>
+  1096→            <p class="text-gray-500 mb-8">لم يتم العثور على المسار المطلوب. تأكد من صحة الرابط وحاول مرة أخرى.</p>
+  1097→            <a href="index.html" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white text-lg transition-all duration-300 hover:scale-105" style="background: linear-gradient(135deg, #00d4ff, #b44aff); box-shadow: 0 0 30px rgba(0,212,255,0.3), 0 0 30px rgba(180,74,255,0.2);">
+  1098→              <i class="fa-solid fa-arrow-right"></i>
+  1099→              العودة للمجالات
+  1100→            </a>
+  1101→          </div>
+  1102→        </div>
+  1103→      `;
+  1104→      return;
+  1105→    }
+  1106→
+  1107→    /* ──────────────────────────────────────────────
+  1108→       7. Get Theme Colors
+  1109→       ────────────────────────────────────────────── */
+  1110→    const theme = colorThemes[field.color_theme] || colorThemes.neonBlue;
+  1111→    const neonHex = theme.hex;
+  1112→    const neonRgb = theme.rgb;
+  1113→
+  1114→    // Update page title
+  1115→    document.title = `Kings Tech - ${field.title}`;
+  1116→
+  1117→    /* ──────────────────────────────────────────────
+  1118→       8. Build Page HTML
+  1119→       ────────────────────────────────────────────── */
+  1120→
+  1121→    // Difficulty bar color
+  1122→    const diffColors = { 1: '#00ff88', 2: '#7dd3fc', 3: '#00d4ff', 4: '#ffe156', 5: '#ff6b2b', 6: '#ff6b2b', 7: '#ff3355', 8: '#ff3355', 9: '#b44aff', 10: '#b44aff' };
+  1123→    const diffColor = diffColors[field.difficulty_level] || neonHex;
+  1124→    const diffPercent = (field.difficulty_level / 10) * 100;
+  1125→
+  1126→    // Total topics
+  1127→    const totalTopics = field.roadmap.reduce((sum, step) => sum + step.topics.length, 0);
+  1128→
+  1129→    // Build timeline steps HTML
+  1130→    let timelineStepsHTML = '';
+  1131→    field.roadmap.forEach((step, index) => {
+  1132→      const topicPillsHTML = step.topics.map((topic, ti) => {
+  1133→        const color = topicColors[ti % topicColors.length];
+  1134→        const rgb = colorThemes[Object.keys(colorThemes).find(k => colorThemes[k].hex === color)]?.rgb || '0,212,255';
+  1135→        return `<span class="topic-pill" style="background: rgba(${rgb},0.1); color: ${color}; border-color: rgba(${rgb},0.25);">${topic}</span>`;
+  1136→      }).join('');
+  1137→
+  1138→      const ytSearchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(step.title);
+  1139→
+  1140→      timelineStepsHTML += `
+  1141→        <div class="timeline-step animate-fade-in-up" style="animation-delay: ${0.15 + index * 0.1}s; opacity: 0;">
+  1142→          <!-- Step Node (glowing number on the right in RTL) -->
+  1143→          <div class="step-node" style="--neon-rgb: ${neonRgb}; background: ${neonHex}; color: #050505; box-shadow: 0 0 15px rgba(${neonRgb},0.4), 0 0 30px rgba(${neonRgb},0.2), 0 0 45px rgba(${neonRgb},0.1);">
+  1144→            ${step.step}
+  1145→          </div>
+  1146→          <!-- Step Card -->
+  1147→          <div class="step-card" style="--neon-color: ${neonHex};">
+  1148→            <!-- Title Row with YouTube Button -->
+  1149→            <div class="flex items-start justify-between gap-3 mb-3">
+  1150→              <div class="flex-1 min-w-0">
+  1151→                <h3 class="text-lg sm:text-xl font-black leading-tight" style="color: ${neonHex};">
+  1152→                  ${step.title}
+  1153→                </h3>
+  1154→              </div>
+  1155→              <a href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer" class="yt-search-btn flex-shrink-0" title="ابحث عن الكورس على يوتيوب">
+  1156→                <i class="fa-brands fa-youtube"></i>
+  1157→                <span>ابحث عن الكورس</span>
+  1158→              </a>
+  1159→            </div>
+  1160→            <!-- Description -->
+  1161→            <p class="text-gray-400 text-sm leading-relaxed mb-4">${step.description}</p>
+  1162→            <!-- Topics Tags -->
+  1163→            <div class="topics-container">
+  1164→              <div class="flex flex-wrap gap-1 pt-3 border-t border-white/5">
+  1165→                ${topicPillsHTML}
+  1166→              </div>
+  1167→            </div>
+  1168→          </div>
+  1169→        </div>
+  1170→      `;
+  1171→    });
+  1172→
+  1173→    // Badge HTML
+  1174→    const badgeHTML = field.badge ? `
+  1175→      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold" style="background: rgba(${neonRgb},0.15); color: ${neonHex}; border: 1px solid rgba(${neonRgb},0.3);">
+  1176→        <i class="fa-solid fa-fire text-[10px]"></i>
+  1177→        ${field.badge}
+  1178→      </span>
+  1179→    ` : '';
+  1180→
+  1181→    // Full page HTML
+  1182→    mainContent.innerHTML = `
+  1183→      <!-- ════════════════ HERO SECTION ════════════════ -->
+  1184→      <section class="relative overflow-hidden pt-16 sm:pt-24 pb-12 px-4">
+  1185→        <!-- Background Blur Orbs -->
+  1186→        <div class="hero-blur" style="width: 500px; height: 500px; background: radial-gradient(circle, rgba(${neonRgb},0.12) 0%, transparent 70%); top: -10%; right: 5%; animation: float1 8s ease-in-out infinite;"></div>
+  1187→        <div class="hero-blur" style="width: 400px; height: 400px; background: radial-gradient(circle, rgba(180,74,255,0.08) 0%, transparent 70%); top: 20%; left: 0%; animation: float2 10s ease-in-out infinite;"></div>
+  1188→
+  1189→        <div class="max-w-4xl mx-auto relative z-10">
+  1190→          <!-- Icon -->
+  1191→          <div class="flex justify-center mb-6 animate-fade-in-up" style="animation-delay: 0.1s; opacity: 0;">
+  1192→            <div class="w-24 h-24 rounded-2xl flex items-center justify-center" style="background: rgba(${neonRgb},0.1); border: 1px solid rgba(${neonRgb},0.2); box-shadow: 0 0 30px rgba(${neonRgb},0.2), 0 0 60px rgba(${neonRgb},0.1);">
+  1193→              <i class="${iconMap[field.icon] || 'fa-solid fa-code'} text-4xl" style="color: ${neonHex}; filter: drop-shadow(0 0 8px rgba(${neonRgb},0.5));"></i>
+  1194→            </div>
+  1195→          </div>
+  1196→
+  1197→          <!-- Title -->
+  1198→          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-center mb-4 animate-fade-in-up" style="animation-delay: 0.2s; opacity: 0;">
+  1199→            <span style="background: linear-gradient(135deg, ${neonHex}, #b44aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+  1200→              ${field.title}
+  1201→            </span>
+  1202→          </h1>
+  1203→
+  1204→          <!-- Description -->
+  1205→          <p class="text-gray-400 text-center text-lg max-w-2xl mx-auto mb-8 leading-relaxed animate-fade-in-up" style="animation-delay: 0.3s; opacity: 0;">
+  1206→            ${field.description}
+  1207→          </p>
+  1208→
+  1209→          <!-- Info Bar -->
+  1210→          <div class="glass rounded-2xl p-5 max-w-3xl mx-auto animate-fade-in-up" style="animation-delay: 0.4s; opacity: 0;">
+  1211→            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-6">
+  1212→              <!-- Difficulty -->
+  1213→              <div class="flex flex-col items-center gap-2">
+  1214→                <span class="text-xs text-gray-500 font-medium">الصعوبة</span>
+  1215→                <div class="w-full max-w-[80px]">
+  1216→                  <div class="difficulty-track">
+  1217→                    <div class="difficulty-fill" style="width: 0%; background: linear-gradient(90deg, ${diffColor}, ${neonHex});" data-width="${diffPercent}%"></div>
+  1218→                  </div>
+  1219→                </div>
+  1220→                <span class="text-xs font-bold" style="color: ${diffColor};">${field.difficulty_label}</span>
+  1221→              </div>
+  1222→
+  1223→              <!-- Duration -->
+  1224→              <div class="flex flex-col items-center gap-1">
+  1225→                <span class="text-xs text-gray-500 font-medium">المدة</span>
+  1226→                <div class="flex items-center gap-1.5">
+  1227→                  <i class="fa-regular fa-clock text-sm" style="color: ${neonHex};"></i>
+  1228→                  <span class="text-sm font-bold text-white">${field.duration}</span>
+  1229→                </div>
+  1230→              </div>
+  1231→
+  1232→              <!-- Modules -->
+  1233→              <div class="flex flex-col items-center gap-1">
+  1234→                <span class="text-xs text-gray-500 font-medium">الوحدات</span>
+  1235→                <div class="flex items-center gap-1.5">
+  1236→                  <i class="fa-solid fa-cubes text-sm" style="color: ${neonHex};"></i>
+  1237→                  <span class="text-sm font-bold text-white">${field.modules}</span>
+  1238→                </div>
+  1239→              </div>
+  1240→
+  1241→              <!-- Students -->
+  1242→              <div class="flex flex-col items-center gap-1">
+  1243→                <span class="text-xs text-gray-500 font-medium">الطلاب</span>
+  1244→                <div class="flex items-center gap-1.5">
+  1245→                  <i class="fa-solid fa-users text-sm" style="color: ${neonHex};"></i>
+  1246→                  <span class="text-sm font-bold text-white">${field.students}</span>
+  1247→                </div>
+  1248→              </div>
+  1249→
+  1250→              <!-- Steps -->
+  1251→              <div class="flex flex-col items-center gap-1 col-span-2 sm:col-span-1">
+  1252→                <span class="text-xs text-gray-500 font-medium">الخطوات</span>
+  1253→                <div class="flex items-center gap-1.5">
+  1254→                  <i class="fa-solid fa-list-ol text-sm" style="color: ${neonHex};"></i>
+  1255→                  <span class="text-sm font-bold text-white">${field.roadmap.length}</span>
+  1256→                </div>
+  1257→              </div>
+  1258→            </div>
+  1259→
+  1260→            <!-- Badge -->
+  1261→            ${badgeHTML ? `<div class="flex justify-center mt-4 pt-4 border-t border-white/5">${badgeHTML}</div>` : ''}
+  1262→          </div>
+  1263→        </div>
+  1264→      </section>
+  1265→
+  1266→      <!-- ════════════════ TIMELINE SECTION ════════════════ -->
+  1267→      <section class="relative z-10 py-10 px-4">
+  1268→        <div class="max-w-4xl mx-auto">
+  1269→          <!-- Section Title -->
+  1270→          <div class="text-center mb-12">
+  1271→            <h2 class="text-2xl sm:text-3xl font-black mb-3">
+  1272→              <i class="fa-solid fa-route ml-2" style="color: ${neonHex}; filter: drop-shadow(0 0 6px rgba(${neonRgb},0.4));"></i>
+  1273→              خارطة الطريق
+  1274→            </h2>
+  1275→            <p class="text-gray-400">اتبع الخطوات بالترتيب لبناء أساس متين في ${field.title}</p>
+  1276→          </div>
+  1277→
+  1278→          <!-- Timeline -->
+  1279→          <div class="timeline-container" style="--neon-color: ${neonHex};">
+  1280→            <!-- Vertical Glowing Line -->
+  1281→            <div class="timeline-line" id="timeline-line"></div>
+  1282→
+  1283→            <!-- Steps -->
+  1284→            <div class="space-y-8" id="timeline-steps">
+  1285→              ${timelineStepsHTML}
+  1286→            </div>
+  1287→          </div>
+  1288→        </div>
+  1289→      </section>
+  1290→
+  1291→      <!-- ════════════════ END MARKER ════════════════ -->
+  1292→      <section class="relative z-10 py-16 px-4">
+  1293→        <div class="max-w-4xl mx-auto text-center">
+  1294→          <div class="end-star inline-block mb-6" style="--neon-color: ${neonHex}; color: ${neonHex}; font-size: 48px; filter: drop-shadow(0 0 10px rgba(${neonRgb},0.5));">
+  1295→            <i class="fa-solid fa-flag-checkered"></i>
+  1296→          </div>
+  1297→          <h3 class="text-2xl sm:text-3xl font-black mb-3">
+  1298→            <span style="background: linear-gradient(135deg, ${neonHex}, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+  1299→              لقد أكملت خارطة الطريق!
+  1300→            </span>
+  1301→          </h3>
+  1302→          <p class="text-gray-400 text-lg">أنت الآن جاهز للبدء في رحلتك المهنية في ${field.title}</p>
+  1303→        </div>
+  1304→      </section>
+  1305→
+  1306→      <!-- ════════════════ CTA SECTION ════════════════ -->
+  1307→      <section class="relative z-10 py-16 px-4">
+  1308→        <div class="max-w-3xl mx-auto text-center glass rounded-3xl p-10 sm:p-14">
+  1309→          <h2 class="text-3xl sm:text-4xl font-black mb-4 gradient-text">جاهز لبدء رحلتك التقنية؟</h2>
+  1310→          <p class="text-gray-400 mb-8 text-lg">اكتشف المسار المناسب لك من خلال الاختبار المهني</p>
+  1311→          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+  1312→            <a href="quiz.html" class="px-8 py-4 rounded-xl font-bold text-white text-lg transition-all duration-300 hover:scale-105" style="background: linear-gradient(135deg, #00d4ff, #b44aff); box-shadow: 0 0 30px rgba(0,212,255,0.3), 0 0 30px rgba(180,74,255,0.2);">
+  1313→              ابدأ الاختبار المهني
+  1314→              <i class="fa-solid fa-arrow-left mr-2"></i>
+  1315→            </a>
+  1316→            <a href="index.html" class="px-8 py-4 rounded-xl font-bold text-white text-lg glass transition-all duration-300 hover:bg-white/10 hover:scale-105">
+  1317→              استكشف مجالات أخرى
+  1318→              <i class="fa-solid fa-compass mr-2"></i>
+  1319→            </a>
+  1320→          </div>
+  1321→        </div>
+  1322→      </section>
+  1323→
+  1324→      <!-- ════════════════ FOOTER ════════════════ -->
+  1325→      <footer class="relative z-10 border-t border-white/5 mt-auto">
+  1326→        <!-- Glow Line -->
+  1327→        <div class="footer-glow-line" style="--neon-color: ${neonHex};"></div>
+  1328→        <div class="max-w-7xl mx-auto px-4 py-10">
+  1329→          <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+  1330→            <!-- Logo & Founder -->
+  1331→            <div class="flex flex-col items-center md:items-start gap-2">
+  1332→              <a href="index.html" class="flex items-center gap-3">
+  1333→                <div class="relative">
+  1334→                  <i class="fa-solid fa-crown text-2xl crown-shimmer" style="color: #00d4ff;"></i>
+  1335→                  <i class="fa-solid fa-link text-[9px] absolute -bottom-0.5 -left-0.5" style="color: #b44aff;"></i>
+  1336→                </div>
+  1337→                <span class="text-2xl font-black tracking-wide">
+  1338→                  <span style="color: #00d4ff;">Kings</span><span class="text-white"> Tech</span>
+  1339→                </span>
+  1340→              </a>
+  1341→              <p class="text-sm text-gray-500">مؤسس المنصة: <strong class="text-gray-300">المهندس عمر حمدي محمود</strong></p>
+  1342→            </div>
+  1343→
+  1344→            <!-- Social Links -->
+  1345→            <div class="flex items-center gap-4">
+  1346→              <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors" aria-label="YouTube">
+  1347→                <i class="fa-brands fa-youtube"></i>
+  1348→              </a>
+  1349→              <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-indigo-400 transition-colors" aria-label="Discord">
+  1350→                <i class="fa-brands fa-discord"></i>
+  1351→              </a>
+  1352→              <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="GitHub">
+  1353→                <i class="fa-brands fa-github"></i>
+  1354→              </a>
+  1355→              <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-white transition-colors" aria-label="X">
+  1356→                <i class="fa-brands fa-x-twitter"></i>
+  1357→              </a>
+  1358→            </div>
+  1359→
+  1360→            <!-- Copyright -->
+  1361→            <div class="text-center md:text-right">
+  1362→              <p class="text-sm text-gray-500">صنع بحب بواسطة <strong class="text-gray-300">عمر حمدي محمود</strong></p>
+  1363→              <p class="text-xs text-gray-600 mt-1">&copy; ${new Date().getFullYear()} Kings Tech. جميع الحقوق محفوظة.</p>
+  1364→            </div>
+  1365→          </div>
+  1366→        </div>
+  1367→      </footer>
+  1368→    `;
+  1369→
+  1370→    /* ──────────────────────────────────────────────
+  1371→       9. Post-render Setup
+  1372→       ────────────────────────────────────────────── */
+  1373→
+  1374→    // Animate difficulty bar
+  1375→    setTimeout(() => {
+  1376→      document.querySelectorAll('.difficulty-fill').forEach(el => {
+  1377→        el.style.width = el.dataset.width;
+  1378→      });
+  1379→    }, 500);
+  1380→
+  1381→    // Intersection observer for step animations
+  1382→    const observer = new IntersectionObserver((entries) => {
+  1383→      entries.forEach(entry => {
+  1384→        if (entry.isIntersecting) {
+  1385→          entry.target.style.opacity = '1';
+  1386→          entry.target.style.animation = `fadeInUp 0.6s ease-out forwards`;
+  1387→          observer.unobserve(entry.target);
+  1388→        }
+  1389→      });
+  1390→    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  1391→
+  1392→    document.querySelectorAll('.timeline-step').forEach(step => {
+  1393→      observer.observe(step);
+  1394→    });
+  1395→
+  1396→  }); // end DOMContentLoaded
+  1397→  </script>
+  1398→</body>
+  1399→</html>
+  1400→
