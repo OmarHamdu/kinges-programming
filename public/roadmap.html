@@ -454,156 +454,5093 @@
     const topicColors = ['#00d4ff','#b44aff','#00ff88','#ff6b2b','#ff2d95','#ffe156','#7dd3fc','#6366f1'];
 
     const iconMap = {
+      faPalette: 'fa-solid fa-palette',
+      faServer: 'fa-solid fa-server',
       faCodeBranch: 'fa-solid fa-code-branch',
-      faBrain: 'fa-solid fa-brain',
-      faShieldHalved: 'fa-solid fa-shield-halved',
       faMobileScreen: 'fa-solid fa-mobile-screen',
+      faBrain: 'fa-solid fa-brain',
+      faChartLine: 'fa-solid fa-chart-line',
+      faShieldHalved: 'fa-solid fa-shield-halved',
+      faCloud: 'fa-solid fa-cloud',
+      faPenNib: 'fa-solid fa-pen-nib',
+      faWandMagicSparkles: 'fa-solid fa-wand-magic-sparkles',
+      faChartPie: 'fa-solid fa-chart-pie',
+      faLink: 'fa-solid fa-link',
+      faBug: 'fa-solid fa-bug',
+      faVideo: 'fa-solid fa-video',
+      faClapperboard: 'fa-solid fa-clapperboard',
+      faPaintbrush: 'fa-solid fa-paintbrush',
+      faBullhorn: 'fa-solid fa-bullhorn',
+      faNetworkWired: 'fa-solid fa-network-wired',
+      faPuzzlePiece: 'fa-solid fa-puzzle-piece',
     };
 
     /* ──────────────────────────────────────────────
-       2. MEGA FIELDS DATA — 4 Fields × 15 Steps
+       2. MEGA FIELDS DATA — 21 Fields × 15 Steps
        ────────────────────────────────────────────── */
     const fieldsData = [
-      // ═══════════════════════════════════════════
-      // FIELD 1: Full-Stack Web Development
-      // ═══════════════════════════════════════════
+  {
+    "id": 1,
+    "title": "تطوير واجهات الويب",
+    "icon": "faPalette",
+    "color_theme": "neonBlue",
+    "tag": "Front-end",
+    "badge": "الأكثر طلباً",
+    "description": "شوف أي موقع أو تطبيق جميل بتستخدمه؟ ده كله بيتعمل بالـ Front-end! هنا هتتعلم تبني واجهات مستخدم مبهرة وتفاعلية من الصفر — من HTML و CSS لحد React و Next.js، وتبقى Front-end Developer قادر على تحويل أي تصميم لكود حي يشتغل على كل الشاشات!",
+    "difficulty_level": 5,
+    "difficulty_label": "متوسط",
+    "students": "15.7K",
+    "duration": "12 شهر",
+    "modules": 160,
+    "roadmap": [
       {
-        id: 1,
-        title: 'تطوير الويب المتكامل',
-        description: 'هل حلمت إنك تبني موقع أو تطبيق ويب كامل لوحدك من الصفر؟ هنا هتتعلم من تصميم الواجهة الجذابة لبناء الخوادم القوية وإدارة قواعد البيانات — تبقى Full-stack Developer قادر على بناء وتطوير ونشر أي مشروع ويب كامل، وأكثر المجالات طلباً في سوق العمل الحالي!',
-        difficulty_level: 7,
-        difficulty_label: 'متقدم',
-        icon: 'faCodeBranch',
-        color_theme: 'neonGreen',
-        students: '18.5K',
-        duration: '14 شهر',
-        modules: 180,
-        tag: 'Full-stack',
-        badge: 'الأكثر شمولاً',
-        roadmap: [
-          { step: 1, title: 'كورس HTML5 و CSS3 الشامل للمبتدئين من الصفر', description: 'تأسيس قوي في بنية صفحات الويب والعناصر الدلالية وتنسيق CSS3 وتخطيطات Box Model.', topics: ['HTML5', 'Semantic Markup', 'CSS3 Fundamentals', 'Box Model', 'Browser DevTools', 'Accessibility (a11y)', 'SEO Basics', 'Web Standards'] },
-          { step: 2, title: 'دورة JavaScript ES6+ العميقة من الصفر للاحتراف', description: 'فهم عميق لـ JS من المتغيرات والدوال إلى الـ Async والموديولات والـ Closures.', topics: ['ES6+ Syntax', 'DOM Manipulation', 'Events & Delegation', 'Promises & Async/Await', 'Closures & Scope', 'Modules (ESM/CJS)', 'Error Handling', 'Event Loop'] },
-          { step: 3, title: 'احتراف CSS المتقدم مع Flexbox و Grid و Tailwind CSS', description: 'إتقان التخطيطات المتقدمة والتصميم المتجاوب والـ Animations وأطر العمل الحديثة.', topics: ['Flexbox', 'CSS Grid', 'Responsive Design', 'Tailwind CSS 4', 'SASS/SCSS', 'CSS Variables', 'Animations & Transitions', 'Container Queries'] },
-          { step: 4, title: 'دورة React.js الكاملة من الصفر حتى بناء المشاريع الاحترافية', description: 'بناء مكونات React وإدارة الحالة والـ Hooks والمكونات المتقدمة والتوجيه.', topics: ['React & JSX', 'Hooks (useState, useEffect)', 'useContext & useReducer', 'React Router', 'Custom Hooks', 'Component Patterns', 'React DevTools', 'Props & State'] },
-          { step: 5, title: 'إتقان Next.js 16 و TypeScript لتطبيقات الويب الحديثة SSR', description: 'بناء تطبيقات SSR و SSG مع Next.js App Router وتنسيق TypeScript المتقدم.', topics: ['Next.js App Router', 'TypeScript Advanced', 'Server Components', 'SSR & SSG & ISR', 'API Routes', 'NextAuth.js v4', 'Middleware & Edge', 'Image Optimization'] },
-          { step: 6, title: 'كورس بناء خوادم الويب واستخدام Express.js الاحترافي', description: 'بناء سيرفرات Node.js قوية مع Express وإدارة الـ Middleware والـ Routing.', topics: ['Node.js Runtime', 'Express.js', 'REST API Design', 'Middleware Chains', 'NPM & Monorepos', 'Environment Variables', 'File System & Streams', 'Rate Limiting'] },
-          { step: 7, title: 'إتقان قواعد البيانات مع PostgreSQL و MongoDB و Prisma ORM', description: 'إتقان قواعد البيانات العلائقية وغير العلائقية مع أداة Prisma الحديثة.', topics: ['PostgreSQL', 'MongoDB & Mongoose', 'Prisma ORM', 'Database Design', 'Normalization', 'Indexing & Optimization', 'Redis Caching', 'Migrations & Seeding'] },
-          { step: 8, title: 'بناء أنظمة المصادقة والأمان مع JWT و OAuth2 و NextAuth', description: 'تأمين التطبيقات بأنظمة مصادقة متعددة المزودين وصلاحيات متقدمة.', topics: ['JWT & Sessions', 'OAuth2 (Google/GitHub)', 'NextAuth.js', 'bcrypt & Hashing', 'Role-Based Access (RBAC)', 'Two-Factor Auth (2FA)', 'CSRF Protection', 'CORS & Security Headers'] },
-          { step: 9, title: 'إدارة الحالة المتقدمة مع Redux Toolkit و Zustand و TanStack Query', description: 'إدارة الحالة العالمية والسيرفر ستيت بطرق احترافية وأدوات حديثة.', topics: ['Redux Toolkit', 'Zustand', 'TanStack Query', 'Context API', 'React Hook Form', 'Optimistic Updates', 'State Persistence', 'Zod Validation'] },
-          { step: 10, title: 'دورة GraphQL و Apollo العميقة من الصفر للاحتراف', description: 'بناء APIs مرنة مع GraphQL و Apollo Server والتعامل مع الـ Subscriptions.', topics: ['GraphQL Schema', 'Apollo Server & Client', 'Queries & Mutations', 'Subscriptions', 'DataLoader & N+1', 'Schema Stitching', 'Code Generation', 'GraphQL Security'] },
-          { step: 11, title: 'بناء تطبيقات Real-time مع WebSockets و Socket.io', description: 'بناء تطبيقات تفاعلية لحظية كالدردشة والإشعارات والتعاون المباشر.', topics: ['WebSocket Protocol', 'Socket.io Events', 'Real-time Chat', 'Live Notifications', 'Room Management', 'Presence Detection', 'Scaling WebSockets', 'Redis Adapter'] },
-          { step: 12, title: 'دورة Testing الشامل باستخدام Jest و Playwright و TDD', description: 'كتابة اختبارات شاملة (وحدة وتكامل و E2E) وتطبيق منهجية TDD.', topics: ['Jest & Vitest', 'React Testing Library', 'Playwright E2E', 'TDD Methodology', 'Mocking & Stubbing', 'Code Coverage', 'CI Test Pipelines', 'Visual Regression'] },
-          { step: 13, title: 'احتراف Docker و DevOps و CI/CD خطوط الأنابيب', description: 'حاويات Docker وخطوط أنابيب CI/CD لأتمتة النشر والاختبار.', topics: ['Docker & Docker Compose', 'GitHub Actions', 'Dockerfile Best Practices', 'Multi-stage Builds', 'Container Registry', 'Vercel & Railway', 'Environment Management', 'Infrastructure as Code'] },
-          { step: 14, title: 'النشر السحابي على AWS و إدارة الخوادم والإنتاج', description: 'نشر التطبيقات على AWS وإدارتها ومراقبتها في بيئة الإنتاج.', topics: ['AWS EC2 & S3 & RDS', 'Nginx & PM2', 'SSL & Domain Management', 'CloudFront CDN', 'Load Balancing', 'Monitoring (Datadog)', 'Auto Scaling', 'Cost Optimization'] },
-          { step: 15, title: 'بناء مشروع Full-stack كامل من الفكرة للإنتاج والنشر', description: 'مشروع تخرج شامل يجمع كل المهارات: SaaS App كامل من الصفر حتى الإنتاج.', topics: ['Project Architecture', 'SaaS App Design', 'Stripe/Paymob Integration', 'Admin Dashboard', 'Analytics & Monitoring', 'SEO & Performance', 'Launch Strategy', 'Technical Interview Prep'] },
+        "step": 1,
+        "title": "كورس أساسيات HTML5 وبناء هيكل صفحات الويب للمبتدئين",
+        "description": "تأسيس قوي في بنية صفحات الويب والعناصر الدلالية.",
+        "topics": [
+          "HTML5",
+          "Semantic Elements",
+          "Forms & Inputs",
+          "Media Tags",
+          "Accessibility",
+          "SEO Markup",
+          "Canvas API",
+          "Web Storage"
         ]
       },
-
-      // ═══════════════════════════════════════════
-      // FIELD 2: AI & Machine Learning
-      // ═══════════════════════════════════════════
       {
-        id: 2,
-        title: 'الذكاء الاصطناعي وتعلم الآلة',
-        description: 'الذكاء الاصطناعي هو المستقبل، وهنا هتتعلم تبني نماذج بتشبه ChatGPT وتطبيقات بتشوف وتفهم الصور والنصوص — من تحليل البيانات وبناء الشبكات العصبية لحد نشر النماذج في الإنتاج. سوق العمل محتاج مهندسين AI بشكل مسبق، وهتبقى واخد نصيبك!',
-        difficulty_level: 8,
-        difficulty_label: 'متقدم',
-        icon: 'faBrain',
-        color_theme: 'neonPink',
-        students: '14.2K',
-        duration: '16 شهر',
-        modules: 195,
-        tag: 'AI/ML',
-        badge: 'ثورة التقنية',
-        roadmap: [
-          { step: 1, title: 'كورس Python للذكاء الاصطناعي من الصفر للاحتراف', description: 'تأسيس قوي في Python مع التركيز على مكتبات البيانات والذكاء الاصطناعي.', topics: ['Python Advanced', 'OOP in Python', 'Virtual Environments', 'Pip & Poetry', 'File I/O & APIs', 'Decorators & Generators', 'Type Hints', 'Jupyter Notebooks'] },
-          { step: 2, title: 'دورة الرياضيات والإحصاء للتعلم الآلي والذكاء الاصطناعي', description: 'الرياضيات الأساسية لفهم خوارزميات ML: الجبر الخطي والتفاضل والاحتمالات.', topics: ['Linear Algebra', 'Calculus & Gradients', 'Probability & Statistics', 'Matrix Operations', 'Gradient Descent', 'Bayes Theorem', 'Information Theory', 'Optimization Methods'] },
-          { step: 3, title: 'تحليل البيانات والتصور باستخدام NumPy و Pandas و Matplotlib', description: 'إتقان تحليل البيانات وتنظيفها وتصورها بأقوى مكتبات Python.', topics: ['NumPy Arrays', 'Pandas DataFrames', 'Matplotlib & Seaborn', 'Data Cleaning', 'Feature Engineering', 'Statistical Analysis', 'Plotly & Dash', 'EDA Workflow'] },
-          { step: 4, title: 'احتراف Machine Learning الكلاسيكي مع Scikit-learn', description: 'بناء نماذج ML تقليدية وتقييمها وضبطها: التصنيف والتجميع والانحدار.', topics: ['Supervised Learning', 'Unsupervised Learning', 'Classification & Regression', 'Scikit-learn Pipelines', 'Cross-Validation', 'Ensemble Methods', 'Hyperparameter Tuning', 'Model Evaluation'] },
-          { step: 5, title: 'دورة Deep Learning الأساسي مع TensorFlow و Keras', description: 'بناء شبكات عصبية عميقة من الصفر وتدريبها على بيانات حقيقية.', topics: ['Neural Networks', 'TensorFlow & Keras', 'Backpropagation', 'Activation Functions', 'Loss & Optimizers', 'Regularization', 'Dropout & BatchNorm', 'GPU Training (CUDA)'] },
-          { step: 6, title: 'الشبكات العصبية المتقدمة: CNN و RNN و LSTM و Transformers', description: 'بناء شبكات متخصصة للصور والنصوص والسلاسل الزمنية.', topics: ['CNN Architectures', 'ResNet & VGG', 'RNN & LSTM', 'GRU Networks', 'Attention Mechanism', 'Transformers Architecture', 'Encoder-Decoder', 'Seq2Seq Models'] },
-          { step: 7, title: 'معالجة اللغات الطبيعية NLP مع Hugging Face و Transformers', description: 'فهم وتحليل النصوص واللغات البشرية باستخدام أحدث نماذج NLP.', topics: ['Text Preprocessing', 'Tokenization (BPE/WordPiece)', 'Word Embeddings', 'BERT & GPT', 'Hugging Face Library', 'Sentiment Analysis', 'Text Generation', 'Named Entity Recognition'] },
-          { step: 8, title: 'Computer Vision و OpenCV و YOLO من الصفر للاحتراف', description: 'فهم الصور والفيديو بالحاسوب وكشف الأجسام وتتبعها.', topics: ['OpenCV Fundamentals', 'Image Processing', 'Object Detection (YOLOv8)', 'Image Segmentation', 'Face Recognition', 'OCR & Tesseract', 'MediaPipe', 'Video Analysis'] },
-          { step: 9, title: 'Transfer Learning و Fine-tuning نماذج الذكاء الاصطناعي', description: 'استغلال النماذج المسبقة التدريب وتخصيصها لمهام محددة.', topics: ['Pre-trained Models', 'Fine-tuning Techniques', 'LoRA & QLoRA', 'PEFT Methods', 'Data Augmentation', 'Domain Adaptation', 'Few-shot Learning', 'Model Compression'] },
-          { step: 10, title: 'دورة MLOps ونشر نماذج الذكاء الاصطناعي في الإنتاج', description: 'نشر النماذج وإدارتها ومراقبتها في بيئة الإنتاج.', topics: ['Model Serving (FastAPI)', 'MLflow & Tracking', 'Docker for ML', 'Model Versioning', 'A/B Testing', 'Monitoring & Drift Detection', 'Kubernetes for ML', 'CI/CD for ML'] },
-          { step: 11, title: 'تعلم التعزيز Reinforcement Learning من الصفر للتطبيق', description: 'بناء وكلاء ذكية تتعلم من التفاعل مع البيئة.', topics: ['RL Fundamentals', 'Q-Learning', 'Deep Q-Networks (DQN)', 'Policy Gradient', 'Actor-Critic (A2C/A3C)', 'OpenAI Gym', 'Stable Baselines3', 'Reward Shaping'] },
-          { step: 12, title: 'الذكاء الاصطناعي التوليدي: GANs و Diffusion Models و VAE', description: 'بناء نماذج تولد محتوى جديد: صور ونصوص وبيانات.', topics: ['GANs (DCGAN/StyleGAN)', 'Diffusion Models', 'VAE (Variational AE)', 'Stable Diffusion', 'Image Generation', 'Text-to-Image', 'ControlNet', 'Latent Space'] },
-          { step: 13, title: 'بناء تطبيقات LLM باستخدام LangChain و RAG و Vector DB', description: 'بناء تطبيقات ذكية تعتمد على النماذج اللغوية الكبيرة وقواعد البيانات المتجهة.', topics: ['LangChain', 'RAG Architecture', 'Vector Databases (Pinecone/Chroma)', 'Prompt Engineering', 'Chain of Thought', 'OpenAI API', 'LlamaIndex', 'Agent Frameworks'] },
-          { step: 14, title: 'الذكاء الاصطناعي المسؤول: الأخلاقيات والتحيز والخصوصية', description: 'فهم التحديات الأخلاقية في AI وبناء أنظمة عادلة وشفافة.', topics: ['AI Ethics', 'Bias & Fairness', 'Explainable AI (XAI)', 'Privacy & GDPR', 'Model Interpretability', 'Responsible AI Frameworks', 'Safety Alignment', 'Red Teaming AI'] },
-          { step: 15, title: 'مشروع تخرج: بناء نظام AI كامل من البيانات للإنتاج', description: 'مشروع شامل يجمع كل المهارات: من جمع البيانات حتى نشر النموذج.', topics: ['End-to-End ML Pipeline', 'Data Collection & Labeling', 'Model Training & Evaluation', 'API Development', 'Frontend Integration', 'Deployment & Monitoring', 'Documentation', 'Portfolio Presentation'] },
+        "step": 2,
+        "title": "كورس CSS3 وتصميم واجهات الويب الاحترافية من الصفر",
+        "description": "تنسيق وتصميم صفحات الويب بألوان وخطوط وتخطيطات جذابة.",
+        "topics": [
+          "CSS3",
+          "Selectors",
+          "Box Model",
+          "Typography",
+          "Colors & Gradients",
+          "Transitions",
+          "Media Queries",
+          "CSS Variables"
         ]
       },
-
-      // ═══════════════════════════════════════════
-      // FIELD 3: Offensive Cybersecurity (Red Team)
-      // ═══════════════════════════════════════════
       {
-        id: 3,
-        title: 'الأمن السيبراني الهجومي (Red Team)',
-        description: 'تخيل إنك بتخترق أنظمة بشكل قانوني عشان تحميها! هنا هتتعلم فنون اختبار الاختراق واكتشاف الثغرات قبل ما الهاكرز يوصلوها — من اختراق الويب والشبكات لحد عمليات Red Team المتقدمة. مطلوب جداً في كل الشركات الكبرى ومرتباته من الأعلى في السوق!',
-        difficulty_level: 9,
-        difficulty_label: 'متقدم جداً',
-        icon: 'faShieldHalved',
-        color_theme: 'neonRed',
-        students: '9.7K',
-        duration: '15 شهر',
-        modules: 168,
-        tag: 'Red Team',
-        badge: 'حراس الفضاء الرقمي',
-        roadmap: [
-          { step: 1, title: 'كورس أساسيات أمن المعلومات والشبكات من الصفر', description: 'تأسيس قوي في مفاهيم الأمن السيبراني وبروتوكولات الشبكات.', topics: ['CIA Triad', 'OSI Model', 'TCP/IP Stack', 'DNS & DHCP', 'HTTP/HTTPS', 'Firewalls & WAF', 'Security Frameworks (NIST)', 'Risk Assessment'] },
-          { step: 2, title: 'إتقان Linux و Kali Linux للأمن السيبراني', description: 'احتراف بيئة Linux الأساسية لكل أمني وأدوات Kali المتخصصة.', topics: ['Linux Administration', 'Bash Scripting', 'Kali Linux Tools', 'File Permissions', 'Process Management', 'Networking Commands', 'SSH & VPN', 'System Hardening'] },
-          { step: 3, title: 'البرمجة للأمن السيبراني: Python و Bash و PowerShell', description: 'كتابة أدوات اختراق مخصصة وسكربتات أتمتة بلغات متعددة.', topics: ['Python for Hacking', 'Bash Scripting', 'PowerShell Empire', 'Socket Programming', 'API Exploitation', 'Automation Scripts', 'Reverse Shells', 'Custom Tools Development'] },
-          { step: 4, title: 'استطلاع المعلومات و OSINT من الصفر للاحتراف', description: 'جمع المعلومات عن الأهداف باستخدام تقنيات الاستخبارات مفتوحة المصدر.', topics: ['OSINT Techniques', 'Recon-ng', 'Shodan & Censys', 'Google Dorking', 'WHOIS & DNS Recon', 'Social Media Intelligence', 'Maltego', 'Metadata Analysis'] },
-          { step: 5, title: 'فحص الثغرات والأنظمة باستخدام Nmap و Nessus و Burp Suite', description: 'اكتشاف الثغرات وتقييمها بأدوات الفحص الاحترافية.', topics: ['Nmap Advanced Scanning', 'Nessus/OpenVAS', 'Burp Suite Pro', 'Vulnerability Assessment', 'CVE & CVSS', 'Nikto & Dirb', 'OWASP ZAP', 'Exploit-DB'] },
-          { step: 6, title: 'اختراق تطبيقات الويب: OWASP Top 10 من الصفر للاحتراف', description: 'اكتشاف واستغلال ثغرات الويب الأكثر شيوعاً وفقاً لـ OWASP.', topics: ['SQL Injection', 'XSS (Reflected/Stored)', 'CSRF Attacks', 'SSRF Exploitation', 'File Upload Bypass', 'IDOR & Auth Bypass', 'Command Injection', 'JWT Attacks'] },
-          { step: 7, title: 'اختراق الشبكات و Active Directory من الصفر للاحتراف', description: 'اختراق الشبكات الداخلية والسيطرة على بيئات Active Directory.', topics: ['Network Pentesting', 'Active Directory Attacks', 'Kerberos Exploitation', 'LDAP Enumeration', 'BloodHound', 'Lateral Movement', 'Pass-the-Hash', 'GPO Abuse'] },
-          { step: 8, title: 'الهندسة العكسية وتحليل البرمجيات الخبيثة', description: 'فهم البرمجيات من الداخل وتحليل الفيروسات والبرمجيات الخبيثة.', topics: ['Reverse Engineering', 'Ghidra & IDA Pro', 'Assembly x86/x64', 'Malware Analysis', 'Sandboxing', 'Packing & Unpacking', 'Dynamic Analysis', 'YARA Rules'] },
-          { step: 9, title: 'اختراق التطبيقات المحمولة و APIs الأمنية', description: 'اختبار أمان تطبيقات iOS و Android و الـ APIs الخلفية.', topics: ['Android Pentesting', 'iOS Security', 'APK Reverse Engineering', 'API Security Testing', 'Frida & Objection', 'SSL Pinning Bypass', 'JWT Manipulation', 'Mobile OWASP'] },
-          { step: 10, title: 'تقنيات ما بعد الاختراق و Privilege Escalation', description: 'السيطرة على الأنظمة بعد الاختراق ورفع الصلاحيات.', topics: ['Linux PrivEsc', 'Windows PrivEsc', 'Persistence Mechanisms', 'Pivoting & Tunneling', 'Data Exfiltration', 'Log Evasion', 'Meterpreter', 'Living off the Land'] },
-          { step: 11, title: 'اختبار الاختراق السحابي: AWS و Azure و GCP', description: 'اكتشاف ثغرات البنية التحتية السحابية والخدمات المدارة.', topics: ['AWS Pentesting', 'Azure Security', 'S3 Bucket Misconfig', 'IAM Exploitation', 'Cloud Metadata', 'Serverless Attacks', 'CloudTrail Evasion', 'Container Escape'] },
-          { step: 12, title: 'Red Team Operations و C2 Frameworks المتقدمة', description: 'تنفيذ عمليات Red Team متقدمة باستخدام أطر التحكم والقيادة.', topics: ['Cobalt Strike', 'Sliver C2', 'Mythic Framework', 'C2 Infrastructure', 'Phishing Campaigns', 'Social Engineering', 'OPSEC Considerations', 'Red Team Playbooks'] },
-          { step: 13, title: 'كتابة التقارير الأمنية وإدارة الثغرات الاحترافية', description: 'توثيق النتائج بشكل احترافي وإدارة عمليات المعالجة.', topics: ['Pentest Reporting', 'Executive Summaries', 'Risk Scoring', 'Remediation Plans', 'Vulnerability Management', 'JIRA Integration', 'Compliance Mapping', 'Client Communication'] },
-          { step: 14, title: 'الشهادات المهنية: CEH و OSCP و eJPT', description: 'الاستعداد للشهادات الدولية الأكثر طلباً في أمن المعلومات.', topics: ['CEH Preparation', 'OSCP Lab Practice', 'eJPT Exam Prep', 'TryHackMe & HackTheBox', 'CTF Competitions', 'Practical Labs', 'Study Strategies', 'Career Paths'] },
-          { step: 15, title: 'مشروع اختبار اختراق كامل: من الاستطلاع للتقرير النهائي', description: 'مشروع تخرج شامل: اختبار اختراق كامل لبيئة حقيقية من الصفر.', topics: ['Full Pentest Engagement', 'Scope Definition', 'Recon & Enumeration', 'Exploitation & Post-Exploitation', 'Privilege Escalation', 'Pivoting', 'Report Writing', 'Presentation to Client'] },
+        "step": 3,
+        "title": "كورس JavaScript ES6+ وبرمجة تفاعل واجهات الويب",
+        "description": "إضافة تفاعل حقيقي لصفحاتك والتعامل مع الـ DOM.",
+        "topics": [
+          "JavaScript ES6+",
+          "DOM Manipulation",
+          "Event Handling",
+          "Async/Await",
+          "Promises",
+          "Modules",
+          "Destructuring",
+          "Arrow Functions"
         ]
       },
-
-      // ═══════════════════════════════════════════
-      // FIELD 4: Mobile App Development
-      // ═══════════════════════════════════════════
       {
-        id: 4,
-        title: 'تطوير تطبيقات الموبايل',
-        description: 'كلنا بنستخدم تطبيقات الموبايل يومياً، طيب ليه ما تبنيش تطبيقك أنت؟ هنا هتتعلم تبني تطبيقات iOS و Android بأحدث التقنيات Flutter و React Native — من تصميم الواجهات الجذابة لحد النشر على المتاجر. سوق التطبيقات مليار دولار وفرص العمل بتزيد كل يوم!',
-        difficulty_level: 6,
-        difficulty_label: 'متوسط-متقدم',
-        icon: 'faMobileScreen',
-        color_theme: 'neonOrange',
-        students: '11.8K',
-        duration: '12 شهر',
-        modules: 150,
-        tag: 'Mobile',
-        badge: 'مستقبل التقنية',
-        roadmap: [
-          { step: 1, title: 'كورس أساسيات تطوير تطبيقات الموبايل للمبتدئين', description: 'فهم بيئات تطوير الموبايل والفرق بين المنصات والأنظمة المختلفة.', topics: ['Mobile Landscape', 'iOS vs Android', 'Native vs Cross-platform', 'App Lifecycle', 'Mobile UI Principles', 'App Store Guidelines', 'Mobile Architecture', 'Development Setup'] },
-          { step: 2, title: 'دورة لغة Dart من الصفر للاحتراف لتطوير Flutter', description: 'إتقان لغة Dart بالكامل كأساس لبناء تطبيقات Flutter احترافية.', topics: ['Dart Syntax', 'OOP in Dart', 'Async/Await & Futures', 'Collections & Generics', 'Mixins & Extensions', 'Null Safety', 'Streams', 'Dart DevTools'] },
-          { step: 3, title: 'Flutter الأساسي: Widgets و Layouts و Navigation', description: 'بناء واجهات Flutter بالـ Widgets الأساسية والتخطيطات والتوجيه.', topics: ['Flutter Widgets', 'StatelessWidget', 'StatefulWidget', 'Column & Row', 'Container & Padding', 'Navigator & Routes', 'ListView & GridView', 'ThemeData & Styling'] },
-          { step: 4, title: 'إدارة الحالة في Flutter: Provider و Riverpod و Bloc', description: 'إتقان أنماط إدارة الحالة المتقدمة في Flutter بطرق احترافية.', topics: ['Provider', 'Riverpod 2.0', 'Bloc & Cubit', 'GetX', 'State Management Patterns', 'Reactive Programming', 'Dependency Injection', 'Code Generation (Freezed)'] },
-          { step: 5, title: 'دورة React Native من الصفر حتى نشر التطبيق', description: 'بناء تطبيقات iOS و Android مع React Native و Expo.', topics: ['React Native Core', 'Expo CLI & Workflow', 'React Navigation', 'Native Components', 'StyleSheet & Flexbox', 'Platform-specific Code', 'React Native Reanimated', 'React Native Paper'] },
-          { step: 6, title: 'تصميم UI/UX للموبايل: Material 3 و Cupertino', description: 'تصميم واجهات جذابة متوافقة مع معايير التصميم الحديثة.', topics: ['Material Design 3', 'Cupertino (iOS)', 'Figma for Mobile', 'Design Systems', 'Dark Mode & Theming', 'Responsive Layouts', 'Accessibility', 'Motion Design'] },
-          { step: 7, title: 'التكامل مع REST APIs و GraphQL للموبايل', description: 'ربط التطبيقات بالـ APIs ومعالجة البيانات وتخزينها المؤقت.', topics: ['Dio & http Package', 'GraphQL (graphql_flutter)', 'Retrofit & Chopper', 'API Error Handling', 'Token Refresh', 'Offline-first', 'Data Caching', 'WebSocket on Mobile'] },
-          { step: 8, title: 'Firebase و الخدمات السحابية لتطبيقات الموبايل', description: 'ربط التطبيقات بـ Firebase للمصادقة وقواعد البيانات والإشعارات.', topics: ['Firebase Auth', 'Cloud Firestore', 'Push Notifications (FCM)', 'Firebase Analytics', 'Crashlytics', 'Cloud Functions', 'Firebase Storage', 'Remote Config'] },
-          { step: 9, title: 'التخزين المحلي و SQLite و Hive للموبايل', description: 'إدارة التخزين المحلي والبيانات غير المتصلة بكفاءة.', topics: ['SQLite & sqflite', 'Hive & Isar', 'SharedPreferences', 'Secure Storage', 'Drift ORM', 'Data Sync Strategies', 'Background Tasks', 'WorkManager'] },
-          { step: 10, title: 'Animations و Custom Paint في Flutter', description: 'بناء حركات سلسة ومؤثرات بصرية متقدمة وتخصيص الرسم.', topics: ['Implicit Animations', 'Explicit Animations', 'AnimationController', 'Custom Paint', 'ShaderMask', 'Lottie Animations', 'Hero Transitions', 'Rive Animations'] },
-          { step: 11, title: 'الإشعارات والخدمات الخلفية و深度融合 النظام', description: 'تكامل عميق مع نظام التشغيل: إشعارات وخدمات خلفية وأذونات.', topics: ['Local & Push Notifications', 'Background Services', 'Location Services', 'Camera & Gallery', 'Permissions Handling', 'Biometric Auth', 'Deep Linking', 'App Links'] },
-          { step: 12, title: 'اختبار تطبيقات الموبايل: Unit و Widget و Integration', description: 'كتابة اختبارات شاملة لضمان جودة التطبيقات.', topics: ['Unit Testing', 'Widget Testing', 'Integration Testing', 'Golden Tests', 'Mocking & Fakes', 'CI/CD Testing', 'Test Coverage', 'Patrol Framework'] },
-          { step: 13, title: 'دورة النشر على App Store و Google Play والتحديثات', description: 'تجهيز ونشر التطبيقات على المتاجر وإدارة التحديثات.', topics: ['App Store Connect', 'Google Play Console', 'App Signing & Certificates', 'Screenshots & ASO', 'Review Guidelines', 'OTA Updates (CodePush)', 'Release Management', 'Versioning Strategy'] },
-          { step: 14, title: 'تحسين الأداء و Security لتطبيقات الموبايل', description: 'تحسين سرعة التطبيق وتأمينه ضد محاولات الاختراق والهندسة العكسية.', topics: ['Performance Profiling', 'Memory Optimization', 'App Size Reduction', 'Obfuscation & ProGuard', 'SSL Pinning', 'Root/Jailbreak Detection', 'Secure Storage', 'Code Signing'] },
-          { step: 15, title: 'مشروع تخرج: تطبيق موبايل كامل من الفكرة للنشر', description: 'مشروع شامل من الفكرة حتى النشر على المتاجر مع CI/CD.', topics: ['App Architecture', 'Feature Prioritization', 'CI/CD (Fastlane/EAS)', 'Automated Testing', 'Performance Profiling', 'User Feedback Loop', 'Monetization', 'App Launch Strategy'] },
+        "step": 4,
+        "title": "كورس CSS المتقدم Flexbox و Grid و Tailwind CSS",
+        "description": "بناء تخطيطات معقدة ومتجاوبة مع Tailwind CSS.",
+        "topics": [
+          "Flexbox",
+          "CSS Grid",
+          "Tailwind CSS",
+          "Responsive Design",
+          "CSS Custom Properties",
+          "Container Queries",
+          "Subgrid",
+          "Logical Properties"
         ]
       },
-    ]; // end fieldsData
+      {
+        "step": 5,
+        "title": "كورس React.js وبناء واجهات مستخدم تفاعلية حديثة",
+        "description": "بناء واجهات مكونة وقابلة لإعادة الاستخدام مع React.js.",
+        "topics": [
+          "React.js",
+          "JSX",
+          "Components",
+          "Props & State",
+          "Hooks",
+          "Context API",
+          "React Router",
+          "Lifecycle"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس Next.js و TypeScript لتطبيقات الويب الحديثة SSR",
+        "description": "تطبيقات SSR و SSG مع Next.js App Router و TypeScript.",
+        "topics": [
+          "Next.js",
+          "TypeScript",
+          "SSR & SSG",
+          "API Routes",
+          "App Router",
+          "Type Safety",
+          "ISR",
+          "Middleware"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس إدارة الحالة في React باستخدام Redux و Zustand",
+        "description": "إدارة حالة التطبيقات المعقدة باستخدام Redux Toolkit و Zustand.",
+        "topics": [
+          "Redux Toolkit",
+          "Zustand",
+          "Global State",
+          "Actions & Reducers",
+          "Selectors",
+          "Middleware",
+          "Store Config",
+          "State Persistence"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس اختبار تطبيقات الويب باستخدام Jest و Playwright",
+        "description": "كتابة اختبارات شاملة لتطبيقاتك لضمان الجودة.",
+        "topics": [
+          "Jest",
+          "Playwright",
+          "Unit Testing",
+          "Integration Testing",
+          "E2E Testing",
+          "Test Coverage",
+          "Mocking",
+          "CI Testing"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس تحسين أداء وسرعة تطبيقات الويب الأمامية",
+        "description": "تقنيات تسريع التطبيقات وتحسين تجربة المستخدم.",
+        "topics": [
+          "Code Splitting",
+          "Lazy Loading",
+          "Lighthouse",
+          "Bundle Optimization",
+          "Tree Shaking",
+          "Image Optimization",
+          "Caching",
+          "Core Web Vitals"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس إمكانية الوصول Accessibility لبناء مواقع لكل المستخدمين",
+        "description": "بناء واجهات يستخدمها الجميع تطبيقاً لمعايير WCAG.",
+        "topics": [
+          "WCAG 2.1",
+          "ARIA Attributes",
+          "Screen Readers",
+          "Keyboard Navigation",
+          "Color Contrast",
+          "Focus Management",
+          "Semantic HTML",
+          "Accessible Forms"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس بناء تطبيقات الويب التقدمية PWA من الصفر",
+        "description": "تحويل الموقع لتطبيق PWA يشتغل بدون إنترنت.",
+        "topics": [
+          "Service Workers",
+          "Web Manifest",
+          "Offline Support",
+          "Push Notifications",
+          "Cache API",
+          "Background Sync",
+          "Install Prompt",
+          "App Shell"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس مكتبات الأنيميشن Framer Motion و GSAP",
+        "description": "إضافة حركات وانيميشنات احترافية لواجهاتك.",
+        "topics": [
+          "Framer Motion",
+          "GSAP",
+          "CSS Animations",
+          "Intersection Observer",
+          "Scroll Animations",
+          "Page Transitions",
+          "Lottie",
+          "Spring Physics"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس بناء Design Systems ومكتبات مكونات قابلة لإعادة الاستخدام",
+        "description": "بناء نظام تصميم متكامل ومكتبة مكونات موحدة.",
+        "topics": [
+          "Storybook",
+          "Design Tokens",
+          "Component Library",
+          "Style Dictionary",
+          "Theme System",
+          "Documentation",
+          "Chromatic",
+          "Versioning"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس سير عمل Git والتعاون الجماعي في مشاريع الويب",
+        "description": "إدارة الكود والتعاون مع فريقك باستخدام Git و GitHub.",
+        "topics": [
+          "Git",
+          "GitHub",
+          "Branching Strategies",
+          "Pull Requests",
+          "Code Review",
+          "Git Flow",
+          "Conventional Commits",
+          "Merge Resolution"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس بناء بورتفوليو احترافي ونشر مشروعك على Vercel",
+        "description": "بناء معرض أعمالك الشخصي ونشر مشروعك التخرج.",
+        "topics": [
+          "Vercel",
+          "Netlify",
+          "Portfolio Design",
+          "Project Showcase",
+          "Domain Setup",
+          "SEO Optimization",
+          "Resume Building",
+          "Interview Prep"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "تطوير خلفيات الويب",
+    "icon": "faServer",
+    "color_theme": "neonPurple",
+    "tag": "Back-end",
+    "badge": "عمود التطبيقات",
+    "description": "كل تطبيق أو موقع وراه سيرفر قوي بيشغل كل الحاجات في الخلفية! هنا هتتعلم تبني خوادم و APIs آمنة وسريعة — من Node.js و Python لحد إدارة قواعد البيانات والـ Microservices، وتبقى Back-end Developer اللي أي تطبيق مش هيشتغل من غيره!",
+    "difficulty_level": 6,
+    "difficulty_label": "متوسط-متقدم",
+    "students": "11.2K",
+    "duration": "12 شهر",
+    "modules": 155,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس Node.js و Express.js لبناء خوادم الويب من الصفر",
+        "description": "بناء سيرفرات ويب سريعة باستخدام Node.js و Express.js.",
+        "topics": [
+          "Node.js",
+          "Express.js",
+          "REST Basics",
+          "Middleware",
+          "Routing",
+          "HTTP Methods",
+          "Error Handling",
+          "NPM"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس Python و Django لبناء تطبيقات الويب الخلفية",
+        "description": "بناء تطبيقات ويب قوية مع Django REST Framework.",
+        "topics": [
+          "Python",
+          "Django",
+          "Django ORM",
+          "Django REST Framework",
+          "Admin Panel",
+          "Views & URLs",
+          "Templates",
+          "Authentication"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس قواعد البيانات PostgreSQL و MongoDB للمرحلة الخلفية",
+        "description": "التعامل مع قواعد البيانات العلائقية وغير العلائقية.",
+        "topics": [
+          "PostgreSQL",
+          "MongoDB",
+          "SQL Queries",
+          "NoSQL Design",
+          "Indexing",
+          "Relationships",
+          "Mongoose",
+          "Prisma ORM"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس تصميم وبناء REST APIs احترافية وقابلة للتوسع",
+        "description": "بناء واجهات برمجية RESTful باحترافية.",
+        "topics": [
+          "REST Architecture",
+          "Resource Naming",
+          "Status Codes",
+          "Pagination",
+          "Filtering & Sorting",
+          "Rate Limiting",
+          "Versioning",
+          "HATEOAS"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس المصادقة والأمان باستخدام JWT و OAuth2",
+        "description": "بناء أنظمة مصادقة آمنة وتأمين الـ APIs.",
+        "topics": [
+          "JWT",
+          "OAuth2",
+          "Refresh Tokens",
+          "Session Management",
+          "Password Hashing",
+          "CORS",
+          "CSRF Protection",
+          "Role-Based Access"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس GraphQL و Apollo Server لبناء APIs مرنة",
+        "description": "بناء واجهات برمجية مرنة باستخدام GraphQL.",
+        "topics": [
+          "GraphQL",
+          "Apollo Server",
+          "Schema Design",
+          "Resolvers",
+          "Queries & Mutations",
+          "Subscriptions",
+          "TypeScript",
+          "DataLoader"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس التخزين المؤقت Caching باستخدام Redis",
+        "description": "استخدام Redis لتسريع الاستجابات وتقليل الضغط.",
+        "topics": [
+          "Redis",
+          "In-Memory Cache",
+          "Cache Strategies",
+          "TTL Management",
+          "Pub/Sub",
+          "Session Store",
+          "Rate Limiting",
+          "Cache Invalidation"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس بناء Microservices باستخدام RabbitMQ",
+        "description": "تقسيم التطبيق لخدمات صغيرة تتواصل عبر الرسائل.",
+        "topics": [
+          "Microservices",
+          "RabbitMQ",
+          "Event-Driven",
+          "Service Discovery",
+          "Circuit Breaker",
+          "Saga Pattern",
+          "API Gateway",
+          "Inter-Service Comm"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس أمان الـ APIs وحماية التطبيقات من الهجمات",
+        "description": "تأمين الـ APIs وتطبيق أفضل ممارسات الأمان.",
+        "topics": [
+          "Input Validation",
+          "SQL Injection Prevention",
+          "XSS Prevention",
+          "OWASP API Security",
+          "Encryption",
+          "Helmet.js",
+          "CSP",
+          "Security Headers"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس طوابير الرسائل ومعالجة المهام في الخلفية",
+        "description": "معالجة المهام الثقيلة في الخلفية.",
+        "topics": [
+          "Bull Queue",
+          "Celery",
+          "Background Jobs",
+          "Task Scheduling",
+          "Dead Letter Queue",
+          "Retry Logic",
+          "Job Priorities",
+          "Worker Threads"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس رفع الملفات وتخزينها باستخدام AWS S3",
+        "description": "بناء نظام رفع وتخزين ملفات آمن وسريع.",
+        "topics": [
+          "AWS S3",
+          "Multer",
+          "Cloud Storage",
+          "Image Processing",
+          "Presigned URLs",
+          "CDN Integration",
+          "File Validation",
+          "Multipart Upload"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس المراقبة والتسجيل Logging للسيرفرات",
+        "description": "مراقبة أداء السيرفرات وتسجيل الأخطاء والأحداث.",
+        "topics": [
+          "Winston",
+          "ELK Stack",
+          "Prometheus",
+          "Grafana",
+          "Health Checks",
+          "Alerting",
+          "Distributed Tracing",
+          "OpenTelemetry"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس Docker وحاويات التطبيقات لعزل البيئات",
+        "description": "حزم تطبيقك في حاويات Docker لتسهيل النشر.",
+        "topics": [
+          "Docker",
+          "Dockerfile",
+          "Docker Compose",
+          "Container Networking",
+          "Volumes",
+          "Multi-Stage Builds",
+          "Docker Hub",
+          "Orchestration"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس CI/CD والأتمتة من الكود لحد الإنتاج",
+        "description": "أتمتة عملية الاختبار والبناء والنشر.",
+        "topics": [
+          "GitHub Actions",
+          "Jenkins",
+          "Pipeline Design",
+          "Automated Testing",
+          "Build Automation",
+          "Deploy Strategies",
+          "Environment Vars",
+          "Rollback"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس نشر التطبيقات على AWS وإدارة البنية السحابية",
+        "description": "نشر التطبيق على AWS وإدارة البنية التحتية.",
+        "topics": [
+          "AWS EC2",
+          "AWS Lambda",
+          "RDS",
+          "Route 53",
+          "Load Balancing",
+          "Auto Scaling",
+          "CloudFormation",
+          "Cost Optimization"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "تطوير الويب المتكامل",
+    "icon": "faCodeBranch",
+    "color_theme": "neonGreen",
+    "tag": "Full-stack",
+    "badge": "الأكثر شمولاً",
+    "description": "هل حلمت إنك تبني موقع أو تطبيق ويب كامل لوحدك من الصفر؟ هنا هتتعلم من تصميم الواجهة الجذابة لبناء الخوادم القوية وإدارة قواعد البيانات — تبقى Full-stack Developer قادر على بناء وتطوير ونشر أي مشروع ويب كامل، وأكثر المجالات طلباً في سوق العمل الحالي!",
+    "difficulty_level": 7,
+    "difficulty_label": "متقدم",
+    "students": "18.5K",
+    "duration": "14 شهر",
+    "modules": 180,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات HTML5 و CSS3 لبناء صفحات الويب من الصفر",
+        "description": "تأسيس شامل في بنية وتنسيق صفحات الويب.",
+        "topics": [
+          "HTML5",
+          "CSS3",
+          "Semantic Tags",
+          "Box Model",
+          "Flexbox Basics",
+          "Responsive Design",
+          "Forms & Inputs",
+          "Media Elements"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس JavaScript ES6+ البرمجة الحديثة لتطبيقات الويب",
+        "description": "البرمجة بـ JavaScript النسخة الحديثة للمفاهيم الأساسية.",
+        "topics": [
+          "JavaScript ES6+",
+          "Variables & Scoping",
+          "Functions & Closures",
+          "Async Programming",
+          "DOM Manipulation",
+          "Fetch API",
+          "Error Handling",
+          "Modules"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس CSS المتقدم و Tailwind CSS لتصميم واجهات احترافية",
+        "description": "تقنيات CSS المتقدمة وواجهات سريعة مع Tailwind.",
+        "topics": [
+          "CSS Grid",
+          "Advanced Flexbox",
+          "Tailwind CSS",
+          "CSS Animations",
+          "Custom Properties",
+          "Container Queries",
+          "Responsive Patterns",
+          "Design Systems"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس React.js لبناء واجهات المستخدم التفاعلية",
+        "description": "بناء واجهات مستخدم مكونة وتفاعلية باستخدام React.js.",
+        "topics": [
+          "React.js",
+          "JSX Syntax",
+          "Component Architecture",
+          "Hooks",
+          "State Management",
+          "Event Handling",
+          "React Router",
+          "Context API"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس Next.js و TypeScript لتطبيقات الويب المتكاملة",
+        "description": "تطبيقات ويب كاملة ومحسنة مع Next.js و TypeScript.",
+        "topics": [
+          "Next.js",
+          "TypeScript",
+          "Server-Side Rendering",
+          "Static Generation",
+          "API Routes",
+          "App Router",
+          "Type Interfaces",
+          "SEO Optimization"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس Express.js وبناء خوادم الويب و APIs",
+        "description": "بناء خوادم ويب وواجهات برمجية RESTful.",
+        "topics": [
+          "Express.js",
+          "REST API",
+          "Middleware",
+          "Routing",
+          "Request Validation",
+          "Error Handling",
+          "File Upload",
+          "Environment Config"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس قواعد البيانات و Prisma ORM للمرحلة الخلفية",
+        "description": "التعامل مع قواعد البيانات باستخدام Prisma ORM.",
+        "topics": [
+          "Prisma ORM",
+          "PostgreSQL",
+          "MongoDB",
+          "Schema Design",
+          "Migrations",
+          "Relations",
+          "Queries",
+          "Seed Data"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس المصادقة والأمان في تطبيقات الويب المتكاملة",
+        "description": "بناء نظام مصادقة وأمان شامل من الواجهة للسيرفر.",
+        "topics": [
+          "JWT Authentication",
+          "OAuth2",
+          "NextAuth.js",
+          "Password Security",
+          "Session Management",
+          "CORS Configuration",
+          "Input Sanitization",
+          "Role-Based Access"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس إدارة الحالة المتقدمة في تطبيقات Full-stack",
+        "description": "إدارة حالة التطبيق المعقدة من الواجهة للسيرفر.",
+        "topics": [
+          "Redux Toolkit",
+          "React Query",
+          "Server State",
+          "Client State",
+          "Cache Management",
+          "Optimistic Updates",
+          "TanStack Query",
+          "State Synchronization"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس GraphQL لبناء APIs مرنة بين الواجهة والخلفية",
+        "description": "بناء واجهة برمجية مرنة باستخدام GraphQL مع Apollo.",
+        "topics": [
+          "GraphQL",
+          "Apollo Client",
+          "Apollo Server",
+          "Schema Design",
+          "Resolvers",
+          "Mutations",
+          "Subscriptions",
+          "Fragment Colocation"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس Real-time والاتصال الحي باستخدام WebSockets",
+        "description": "بناء ميزات الوقت الحقيقي مثل المحادثات والإشعارات الحية.",
+        "topics": [
+          "WebSockets",
+          "Socket.io",
+          "Real-time Chat",
+          "Live Notifications",
+          "Presence Detection",
+          "Room Management",
+          "Event Broadcasting",
+          "Reconnection Handling"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس اختبار تطبيقات الويب المتكاملة من الواجهة للخلفية",
+        "description": "كتابة اختبارات شاملة لكل أجزاء التطبيق.",
+        "topics": [
+          "Jest",
+          "React Testing Library",
+          "Supertest",
+          "Integration Testing",
+          "E2E Testing",
+          "Test Doubles",
+          "Coverage Reports",
+          "CI Integration"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس Docker و DevOps لحزم ونشر تطبيقات Full-stack",
+        "description": "حزم التطبيق في Docker وإعداد بيئة DevOps.",
+        "topics": [
+          "Docker",
+          "Docker Compose",
+          "CI/CD Pipelines",
+          "GitHub Actions",
+          "Container Registry",
+          "Nginx",
+          "SSL/TLS",
+          "Environment Management"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس AWS ونشر تطبيقات الويب المتكاملة على السحابة",
+        "description": "نشر التطبيق الكامل على AWS.",
+        "topics": [
+          "AWS EC2",
+          "AWS S3",
+          "AWS RDS",
+          "CloudFront",
+          "Load Balancer",
+          "Auto Scaling",
+          "Route 53",
+          "AWS Lambda"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج Full-stack بناء تطبيق ويب كامل من الصفر",
+        "description": "بناء تطبيق ويب كامل من الفكرة للنشر على الإنترنت.",
+        "topics": [
+          "Project Planning",
+          "System Design",
+          "Full-stack Implementation",
+          "Database Design",
+          "Deployment",
+          "Documentation",
+          "Portfolio Building",
+          "Interview Prep"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "تطوير تطبيقات الموبايل",
+    "icon": "faMobileScreen",
+    "color_theme": "neonOrange",
+    "tag": "Mobile",
+    "badge": "مستقبل التقنية",
+    "description": "كلنا بنستخدم تطبيقات الموبايل يومياً، طيب ليه ما تبنيش تطبيقك أنت؟ هنا هتتعلم تبني تطبيقات iOS و Android بأحدث التقنيات Flutter و React Native — من تصميم الواجهات الجذابة لحد النشر على المتاجر. سوق التطبيقات مليار دولار وفرص العمل بتزيد كل يوم!",
+    "difficulty_level": 6,
+    "difficulty_label": "متوسط-متقدم",
+    "students": "11.8K",
+    "duration": "12 شهر",
+    "modules": 150,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات تطوير تطبيقات الموبايل ومنصاتها",
+        "description": "أساسيات تطوير تطبيقات الموبايل والفرق بين المنصات.",
+        "topics": [
+          "Mobile Architecture",
+          "iOS vs Android",
+          "Native vs Cross-platform",
+          "App Lifecycle",
+          "UI Paradigms",
+          "Mobile UX",
+          "Platform Guidelines",
+          "Development Setup"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس لغة Dart أساسيات البرمجة لمطوري Flutter",
+        "description": "تعلم لغة Dart البرمجية من الصفر لـ Flutter.",
+        "topics": [
+          "Dart Language",
+          "Variables & Types",
+          "Functions & Closures",
+          "OOP in Dart",
+          "Collections",
+          "Async/Await",
+          "Streams",
+          "Null Safety"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس Flutter Widgets وبناء واجهات تطبيقات الموبايل",
+        "description": "بناء واجهات مستخدم جذابة باستخدام Flutter Widgets.",
+        "topics": [
+          "Flutter Widgets",
+          "StatelessWidget",
+          "StatefulWidget",
+          "Layout Widgets",
+          "ListView & GridView",
+          "Custom Widgets",
+          "Navigation",
+          "Material Design"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس إدارة الحالة في Flutter باستخدام Provider و Riverpod و Bloc",
+        "description": "إدارة حالة تطبيق Flutter بكفاءة.",
+        "topics": [
+          "Provider",
+          "Riverpod",
+          "Bloc",
+          "Cubit",
+          "State Notifier",
+          "ChangeNotifier",
+          "State Management Patterns",
+          "Reactive Programming"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس React Native لبناء تطبيقات موبايل بـ JavaScript",
+        "description": "بناء تطبيقات موبايل باستخدام React Native و JavaScript.",
+        "topics": [
+          "React Native",
+          "JSX in Mobile",
+          "Native Components",
+          "Navigation",
+          "Styling",
+          "Hooks in Mobile",
+          "Expo",
+          "Platform-Specific Code"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس تصميم UI/UX لتطبيقات الموبايل",
+        "description": "مبادئ تصميم واجهات وتجربة المستخدم للموبايل.",
+        "topics": [
+          "UI Design",
+          "UX Principles",
+          "Figma",
+          "Mobile Design Patterns",
+          "Gesture Design",
+          "Typography",
+          "Color Theory",
+          "Prototyping"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس ربط تطبيقات الموبايل بـ REST APIs و GraphQL",
+        "description": "ربط التطبيق بخوادم خارجية باستخدام REST و GraphQL.",
+        "topics": [
+          "REST API Integration",
+          "GraphQL Client",
+          "Dio & http",
+          "Apollo Client",
+          "Error Handling",
+          "Request Interceptors",
+          "Token Management",
+          "Data Parsing"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس Firebase لبناء خلفية تطبيقات الموبايل بدون سيرفر",
+        "description": "استخدام Firebase كخلفية للتطبيق.",
+        "topics": [
+          "Firebase Auth",
+          "Cloud Firestore",
+          "Firebase Storage",
+          "Firebase Functions",
+          "Firebase Analytics",
+          "Firebase Remote Config",
+          "Firebase Crashlytics",
+          "Firebase Rules"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس التخزين المحلي في تطبيقات الموبايل",
+        "description": "تخزين البيانات محلياً على الجهاز.",
+        "topics": [
+          "SharedPreferences",
+          "SQLite",
+          "Hive",
+          "Secure Storage",
+          "Caching Strategies",
+          "Offline-First",
+          "Data Synchronization",
+          "Isar Database"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس الأنيميشن والحركات في تطبيقات الموبايل",
+        "description": "إضافة حركات وانيميشنات سلسة وجذابة للتطبيق.",
+        "topics": [
+          "Implicit Animations",
+          "Explicit Animations",
+          "Hero Transitions",
+          "Lottie Animations",
+          "Rive",
+          "AnimatedBuilder",
+          "Physics Simulations",
+          "Staggered Animations"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس الإشعارات والخدمات الخلفية في تطبيقات الموبايل",
+        "description": "بناء نظام إشعارات وخدمات تعمل في الخلفية.",
+        "topics": [
+          "Push Notifications",
+          "FCM",
+          "Local Notifications",
+          "Background Services",
+          "WorkManager",
+          "Geofencing",
+          "Deep Linking",
+          "In-App Messaging"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس اختبار تطبيقات الموبايل وضمان جودتها",
+        "description": "كتابة اختبارات شاملة لتطبيقك.",
+        "topics": [
+          "Unit Testing",
+          "Widget Testing",
+          "Integration Testing",
+          "Mocking",
+          "TDD",
+          "Golden Tests",
+          "Code Coverage",
+          "CI Testing"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس نشر التطبيقات على App Store و Google Play",
+        "description": "نشر التطبيق على متجري التطبيقات الرئيسيين.",
+        "topics": [
+          "App Store Connect",
+          "Google Play Console",
+          "App Signing",
+          "Store Listing",
+          "Screenshots & Previews",
+          "Review Guidelines",
+          "Release Management",
+          "App Optimization"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس تحسين أداء وأمان تطبيقات الموبايل",
+        "description": "تحسين سرعة التطبيق وتأمينه من الاختراق.",
+        "topics": [
+          "Performance Profiling",
+          "Memory Optimization",
+          "Code Obfuscation",
+          "Secure Storage",
+          "Certificate Pinning",
+          "Jailbreak Detection",
+          "Network Security",
+          "App Size Optimization"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج بناء تطبيق موبايل كامل من الفكرة للنشر",
+        "description": "بناء تطبيق موبايل كامل من الفكرة للنشر على المتاجر.",
+        "topics": [
+          "Project Planning",
+          "App Architecture",
+          "Full Implementation",
+          "Backend Integration",
+          "Testing & QA",
+          "Store Submission",
+          "Portfolio Building",
+          "Career Launch"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "الذكاء الاصطناعي وتعلم الآلة",
+    "icon": "faBrain",
+    "color_theme": "neonPink",
+    "tag": "AI/ML",
+    "badge": "ثورة التقنية",
+    "description": "الذكاء الاصطناعي هو المستقبل، وهنا هتتعلم تبني نماذج بتشبه ChatGPT وتطبيقات بتشوف وتفهم الصور والنصوص — من تحليل البيانات وبناء الشبكات العصبية لحد نشر النماذج في الإنتاج. سوق العمل محتاج مهندسين AI بشكل مسبق، وهتبقى واخد نصيبك!",
+    "difficulty_level": 8,
+    "difficulty_label": "متقدم",
+    "students": "14.2K",
+    "duration": "16 شهر",
+    "modules": 195,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس Python للذكاء الاصطناعي وتعلم الآلة من الصفر",
+        "description": "أساسيات Python والمكتبات الأساسية للذكاء الاصطناعي.",
+        "topics": [
+          "Python 3",
+          "NumPy Basics",
+          "Pandas Basics",
+          "Jupyter Notebooks",
+          "Virtual Environments",
+          "File I/O",
+          "OOP in Python",
+          "Python Libraries"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس الرياضيات والإحصاء للذكاء الاصطناعي",
+        "description": "الأسس الرياضية والإحصائية لخوارزميات الذكاء الاصطناعي.",
+        "topics": [
+          "Linear Algebra",
+          "Calculus",
+          "Probability Theory",
+          "Statistics",
+          "Matrix Operations",
+          "Gradient Descent",
+          "Distributions",
+          "Optimization"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس تحليل البيانات باستخدام NumPy و Pandas و Matplotlib",
+        "description": "تحميل وتنظيف وتحليل البيانات وعرضها بيانياً.",
+        "topics": [
+          "NumPy",
+          "Pandas",
+          "Matplotlib",
+          "Data Cleaning",
+          "Exploratory Analysis",
+          "Data Transformation",
+          "Feature Engineering",
+          "Data Pipelines"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس تعلم الآلة باستخدام Scikit-learn من الصفر",
+        "description": "أهم خوارزميات تعلم الآلة وتطبيقها عملياً.",
+        "topics": [
+          "Scikit-learn",
+          "Supervised Learning",
+          "Unsupervised Learning",
+          "Classification",
+          "Regression",
+          "Clustering",
+          "Model Evaluation",
+          "Cross-Validation"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس التعلم العميق Deep Learning باستخدام TensorFlow و Keras",
+        "description": "بناء شبكات عصبية اصطناعية وتدريبها.",
+        "topics": [
+          "TensorFlow",
+          "Keras",
+          "Neural Networks",
+          "Backpropagation",
+          "Activation Functions",
+          "Loss Functions",
+          "Optimizers",
+          "Regularization"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس الشبكات العصبية المتقدمة CNN و RNN و Transformers",
+        "description": "بناء شبكات عصبية متخصصة للصور والتسلسلات.",
+        "topics": [
+          "CNN",
+          "RNN",
+          "LSTM",
+          "Transformers",
+          "Attention Mechanism",
+          "ResNet",
+          "BERT Architecture",
+          "Encoder-Decoder"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس معالجة اللغات الطبيعية NLP باستخدام Hugging Face",
+        "description": "معالجة وتحليل النصوص وبناء نماذج فهم اللغة.",
+        "topics": [
+          "Hugging Face",
+          "Transformers",
+          "Tokenization",
+          "Text Classification",
+          "Named Entity Recognition",
+          "Sentiment Analysis",
+          "Word Embeddings",
+          "Pipeline API"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس الرؤية الحاسوبية Computer Vision باستخدام OpenCV و YOLO",
+        "description": "بناء تطبيقات بتشوف وتفهم الصور والفيديو.",
+        "topics": [
+          "OpenCV",
+          "YOLO",
+          "Object Detection",
+          "Image Segmentation",
+          "Face Detection",
+          "Image Processing",
+          "Video Analysis",
+          "Transfer Learning"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس Transfer Learning و Fine-tuning لنماذج الذكاء الاصطناعي",
+        "description": "استخدام النماذج المسبقة التدريب وضبطها على بياناتك.",
+        "topics": [
+          "Pre-trained Models",
+          "Fine-tuning",
+          "Feature Extraction",
+          "Domain Adaptation",
+          "LoRA",
+          "PEFT",
+          "Model Compression",
+          "Knowledge Distillation"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس MLOps ونشر نماذج الذكاء الاصطناعي في الإنتاج",
+        "description": "نشر النماذج في بيئة الإنتاج وإدارة دورة حياتها.",
+        "topics": [
+          "MLflow",
+          "Docker for ML",
+          "FastAPI",
+          "Model Serving",
+          "A/B Testing",
+          "Model Monitoring",
+          "Pipeline Automation",
+          "Kubernetes for ML"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس التعلم المعزز Reinforcement Learning وبناء وكلاء أذكياء",
+        "description": "بناء وكلاء أذكياء بتتعلم من التجربة والخطأ.",
+        "topics": [
+          "Reinforcement Learning",
+          "Q-Learning",
+          "Deep Q-Networks",
+          "Policy Gradient",
+          "OpenAI Gym",
+          "Reward Functions",
+          "Exploration vs Exploitation",
+          "Multi-Agent Systems"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس الذكاء الاصطناعي التوليدي GANs و Diffusion Models",
+        "description": "بناء نماذج بتولد صور ونصوص جديدة.",
+        "topics": [
+          "GANs",
+          "Diffusion Models",
+          "Stable Diffusion",
+          "VAE",
+          "StyleGAN",
+          "Latent Space",
+          "Image Generation",
+          "Text-to-Image"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس تطبيقات النماذج اللغوية الكبيرة LLM باستخدام LangChain و RAG",
+        "description": "بناء تطبيقات ذكية باستخدام النماذج اللغوية الكبيرة.",
+        "topics": [
+          "LangChain",
+          "RAG",
+          "Vector Databases",
+          "Prompt Engineering",
+          "ChromaDB",
+          "Chain of Thought",
+          "Agent Frameworks",
+          "Embedding Models"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس الذكاء الاصطناعي المسؤول والأخلاقيات",
+        "description": "مبادئ الذكاء الاصطناعي المسؤول والأنظمة العادلة.",
+        "topics": [
+          "AI Ethics",
+          "Bias Detection",
+          "Fairness Metrics",
+          "Explainable AI",
+          "Model Interpretability",
+          "Privacy Preservation",
+          "Safety Standards",
+          "Regulatory Compliance"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج بناء نظام ذكاء اصطناعي كامل",
+        "description": "بناء مشروع ذكاء اصطناعي كامل من جمع البيانات للنشر.",
+        "topics": [
+          "End-to-End ML",
+          "Problem Framing",
+          "Data Pipeline",
+          "Model Development",
+          "Evaluation & Validation",
+          "Deployment",
+          "Documentation",
+          "Portfolio Presentation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "علم البيانات وتحليلها",
+    "icon": "faChartLine",
+    "color_theme": "neonYellow",
+    "tag": "Data Science",
+    "badge": "قرارات بالبيانات",
+    "description": "البيانات هي النفط الجديد! هنا هتتعلم تحول البيانات الخام لرؤى وقرارات بتأثر على ملايين — من Python و SQL لحد بناء Dashboards وتطبيق Machine Learning. كل شركة محتاجة Data Scientist، وهتبقى قادر تحل مشاكل حقيقية بالأرقام!",
+    "difficulty_level": 6,
+    "difficulty_label": "متوسط-متقدم",
+    "students": "9.3K",
+    "duration": "12 شهر",
+    "modules": 145,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس Python لعلم البيانات وتحليلها من الصفر",
+        "description": "أساسيات Python والمكتبات الأساسية لعلم البيانات.",
+        "topics": [
+          "Python 3",
+          "NumPy",
+          "Pandas",
+          "Jupyter Lab",
+          "Data Types",
+          "Control Flow",
+          "Functions",
+          "File Handling"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس الإحصاء والاحتمالات لعلم البيانات",
+        "description": "المفاهيم الإحصائية والاحتمالية الأساسية.",
+        "topics": [
+          "Descriptive Statistics",
+          "Probability",
+          "Bayes Theorem",
+          "Hypothesis Testing",
+          "P-Value",
+          "Confidence Intervals",
+          "Correlation",
+          "Regression Basics"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس معالجة البيانات باستخدام Pandas و NumPy",
+        "description": "تنظيف ومعالجة وتحويل البيانات الخام.",
+        "topics": [
+          "Pandas",
+          "NumPy",
+          "Data Cleaning",
+          "Missing Values",
+          "Data Merging",
+          "GroupBy Operations",
+          "Pivot Tables",
+          "Time Series"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس تصور البيانات باستخدام Matplotlib و Seaborn و Plotly",
+        "description": "إنشاء رسوم بيانية احترافية وتفاعلية.",
+        "topics": [
+          "Matplotlib",
+          "Seaborn",
+          "Plotly",
+          "Bar Charts",
+          "Scatter Plots",
+          "Heatmaps",
+          "Interactive Dashboards",
+          "Storytelling with Charts"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس SQL المتقدم لتحليل قواعد البيانات",
+        "description": "كتابة استعلامات SQL متقدمة لاستخراج وتحليل البيانات.",
+        "topics": [
+          "SQL Advanced",
+          "JOINs",
+          "Window Functions",
+          "CTEs",
+          "Subqueries",
+          "Aggregate Functions",
+          "Query Optimization",
+          "Database Design"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس Excel و Google Sheets الاحترافي لتحليل البيانات",
+        "description": "استخدام Excel و Google Sheets لتحليل البيانات.",
+        "topics": [
+          "Excel Advanced",
+          "Google Sheets",
+          "Pivot Tables",
+          "VLOOKUP & XLOOKUP",
+          "Conditional Formatting",
+          "Charts & Sparklines",
+          "Macros",
+          "Google Apps Script"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس أساسيات تعلم الآلة لعلماء البيانات",
+        "description": "أهم خوارزميات تعلم الآلة وتطبيقها على بيانات حقيقية.",
+        "topics": [
+          "Scikit-learn",
+          "Linear Regression",
+          "Logistic Regression",
+          "Decision Trees",
+          "Random Forest",
+          "Clustering",
+          "Feature Selection",
+          "Model Validation"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس اختبارات A/B واتخاذ القرارات المبنية على البيانات",
+        "description": "تصميم وتحليل اختبارات A/B لاتخاذ قرارات مبنية على البيانات.",
+        "topics": [
+          "A/B Testing",
+          "Sample Size Calculation",
+          "Statistical Significance",
+          "Control Groups",
+          "Experiment Design",
+          "Metric Definition",
+          "Result Interpretation",
+          "Sequential Testing"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس Power BI لبناء لوحات معلومات تفاعلية",
+        "description": "بناء لوحات معلومات تفاعلية باستخدام Power BI.",
+        "topics": [
+          "Power BI",
+          "DAX",
+          "Power Query",
+          "Data Modeling",
+          "Visualizations",
+          "Dashboards",
+          "Row-Level Security",
+          "Report Publishing"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس Tableau لتصور البيانات وبناء تقارير احترافية",
+        "description": "إنشاء تصورات بيانات متقدمة وتقارير تفاعلية.",
+        "topics": [
+          "Tableau",
+          "Calculated Fields",
+          "LOD Expressions",
+          "Dashboard Design",
+          "Story Points",
+          "Parameters",
+          "Data Blending",
+          "Tableau Prep"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس سرد القصص بالبيانات Data Storytelling",
+        "description": "توصيل رؤى البيانات بطريقة قصصية مؤثرة.",
+        "topics": [
+          "Data Storytelling",
+          "Narrative Structure",
+          "Visual Hierarchy",
+          "Audience Analysis",
+          "Annotation",
+          "Context Setting",
+          "Actionable Insights",
+          "Presentation Skills"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس البيانات الضخمة Big Data باستخدام Apache Spark",
+        "description": "معالجة البيانات الضخمة باستخدام Apache Spark.",
+        "topics": [
+          "Apache Spark",
+          "PySpark",
+          "RDDs",
+          "DataFrames",
+          "Spark SQL",
+          "MLlib",
+          "Distributed Computing",
+          "Cluster Management"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس بناء خطوط أنابيب البيانات ETL Pipelines",
+        "description": "بناء خطوط أنابيب بيانات ETL بشكل آلي وموثوق.",
+        "topics": [
+          "ETL Design",
+          "Apache Airflow",
+          "Data Extraction",
+          "Data Transformation",
+          "Data Loading",
+          "Scheduling",
+          "Error Handling",
+          "Data Quality"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس مشروع ختامي Capstone لتحليل بيانات حقيقية",
+        "description": "تطبيق كل اللي اتعلمته على مشروع حقيقي.",
+        "topics": [
+          "Project Scoping",
+          "Data Collection",
+          "EDA",
+          "Statistical Analysis",
+          "Machine Learning",
+          "Visualization",
+          "Reporting",
+          "Stakeholder Presentation"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس بناء بورتفوليو علم البيانات والتجهيز لسوق العمل",
+        "description": "بناء معرض أعمالك والتجهيز لسوق العمل.",
+        "topics": [
+          "Portfolio Development",
+          "GitHub Projects",
+          "Resume Building",
+          "Interview Prep",
+          "Case Studies",
+          "SQL Challenges",
+          "ML Interviews",
+          "Networking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "الأمن السيبراني الهجومي (Red Team)",
+    "icon": "faShieldHalved",
+    "color_theme": "neonRed",
+    "tag": "Red Team",
+    "badge": "حراس الفضاء الرقمي",
+    "description": "تخيل إنك بتخترق أنظمة بشكل قانوني عشان تحميها! هنا هتتعلم فنون اختبار الاختراق واكتشاف الثغرات قبل ما الهاكرز يوصلوها — من اختراق الويب والشبكات لحد عمليات Red Team المتقدمة. مطلوب جداً في كل الشركات الكبرى ومرتباته من الأعلى في السوق!",
+    "difficulty_level": 9,
+    "difficulty_label": "متقدم جداً",
+    "students": "9.7K",
+    "duration": "15 شهر",
+    "modules": 168,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات الأمن السيبراني والشبكات للمبتدئين",
+        "description": "أساسيات الأمن السيبراني وبروتوكولات الشبكات.",
+        "topics": [
+          "Network Fundamentals",
+          "TCP/IP",
+          "OSI Model",
+          "DNS & DHCP",
+          "Firewalls",
+          "VPN & Proxy",
+          "Network Protocols",
+          "Security Principles"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس Linux و Kali Linux لأخصائيي الأمن السيبراني",
+        "description": "استخدام Linux و Kali Linux في عمليات اختبار الاختراق.",
+        "topics": [
+          "Linux CLI",
+          "Kali Linux",
+          "Bash Scripting",
+          "File Permissions",
+          "Process Management",
+          "Network Tools",
+          "Package Management",
+          "Terminal Mastery"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس البرمجة للأمن السيبراني Python و Bash و PowerShell",
+        "description": "البرمجة لأتمتة مهام الأمن السيبراني وكتابة أدواتك.",
+        "topics": [
+          "Python for Security",
+          "Bash Scripting",
+          "PowerShell",
+          "Automation Scripts",
+          "Socket Programming",
+          "Regular Expressions",
+          "API Interaction",
+          "Tool Development"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس الاستخبارات مفتوحة المصدر OSINT والاستطلاع",
+        "description": "جمع المعلومات عن الأهداف من المصادر المفتوحة.",
+        "topics": [
+          "OSINT Techniques",
+          "Reconnaissance",
+          "Google Dorking",
+          "Shodan",
+          "WHOIS Lookup",
+          "Social Engineering",
+          "Metadata Analysis",
+          "Passive Info Gathering"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس فحص الثغرات باستخدام Nmap و Nessus و Burp Suite",
+        "description": "اكتشاف وتحليل الثغرات الأمنية بأدوات الفحص.",
+        "topics": [
+          "Nmap",
+          "Nessus",
+          "Burp Suite",
+          "Vulnerability Scanning",
+          "Port Scanning",
+          "Service Detection",
+          "OWASP ZAP",
+          "Scan Reporting"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس اختراق تطبيقات الويب OWASP Top 10 عملياً",
+        "description": "اكتشاف واستغلال أشهر 10 ثغرات في تطبيقات الويب.",
+        "topics": [
+          "SQL Injection",
+          "XSS",
+          "CSRF",
+          "SSRF",
+          "IDOR",
+          "Authentication Bypass",
+          "File Upload Vulnerabilities",
+          "Command Injection"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس اختراق الشبكات و Active Directory",
+        "description": "اختبار اختراق الشبكات الداخلية وبيئات Active Directory.",
+        "topics": [
+          "Active Directory",
+          "Kerberos Attacks",
+          "LDAP Enumeration",
+          "Lateral Movement",
+          "Pass-the-Hash",
+          "Network Pivoting",
+          "SMB Exploitation",
+          "Domain Escalation"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس الهندسة العكسية وتحليل البرمجيات الخبيثة",
+        "description": "تفكيك وتحليل البرمجيات الخبيثة وفهم آليات عملها.",
+        "topics": [
+          "Reverse Engineering",
+          "Ghidra",
+          "IDA Pro",
+          "Malware Analysis",
+          "Disassembly",
+          "Debugging",
+          "Packer Unpacking",
+          "Behavioral Analysis"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس اختراق تطبيقات الموبايل والـ APIs",
+        "description": "اختبار اختراق تطبيقات الموبايل وواجهات APIs.",
+        "topics": [
+          "Mobile Pentesting",
+          "API Security Testing",
+          "APK Analysis",
+          "IPA Analysis",
+          "Frida",
+          "Burp Proxy Mobile",
+          "Authentication Testing",
+          "Data Storage Analysis"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس ما بعد الاختراق وتصعيد الصلاحيات Post-Exploitation",
+        "description": "تقنيات ما بعد الاختراق وتصعيد الصلاحيات.",
+        "topics": [
+          "Privilege Escalation",
+          "Persistence Mechanisms",
+          "Credential Harvesting",
+          "Keylogging",
+          "Data Exfiltration",
+          "Rootkits",
+          "Windows Exploitation",
+          "Linux Exploitation"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس اختراق البيئات السحابية AWS و Azure",
+        "description": "اختبار اختراق البنية التحتية السحابية.",
+        "topics": [
+          "AWS Pentesting",
+          "Azure Pentesting",
+          "S3 Bucket Misconfig",
+          "IAM Exploitation",
+          "Cloud Metadata",
+          "Container Escape",
+          "Serverless Attacks",
+          "Cloud Enumeration"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس عمليات Red Team وأطر C2 المتقدمة",
+        "description": "تنفيذ عمليات Red Team احترافية باستخدام أطر C2.",
+        "topics": [
+          "Cobalt Strike",
+          "C2 Frameworks",
+          "Red Team Operations",
+          "Evasion Techniques",
+          "Living off the Land",
+          "Command & Control",
+          "OPSEC",
+          "Engagement Planning"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس كتابة التقارير الأمنية وإدارة الثغرات",
+        "description": "كتابة تقارير اختبار اختراق احترافية.",
+        "topics": [
+          "Pentest Reporting",
+          "Vulnerability Management",
+          "Risk Assessment",
+          "CVSS Scoring",
+          "Remediation Tracking",
+          "Executive Summaries",
+          "Technical Findings",
+          "Communication Skills"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس شهادات الأمن السيبراني CEH و OSCP",
+        "description": "التجهيز لأهم شهادات الأمن السيبراني.",
+        "topics": [
+          "CEH Prep",
+          "OSCP Prep",
+          "Pentesting Methodology",
+          "Exam Strategies",
+          "Lab Practice",
+          "Report Writing",
+          "Ethical Hacking",
+          "Certification Paths"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج Red Team محاكاة هجوم كامل",
+        "description": "تنفيذ عملية Red Team كاملة من الاستطلاع للتقرير.",
+        "topics": [
+          "Full Engagement",
+          "Attack Chain",
+          "Red Team Report",
+          "Defense Recommendations",
+          "Tool Customization",
+          "Scenario Design",
+          "Portfolio Building",
+          "Career Preparation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "الأمن السيبراني الدفاعي (Blue Team)",
+    "icon": "faShieldHalved",
+    "color_theme": "neonIce",
+    "tag": "Blue Team",
+    "badge": "حماية لا تساوم",
+    "description": "لو الـ Red Team بيتكلم عن الهجوم، فالـ Blue Team هو الخط الدفاعي الأول! هنا هتتعلم تحمي الشبكات والأنظمة من الاختراق — من إعداد Firewalls و SIEM لحد Incident Response و Threat Hunting. الشركات بتدفع مرتبات عالية لحد يقدر يحميها!",
+    "difficulty_level": 8,
+    "difficulty_label": "متقدم",
+    "students": "6.9K",
+    "duration": "13 شهر",
+    "modules": 148,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات الأمن السيبراني الدفاعي للمبتدئين",
+        "description": "المفاهيم الأساسية للأمن السيبراني الدفاعي.",
+        "topics": [
+          "CIA Triad",
+          "OWASP Top 10",
+          "NIST Framework",
+          "Risk Assessment",
+          "Security Policies",
+          "Attack Vectors",
+          "Defense in Depth",
+          "Threat Landscape"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس أمن الشبكات والجدران النارية",
+        "description": "حماية الشبكات وإعداد Firewalls و IDS/IPS.",
+        "topics": [
+          "pfSense",
+          "Fortinet",
+          "Wireshark",
+          "IDS/IPS",
+          "VPN",
+          "Network Segmentation",
+          "ACLs",
+          "DMZ Architecture"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس حماية الأجهزة الطرفية EDR/XDR",
+        "description": "تأمين نقاط النهاية باستخدام حلول EDR و XDR.",
+        "topics": [
+          "CrowdStrike",
+          "SentinelOne",
+          "Microsoft Defender",
+          "EDR Concepts",
+          "XDR Platform",
+          "Endpoint Hardening",
+          "Host-based IDS",
+          "Application Whitelisting"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس SIEM و Splunk لإدارة معلومات الأمن",
+        "description": "إدارة معلومات الأمن والأحداث باستخدام Splunk.",
+        "topics": [
+          "Splunk",
+          "ELK Stack",
+          "SIEM Architecture",
+          "Log Collection",
+          "Correlation Rules",
+          "Alert Tuning",
+          "KQL",
+          "Dashboards"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس إدارة الهوية والوصول IAM",
+        "description": "التحكم في الوصول وإدارة الهويات الرقمية.",
+        "topics": [
+          "Active Directory",
+          "Azure AD",
+          "LDAP",
+          "MFA",
+          "RBAC",
+          "OAuth 2.0",
+          "SAML",
+          "Zero Trust"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس الاستجابة للحوادث الأمنية Incident Response",
+        "description": "منهجية الاستجابة والتعامل مع الحوادث.",
+        "topics": [
+          "NIST 800-61",
+          "Incident Triage",
+          "Containment",
+          "Eradication",
+          "Recovery",
+          "Playbooks",
+          "War Room",
+          "Post-Incident Review"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس الاستخبارات التهديدية Threat Intelligence",
+        "description": "جمع وتحليل معلومات التهديدات السيبرانية.",
+        "topics": [
+          "MITRE ATT&CK",
+          "MISP",
+          "STIX/TAXII",
+          "OSINT",
+          "Threat Feeds",
+          "IOC Analysis",
+          "TTP Mapping",
+          "Cyber Kill Chain"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس إدارة الثغرات الأمنية Vulnerability Management",
+        "description": "اكتشاف وتصنيف ومعالجة الثغرات.",
+        "topics": [
+          "Nessus",
+          "Qualys",
+          "OpenVAS",
+          "CVE Database",
+          "CVSS Scoring",
+          "Patch Management",
+          "Vulnerability Scanning",
+          "Risk Prioritization"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس الأمن السحابي AWS و Azure",
+        "description": "حماية البنية التحتية السحابية.",
+        "topics": [
+          "AWS Security",
+          "Azure Security",
+          "IAM Policies",
+          "CloudTrail",
+          "Security Groups",
+          "WAF",
+          "Cloud Compliance",
+          "Shared Responsibility"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس الأتمتة الأمنية SOAR",
+        "description": "أتمتة عمليات الأمن والاستجابة.",
+        "topics": [
+          "Splunk SOAR",
+          "Palo Alto XSOAR",
+          "Tines",
+          "Playbook Automation",
+          "API Integration",
+          "SOAR Workflows",
+          "Automated Response",
+          "Alert Enrichment"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس الامتثال وأطر العمل ISO و NIST",
+        "description": "تطبيق معايير الامتثال والأطر التنظيمية.",
+        "topics": [
+          "ISO 27001",
+          "NIST CSF",
+          "SOC 2",
+          "GDPR",
+          "PCI DSS",
+          "HIPAA",
+          "Compliance Auditing",
+          "Gap Analysis"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس التحقيق الرقمي وجمع الأدلة Digital Forensics",
+        "description": "التحقيق في الحوادث وجمع الأدلة الرقمية.",
+        "topics": [
+          "Autopsy",
+          "Volatility",
+          "Disk Forensics",
+          "Memory Forensics",
+          "Network Forensics",
+          "Chain of Custody",
+          "Timeline Analysis",
+          "Evidence Preservation"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس عمليات Blue Team المتقدمة",
+        "description": "تشغيل عمليات الدفاع السيبراني بشكل احترافي.",
+        "topics": [
+          "SOC Operations",
+          "Shift Handover",
+          "Escalation Procedures",
+          "Threat Hunting",
+          "Purple Teaming",
+          "Detection Engineering",
+          "SOC Metrics",
+          "Runbooks"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس شهادات Security+ و CISSP",
+        "description": "الاستعداد لشهادات الأمن المعتمدة.",
+        "topics": [
+          "CompTIA Security+",
+          "CISSP",
+          "CEH",
+          "CISM",
+          "Blue Team Level 1",
+          "BTL1",
+          "Study Strategies",
+          "Practice Exams"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج Blue Team",
+        "description": "تطبيق شامل في مشروع دفاعي متكامل.",
+        "topics": [
+          "SOC Simulation",
+          "Incident Response Plan",
+          "SIEM Deployment",
+          "Detection Rules",
+          "Threat Hunting Campaign",
+          "Forensic Investigation",
+          "Compliance Report",
+          "Defense Presentation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "تصميم واجهات وتجربة المستخدم",
+    "icon": "faPenNib",
+    "color_theme": "neonPink",
+    "tag": "UI/UX",
+    "badge": "الفن يلتقي التقنية",
+    "description": "أي تطبيق ناجح وراه مصمم UI/UX شاطر! هنا هتتعلم تبني تجارب مستخدم مبهرة — من البحث والتفكير التصميمي لحد التصميم على Figma وبناء Design Systems. المجال ده بيجمع بين الإبداع والتقنية ومرتباته ممتازة!",
+    "difficulty_level": 4,
+    "difficulty_label": "مبتدئ-متوسط",
+    "students": "12.1K",
+    "duration": "10 شهر",
+    "modules": 120,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس التفكير التصميمي وبحث UX للمبتدئين",
+        "description": "منهجية التفكير التصميمي وأساسيات بحث المستخدم.",
+        "topics": [
+          "Design Thinking",
+          "User Research",
+          "Empathy Maps",
+          "Interviews",
+          "Surveys",
+          "Affinity Diagrams",
+          "Problem Statement",
+          "HMW Questions"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس شخصيات المستخدم وخرائط الرحلة User Personas",
+        "description": "بناء Personas ورسم Journey Maps.",
+        "topics": [
+          "User Personas",
+          "Journey Maps",
+          "Empathy Mapping",
+          "Scenario Mapping",
+          "Pain Points",
+          "User Goals",
+          "Behavioral Patterns",
+          "Segmentation"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس أساسيات Wireframing وتصميم الهياكل",
+        "description": "رسم الهياكل الأولية للواجهات.",
+        "topics": [
+          "Low-fidelity Wireframes",
+          "Balsamiq",
+          "Paper Prototyping",
+          "Information Architecture",
+          "Navigation Design",
+          "Content Strategy",
+          "Layout Grids",
+          "User Flows"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس أساسيات Figma للتصميم الاحترافي",
+        "description": "احتراف أداة التصميم Figma من الصفر.",
+        "topics": [
+          "Figma",
+          "Frames",
+          "Auto Layout",
+          "Components",
+          "Variants",
+          "Figma Plugins",
+          "Collaboration",
+          "Design Tokens"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس مبادئ تصميم UI البصرية",
+        "description": "مبادئ التصميم البصري للواجهات.",
+        "topics": [
+          "Visual Hierarchy",
+          "Alignment",
+          "Contrast",
+          "Proximity",
+          "Repetition",
+          "White Space",
+          "Gestalt Principles",
+          "Visual Balance"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس الطباعة ونظرية الألوان Typography و Color Theory",
+        "description": "فهم Typography واختيار الألوان.",
+        "topics": [
+          "Typography",
+          "Font Pairing",
+          "Color Theory",
+          "Color Palette",
+          "HSL Model",
+          "Contrast Ratio",
+          "WCAG Standards",
+          "Brand Colors"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس مكتبات المكونات Component Libraries",
+        "description": "بناء واستخدام Component Libraries.",
+        "topics": [
+          "Component Libraries",
+          "Atomic Design",
+          "Design Tokens",
+          "Figma Components",
+          "Variant Properties",
+          "Reusable Elements",
+          "Documentation",
+          "Version Control"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس النماذج الأولية والتفاعلات Prototyping",
+        "description": "إنشاء Prototypes تفاعلية مع الحركات.",
+        "topics": [
+          "Prototyping",
+          "Figma Prototyping",
+          "Microinteractions",
+          "Transitions",
+          "Smart Animate",
+          "Hover States",
+          "Click Through",
+          "Interactive Flows"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس إتاحة التصميم Accessibility في UI/UX",
+        "description": "تصميم واجهات متاحة لجميع المستخدمين.",
+        "topics": [
+          "WCAG 2.1",
+          "ARIA Labels",
+          "Screen Readers",
+          "Color Blindness",
+          "Keyboard Navigation",
+          "Focus Indicators",
+          "Alt Text",
+          "Accessible Typography"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس تصميم UI للموبايل Mobile Design",
+        "description": "تصميم واجهات تطبيقات الهاتف المحمول.",
+        "topics": [
+          "iOS HIG",
+          "Material Design",
+          "Mobile Patterns",
+          "Touch Targets",
+          "Gesture Navigation",
+          "Responsive Design",
+          "Adaptive Layouts",
+          "App Navigation"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس أنظمة التصميم Design Systems الشاملة",
+        "description": "بناء Design System شامل.",
+        "topics": [
+          "Design Systems",
+          "Style Guide",
+          "Component Library",
+          "Design Tokens",
+          "Pattern Library",
+          "Governance",
+          "Documentation",
+          "Adoption Strategy"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس اختبار المستخدمين والتحليلات Usability Testing",
+        "description": "اختبار التصاميم مع المستخدمين وتحليل النتائج.",
+        "topics": [
+          "Usability Testing",
+          "A/B Testing",
+          "Heatmaps",
+          "Hotjar",
+          "Google Analytics",
+          "Task Analysis",
+          "SUS Score",
+          "Heuristic Evaluation"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس بناء معرض الأعمال Portfolio للمصممين",
+        "description": "إنشاء Portfolio احترافي يعرض أعمالك.",
+        "topics": [
+          "Case Studies",
+          "Portfolio Design",
+          "Behance",
+          "Dribbble",
+          "Personal Website",
+          "Storytelling",
+          "Process Documentation",
+          "Presentation Skills"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس تسليم التصميم للمطورين Design Handoff",
+        "description": "تجهيز التصاميم وتسليمها لفريق التطوير.",
+        "topics": [
+          "Design Handoff",
+          "Zeplin",
+          "Figma Dev Mode",
+          "Spec Documentation",
+          "Asset Export",
+          "CSS Properties",
+          "Redline Tools",
+          "Developer Collaboration"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مسيرة UI/UX والمقابلات المهنية",
+        "description": "الاستعداد لسوق العمل ومقابلات التصميم.",
+        "topics": [
+          "Resume Building",
+          "Whiteboard Challenge",
+          "Design Critique",
+          "Interview Prep",
+          "Salary Negotiation",
+          "Freelancing",
+          "Agency vs In-house",
+          "Career Growth"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "هندسة العمليات والحوسبة السحابية",
+    "icon": "faCloud",
+    "color_theme": "neonIce",
+    "tag": "DevOps/Cloud",
+    "badge": "بنية المستقبل",
+    "description": "كل التطبيقات اللي بنستخدمها شغالة على السحابة! هنا هتتعلم تبني وتدي البنية التحتية السحابية — من Docker و Kubernetes لحد CI/CD و AWS. DevOps Engineer من أكثر الوظيفات طلباً ومرتباته من الأعلى في السوق!",
+    "difficulty_level": 7,
+    "difficulty_label": "متقدم",
+    "students": "8.7K",
+    "duration": "13 شهر",
+    "modules": 155,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس Linux و Bash Scripting لمهندسي DevOps",
+        "description": "أساسيات Linux وكتابة سكربتات Bash.",
+        "topics": [
+          "Linux",
+          "Bash",
+          "Shell Scripting",
+          "File System",
+          "Permissions",
+          "SSH",
+          "Cron Jobs",
+          "Package Management"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس أساسيات الشبكات للـ DevOps",
+        "description": "فهم مفاهيم الشبكات للبنية التحتية.",
+        "topics": [
+          "TCP/IP",
+          "DNS",
+          "HTTP/HTTPS",
+          "Load Balancing",
+          "Subnetting",
+          "Firewalls",
+          "CDN",
+          "SSL/TLS"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس Git و GitHub المتقدم للفرق",
+        "description": "إدارة النسخ والتفرعات بشكل احترافي.",
+        "topics": [
+          "Git",
+          "GitHub",
+          "Branching Strategy",
+          "GitFlow",
+          "Pull Requests",
+          "Code Review",
+          "Merge Conflicts",
+          "Git Hooks"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس Docker والحاويات من الصفر للاحتراف",
+        "description": "بناء وإدارة الحاويات مع Docker.",
+        "topics": [
+          "Docker",
+          "Dockerfile",
+          "Docker Compose",
+          "Container Networking",
+          "Volumes",
+          "Multi-stage Builds",
+          "Docker Registry",
+          "Image Optimization"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس Kubernetes وتنسيق الحاويات المتقدم",
+        "description": "تنسيق وإدارة الحاويات على نطاق واسع.",
+        "topics": [
+          "Kubernetes",
+          "Pods",
+          "Services",
+          "Deployments",
+          "Ingress",
+          "Helm Charts",
+          "ConfigMaps",
+          "Kubectl"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس CI/CD مع GitHub Actions و Jenkins",
+        "description": "بناء خطوط التكامل والنشر المستمر.",
+        "topics": [
+          "GitHub Actions",
+          "Jenkins",
+          "CI/CD Pipeline",
+          "Build Automation",
+          "Artifact Management",
+          "Pipeline as Code",
+          "Deploy Strategies",
+          "Rollback"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس Infrastructure as Code بـ Terraform و Ansible",
+        "description": "إدارة البنية التحتية بالكود.",
+        "topics": [
+          "Terraform",
+          "Ansible",
+          "HCL",
+          "State Management",
+          "Playbooks",
+          "Modules",
+          "Idempotency",
+          "Config Management"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس خدمات AWS الأساسية للـ DevOps",
+        "description": "التعامل مع خدمات Amazon Web Services.",
+        "topics": [
+          "AWS EC2",
+          "S3",
+          "RDS",
+          "Lambda",
+          "VPC",
+          "IAM",
+          "CloudFormation",
+          "Route53"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس المراقبة بـ Prometheus و Grafana",
+        "description": "مراقبة البنية التحتية والتطبيقات.",
+        "topics": [
+          "Prometheus",
+          "Grafana",
+          "Alertmanager",
+          "Metrics",
+          "Dashboards",
+          "PromQL",
+          "Service Discovery",
+          "Alerting Rules"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس إدارة السجلات بـ ELK Stack",
+        "description": "جمع وتحليل السجلات مركزياً.",
+        "topics": [
+          "Elasticsearch",
+          "Logstash",
+          "Kibana",
+          "Filebeat",
+          "Index Management",
+          "KQL",
+          "Log Parsing",
+          "Visualization"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس الأمن و DevSecOps",
+        "description": "تضمين الأمن في خطوط DevOps.",
+        "topics": [
+          "DevSecOps",
+          "SAST",
+          "DAST",
+          "Container Scanning",
+          "Secret Management",
+          "Vault",
+          "RBAC",
+          "Security Gates"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس تحسين تكاليف السحابة FinOps",
+        "description": "إدارة وتقليل تكاليف البنية السحابية.",
+        "topics": [
+          "Cost Monitoring",
+          "Reserved Instances",
+          "Spot Instances",
+          "Rightsizing",
+          "Tagging Strategy",
+          "FinOps",
+          "Budget Alerts",
+          "Cost Reports"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس السحابة المتعددة Azure و GCP",
+        "description": "التعامل مع مزودين سحابيين متعددين.",
+        "topics": [
+          "Azure",
+          "GCP",
+          "AKS",
+          "GKE",
+          "Multi-cloud Strategy",
+          "Cloud Interoperability",
+          "Vendor Lock-in",
+          "Hybrid Cloud"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس إدارة الحوادث Incident Management",
+        "description": "التعامل مع الأعطال والحوادث في الإنتاج.",
+        "topics": [
+          "Incident Response",
+          "On-call Rotation",
+          "Postmortem",
+          "Blameless Culture",
+          "Runbooks",
+          "Escalation",
+          "Status Pages",
+          "SLA/SLO"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج DevOps بنية تحتية كاملة",
+        "description": "بناء بنية تحتية كاملة من الصفر.",
+        "topics": [
+          "Infrastructure Design",
+          "CI/CD Setup",
+          "Monitoring Stack",
+          "Container Orchestration",
+          "IaC Implementation",
+          "Security Integration",
+          "Documentation",
+          "Architecture Presentation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "تطوير الألعاب",
+    "icon": "faWandMagicSparkles",
+    "color_theme": "neonGreen",
+    "tag": "Game Dev",
+    "badge": "العالم الخيالي",
+    "description": "لعبتك المفضلة ممكن تكون أنت اللي تعملها! هنا هتتعلم تطوير الألعاب من الصفر — من أساسيات الـ Game Design والـ C# لحد بناء ألعاب كاملة على Unity و Unreal. صناعة الألعاب صناعة مليارية وفرصها بتكبر كل يوم!",
+    "difficulty_level": 7,
+    "difficulty_label": "متقدم",
+    "students": "6.4K",
+    "duration": "14 شهر",
+    "modules": 160,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات تطوير الألعاب Game Development للمبتدئين",
+        "description": "مقدمة في صناعة الألعاب ومفاهيمها الأساسية.",
+        "topics": [
+          "Game Design",
+          "Game Loop",
+          "Game Engines",
+          "Game Genres",
+          "Player Experience",
+          "Game Mechanics",
+          "Game Architecture",
+          "Development Workflow"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس C# لتطوير الألعاب على Unity من الصفر",
+        "description": "تعلم لغة C# واستخدامها في Unity.",
+        "topics": [
+          "C#",
+          "OOP",
+          "Data Structures",
+          "Unity Scripting",
+          "MonoBehaviour",
+          "Coroutines",
+          "Delegates",
+          "LINQ"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس محرك Unity الأساسي للمبتدئين",
+        "description": "التعامل مع محرك Unity والتعرف على مكوناته.",
+        "topics": [
+          "Unity Editor",
+          "GameObjects",
+          "Transforms",
+          "Prefabs",
+          "Scenes",
+          "Inspector",
+          "Asset Store",
+          "Project Structure"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس تطوير الألعاب ثنائية الأبعاد 2D Game Dev",
+        "description": "بناء ألعاب 2D على Unity.",
+        "topics": [
+          "Sprite Rendering",
+          "Tilemaps",
+          "2D Physics",
+          "Rigidbody2D",
+          "Collider2D",
+          "Animator 2D",
+          "Sprite Atlas",
+          "Parallax Scrolling"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس تطوير الألعاب ثلاثية الأبعاد 3D Game Dev",
+        "description": "بناء ألعاب 3D والتعامل مع المجسمات.",
+        "topics": [
+          "3D Meshes",
+          "Materials",
+          "Lighting",
+          "Shaders",
+          "Cameras",
+          "Rigidbody",
+          "Terrain",
+          "Skybox"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس الفيزياء والتصادم في الألعاب Physics Engine",
+        "description": "تطبيق قوانين الفيزياء والتصادم.",
+        "topics": [
+          "Physics Engine",
+          "Collision Detection",
+          "Raycasting",
+          "Trigger Events",
+          "Joints",
+          "Rigidbodies",
+          "Force Calculations",
+          "Physics Materials"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس الذكاء الاصطناعي في الألعاب Game AI",
+        "description": "برمجة سلوكيات الشخصيات غير اللاعبة.",
+        "topics": [
+          "NavMesh",
+          "Pathfinding",
+          "A* Algorithm",
+          "State Machines",
+          "Behavior Trees",
+          "NPC Behavior",
+          "FSM",
+          "Steering Behaviors"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس الصوت والمؤثرات في الألعاب Audio و VFX",
+        "description": "إضافة الصوتيات والمؤثرات البصرية.",
+        "topics": [
+          "Audio Sources",
+          "Audio Listeners",
+          "FMOD",
+          "Wwise",
+          "Particle Systems",
+          "Post Processing",
+          "Screen Effects",
+          "Sound Design"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس واجهات المستخدم في الألعاب Game UI",
+        "description": "تصميم وبناء واجهات داخل اللعبة.",
+        "topics": [
+          "Unity UI",
+          "Canvas",
+          "UI Toolkit",
+          "Health Bars",
+          "Menus",
+          "HUD",
+          "Dialogue Systems",
+          "UI Animations"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس تصميم المراحل Level Design",
+        "description": "تصميم مراحل ومستويات اللعبة.",
+        "topics": [
+          "Level Design",
+          "ProBuilder",
+          "Terrain Tools",
+          "Environment Design",
+          "Pacing",
+          "Difficulty Curve",
+          "Spatial Design",
+          "Playtesting"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس الشبكات والألعاب المتعددة Multiplayer",
+        "description": "بناء ألعاب متعددة اللاعبين عبر الشبكة.",
+        "topics": [
+          "Netcode",
+          "Mirror",
+          "Photon",
+          "Client-Server",
+          "Lag Compensation",
+          "Synchronization",
+          "Matchmaking",
+          "Player Management"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس تحسين أداء الألعاب Optimization",
+        "description": "تحسين الأداء وزيادة معدل الإطارات.",
+        "topics": [
+          "Profiling",
+          "Optimization",
+          "Object Pooling",
+          "LOD",
+          "Culling",
+          "Draw Call Batching",
+          "Memory Management",
+          "GC Optimization"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس الربح ونشر الألعاب Monetization",
+        "description": "استراتيجيات تحقيق الدخل ونشر اللعبة.",
+        "topics": [
+          "Monetization",
+          "In-App Purchases",
+          "Ads Integration",
+          "Steam Publishing",
+          "Mobile Stores",
+          "ASO",
+          "Game Marketing",
+          "Revenue Models"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس معرض أعمال تطوير الألعاب Game Portfolio",
+        "description": "بناء Portfolio قوي لألعابك.",
+        "topics": [
+          "Game Portfolio",
+          "Demo Builds",
+          "Trailer Creation",
+          "Itch.io",
+          "GitHub",
+          "Game Jams",
+          "Devlogs",
+          "Showcase Projects"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مسيرة مطور الألعاب والعمل في الصناعة",
+        "description": "الاستعداد لسوق عمل صناعة الألعاب.",
+        "topics": [
+          "Game Industry",
+          "Studio Roles",
+          "Interview Prep",
+          "Technical Tests",
+          "Indie vs AAA",
+          "Remote Work",
+          "Career Paths",
+          "Networking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "إدارة المنتجات الرقمية",
+    "icon": "faChartPie",
+    "color_theme": "neonYellow",
+    "tag": "Product",
+    "badge": "قائد المنتج",
+    "description": "الـ Product Manager هو اللي بيقرر إيه اللي هيتعمل وليه! هنا هتتعلم إدارة المنتجات الرقمية من الفكرة للإطلاق — من تحليل السوق وتحديد المتطلبات لحد قيادة الفرق التقنية. وظيفة PM من أعلى الوظيفات في التكنولوجيا!",
+    "difficulty_level": 5,
+    "difficulty_label": "متوسط",
+    "students": "5.8K",
+    "duration": "9 شهر",
+    "modules": 110,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات إدارة المنتجات Product Management للمبتدئين",
+        "description": "دور ومسؤوليات Product Manager.",
+        "topics": [
+          "Product Management",
+          "PM Role",
+          "Product Lifecycle",
+          "Vision Statement",
+          "Value Proposition",
+          "Stakeholder Mapping",
+          "Product-Market Fit",
+          "Business Model Canvas"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس بحث السوق والتحليل Market Research",
+        "description": "تحليل السوق والمنافسين والفرص.",
+        "topics": [
+          "Market Research",
+          "Competitive Analysis",
+          "SWOT Analysis",
+          "TAM/SAM/SOM",
+          "Customer Segments",
+          "Industry Trends",
+          "Opportunity Assessment",
+          "Market Sizing"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس User Stories وتحديد المتطلبات Requirements",
+        "description": "كتابة قصص المستخدم وتحديد المتطلبات.",
+        "topics": [
+          "User Stories",
+          "Acceptance Criteria",
+          "Requirements Gathering",
+          "PRD",
+          "MoSCoW Method",
+          "Story Mapping",
+          "Backlog Grooming",
+          "Prioritization"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس استراتيجية المنتج Product Strategy",
+        "description": "بناء استراتيجية واضحة للمنتج.",
+        "topics": [
+          "Product Strategy",
+          "OKRs",
+          "North Star Metric",
+          "Strategic Planning",
+          "Positioning",
+          "Differentiation",
+          "Growth Strategy",
+          "Product Vision"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس Agile و Scrum لإدارة المنتجات",
+        "description": "تطبيق منهجيات Agile في إدارة المنتجات.",
+        "topics": [
+          "Agile",
+          "Scrum",
+          "Sprint Planning",
+          "Daily Standup",
+          "Retrospective",
+          "Scrum Master",
+          "Product Owner",
+          "Kanban"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس تخطيط خارطة الطريق Product Roadmap",
+        "description": "بناء وإدارة Product Roadmap.",
+        "topics": [
+          "Roadmap Planning",
+          "Now-Next-Later",
+          "Theme-based Roadmap",
+          "Feature Prioritization",
+          "RICE Framework",
+          "Timeline Planning",
+          "Quarterly Planning",
+          "Stakeholder Alignment"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس القرارات المبنية على البيانات Data-Driven Decisions",
+        "description": "استخدام البيانات في اتخاذ قرارات المنتج.",
+        "topics": [
+          "Data Analysis",
+          "SQL Basics",
+          "A/B Testing",
+          "Cohort Analysis",
+          "Funnel Analysis",
+          "Retention Metrics",
+          "Dashboard Tools",
+          "Amplitude"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس Wireframing والنماذج الأولية للمنتجات",
+        "description": "رسم واجهات أولية لتوصيل الأفكار.",
+        "topics": [
+          "Wireframing",
+          "Figma Basics",
+          "Prototyping",
+          "Mockups",
+          "User Flows",
+          "Sitemap",
+          "Feature Specification",
+          "Visual Communication"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس اختبارات A/B والتجارب Experimentation",
+        "description": "إجراء التجارب واختبار الفرضيات.",
+        "topics": [
+          "A/B Testing",
+          "Hypothesis Testing",
+          "Experiment Design",
+          "Statistical Significance",
+          "Optimizely",
+          "LaunchDarkly",
+          "Feature Flags",
+          "Test Variants"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس إدارة أصحاب المصلحة Stakeholder Management",
+        "description": "التعامل مع الأطراف المختلفة بفعالية.",
+        "topics": [
+          "Stakeholder Management",
+          "Communication",
+          "Influence without Authority",
+          "Executive Presentations",
+          "Cross-functional Teams",
+          "Expectation Setting",
+          "Negotiation",
+          "Alignment"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس تحليلات المنتج Product Analytics",
+        "description": "قياس أداء المنتج ومؤشراته.",
+        "topics": [
+          "Product Analytics",
+          "KPIs",
+          "DAU/MAU",
+          "Churn Rate",
+          "LTV",
+          "CAC",
+          "Mixpanel",
+          "Google Analytics"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس استراتيجية الإطلاق Go-to-Market",
+        "description": "تخطيط إطلاق المنتج في السوق.",
+        "topics": [
+          "Go-to-Market",
+          "Launch Strategy",
+          "Pricing Strategy",
+          "Distribution Channels",
+          "Marketing Alignment",
+          "Sales Enablement",
+          "Launch Metrics",
+          "Beta Testing"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس إطلاق المنتج Product Launch",
+        "description": "تنفيذ إطلاق المنتج وإدارة ما بعد الإطلاق.",
+        "topics": [
+          "Product Launch",
+          "Release Management",
+          "Post-Launch Monitoring",
+          "Customer Feedback",
+          "Issue Triage",
+          "Iteration Planning",
+          "Announcements",
+          "Success Metrics"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس النمو المبني على المنتج Product-Led Growth",
+        "description": "استخدام المنتج نفسه كمحرك للنمو.",
+        "topics": [
+          "Product-Led Growth",
+          "Freemium Model",
+          "Viral Loops",
+          "Onboarding Optimization",
+          "Activation Rate",
+          "Referral Programs",
+          "Self-serve",
+          "Expansion Revenue"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مسيرة PM والمقابلات المهنية",
+        "description": "الاستعداد لمقابلات إدارة المنتجات.",
+        "topics": [
+          "PM Interviews",
+          "Case Studies",
+          "Product Sense",
+          "Estimation Questions",
+          "Behavioral Questions",
+          "System Design PM",
+          "Resume Tips",
+          "Career Ladder"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "هندسة البيانات",
+    "icon": "faLink",
+    "color_theme": "neonNavy",
+    "tag": "Data Eng",
+    "badge": "أنابيب البيانات",
+    "description": "من غير Data Engineers مفيش AI ولا Data Science! هنا هتتعلم تبني الأنابيب والبنية التحتية اللي بتنقل وتحول البيانات — من ETL Pipelines و Data Warehouses لحد Big Data و Streaming. المجال ده طلبوه مضطرد ومرتباته عالية جداً!",
+    "difficulty_level": 8,
+    "difficulty_label": "متقدم",
+    "students": "4.5K",
+    "duration": "14 شهر",
+    "modules": 160,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس Python المتقدم و SQL لهندسة البيانات",
+        "description": "أساسيات Python و SQL المتقدم لهندسة البيانات.",
+        "topics": [
+          "Python",
+          "SQL",
+          "Pandas",
+          "NumPy",
+          "Complex Joins",
+          "Window Functions",
+          "CTEs",
+          "Stored Procedures"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس صيغ البيانات و APIs للتعامل مع المصادر المختلفة",
+        "description": "التعامل مع صيغ البيانات المختلفة والـ APIs.",
+        "topics": [
+          "JSON",
+          "CSV",
+          "Parquet",
+          "Avro",
+          "REST APIs",
+          "GraphQL",
+          "Web Scraping",
+          "API Authentication"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس أساسيات ETL لبناء خطوط استخراج وتحويل البيانات",
+        "description": "بناء خطوط استخراج وتحويل وتحميل البيانات.",
+        "topics": [
+          "ETL",
+          "Data Extraction",
+          "Data Transformation",
+          "Data Loading",
+          "Incremental Loads",
+          "Full Loads",
+          "Idempotency",
+          "Error Handling"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس مستودعات البيانات Data Warehousing",
+        "description": "تصميم وبناء مستودعات البيانات.",
+        "topics": [
+          "Snowflake",
+          "BigQuery",
+          "Redshift",
+          "Star Schema",
+          "Snowflake Schema",
+          "Fact Tables",
+          "Dimension Tables",
+          "OLAP"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس Apache Spark لمعالجة البيانات الضخمة",
+        "description": "معالجة البيانات الضخمة باستخدام Spark.",
+        "topics": [
+          "Apache Spark",
+          "PySpark",
+          "RDDs",
+          "DataFrames",
+          "Spark SQL",
+          "Spark Streaming",
+          "Cluster Management",
+          "Performance Tuning"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس Apache Airflow لتنظيم وجدولة البيانات",
+        "description": "جدولة وتنظيم خطوط البيانات.",
+        "topics": [
+          "Apache Airflow",
+          "DAGs",
+          "Operators",
+          "Sensors",
+          "XComs",
+          "Task Dependencies",
+          "Scheduling",
+          "Monitoring"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس معالجة البيانات المتدفقة بـ Apache Kafka",
+        "description": "معالجة البيانات في الوقت الحقيقي.",
+        "topics": [
+          "Apache Kafka",
+          "Topics",
+          "Producers",
+          "Consumers",
+          "Kafka Connect",
+          "Kafka Streams",
+          "Schema Registry",
+          "Event Streaming"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس البيانات السحابية AWS و GCP Data Services",
+        "description": "خدمات البيانات على السحابة.",
+        "topics": [
+          "AWS Glue",
+          "AWS S3",
+          "GCP Dataflow",
+          "BigQuery",
+          "AWS Kinesis",
+          "Cloud Storage",
+          "Serverless ETL",
+          "Cloud Data Services"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس نمذجة البيانات Data Modeling المتقدمة",
+        "description": "تصميم نماذج البيانات الفعالة.",
+        "topics": [
+          "Data Modeling",
+          "ER Diagrams",
+          "Normalization",
+          "Denormalization",
+          "Slowly Changing Dimensions",
+          "Data Vault",
+          "One Big Table",
+          "Surrogate Keys"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس جودة البيانات والحوكمة Data Quality و Governance",
+        "description": "ضمان جودة وحوكمة البيانات.",
+        "topics": [
+          "Data Quality",
+          "Great Expectations",
+          "Data Governance",
+          "Data Catalog",
+          "Data Lineage",
+          "Metadata Management",
+          "Data Profiling",
+          "Quality Rules"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس dbt وهندسة التحليلات Analytics Engineering",
+        "description": "التحول البياني باستخدام dbt.",
+        "topics": [
+          "dbt",
+          "dbt Models",
+          "dbt Tests",
+          "Jinja Templates",
+          "Materializations",
+          "Analytics Engineering",
+          "Ref Macro",
+          "Documentation"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس خطوط البيانات في الوقت الحقيقي Real-time Pipelines",
+        "description": "بناء أنابيب بيانات ذات زمن استجابة منخفض.",
+        "topics": [
+          "Real-time Pipelines",
+          "Change Data Capture",
+          "Debezium",
+          "Stream Processing",
+          "Flink",
+          "Kafka Streams",
+          "Event Sourcing",
+          "Low Latency"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس معمارية Data Lake و Lakehouse",
+        "description": "تصميم وبناء بحيرات البيانات.",
+        "topics": [
+          "Data Lake",
+          "Delta Lake",
+          "Lakehouse",
+          "S3 Data Lake",
+          "ADLS",
+          "Partitioning",
+          "Z-Ordering",
+          "Data Lake Patterns"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس تكامل MLOps مع هندسة البيانات",
+        "description": "ربط هندسة البيانات بـ ML والذكاء الاصطناعي.",
+        "topics": [
+          "MLOps",
+          "Feature Store",
+          "ML Pipelines",
+          "Model Registry",
+          "Data Versioning",
+          "DVC",
+          "Experiment Tracking",
+          "Model Serving"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج هندسة البيانات",
+        "description": "بناء نظام بيانات كامل من الصفر.",
+        "topics": [
+          "End-to-End Pipeline",
+          "Data Warehouse",
+          "Data Lake",
+          "Orchestration",
+          "Monitoring",
+          "Quality Gates",
+          "Documentation",
+          "Architecture Presentation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "اختبار البرمجيات وضمان الجودة",
+    "icon": "faBug",
+    "color_theme": "neonOrange",
+    "tag": "QA/Testing",
+    "badge": "حارس الجودة",
+    "description": "أي برنامج قبل ما يوصل للمستخدم لازم يتختبر! هنا هتتعلم كل أساليب اختبار البرمجيات — من الاختبار اليدوي للأتمتة مع Selenium و Playwright. سوق العمل محتاج QA Engineers بشكل كبير وبيدفع كويس!",
+    "difficulty_level": 5,
+    "difficulty_label": "متوسط",
+    "students": "7.2K",
+    "duration": "10 شهر",
+    "modules": 120,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات اختبار البرمجيات QA Fundamentals للمبتدئين",
+        "description": "مفاهيم ومبادئ اختبار البرمجيات.",
+        "topics": [
+          "QA Fundamentals",
+          "Testing Principles",
+          "SDLC",
+          "STLC",
+          "Test Levels",
+          "Test Types",
+          "Bug Lifecycle",
+          "Quality Attributes"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس تقنيات الاختبار اليدوي Manual Testing",
+        "description": "أساليب وتقنيات الاختبار اليدوي.",
+        "topics": [
+          "Black Box Testing",
+          "White Box Testing",
+          "Equivalence Partitioning",
+          "Boundary Value Analysis",
+          "Decision Tables",
+          "State Transition",
+          "Exploratory Testing",
+          "Ad-hoc Testing"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس تصميم حالات الاختبار Test Case Design",
+        "description": "كتابة وتصميم حالات اختبار فعالة.",
+        "topics": [
+          "Test Cases",
+          "Test Scenarios",
+          "Test Data",
+          "Traceability Matrix",
+          "Coverage Analysis",
+          "Risk-based Testing",
+          "Test Prioritization",
+          "Checklists"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس تتبع الأخطاء بـ JIRA و Bug Tracking",
+        "description": "إدارة وتتبع الأخطاء باستخدام JIRA.",
+        "topics": [
+          "JIRA",
+          "Bug Reporting",
+          "Severity vs Priority",
+          "Bug Lifecycle",
+          "Sprint Management",
+          "Boards",
+          "Filters",
+          "Bug Tracking Workflow"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس اختبار الـ APIs بـ Postman من الصفر",
+        "description": "اختبار واجهات البرمجة باستخدام Postman.",
+        "topics": [
+          "Postman",
+          "REST APIs",
+          "HTTP Methods",
+          "Status Codes",
+          "Collections",
+          "Environment Variables",
+          "Assertions",
+          "Newman CLI"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس اختبار قواعد البيانات Database Testing",
+        "description": "اختبار البيانات وقواعد البيانات.",
+        "topics": [
+          "SQL Testing",
+          "Data Validation",
+          "Database Verification",
+          "Stored Procedures",
+          "Data Migration Testing",
+          "CRUD Testing",
+          "Data Integrity",
+          "Query Optimization"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس Selenium WebDriver لأتمتة اختبارات الويب",
+        "description": "أتمتة اختبارات الويب باستخدام Selenium.",
+        "topics": [
+          "Selenium WebDriver",
+          "Java/Python",
+          "Locators",
+          "XPath",
+          "CSS Selectors",
+          "Page Object Model",
+          "TestNG/JUnit",
+          "Cross-browser Testing"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس Playwright للأتمتة الحديثة لاختبارات الويب",
+        "description": "أتمتة الاختبارات الحديثة باستخدام Playwright.",
+        "topics": [
+          "Playwright",
+          "TypeScript",
+          "Auto-wait",
+          "Selectors",
+          "Assertions",
+          "Browser Contexts",
+          "Trace Viewer",
+          "Parallel Execution"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس اختبار تطبيقات الموبايل بـ Appium",
+        "description": "اختبار تطبيقات الهاتف المحمول.",
+        "topics": [
+          "Appium",
+          "Mobile Testing",
+          "Android Testing",
+          "iOS Testing",
+          "Desired Capabilities",
+          "Appium Inspector",
+          "Mobile Gestures",
+          "Device Cloud"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس اختبار الأداء بـ JMeter Performance Testing",
+        "description": "قياس واختبار أداء التطبيقات.",
+        "topics": [
+          "JMeter",
+          "Load Testing",
+          "Stress Testing",
+          "Performance Metrics",
+          "Thread Groups",
+          "Samplers",
+          "Listeners",
+          "Distributed Testing"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس أساسيات اختبار الأمن Security Testing",
+        "description": "اختبار أمن التطبيقات واكتشاف الثغرات.",
+        "topics": [
+          "Security Testing",
+          "OWASP",
+          "SQL Injection",
+          "XSS",
+          "CSRF",
+          "Authentication Testing",
+          "Authorization Testing",
+          "Burp Suite"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس CI/CD لفرق QA ودمج الاختبارات",
+        "description": "دمج الاختبارات في خطوط التكامل المستمر.",
+        "topics": [
+          "CI/CD",
+          "GitHub Actions",
+          "Jenkins",
+          "Test Automation Pipeline",
+          "Docker in QA",
+          "Test Reports",
+          "Quality Gates",
+          "Nightly Builds"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس استراتيجية وتخطيط الاختبار Test Strategy",
+        "description": "بناء استراتيجية اختبار شاملة.",
+        "topics": [
+          "Test Strategy",
+          "Test Plan",
+          "Test Policy",
+          "Risk Assessment",
+          "Resource Planning",
+          "Test Metrics",
+          "Entry/Exit Criteria",
+          "QA Process"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس شهادة ISTQB لاختبار البرمجيات",
+        "description": "الاستعداد لشهادة ISTQB المعتمدة.",
+        "topics": [
+          "ISTQB Foundation",
+          "Syllabus Review",
+          "Sample Exams",
+          "Testing Fundamentals",
+          "Test Techniques",
+          "Test Management",
+          "Tool Support",
+          "Exam Strategies"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج QA اختبار تطبيق كامل",
+        "description": "تطبيق شامل في مشروع اختبار كامل.",
+        "topics": [
+          "Test Planning",
+          "Test Automation",
+          "API Testing",
+          "Performance Testing",
+          "Bug Tracking",
+          "CI/CD Integration",
+          "Test Report",
+          "QA Presentation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "تطوير البلوك تشين وويب3",
+    "icon": "faLink",
+    "color_theme": "neonNavy",
+    "tag": "Web3",
+    "badge": "لامركزية المستقبل",
+    "description": "الـ Blockchain مش بس عملات رقمية — دي ثورة في طريقة بناء التطبيقات! هنا هتتعلم تبني تطبيقات لامركزية (DApps) و Smart Contracts — من Solidity لحد DeFi و NFTs. المجال ده لسه بدايته واللي يتعلمه الأول هيكون السبّاق!",
+    "difficulty_level": 8,
+    "difficulty_label": "متقدم",
+    "students": "4.1K",
+    "duration": "13 شهر",
+    "modules": 140,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات البلوك تشين Blockchain للمبتدئين",
+        "description": "تقنية البلوك تشين وكيف تعمل من الصفر.",
+        "topics": [
+          "Blockchain",
+          "Distributed Ledger",
+          "Consensus Mechanisms",
+          "Decentralization",
+          "Mining",
+          "Blocks",
+          "Hash Functions",
+          "Peer-to-Peer"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس أساسيات التشفير للبلوك تشين Cryptography",
+        "description": "أساسيات علم التشفير لأمان البلوك تشين.",
+        "topics": [
+          "Symmetric Encryption",
+          "Asymmetric Encryption",
+          "RSA",
+          "Elliptic Curve",
+          "Digital Signatures",
+          "Hashing",
+          "PKI",
+          "Key Management"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس منصة إيثيريوم والآيفيإم Ethereum و EVM",
+        "description": "معمارية Ethereum و EVM وتنفيذ العقود الذكية.",
+        "topics": [
+          "Ethereum",
+          "EVM",
+          "Gas",
+          "Accounts",
+          "Transactions",
+          "Blocks",
+          "Mempool",
+          "Testnets"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس برمجة سوليديتي Solidity للمبتدئين",
+        "description": "تعلم لغة Solidity من الصفر واكتب أول عقد ذكي.",
+        "topics": [
+          "Solidity",
+          "Remix IDE",
+          "Data Types",
+          "Functions",
+          "Modifiers",
+          "Events",
+          "Structs",
+          "Inheritance"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس تطوير العقود الذكية المتقدمة Smart Contracts",
+        "description": "بناء عقود ذكية معقدة مع أنماط تصميم متقدمة.",
+        "topics": [
+          "Design Patterns",
+          "Proxy Contracts",
+          "Upgradability",
+          "Access Control",
+          "Reentrancy Guards",
+          "Factory Pattern",
+          "State Machines",
+          "Optimization"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس Hardhat و Foundry للمطورين",
+        "description": "إعداد بيئة التطوير الاحترافية.",
+        "topics": [
+          "Hardhat",
+          "Foundry",
+          "Forge",
+          "Cast",
+          "Chisel",
+          "Testing",
+          "Deployment Scripts",
+          "Task Automation"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس Web3.js و Ethers.js للربط بالبلوك تشين",
+        "description": "ربط تطبيقك بالبلوك تشين باستخدام المكتبات.",
+        "topics": [
+          "Web3.js",
+          "Ethers.js",
+          "Providers",
+          "Signers",
+          "Contract Instances",
+          "Event Listening",
+          "Transaction Handling",
+          "Wallet Connection"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس واجهات تطبيقات اللامركزية DApp مع React",
+        "description": "بناء واجهة DApp كاملة مع ربط المحافظ.",
+        "topics": [
+          "React",
+          "MetaMask",
+          "WalletConnect",
+          "RainbowKit",
+          "Wagmi",
+          "Viem",
+          "Web3 Modal",
+          "Transaction UI"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس بروتوكولات الديفاي DeFi المتقدمة",
+        "description": "فهم وتطوير بروتوكولات التمويل اللامركزي.",
+        "topics": [
+          "Uniswap",
+          "Aave",
+          "Compound",
+          "Lending Protocols",
+          "DEX",
+          "Liquidity Pools",
+          "Yield Farming",
+          "Flash Loans"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس تطوير إن إف تي NFT من الصفر",
+        "description": "إنشاء وتطوير NFTs كاملة مع metadata.",
+        "topics": [
+          "ERC-721",
+          "Metadata",
+          "IPFS Hosting",
+          "Minting",
+          "Marketplace",
+          "Royalties",
+          "Lazy Minting",
+          "OpenSea Standards"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس معايير التوكنز ERC-20 و ERC-721 و ERC-1155",
+        "description": "معايير التوكنز المختلفة وبناء توكن خاص.",
+        "topics": [
+          "ERC-20",
+          "ERC-721",
+          "ERC-1155",
+          "ERC-777",
+          "Token Economics",
+          "Supply Management",
+          "Allowances",
+          "Permit"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس أمان وتدقيق العقود الذكية Smart Contract Auditing",
+        "description": "اكتشاف الثغرات وتدقيق العقود الذكية.",
+        "topics": [
+          "Slither",
+          "Mythril",
+          "Echidna",
+          "Reentrancy",
+          "Overflow",
+          "Access Control",
+          "Audit Reports",
+          "Static Analysis"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس IPFS والتخزين اللامركزي",
+        "description": "تخزين البيانات والملفات بشكل لامركزي.",
+        "topics": [
+          "IPFS",
+          "Filecoin",
+          "Arweave",
+          "Pinata",
+          "Content Addressing",
+          "CID",
+          "Pinning",
+          "Decentralized Storage"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس Layer 2 وحلول التوسع Scaling Solutions",
+        "description": "حلول الطبقة الثانية وتقنيات التوسع.",
+        "topics": [
+          "Layer 2",
+          "Rollups",
+          "Optimistic Rollups",
+          "ZK-Rollups",
+          "Polygon",
+          "Arbitrum",
+          "Optimism",
+          "Bridges"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج تطبيق لامركزي DApp كامل",
+        "description": "بناء مشروع DApp كامل من الصفر.",
+        "topics": [
+          "Full DApp",
+          "Smart Contracts",
+          "Frontend",
+          "Testing",
+          "Deployment",
+          "Security",
+          "Documentation",
+          "Presentation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "تحرير الفيديو والمونتاج الاحترافي",
+    "icon": "faVideo",
+    "color_theme": "neonPurple",
+    "tag": "Video Editing",
+    "badge": "صانع المحتوى المرئي",
+    "description": "كل فيديو بيتشاهد ملايين وراه مونتير شاطر! هنا هتتعلم تحرير الفيديو والمونتاج الاحترافي — من Premiere Pro و DaVinci Resolve لحد المؤثرات البصرية وتلوين السينما. سواء يوتيوب أو إعلانات أو أفلام — المجال ده مفتوح ومربح!",
+    "difficulty_level": 5,
+    "difficulty_label": "متوسط",
+    "students": "13.5K",
+    "duration": "10 شهر",
+    "modules": 125,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات تحرير الفيديو للمبتدئين",
+        "description": "مبادئ تحرير الفيديو والمونتاج من الصفر.",
+        "topics": [
+          "Video Formats",
+          "Resolution",
+          "Frame Rate",
+          "Codecs",
+          "Timeline Editing",
+          "Cuts",
+          "Transitions",
+          "Storytelling"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس Adobe Premiere Pro للمبتدئين من الصفر",
+        "description": "أساسيات Premiere Pro وواجهته وأدواته.",
+        "topics": [
+          "Premiere Pro",
+          "Workspace",
+          "Import Media",
+          "Timeline",
+          "Basic Cuts",
+          "Transitions",
+          "Title Tool",
+          "Export Settings"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس Premiere Pro المتقدم للمونتاج الاحترافي",
+        "description": "التقنيات المتقدمة في Premiere Pro.",
+        "topics": [
+          "Multi-track Editing",
+          "Nested Sequences",
+          "Dynamic Link",
+          "MOGRT Templates",
+          "Lumetri Scopes",
+          "Keyframing",
+          "Speed Ramping",
+          "Proxy Workflow"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس DaVinci Resolve للمونتاج والتلوين",
+        "description": "DaVinci Resolve كأداة مونتاج وتلوين متكاملة.",
+        "topics": [
+          "DaVinci Resolve",
+          "Edit Page",
+          "Cut Page",
+          "Media Management",
+          "Fusion Basics",
+          "Fairlight Audio",
+          "Color Page",
+          "Delivery"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس التلوين السينمائي وتصحيح الألوان Color Grading",
+        "description": "فن التلوين السينمائي وتصحيح الألوان.",
+        "topics": [
+          "Color Grading",
+          "Color Correction",
+          "LUTs",
+          "Color Wheels",
+          "Curves",
+          "Scopes",
+          "Skin Tones",
+          "Cinematic Looks"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس تحرير الصوت والمكس الصوتي Audio Editing",
+        "description": "تحرير ومكس الصوت للفيديو باحترافية.",
+        "topics": [
+          "Audio Editing",
+          "Noise Reduction",
+          "Equalization",
+          "Compression",
+          "Mixing Levels",
+          "Foley",
+          "Ambient Sound",
+          "Audio Sync"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس أساسيات الموشن جرافيكس Motion Graphics",
+        "description": "مدخل لعالم الموشن جرافيكس والرسوم المتحركة.",
+        "topics": [
+          "Motion Graphics",
+          "Animation Principles",
+          "Easing",
+          "Keyframes",
+          "Shape Layers",
+          "Text Animation",
+          "Expressions",
+          "Looping"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس After Effects للمبتدئين للمؤثرات البصرية",
+        "description": "Adobe After Effects لصنع المؤثرات البصرية.",
+        "topics": [
+          "After Effects",
+          "Composition",
+          "Layers",
+          "Masks",
+          "Shape Layers",
+          "Text Effects",
+          "Precomposing",
+          "Render Queue"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس المؤثرات البصرية والكومبوزيتنج VFX",
+        "description": "VFX والكومبوزيتنج المتقدم لدمج العناصر.",
+        "topics": [
+          "VFX",
+          "Compositing",
+          "Green Screen",
+          "Keying",
+          "Rotoscoping",
+          "Tracking",
+          "Particle Effects",
+          "3D Integration"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس التصميم الصوتي للفيديو Sound Design",
+        "description": "صناعة التصميم الصوتي اللي يضيف عمق للفيديو.",
+        "topics": [
+          "Sound Design",
+          "SFX Libraries",
+          "Layering",
+          "Spatial Audio",
+          "Sound Effects",
+          "Background Music",
+          "Audio Transitions",
+          "Atmosphere"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس المونتاج متعدد الكاميرات Multi-cam",
+        "description": "تحرير الفيديو متعدد الكاميرات.",
+        "topics": [
+          "Multi-cam Editing",
+          "Camera Sync",
+          "Angle Switching",
+          "Live Editing",
+          "Audio Follow",
+          "Color Match",
+          "Proxy Workflow",
+          "Timeline Management"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس معايير التصدير والتسليم Export و Delivery",
+        "description": "معايير تصدير الفيديو لكل منصة.",
+        "topics": [
+          "Export Settings",
+          "Codecs",
+          "Bitrate",
+          "H.264",
+          "H.265",
+          "ProRes",
+          "Platform Specs",
+          "Delivery Formats"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس مونتاج اليوتيوب والسوشيال ميديا",
+        "description": "مونتاج محتوى مخصص لليوتيوب والمنصات.",
+        "topics": [
+          "YouTube Editing",
+          "Retention Hooks",
+          "Pacing",
+          "Thumbnails",
+          "Subtitles",
+          "End Screens",
+          "Platform Optimization",
+          "Trending Formats"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس إدارة مشاريع العملاء Client Workflow",
+        "description": "التعامل مع العملاء وإدارة سير العمل.",
+        "topics": [
+          "Client Brief",
+          "Storyboarding",
+          "Revision Management",
+          "File Organization",
+          "Project Backup",
+          "Communication",
+          "Pricing",
+          "Contracts"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس بناء معرض أعمال ومسار مهني في المونتاج",
+        "description": "بناء بورتفوليو احترافي والتخطيط لمسارك.",
+        "topics": [
+          "Portfolio",
+          "Showreel",
+          "Personal Brand",
+          "Freelancing",
+          "Job Applications",
+          "Networking",
+          "Pricing Strategy",
+          "Career Planning"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "صناعة الفيديوهات القصيرة",
+    "icon": "faClapperboard",
+    "color_theme": "neonPink",
+    "tag": "Short-form",
+    "badge": "ملك الريلز",
+    "description": "الريلز والشورتس بقيت أقوى أداة تسويق في 2025! هنا هتتعلم تصنع فيديوهات قصيرة بتجيب ملايين مشاهدات — من السيناريو والتصوير لحد المونتاج السريع والخوارزميات. Content Creator النهارده بيحقق دخل ممتاز من المنصات!",
+    "difficulty_level": 3,
+    "difficulty_label": "مبتدئ",
+    "students": "16.8K",
+    "duration": "6 شهر",
+    "modules": 75,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات المحتوى القصير Short-form Content للمبتدئين",
+        "description": "عالم الفيديوهات القصيرة وأنواعها وأسرار نجاحها.",
+        "topics": [
+          "Short-form Content",
+          "Content Types",
+          "Platform Overview",
+          "Audience Psychology",
+          "Hook Theory",
+          "Watch Time",
+          "Engagement",
+          "Content Strategy"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس كتابة السيناريو للريلز والشورتس Script Writing",
+        "description": "كتابة سيناريو فيديو قصير يجذب المشاهد.",
+        "topics": [
+          "Script Writing",
+          "Hook Lines",
+          "Story Arc",
+          "Call to Action",
+          "Pacing",
+          "Emotional Triggers",
+          "Format Templates",
+          "Copywriting"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس تصوير الموبايل الاحترافي Mobile Filming",
+        "description": "التصوير بالموبايل بجودة احترافية.",
+        "topics": [
+          "Mobile Filming",
+          "Camera Settings",
+          "Stabilization",
+          "Framing",
+          "Rule of Thirds",
+          "Depth of Field",
+          "Slow Motion",
+          "Time-lapse"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس الإضاءة والتكوين للفيديو القصير",
+        "description": "فن الإضاءة والتكوين البصري.",
+        "topics": [
+          "Lighting Setup",
+          "Ring Light",
+          "Natural Light",
+          "Three-Point Lighting",
+          "Composition",
+          "Leading Lines",
+          "Background",
+          "Color Temperature"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس CapCut الأساسي لمونتاج الريلز والشورتس",
+        "description": "مونتاج الفيديوهات القصيرة باستخدام CapCut.",
+        "topics": [
+          "CapCut",
+          "Timeline",
+          "Trimming",
+          "Transitions",
+          "Filters",
+          "Text Overlays",
+          "Stickers",
+          "Music Library"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس CapCut المتقدم والمؤثرات الاحترافية",
+        "description": "المؤثرات المتقدمة والترندات في CapCut.",
+        "topics": [
+          "Keyframe Animation",
+          "Speed Ramping",
+          "Chroma Key",
+          "Masking",
+          "Blend Modes",
+          "Auto Captions",
+          "AI Effects",
+          "Trending Effects"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس التعليق الصوتي والتصميم الصوتي Voice-over",
+        "description": "تسجيل وتحرير التعليق الصوتي وإضافة المؤثرات.",
+        "topics": [
+          "Voice-over",
+          "Microphone Setup",
+          "Audio Recording",
+          "Noise Reduction",
+          "Sound Effects",
+          "Background Music",
+          "Audio Mixing",
+          "Pacing"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس تصميم النصوص والترجمات Caption Design",
+        "description": "تنسيق النصوص والعناوين والترجمات بشكل جذاب.",
+        "topics": [
+          "Typography",
+          "Caption Styling",
+          "Animated Text",
+          "Subtitle Design",
+          "Font Selection",
+          "Color Contrast",
+          "Text Timing",
+          "Bilingual Captions"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس خوارزميات المنصات إنستغرام وتيك توك ويوتيوب",
+        "description": "فهم خوارزميات كل منصة وكيف تتصدر.",
+        "topics": [
+          "Instagram Reels",
+          "TikTok Algorithm",
+          "YouTube Shorts",
+          "For You Page",
+          "Algorithm Signals",
+          "Hashtag Strategy",
+          "Posting Time",
+          "Engagement Hacks"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس تحليل الترندات والهوكس Trend Analysis",
+        "description": "اكتشاف الترندات وصنع هوك يجذب الملايين.",
+        "topics": [
+          "Trend Analysis",
+          "Viral Hooks",
+          "Pattern Recognition",
+          "Trendjacking",
+          "Original Angles",
+          "First 3 Seconds",
+          "Curiosity Gap",
+          "Shareability"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس بناء الهوية والعلامة الشخصية Brand Identity",
+        "description": "بناء هوية بصرية وشخصية مميزة للمحتوى.",
+        "topics": [
+          "Brand Identity",
+          "Visual Style",
+          "Color Palette",
+          "Logo Watermark",
+          "Intro/Outro",
+          "Tone of Voice",
+          "Consistency",
+          "Brand Guidelines"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس التحليلات والنمو Analytics و Growth",
+        "description": "قراءة التحليلات واستخدامها لزيادة المتابعين.",
+        "topics": [
+          "Analytics Dashboard",
+          "Reach Metrics",
+          "Retention Rate",
+          "Follower Growth",
+          "A/B Testing",
+          "Content Performance",
+          "Demographics",
+          "Growth Strategy"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس استراتيجيات تحقيق الدخل Monetization",
+        "description": "تحقيق الدخل من المحتوى القصير بطرق متعددة.",
+        "topics": [
+          "Monetization",
+          "Sponsorships",
+          "Affiliate Marketing",
+          "Product Sales",
+          "Platform Funds",
+          "Brand Deals",
+          "Creator Marketplace",
+          "Revenue Streams"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس جدولة المحتوى والاستمرارية Content Calendar",
+        "description": "بناء تقويم محتوى والحفاظ على الاستمرارية.",
+        "topics": [
+          "Content Calendar",
+          "Batch Filming",
+          "Scheduling Tools",
+          "Posting Frequency",
+          "Content Pillars",
+          "Repurposing",
+          "Workflow",
+          "Consistency"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس بناء براند محتوى احترافي Content Brand",
+        "description": "تحويل حسابك لبراند محتوى احترافي ومؤثر.",
+        "topics": [
+          "Content Brand",
+          "Brand Story",
+          "Community Building",
+          "Collaboration",
+          "Cross-platform Strategy",
+          "Long-term Vision",
+          "Media Kit",
+          "Business Model"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "التصميم الجرافيكي وبناء الهوية البصرية",
+    "icon": "faPaintbrush",
+    "color_theme": "neonOrange",
+    "tag": "Graphic Design",
+    "badge": "فن العلامة التجارية",
+    "description": "كل براند ناجح وراه مصمم جرافيك شاطر! هنا هتتعلم التصميم الجرافيكي وبناء الهويات البصرية — من Photoshop و Illustrator لحد Branding الكامل. المجال ده بيجمع بين الفن والشغل وفرصه كتير سواء حر أو وظيفة!",
+    "difficulty_level": 4,
+    "difficulty_label": "مبتدئ-متوسط",
+    "students": "10.9K",
+    "duration": "10 شهر",
+    "modules": 120,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات التصميم الجرافيكي للمبتدئين",
+        "description": "مبادئ التصميم الجرافيكي والعناصر الأساسية.",
+        "topics": [
+          "Design Principles",
+          "Balance",
+          "Contrast",
+          "Alignment",
+          "Proximity",
+          "Repetition",
+          "Hierarchy",
+          "White Space"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس نظرية الألوان وعلم النفس Color Theory",
+        "description": "الألوان وتأثيرها النفسي واختيار لوحات ألوان احترافية.",
+        "topics": [
+          "Color Wheel",
+          "Color Harmony",
+          "RGB vs CMYK",
+          "Hex Codes",
+          "Color Psychology",
+          "Brand Colors",
+          "Contrast Ratio",
+          "Accessibility"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس فن التيبوجرافي Typography Mastery",
+        "description": "فن الخطوط الطباعية واختيار وتنسيق الفونتات.",
+        "topics": [
+          "Typography",
+          "Font Families",
+          "Serif",
+          "Sans-Serif",
+          "Font Pairing",
+          "Kerning",
+          "Leading",
+          "Tracking"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس Adobe Photoshop الأساسي من الصفر",
+        "description": "Adobe Photoshop لتحرير الصور والتصميم.",
+        "topics": [
+          "Photoshop",
+          "Layers",
+          "Masks",
+          "Selection Tools",
+          "Brush Tool",
+          "Smart Objects",
+          "Adjustment Layers",
+          "Export"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس Adobe Illustrator الأساسي للتصميم الشعاعي",
+        "description": "Adobe Illustrator للرسم والتصميم الشعاعي.",
+        "topics": [
+          "Illustrator",
+          "Pen Tool",
+          "Vector Graphics",
+          "Shapes",
+          "Pathfinder",
+          "Gradients",
+          "Artboards",
+          "SVG Export"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس تصميم الشعارات Logo Design الاحترافي",
+        "description": "تصميم شعارات احترافية تعكس هوية البراند.",
+        "topics": [
+          "Logo Design",
+          "Logo Types",
+          "Sketching",
+          "Vectorization",
+          "Logo Variations",
+          "Brand Mark",
+          "Scalability",
+          "Logo Guidelines"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس تصميم الهوية البصرية Brand Identity الكاملة",
+        "description": "بناء هوية بصرية كاملة للعلامة التجارية.",
+        "topics": [
+          "Brand Identity",
+          "Brand Board",
+          "Style Guide",
+          "Color Palette",
+          "Typography System",
+          "Pattern Design",
+          "Stationery Design",
+          "Brand Book"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس تصميم السوشيال ميديا Social Media Design",
+        "description": "تصميم منشورات وقوالب احترافية لمنصات التواصل.",
+        "topics": [
+          "Social Media Design",
+          "Post Templates",
+          "Story Design",
+          "Cover Photos",
+          "Ad Banners",
+          "Carousel Posts",
+          "Platform Specs",
+          "Template Systems"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس التصميم للطباعة Print Design",
+        "description": "معايير وأساسيات التصميم المطبوع.",
+        "topics": [
+          "Print Design",
+          "Bleed",
+          "Trim",
+          "Safe Zone",
+          "CMYK",
+          "Resolution",
+          "Paper Types",
+          "Prepress"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس تصميم التغليف Packaging Design",
+        "description": "تصميم تغليف المنتجات بأشكال مبتكرة.",
+        "topics": [
+          "Packaging Design",
+          "Dieline",
+          "Mockup",
+          "Material Types",
+          "Box Design",
+          "Label Design",
+          "Barcode",
+          "Sustainability"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس تصميم العروض التقديمية Presentation Design",
+        "description": "تصميم عروض تقديمية احترافية.",
+        "topics": [
+          "Presentation Design",
+          "Slide Layout",
+          "Data Visualization",
+          "Infographics",
+          "Icon Design",
+          "Master Slides",
+          "Animation",
+          "Speaker Notes"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس Figma للمصممين الجرافيك",
+        "description": "Figma للتصميم والتعاون الجماعي.",
+        "topics": [
+          "Figma",
+          "Components",
+          "Auto Layout",
+          "Variants",
+          "Design Tokens",
+          "Prototyping",
+          "Collaboration",
+          "Plugins"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس بناء معرض أعمال التصميم Portfolio",
+        "description": "بناء بورتفوليو قوي يعرض أفضل أعمالك.",
+        "topics": [
+          "Portfolio Design",
+          "Case Studies",
+          "Behance",
+          "Dribbble",
+          "Project Presentation",
+          "Before/After",
+          "Process Documentation",
+          "Self-Promotion"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس إدارة العملاء للمصممين Client Management",
+        "description": "التعامل مع العملاء وإدارة مشاريع التصميم.",
+        "topics": [
+          "Client Onboarding",
+          "Design Brief",
+          "Mood Boards",
+          "Feedback Loops",
+          "Revisions",
+          "File Handoff",
+          "Pricing",
+          "Contracts"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مسار العمل والفريلانس في التصميم",
+        "description": "التخطيط لمسارك المهني وبناء مصدر دخل.",
+        "topics": [
+          "Freelancing",
+          "Remote Work",
+          "Agency Life",
+          "Personal Brand",
+          "Networking",
+          "Income Streams",
+          "Passive Income",
+          "Career Growth"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "التسويق الرقمي والسيو",
+    "icon": "faBullhorn",
+    "color_theme": "neonYellow",
+    "tag": "Marketing",
+    "badge": "صانع الانتشار",
+    "description": "أي مشروع أو براند محتاج يوصل للناس — وده دور المسوق الرقمي! هنا هتتعلم التسويق الرقمي من الصفر — من SEO و Social Media لحد إدارة الحملات الإعلانية وتحليل البيانات. كل شركة محتاجة Digital Marketer والمرتبات بتبدأ كويس!",
+    "difficulty_level": 4,
+    "difficulty_label": "مبتدئ-متوسط",
+    "students": "14.6K",
+    "duration": "9 شهر",
+    "modules": 108,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات التسويق الرقمي Digital Marketing للمبتدئين",
+        "description": "أساسيات التسويق الرقمي والقنوات المختلفة.",
+        "topics": [
+          "Digital Marketing",
+          "Marketing Funnel",
+          "Customer Journey",
+          "Target Audience",
+          "Buyer Persona",
+          "KPIs",
+          "Marketing Channels",
+          "Budget Planning"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس السيو الداخلي والتقني On-page و Technical SEO",
+        "description": "تحسين محركات البحث داخل الصفحة والتقني.",
+        "topics": [
+          "On-page SEO",
+          "Technical SEO",
+          "Meta Tags",
+          "URL Structure",
+          "Internal Linking",
+          "Schema Markup",
+          "Core Web Vitals",
+          "XML Sitemap"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس السيو الخارجي وبناء الروابط Off-page SEO",
+        "description": "استراتيجيات بناء الروابط والسيو الخارجي.",
+        "topics": [
+          "Off-page SEO",
+          "Link Building",
+          "Backlink Analysis",
+          "Domain Authority",
+          "Guest Posting",
+          "Outreach",
+          "Anchor Text",
+          "Competitor Analysis"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس استراتيجية تسويق المحتوى Content Marketing",
+        "description": "بناء استراتيجية محتوى تجذب وتحول الزوار.",
+        "topics": [
+          "Content Marketing",
+          "Content Strategy",
+          "Blog Writing",
+          "Content Calendar",
+          "Content Audit",
+          "Keyword Research",
+          "Content Types",
+          "Content Distribution"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس تسويق السوشيال ميديا Social Media Marketing",
+        "description": "إدارة وتسويق منصات التواصل الاجتماعي.",
+        "topics": [
+          "Social Media Marketing",
+          "Platform Strategy",
+          "Content Creation",
+          "Community Management",
+          "Hashtag Strategy",
+          "Scheduling Tools",
+          "Engagement Tactics",
+          "Social Listening"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس إعلانات جوجل Google Ads PPC",
+        "description": "إنشاء وإدارة حملات Google Ads مدفوعة.",
+        "topics": [
+          "Google Ads",
+          "Search Campaigns",
+          "Display Network",
+          "Keyword Bidding",
+          "Ad Copy",
+          "Quality Score",
+          "Conversion Tracking",
+          "ROAS"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس إعلانات فيسبوك وميتا Meta Ads",
+        "description": "إنشاء وإدارة حملات إعلانية على منصات Meta.",
+        "topics": [
+          "Meta Ads",
+          "Facebook Ads",
+          "Instagram Ads",
+          "Ad Manager",
+          "Custom Audiences",
+          "Lookalike Audiences",
+          "Retargeting",
+          "Ad Creative"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس التسويق عبر البريد الإلكتروني Email Marketing",
+        "description": "بناء قوائم بريدية وحملات email marketing.",
+        "topics": [
+          "Email Marketing",
+          "List Building",
+          "Lead Magnets",
+          "Automation Sequences",
+          "A/B Testing",
+          "Open Rate",
+          "Click Rate",
+          "Drip Campaigns"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس تحليلات جوجل GA4 لتتبع البيانات",
+        "description": "تتبع وتحليل بيانات الموقع باستخدام GA4.",
+        "topics": [
+          "GA4",
+          "Event Tracking",
+          "Conversions",
+          "Audience Reports",
+          "Acquisition Data",
+          "Behavior Flow",
+          "Custom Dashboards",
+          "BigQuery Export"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس تحسين معدل التحويل CRO",
+        "description": "تحسين صفحات الموقع لزيادة معدل التحويل.",
+        "topics": [
+          "CRO",
+          "Landing Pages",
+          "A/B Testing",
+          "Heatmaps",
+          "User Testing",
+          "Funnel Optimization",
+          "Copywriting",
+          "CTA Design"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس أتمتة التسويق Marketing Automation",
+        "description": "أتمتة عمليات التسويق لتوفير الوقت.",
+        "topics": [
+          "Marketing Automation",
+          "HubSpot",
+          "Mailchimp",
+          "Workflows",
+          "Lead Scoring",
+          "Segmentation",
+          "Trigger Campaigns",
+          "CRM Integration"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس تسويق المؤثرين Influencer Marketing",
+        "description": "التعاون مع المؤثرين لتعزيز البراند.",
+        "topics": [
+          "Influencer Marketing",
+          "Influencer Research",
+          "Campaign Planning",
+          "Collaboration Terms",
+          "Content Guidelines",
+          "Performance Tracking",
+          "Micro-influencers",
+          "ROI Measurement"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس تسويق التجارة الإلكترونية E-commerce Marketing",
+        "description": "استراتيجيات التسويق للمتاجر الإلكترونية.",
+        "topics": [
+          "E-commerce Marketing",
+          "Product Listings",
+          "Shopping Ads",
+          "Cart Abandonment",
+          "Upselling",
+          "Customer Retention",
+          "Marketplace Strategy",
+          "Review Management"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس تخطيط الاستراتيجية التسويقية Marketing Strategy",
+        "description": "بناء خطة تسويقية شاملة لأي مشروع.",
+        "topics": [
+          "Marketing Strategy",
+          "SWOT Analysis",
+          "Competitive Research",
+          "Budget Allocation",
+          "Channel Mix",
+          "Campaign Planning",
+          "Reporting",
+          "Quarterly Reviews"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس بناء معرض أعمال وشهادات التسويق",
+        "description": "بناء سابقة أعمال والحصول على شهادات مهنية.",
+        "topics": [
+          "Portfolio",
+          "Case Studies",
+          "Google Certifications",
+          "HubSpot Certifications",
+          "Meta Blueprint",
+          "Resume Building",
+          "LinkedIn Profile",
+          "Career Path"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "هندسة الشبكات وإدارة السيرفرات",
+    "icon": "faNetworkWired",
+    "color_theme": "neonIce",
+    "tag": "Networking",
+    "badge": "عصب البنية التحتية",
+    "description": "كل حاجة متصلة بالإنترنت وراها مهندس شبكات! هنا هتتعلم تصميم وإدارة الشبكات والسيرفرات — من أساسيات الـ Networking لحد الـ Cloud Infrastructure. مهندس الشبكات وظيفته مستقرة ومرتباته ممتازة وفي طلب دائم!",
+    "difficulty_level": 7,
+    "difficulty_label": "متقدم",
+    "students": "5.3K",
+    "duration": "13 شهر",
+    "modules": 145,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات الشبكات OSI و TCP/IP للمبتدئين",
+        "description": "أساسيات الشبكات ونموذج OSI وبروتوكول TCP/IP.",
+        "topics": [
+          "OSI Model",
+          "TCP/IP Model",
+          "Network Types",
+          "LAN/WAN",
+          "Packets",
+          "Protocols",
+          "Encapsulation",
+          "Ports"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس أجهزة وبروتوكولات الشبكات",
+        "description": "أجهزة الشبكات والبروتوكولات الأساسية.",
+        "topics": [
+          "Routers",
+          "Switches",
+          "Hubs",
+          "Access Points",
+          "HTTP",
+          "FTP",
+          "SSH",
+          "SNMP"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس عنونة IP والسبنتنج IP Addressing و Subnetting",
+        "description": "نظام عنونة IP وتقسيم الشبكات.",
+        "topics": [
+          "IPv4",
+          "IPv6",
+          "Subnetting",
+          "CIDR",
+          "VLSM",
+          "Network Classes",
+          "Subnet Mask",
+          "IP Planning"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس التوجيه والسويتشنج Routing و Switching",
+        "description": "تكوين الراوترات والسويتشات وبروتوكولات التوجيه.",
+        "topics": [
+          "Static Routing",
+          "Dynamic Routing",
+          "OSPF",
+          "BGP",
+          "VLANs",
+          "Trunking",
+          "STP",
+          "EtherChannel"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس إدارة سيرفرات ويندوز Windows Server",
+        "description": "إدارة سيرفرات Windows Server باحترافية.",
+        "topics": [
+          "Windows Server",
+          "Active Directory",
+          "Group Policy",
+          "DNS Server",
+          "DHCP Server",
+          "File Services",
+          "Print Services",
+          "PowerShell"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس إدارة سيرفرات لينكس Linux Server",
+        "description": "إدارة سيرفرات Linux بشكل احترافي.",
+        "topics": [
+          "Linux Server",
+          "Ubuntu Server",
+          "CentOS",
+          "SSH",
+          "Systemd",
+          "Package Management",
+          "Cron Jobs",
+          "Bash Scripting"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس DNS و DHCP و VPN للخدمات الشبكية",
+        "description": "تكوين وإدارة خدمات DNS و DHCP و VPN.",
+        "topics": [
+          "DNS Configuration",
+          "DHCP Scopes",
+          "VPN Protocols",
+          "OpenVPN",
+          "WireGuard",
+          "IPsec",
+          "Tunneling",
+          "Remote Access"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس أمن الشبكات والفايرول Network Security",
+        "description": "حماية الشبكات وتكوين الجدران النارية.",
+        "topics": [
+          "Firewalls",
+          "IDS/IPS",
+          "Access Control Lists",
+          "NAT",
+          "Port Security",
+          "VPN Security",
+          "Pentesting Basics",
+          "Incident Response"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس المحاكاة الافتراضية VMware و Hyper-V",
+        "description": "تقنيات المحاكاة الافتراضية للسيرفرات.",
+        "topics": [
+          "VMware vSphere",
+          "ESXi",
+          "Hyper-V",
+          "Virtual Machines",
+          "Snapshots",
+          "Resource Pools",
+          "High Availability",
+          "vMotion"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس شبكات السحابة AWS و Azure Networking",
+        "description": "بناء وإدارة الشبكات على منصات السحابة.",
+        "topics": [
+          "AWS VPC",
+          "Azure VNet",
+          "Cloud Subnets",
+          "Security Groups",
+          "Load Balancers",
+          "Cloud DNS",
+          "CDN",
+          "Hybrid Cloud"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس مراقبة الشبكات Wireshark و Nagios",
+        "description": "مراقبة وتحليل أداء الشبكات.",
+        "topics": [
+          "Wireshark",
+          "Nagios",
+          "Zabbix",
+          "Packet Analysis",
+          "SNMP Monitoring",
+          "Alerting",
+          "Network Mapping",
+          "Performance Baselines"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس الشبكات اللاسلكية Wireless Networks",
+        "description": "تصميم وإدارة الشبكات اللاسلكية الاحترافية.",
+        "topics": [
+          "WiFi Standards",
+          "802.11 Protocols",
+          "WLC",
+          "AP Configuration",
+          "Site Survey",
+          "RF Planning",
+          "Security",
+          "Mesh Networks"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس أتمتة الشبكات Python و Ansible",
+        "description": "أتمتة مهام الشبكات باستخدام البرمجة.",
+        "topics": [
+          "Network Automation",
+          "Python",
+          "Netmiko",
+          "Ansible",
+          "NAPALM",
+          "REST APIs",
+          "YAML",
+          "CI/CD"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس شهادة CCNA والشهادات المهنية",
+        "description": "الاستعداد لشهادة Cisco CCNA والشهادات المهنية.",
+        "topics": [
+          "CCNA",
+          "CompTIA Network+",
+          "CCNP",
+          "AWS Networking",
+          "Study Plan",
+          "Practice Exams",
+          "Lab Exercises",
+          "Certification Path"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس مشروع تخرج بنية تحتية شبكية كاملة",
+        "description": "بناء مشروع شبكات كامل من التصميم للتنفيذ.",
+        "topics": [
+          "Network Design",
+          "Topology Planning",
+          "Implementation",
+          "Documentation",
+          "Testing",
+          "Security Hardening",
+          "Monitoring Setup",
+          "Presentation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "تطوير البرمجيات بدون كود",
+    "icon": "faPuzzlePiece",
+    "color_theme": "neonGreen",
+    "tag": "No-Code",
+    "badge": "برمجة بدون كود",
+    "description": "محدش قال إنك لازم تكتب كود عشان تبني تطبيق! هنا هتتعلم تبني مواقع وتطبيقات وأتمتة العمليات من غير ما تكتب سطر كود واحد — من WordPress و Bubble لحد Zapier و Make. الطريق الأسرع لتحويل فكرتك لمنتج حقيقي!",
+    "difficulty_level": 2,
+    "difficulty_label": "مبتدئ",
+    "students": "8.9K",
+    "duration": "7 شهر",
+    "modules": 85,
+    "roadmap": [
+      {
+        "step": 1,
+        "title": "كورس أساسيات النو كود No-Code للمبتدئين",
+        "description": "حركة الـ No-Code وإمكانياتها وأدواتها.",
+        "topics": [
+          "No-Code Movement",
+          "Low-Code",
+          "Visual Development",
+          "Platform Overview",
+          "Use Cases",
+          "Limitations",
+          "Building vs Coding",
+          "No-Code Ecosystem"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "كورس WordPress والقوالب لبناء مواقع احترافية",
+        "description": "بناء مواقع احترافية باستخدام WordPress والقوالب.",
+        "topics": [
+          "WordPress",
+          "Themes",
+          "Plugins",
+          "Elementor",
+          "WooCommerce",
+          "Page Builders",
+          "Hosting Setup",
+          "DNS Configuration"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "كورس Webflow للتطوير المرئي Visual Development",
+        "description": "Webflow لتصميم وبناء مواقع مخصصة بدون كود.",
+        "topics": [
+          "Webflow",
+          "Designer Panel",
+          "Interactions",
+          "CMS Collections",
+          "Responsive Design",
+          "Custom Attributes",
+          "Hosting",
+          "Client Handoff"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "كورس بناء التطبيقات بـ Bubble من الصفر",
+        "description": "بناء تطبيقات ويب كاملة باستخدام Bubble.",
+        "topics": [
+          "Bubble",
+          "Workflow Editor",
+          "Database Design",
+          "Plugin Ecosystem",
+          "API Connector",
+          "User Authentication",
+          "Repeating Groups",
+          "Deployment"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "كورس Airtable وقواعد البيانات المرنة",
+        "description": "Airtable كقاعدة بيانات مرنة ومنظمة.",
+        "topics": [
+          "Airtable",
+          "Bases",
+          "Tables",
+          "Views",
+          "Formulas",
+          "Automations",
+          "Integrations",
+          "Interfaces"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "كورس Zapier للأتمتة بين التطبيقات",
+        "description": "أتمتة العمليات بين التطبيقات باستخدام Zapier.",
+        "topics": [
+          "Zapier",
+          "Zaps",
+          "Triggers",
+          "Actions",
+          "Filters",
+          "Formatters",
+          "Multi-step Zaps",
+          "Webhooks"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "كورس Make (Integromat) للأتمتة المتقدمة",
+        "description": "الأتمتة المتقدمة باستخدام Make.",
+        "topics": [
+          "Make",
+          "Scenarios",
+          "Modules",
+          "Routers",
+          "Iterators",
+          "Error Handling",
+          "Data Store",
+          "HTTP Module"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "كورس أنظمة Notion لإدارة المشاريع والعمليات",
+        "description": "بناء أنظمة كاملة باستخدام Notion.",
+        "topics": [
+          "Notion",
+          "Databases",
+          "Templates",
+          "Relations",
+          "Rollups",
+          "Formulas",
+          "Automations",
+          "API"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "كورس تطبيقات الموبايل Glide و Adalo بدون كود",
+        "description": "بناء تطبيقات موبايل بدون كود.",
+        "topics": [
+          "Glide",
+          "Adalo",
+          "Mobile Apps",
+          "Data Sources",
+          "UI Components",
+          "User Auth",
+          "Push Notifications",
+          "App Store Publishing"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "كورس Stripe والمدفوعات الإلكترونية",
+        "description": "دمج أنظمة الدفع في مشاريعك بدون كود.",
+        "topics": [
+          "Stripe",
+          "Payment Links",
+          "Checkout",
+          "Subscriptions",
+          "Invoicing",
+          "Webhooks",
+          "Stripe Atlas",
+          "Payment Security"
+        ]
+      },
+      {
+        "step": 11,
+        "title": "كورس السيو والتحليلات للنو كود SEO و Analytics",
+        "description": "تحسين محركات البحث وتحليل الأداء لمشاريعك.",
+        "topics": [
+          "SEO Basics",
+          "Meta Tags",
+          "Site Speed",
+          "Google Analytics",
+          "Search Console",
+          "Sitemap",
+          "Schema",
+          "Performance Monitoring"
+        ]
+      },
+      {
+        "step": 12,
+        "title": "كورس ربط الـ APIs بدون كتابة كود",
+        "description": "ربط خدمات خارجية عبر APIs بدون كتابة كود.",
+        "topics": [
+          "REST APIs",
+          "API Connectors",
+          "JSON",
+          "Authentication",
+          "Webhooks",
+          "Rate Limits",
+          "API Documentation",
+          "Testing"
+        ]
+      },
+      {
+        "step": 13,
+        "title": "كورس إطلاق المنتج Product Launch",
+        "description": "خطوات إطلاق منتجك الرقمي للسوق.",
+        "topics": [
+          "Product Hunt",
+          "Landing Page",
+          "Beta Testing",
+          "User Feedback",
+          "Launch Strategy",
+          "Email Outreach",
+          "Social Proof",
+          "Iteration"
+        ]
+      },
+      {
+        "step": 14,
+        "title": "كورس الفريلانس بالنو كود Freelancing",
+        "description": "العمل الحر وبناء دخل باستخدام أدوات No-Code.",
+        "topics": [
+          "Freelancing",
+          "Client Acquisition",
+          "Project Scoping",
+          "Pricing Models",
+          "Deliverables",
+          "Templates Business",
+          "Agency Model",
+          "Scaling"
+        ]
+      },
+      {
+        "step": 15,
+        "title": "كورس بناء بورتفوليو ومشروع تجاري Business Building",
+        "description": "بناء معرض أعمال وتحويل مهاراتك لمشروع تجاري.",
+        "topics": [
+          "Portfolio",
+          "Case Studies",
+          "Business Model",
+          "Revenue Streams",
+          "Branding",
+          "Marketing",
+          "Scaling Operations",
+          "Long-term Planning"
+        ]
+      }
+    ]
+  }
+]; // end fieldsData
 
     /* ──────────────────────────────────────────────
        3. Deterministic Particles
