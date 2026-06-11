@@ -1,0 +1,978 @@
+     1→<!DOCTYPE html>
+     2→<html lang="ar" dir="rtl">
+     3→<head>
+     4→  <meta charset="UTF-8">
+     5→  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     6→  <title>Kings Tech - لوحة التحكم الشخصية</title>
+     7→  <link rel="preconnect" href="https://fonts.googleapis.com">
+     8→  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     9→  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    10→  <script src="https://cdn.tailwindcss.com"></script>
+    11→  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    12→  <script>
+    13→    tailwind.config = {
+    14→      theme: {
+    15→        extend: {
+    16→          colors: {
+    17→            'neon-blue': '#00d4ff',
+    18→            'neon-purple': '#b44aff',
+    19→            'neon-green': '#00ff88',
+    20→            'neon-pink': '#ff2d95',
+    21→            'neon-yellow': '#ffe156',
+    22→            'neon-orange': '#ff6b2b',
+    23→            'neon-red': '#ff3355',
+    24→            'neon-ice': '#7dd3fc',
+    25→            'neon-navy': '#6366f1',
+    26→            'cyber-dark': '#050505',
+    27→            'cyber-darker': '#030308',
+    28→            'cyber-card': '#0a0a15',
+    29→            'cyber-card-hover': '#0f0f1e',
+    30→            'cyber-border': '#1a1a2e',
+    31→          },
+    32→          fontFamily: {
+    33→            'tajawal': ['Tajawal', 'sans-serif'],
+    34→          }
+    35→        }
+    36→      }
+    37→    }
+    38→  </script>
+    39→  <style>
+    40→    * { box-sizing: border-box; }
+    41→    body {
+    42→      background: #050505;
+    43→      color: #e4e4ef;
+    44→      font-family: 'Tajawal', sans-serif;
+    45→      overflow-x: hidden;
+    46→      margin: 0;
+    47→      padding: 0;
+    48→    }
+    49→
+    50→    .glass {
+    51→      background: rgba(10, 10, 20, 0.6);
+    52→      backdrop-filter: blur(20px);
+    53→      -webkit-backdrop-filter: blur(20px);
+    54→      border: 1px solid rgba(255,255,255,0.06);
+    55→    }
+    56→
+    57→    .glass-header {
+    58→      background: rgba(10, 10, 20, 0.85);
+    59→      backdrop-filter: blur(24px);
+    60→      -webkit-backdrop-filter: blur(24px);
+    61→      border-bottom: 1px solid rgba(255,255,255,0.06);
+    62→    }
+    63→
+    64→    .gradient-text {
+    65→      background: linear-gradient(135deg, #00d4ff, #b44aff, #00ff88);
+    66→      -webkit-background-clip: text;
+    67→      -webkit-text-fill-color: transparent;
+    68→      background-clip: text;
+    69→    }
+    70→
+    71→    .gradient-text-dual {
+    72→      background: linear-gradient(135deg, #00d4ff, #b44aff);
+    73→      -webkit-background-clip: text;
+    74→      -webkit-text-fill-color: transparent;
+    75→      background-clip: text;
+    76→    }
+    77→
+    78→    /* Background blurs */
+    79→    .hero-blur-blue {
+    80→      position: absolute;
+    81→      width: 500px;
+    82→      height: 500px;
+    83→      background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+    84→      border-radius: 50%;
+    85→      filter: blur(80px);
+    86→      animation: float1 8s ease-in-out infinite;
+    87→      pointer-events: none;
+    88→    }
+    89→    .hero-blur-purple {
+    90→      position: absolute;
+    91→      width: 400px;
+    92→      height: 400px;
+    93→      background: radial-gradient(circle, rgba(180,74,255,0.10) 0%, transparent 70%);
+    94→      border-radius: 50%;
+    95→      filter: blur(80px);
+    96→      animation: float2 10s ease-in-out infinite;
+    97→      pointer-events: none;
+    98→    }
+    99→
+   100→    @keyframes float1 {
+   101→      0%, 100% { transform: translate(0, 0) scale(1); }
+   102→      33% { transform: translate(30px, -40px) scale(1.1); }
+   103→      66% { transform: translate(-20px, 20px) scale(0.95); }
+   104→    }
+   105→    @keyframes float2 {
+   106→      0%, 100% { transform: translate(0, 0) scale(1); }
+   107→      33% { transform: translate(-40px, 30px) scale(0.9); }
+   108→      66% { transform: translate(25px, -35px) scale(1.05); }
+   109→    }
+   110→
+   111→    @keyframes fadeInUp {
+   112→      from { opacity: 0; transform: translateY(20px); }
+   113→      to { opacity: 1; transform: translateY(0); }
+   114→    }
+   115→    .animate-fade-in-up {
+   116→      animation: fadeInUp 0.5s ease-out forwards;
+   117→    }
+   118→
+   119→    @keyframes slideIn {
+   120→      from { opacity: 0; transform: translateX(-20px); }
+   121→      to { opacity: 1; transform: translateX(0); }
+   122→    }
+   123→    .animate-slide-in {
+   124→      animation: slideIn 0.4s ease-out forwards;
+   125→    }
+   126→
+   127→    /* Input styling */
+   128→    .neon-input {
+   129→      background: rgba(255,255,255,0.03);
+   130→      border: 1px solid rgba(255,255,255,0.08);
+   131→      border-radius: 12px;
+   132→      padding: 14px 18px;
+   133→      color: #e4e4ef;
+   134→      font-family: 'Tajawal', sans-serif;
+   135→      font-size: 0.95rem;
+   136→      transition: all 0.3s ease;
+   137→      width: 100%;
+   138→      outline: none;
+   139→    }
+   140→    .neon-input:focus {
+   141→      border-color: rgba(0,212,255,0.4);
+   142→      box-shadow: 0 0 20px rgba(0,212,255,0.1);
+   143→      background: rgba(0,212,255,0.03);
+   144→    }
+   145→    .neon-input::placeholder {
+   146→      color: rgba(255,255,255,0.2);
+   147→    }
+   148→
+   149→    .neon-textarea {
+   150→      background: rgba(255,255,255,0.03);
+   151→      border: 1px solid rgba(255,255,255,0.08);
+   152→      border-radius: 12px;
+   153→      padding: 14px 18px;
+   154→      color: #e4e4ef;
+   155→      font-family: 'Tajawal', sans-serif;
+   156→      font-size: 0.95rem;
+   157→      transition: all 0.3s ease;
+   158→      width: 100%;
+   159→      outline: none;
+   160→      resize: vertical;
+   161→      min-height: 120px;
+   162→    }
+   163→    .neon-textarea:focus {
+   164→      border-color: rgba(180,74,255,0.4);
+   165→      box-shadow: 0 0 20px rgba(180,74,255,0.1);
+   166→      background: rgba(180,74,255,0.03);
+   167→    }
+   168→    .neon-textarea::placeholder {
+   169→      color: rgba(255,255,255,0.2);
+   170→    }
+   171→
+   172→    /* Neon button */
+   173→    .neon-btn-blue {
+   174→      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,212,255,0.05));
+   175→      border: 1px solid rgba(0,212,255,0.3);
+   176→      color: #00d4ff;
+   177→      padding: 12px 28px;
+   178→      border-radius: 12px;
+   179→      font-family: 'Tajawal', sans-serif;
+   180→      font-weight: 700;
+   181→      font-size: 0.95rem;
+   182→      cursor: pointer;
+   183→      transition: all 0.3s ease;
+   184→      display: inline-flex;
+   185→      align-items: center;
+   186→      gap: 8px;
+   187→    }
+   188→    .neon-btn-blue:hover {
+   189→      background: linear-gradient(135deg, rgba(0,212,255,0.25), rgba(0,212,255,0.1));
+   190→      box-shadow: 0 0 25px rgba(0,212,255,0.2);
+   191→      transform: translateY(-1px);
+   192→    }
+   193→    .neon-btn-blue:active {
+   194→      transform: translateY(0);
+   195→    }
+   196→
+   197→    .neon-btn-purple {
+   198→      background: linear-gradient(135deg, rgba(180,74,255,0.15), rgba(180,74,255,0.05));
+   199→      border: 1px solid rgba(180,74,255,0.3);
+   200→      color: #b44aff;
+   201→      padding: 12px 28px;
+   202→      border-radius: 12px;
+   203→      font-family: 'Tajawal', sans-serif;
+   204→      font-weight: 700;
+   205→      font-size: 0.95rem;
+   206→      cursor: pointer;
+   207→      transition: all 0.3s ease;
+   208→      display: inline-flex;
+   209→      align-items: center;
+   210→      gap: 8px;
+   211→    }
+   212→    .neon-btn-purple:hover {
+   213→      background: linear-gradient(135deg, rgba(180,74,255,0.25), rgba(180,74,255,0.1));
+   214→      box-shadow: 0 0 25px rgba(180,74,255,0.2);
+   215→      transform: translateY(-1px);
+   216→    }
+   217→    .neon-btn-purple:active {
+   218→      transform: translateY(0);
+   219→    }
+   220→
+   221→    /* Link card */
+   222→    .link-card {
+   223→      background: rgba(10, 10, 20, 0.5);
+   224→      backdrop-filter: blur(12px);
+   225→      -webkit-backdrop-filter: blur(12px);
+   226→      border: 1px solid rgba(0,212,255,0.08);
+   227→      border-radius: 14px;
+   228→      padding: 16px 20px;
+   229→      transition: all 0.3s ease;
+   230→    }
+   231→    .link-card:hover {
+   232→      border-color: rgba(0,212,255,0.2);
+   233→      background: rgba(0,212,255,0.03);
+   234→      box-shadow: 0 0 20px rgba(0,212,255,0.05);
+   235→    }
+   236→
+   237→    /* Note card (Sticky Note Style) */
+   238→    .note-card {
+   239→      border-radius: 14px;
+   240→      padding: 18px 20px;
+   241→      transition: all 0.3s ease;
+   242→      position: relative;
+   243→      overflow: hidden;
+   244→    }
+   245→    .note-card::before {
+   246→      content: '';
+   247→      position: absolute;
+   248→      top: 0;
+   249→      right: 0;
+   250→      width: 4px;
+   251→      height: 100%;
+   252→      border-radius: 0 14px 14px 0;
+   253→    }
+   254→    .note-card:hover {
+   255→      transform: translateY(-2px);
+   256→    }
+   257→
+   258→    .note-color-0 { background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.12); }
+   259→    .note-color-0::before { background: #00d4ff; }
+   260→    .note-color-0:hover { box-shadow: 0 4px 25px rgba(0,212,255,0.1); }
+   261→
+   262→    .note-color-1 { background: rgba(180,74,255,0.06); border: 1px solid rgba(180,74,255,0.12); }
+   263→    .note-color-1::before { background: #b44aff; }
+   264→    .note-color-1:hover { box-shadow: 0 4px 25px rgba(180,74,255,0.1); }
+   265→
+   266→    .note-color-2 { background: rgba(0,255,136,0.06); border: 1px solid rgba(0,255,136,0.12); }
+   267→    .note-color-2::before { background: #00ff88; }
+   268→    .note-color-2:hover { box-shadow: 0 4px 25px rgba(0,255,136,0.1); }
+   269→
+   270→    .note-color-3 { background: rgba(255,225,86,0.06); border: 1px solid rgba(255,225,86,0.12); }
+   271→    .note-color-3::before { background: #ffe156; }
+   272→    .note-color-3:hover { box-shadow: 0 4px 25px rgba(255,225,86,0.1); }
+   273→
+   274→    .note-color-4 { background: rgba(255,45,149,0.06); border: 1px solid rgba(255,45,149,0.12); }
+   275→    .note-color-4::before { background: #ff2d95; }
+   276→    .note-color-4:hover { box-shadow: 0 4px 25px rgba(255,45,149,0.1); }
+   277→
+   278→    .note-color-5 { background: rgba(255,107,43,0.06); border: 1px solid rgba(255,107,43,0.12); }
+   279→    .note-color-5::before { background: #ff6b2b; }
+   280→    .note-color-5:hover { box-shadow: 0 4px 25px rgba(255,107,43,0.1); }
+   281→
+   282→    /* Delete button */
+   283→    .delete-btn {
+   284→      width: 32px;
+   285→      height: 32px;
+   286→      border-radius: 8px;
+   287→      background: rgba(255,51,85,0.08);
+   288→      border: 1px solid rgba(255,51,85,0.15);
+   289→      color: #ff3355;
+   290→      display: flex;
+   291→      align-items: center;
+   292→      justify-content: center;
+   293→      cursor: pointer;
+   294→      transition: all 0.3s ease;
+   295→      flex-shrink: 0;
+   296→    }
+   297→    .delete-btn:hover {
+   298→      background: rgba(255,51,85,0.2);
+   299→      border-color: rgba(255,51,85,0.4);
+   300→      box-shadow: 0 0 15px rgba(255,51,85,0.15);
+   301→      transform: scale(1.1);
+   302→    }
+   303→
+   304→    /* Section icon wrapper */
+   305→    .section-icon {
+   306→      width: 48px;
+   307→      height: 48px;
+   308→      border-radius: 14px;
+   309→      display: flex;
+   310→      align-items: center;
+   311→      justify-content: center;
+   312→      flex-shrink: 0;
+   313→    }
+   314→
+   315→    /* Empty state */
+   316→    .empty-state {
+   317→      text-align: center;
+   318→      padding: 40px 20px;
+   319→      color: rgba(255,255,255,0.2);
+   320→    }
+   321→    .empty-state i {
+   322→      font-size: 2.5rem;
+   323→      margin-bottom: 12px;
+   324→      display: block;
+   325→    }
+   326→
+   327→    /* Particles */
+   328→    .particle {
+   329→      position: absolute;
+   330→      color: rgba(0,212,255,0.12);
+   331→      pointer-events: none;
+   332→      animation: particleFloat linear infinite;
+   333→      font-family: monospace;
+   334→      user-select: none;
+   335→    }
+   336→    @keyframes particleFloat {
+   337→      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+   338→      10% { opacity: 1; }
+   339→      90% { opacity: 1; }
+   340→      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+   341→    }
+   342→
+   343→    /* Toast notification */
+   344→    .toast {
+   345→      position: fixed;
+   346→      bottom: 30px;
+   347→      left: 50%;
+   348→      transform: translateX(-50%) translateY(100px);
+   349→      padding: 14px 28px;
+   350→      border-radius: 14px;
+   351→      font-family: 'Tajawal', sans-serif;
+   352→      font-weight: 600;
+   353→      font-size: 0.9rem;
+   354→      z-index: 9999;
+   355→      transition: transform 0.4s ease, opacity 0.4s ease;
+   356→      opacity: 0;
+   357→      pointer-events: none;
+   358→    }
+   359→    .toast.show {
+   360→      transform: translateX(-50%) translateY(0);
+   361→      opacity: 1;
+   362→    }
+   363→    .toast-success {
+   364→      background: rgba(0,255,136,0.15);
+   365→      border: 1px solid rgba(0,255,136,0.3);
+   366→      color: #00ff88;
+   367→      backdrop-filter: blur(16px);
+   368→    }
+   369→    .toast-delete {
+   370→      background: rgba(255,51,85,0.15);
+   371→      border: 1px solid rgba(255,51,85,0.3);
+   372→      color: #ff3355;
+   373→      backdrop-filter: blur(16px);
+   374→    }
+   375→
+   376→    /* Scrollbar */
+   377→    ::-webkit-scrollbar { width: 6px; }
+   378→    ::-webkit-scrollbar-track { background: transparent; }
+   379→    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+   380→    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+   381→
+   382→    /* Counter badge */
+   383→    .counter-badge {
+   384→      display: inline-flex;
+   385→      align-items: center;
+   386→      justify-content: center;
+   387→      min-width: 24px;
+   388→      height: 24px;
+   389→      border-radius: 999px;
+   390→      font-size: 0.7rem;
+   391→      font-weight: 800;
+   392→      padding: 0 7px;
+   393→    }
+   394→
+   395→    @media (max-width: 640px) {
+   396→      .neon-input, .neon-textarea { font-size: 0.9rem; padding: 12px 14px; }
+   397→      .neon-btn-blue, .neon-btn-purple { padding: 10px 20px; font-size: 0.85rem; }
+   398→    }
+   399→  </style>
+   400→</head>
+   401→<body class="min-h-screen flex flex-col">
+   402→
+   403→  <!-- ═══════ Background Effects ═══════ -->
+   404→  <div id="particles-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+   405→
+   406→  <!-- ═══════ Toast Notification ═══════ -->
+   407→  <div id="toast" class="toast"></div>
+   408→
+   409→  <!-- ═══════ Header ═══════ -->
+   410→  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: transparent;">
+   411→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   412→      <div class="flex items-center justify-between h-16">
+   413→        <a href="index.html" class="flex items-center gap-3 no-underline">
+   414→          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+   415→            <i class="fas fa-crown text-white text-sm"></i>
+   416→          </div>
+   417→          <span class="text-lg font-bold gradient-text-dual">Kings Tech</span>
+   418→        </a>
+   419→        <div class="flex items-center gap-2">
+   420→          <span class="text-xs text-gray-600 hidden sm:block">by المهندس عمر حمدي محمود</span>
+   421→        </div>
+   422→        <nav class="hidden sm:flex items-center gap-6">
+   423→          <a href="index.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">المجالات</a>
+   424→          <a href="quiz.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">الاختبار المهني</a>
+   425→          <a href="dashboard.html" class="text-sm text-neon-blue font-semibold no-underline">لوحة التحكم</a>
+   426→          <a href="about.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">عن المنصة</a>
+   427→        </nav>
+   428→        <button id="mobile-menu-btn" class="sm:hidden text-gray-400 hover:text-white transition-colors bg-transparent border-none cursor-pointer">
+   429→          <i class="fas fa-bars text-xl"></i>
+   430→        </button>
+   431→      </div>
+   432→    </div>
+   433→    <!-- Mobile Menu -->
+   434→    <div id="mobile-menu" class="sm:hidden hidden glass-header">
+   435→      <div class="px-4 py-3 space-y-2">
+   436→        <a href="index.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">المجالات</a>
+   437→        <a href="quiz.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">الاختبار المهني</a>
+   438→        <a href="dashboard.html" class="block text-sm text-neon-blue font-semibold py-2 no-underline">لوحة التحكم</a>
+   439→        <a href="about.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">عن المنصة</a>
+   440→      </div>
+   441→    </div>
+   442→  </header>
+   443→
+   444→  <!-- ═══════ Main Content ═══════ -->
+   445→  <main class="flex-1 relative z-10 pt-20 pb-12">
+   446→    <div class="hero-blur-blue" style="top: -150px; right: -150px;"></div>
+   447→    <div class="hero-blur-purple" style="bottom: 200px; left: -100px;"></div>
+   448→
+   449→    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+   450→
+   451→      <!-- ──────── Hero Section ──────── -->
+   452→      <div class="text-center mb-12 animate-fade-in-up">
+   453→        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4" style="background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15);">
+   454→          <i class="fas fa-crown text-neon-blue text-xs"></i>
+   455→          <span class="text-xs font-bold text-neon-blue">مساحتك الشخصية</span>
+   456→        </div>
+   457→        <h1 class="text-3xl sm:text-4xl font-black mb-3">
+   458→          <span class="gradient-text">لوحة التحكم الشخصية</span>
+   459→        </h1>
+   460→        <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+   461→          احفظ كورساتك المفضلة و دوّن ملاحظاتك التقنية — كل شيء مخزّن محلياً في متصفحك وآمن تماماً
+   462→        </p>
+   463→      </div>
+   464→
+   465→      <!-- ──────── Two Column Layout ──────── -->
+   466→      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+   467→
+   468→        <!-- ══════════════════════════════════════════
+   469→             Section 1: My Course Links
+   470→             ══════════════════════════════════════════ -->
+   471→        <div class="glass rounded-2xl p-6 sm:p-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+   472→          <!-- Section Header -->
+   473→          <div class="flex items-center gap-4 mb-6">
+   474→            <div class="section-icon" style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2);">
+   475→              <i class="fas fa-bookmark text-neon-blue text-lg"></i>
+   476→            </div>
+   477→            <div class="flex-1">
+   478→              <h2 class="text-xl font-bold text-white">مستودع روابط الكورسات</h2>
+   479→              <p class="text-xs text-gray-500 mt-0.5">احفظ روابط الكورسات والمصادر التعليمية</p>
+   480→            </div>
+   481→            <span id="links-counter" class="counter-badge" style="background: rgba(0,212,255,0.1); color: #00d4ff; border: 1px solid rgba(0,212,255,0.2);">0</span>
+   482→          </div>
+   483→
+   484→          <!-- Input Fields -->
+   485→          <div class="space-y-3 mb-4">
+   486→            <input
+   487→              id="link-name"
+   488→              type="text"
+   489→              class="neon-input"
+   490→              placeholder="اسم الكورس / المصدر..."
+   491→              maxlength="100"
+   492→            />
+   493→            <input
+   494→              id="link-url"
+   495→              type="url"
+   496→              class="neon-input"
+   497→              placeholder="رابط الكورس (URL)..."
+   498→              dir="ltr"
+   499→            />
+   500→          </div>
+   501→
+   502→          <!-- Add Button -->
+   503→          <button id="add-link-btn" class="neon-btn-blue w-full justify-center mb-6">
+   504→            <i class="fas fa-plus"></i>
+   505→            <span>إضافة الرابط</span>
+   506→          </button>
+   507→
+   508→          <!-- Links List -->
+   509→          <div id="links-list" class="space-y-3 max-h-96 overflow-y-auto pr-1" style="scrollbar-gutter: stable;">
+   510→            <!-- Links will be rendered here -->
+   511→          </div>
+   512→        </div>
+   513→
+   514→        <!-- ══════════════════════════════════════════
+   515→             Section 2: My Technical Notes
+   516→             ══════════════════════════════════════════ -->
+   517→        <div class="glass rounded-2xl p-6 sm:p-8 animate-fade-in-up" style="animation-delay: 0.2s;">
+   518→          <!-- Section Header -->
+   519→          <div class="flex items-center gap-4 mb-6">
+   520→            <div class="section-icon" style="background: rgba(180,74,255,0.1); border: 1px solid rgba(180,74,255,0.2);">
+   521→              <i class="fas fa-sticky-note text-neon-purple text-lg"></i>
+   522→            </div>
+   523→            <div class="flex-1">
+   524→              <h2 class="text-xl font-bold text-white">دفتر النصائح والملاحظات</h2>
+   525→              <p class="text-xs text-gray-500 mt-0.5">دوّن نصائحك وملاحظاتك البرمجية</p>
+   526→            </div>
+   527→            <span id="notes-counter" class="counter-badge" style="background: rgba(180,74,255,0.1); color: #b44aff; border: 1px solid rgba(180,74,255,0.2);">0</span>
+   528→          </div>
+   529→
+   530→          <!-- Textarea -->
+   531→          <div class="mb-4">
+   532→            <textarea
+   533→              id="note-text"
+   534→              class="neon-textarea"
+   535→              placeholder="اكتب نصيحتك أو ملاحظتك البرمجية هنا... &#10;&#10;مثال: تذكر دائماً استخدام useEffect cleanup في React"
+   536→              maxlength="500"
+   537→            ></textarea>
+   538→            <div class="flex items-center justify-between mt-1.5">
+   539→              <span class="text-xs text-gray-600">الحد الأقصى 500 حرف</span>
+   540→              <span id="note-char-count" class="text-xs text-gray-600">0/500</span>
+   541→            </div>
+   542→          </div>
+   543→
+   544→          <!-- Save Button -->
+   545→          <button id="add-note-btn" class="neon-btn-purple w-full justify-center mb-6">
+   546→            <i class="fas fa-save"></i>
+   547→            <span>حفظ الملاحظة</span>
+   548→          </button>
+   549→
+   550→          <!-- Notes List -->
+   551→          <div id="notes-list" class="space-y-3 max-h-96 overflow-y-auto pr-1" style="scrollbar-gutter: stable;">
+   552→            <!-- Notes will be rendered here -->
+   553→          </div>
+   554→        </div>
+   555→
+   556→      </div>
+   557→
+   558→      <!-- ──────── Quick Actions ──────── -->
+   559→      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 animate-fade-in-up" style="animation-delay: 0.3s;">
+   560→        <a href="quiz.html" class="neon-btn-blue text-sm">
+   561→          <i class="fas fa-compass"></i>
+   562→          <span>اختبار المسار المهني</span>
+   563→        </a>
+   564→        <a href="index.html" class="neon-btn-purple text-sm">
+   565→          <i class="fas fa-map"></i>
+   566→          <span>استكشف المجالات</span>
+   567→        </a>
+   568→        <button id="clear-all-btn" class="text-sm px-5 py-2.5 rounded-xl border transition-all duration-300 cursor-pointer" style="background: rgba(255,51,85,0.05); border-color: rgba(255,51,85,0.15); color: rgba(255,51,85,0.6);" onmouseover="this.style.background='rgba(255,51,85,0.12)';this.style.borderColor='rgba(255,51,85,0.3)';this.style.color='#ff3355'" onmouseout="this.style.background='rgba(255,51,85,0.05)';this.style.borderColor='rgba(255,51,85,0.15)';this.style.color='rgba(255,51,85,0.6)'">
+   569→          <i class="fas fa-trash-alt ml-1"></i>
+   570→          <span>مسح الكل</span>
+   571→        </button>
+   572→      </div>
+   573→
+   574→    </div>
+   575→  </main>
+   576→
+   577→  <!-- ═══════ Footer ═══════ -->
+   578→  <footer class="relative z-10 border-t border-white/5 py-4 mt-auto">
+   579→    <div class="max-w-7xl mx-auto px-4 text-center">
+   580→      <p class="text-gray-600 text-sm">
+   581→        © 2025 <span class="gradient-text-dual font-bold">Kings Tech</span> — by المهندس عمر حمدي محمود
+   582→      </p>
+   583→    </div>
+   584→  </footer>
+   585→
+   586→  <!-- ═══════ Confirm Dialog ═══════ -->
+   587→  <div id="confirm-overlay" class="fixed inset-0 z-[9999] hidden items-center justify-center" style="background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);">
+   588→    <div class="glass rounded-2xl p-6 sm:p-8 max-w-sm mx-4 text-center" style="border: 1px solid rgba(255,51,85,0.2);">
+   589→      <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: rgba(255,51,85,0.1); border: 1px solid rgba(255,51,85,0.2);">
+   590→        <i class="fas fa-exclamation-triangle text-2xl text-neon-red"></i>
+   591→      </div>
+   592→      <h3 class="text-lg font-bold text-white mb-2">هل أنت متأكد؟</h3>
+   593→      <p class="text-sm text-gray-400 mb-6">سيتم حذف جميع الروابط والملاحظات نهائياً</p>
+   594→      <div class="flex items-center gap-3">
+   595→        <button id="confirm-cancel" class="flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #e4e4ef;">إلغاء</button>
+   596→        <button id="confirm-delete" class="flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer" style="background: rgba(255,51,85,0.15); border: 1px solid rgba(255,51,85,0.3); color: #ff3355;">حذف الكل</button>
+   597→      </div>
+   598→    </div>
+   599→  </div>
+   600→
+   601→  <!-- ═══════ JavaScript ═══════ -->
+   602→  <script>
+   603→  document.addEventListener('DOMContentLoaded', function() {
+   604→
+   605→    /* ──────────────────────────────────────────────
+   606→       1. LocalStorage Keys
+   607→       ────────────────────────────────────────────── */
+   608→    var LINKS_KEY = 'kingsTech_courseLinks';
+   609→    var NOTES_KEY = 'kingsTech_technicalNotes';
+   610→
+   611→    /* ──────────────────────────────────────────────
+   612→       2. DOM Elements
+   613→       ────────────────────────────────────────────── */
+   614→    var linkNameInput = document.getElementById('link-name');
+   615→    var linkUrlInput = document.getElementById('link-url');
+   616→    var addLinkBtn = document.getElementById('add-link-btn');
+   617→    var linksList = document.getElementById('links-list');
+   618→    var linksCounter = document.getElementById('links-counter');
+   619→
+   620→    var noteTextInput = document.getElementById('note-text');
+   621→    var noteCharCount = document.getElementById('note-char-count');
+   622→    var addNoteBtn = document.getElementById('add-note-btn');
+   623→    var notesList = document.getElementById('notes-list');
+   624→    var notesCounter = document.getElementById('notes-counter');
+   625→
+   626→    var clearAllBtn = document.getElementById('clear-all-btn');
+   627→    var confirmOverlay = document.getElementById('confirm-overlay');
+   628→    var confirmCancel = document.getElementById('confirm-cancel');
+   629→    var confirmDelete = document.getElementById('confirm-delete');
+   630→
+   631→    var toastEl = document.getElementById('toast');
+   632→    var toastTimeout = null;
+   633→
+   634→    /* ──────────────────────────────────────────────
+   635→       3. Header + Mobile Menu
+   636→       ────────────────────────────────────────────── */
+   637→    var header = document.getElementById('main-header');
+   638→    window.addEventListener('scroll', function() {
+   639→      if (window.scrollY > 50) {
+   640→        header.classList.add('glass-header');
+   641→        header.style.background = '';
+   642→      } else {
+   643→        header.classList.remove('glass-header');
+   644→        header.style.background = 'transparent';
+   645→      }
+   646→    });
+   647→
+   648→    var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+   649→    var mobileMenu = document.getElementById('mobile-menu');
+   650→    mobileMenuBtn.addEventListener('click', function() {
+   651→      mobileMenu.classList.toggle('hidden');
+   652→      var icon = mobileMenuBtn.querySelector('i');
+   653→      if (!mobileMenu.classList.contains('hidden')) {
+   654→        icon.classList.remove('fa-bars');
+   655→        icon.classList.add('fa-xmark');
+   656→      } else {
+   657→        icon.classList.remove('fa-xmark');
+   658→        icon.classList.add('fa-bars');
+   659→      }
+   660→    });
+   661→
+   662→    /* ──────────────────────────────────────────────
+   663→       4. Background Particles (deterministic)
+   664→       ────────────────────────────────────────────── */
+   665→    var particlesContainer = document.getElementById('particles-container');
+   666→    var symbols = ['</>', '{ }', '01', '#', '&&', '=>', '++', '**', 'fn', '::', 'AI', '🎨'];
+   667→    for (var i = 0; i < 14; i++) {
+   668→      var p = document.createElement('div');
+   669→      p.className = 'particle';
+   670→      var hash = (i * 2654435761) >>> 0;
+   671→      p.textContent = symbols[hash % symbols.length];
+   672→      p.style.left = (hash % 100) + '%';
+   673→      p.style.fontSize = ((hash % 10) + 10) + 'px';
+   674→      p.style.animationDuration = ((hash % 15) + 15) + 's';
+   675→      p.style.animationDelay = ((hash % 15)) + 's';
+   676→      particlesContainer.appendChild(p);
+   677→    }
+   678→
+   679→    /* ──────────────────────────────────────────────
+   680→       5. Toast Notification
+   681→       ────────────────────────────────────────────── */
+   682→    function showToast(message, type) {
+   683→      if (toastTimeout) clearTimeout(toastTimeout);
+   684→      toastEl.textContent = message;
+   685→      toastEl.className = 'toast toast-' + type;
+   686→      requestAnimationFrame(function() {
+   687→        toastEl.classList.add('show');
+   688→      });
+   689→      toastTimeout = setTimeout(function() {
+   690→        toastEl.classList.remove('show');
+   691→      }, 2500);
+   692→    }
+   693→
+   694→    /* ──────────────────────────────────────────────
+   695→       6. LocalStorage Helpers
+   696→       ────────────────────────────────────────────── */
+   697→    function getLinks() {
+   698→      try {
+   699→        return JSON.parse(localStorage.getItem(LINKS_KEY)) || [];
+   700→      } catch (e) {
+   701→        return [];
+   702→      }
+   703→    }
+   704→
+   705→    function saveLinks(links) {
+   706→      localStorage.setItem(LINKS_KEY, JSON.stringify(links));
+   707→    }
+   708→
+   709→    function getNotes() {
+   710→      try {
+   711→        return JSON.parse(localStorage.getItem(NOTES_KEY)) || [];
+   712→      } catch (e) {
+   713→        return [];
+   714→      }
+   715→    }
+   716→
+   717→    function saveNotes(notes) {
+   718→      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+   719→    }
+   720→
+   721→    function generateId() {
+   722→      return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+   723→    }
+   724→
+   725→    /* ──────────────────────────────────────────────
+   726→       7. Render Links
+   727→       ────────────────────────────────────────────── */
+   728→    function renderLinks() {
+   729→      var links = getLinks();
+   730→      linksCounter.textContent = links.length;
+   731→
+   732→      if (links.length === 0) {
+   733→        linksList.innerHTML =
+   734→          '<div class="empty-state">' +
+   735→            '<i class="fas fa-bookmark"></i>' +
+   736→            '<p class="text-sm">لا توجد روابط محفوظة بعد</p>' +
+   737→            '<p class="text-xs mt-1" style="color: rgba(255,255,255,0.12);">أضف رابط كورسك الأول وابدأ تنظيم مصادرك</p>' +
+   738→          '</div>';
+   739→        return;
+   740→      }
+   741→
+   742→      linksList.innerHTML = '';
+   743→      links.forEach(function(link, index) {
+   744→        var card = document.createElement('div');
+   745→        card.className = 'link-card flex items-center gap-3 animate-slide-in';
+   746→        card.style.animationDelay = (index * 0.05) + 's';
+   747→
+   748→        var favicon = '';
+   749→        try {
+   750→          var urlObj = new URL(link.url);
+   751→          favicon = 'https://www.google.com/s2/favicons?domain=' + urlObj.hostname + '&sz=32';
+   752→        } catch (e) {
+   753→          favicon = '';
+   754→        }
+   755→
+   756→        card.innerHTML =
+   757→          '<div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.12);">' +
+   758→            (favicon
+   759→              ? '<img src="' + favicon + '" alt="" class="w-4 h-4" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" /><i class="fas fa-link text-neon-blue text-xs" style="display:none;"></i>'
+   760→              : '<i class="fas fa-link text-neon-blue text-xs"></i>'
+   761→            ) +
+   762→          '</div>' +
+   763→          '<div class="flex-1 min-w-0">' +
+   764→            '<a href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-white hover:text-neon-blue transition-colors no-underline block truncate">' + escapeHtml(link.name) + '</a>' +
+   765→            '<span class="text-xs text-gray-600 block truncate" dir="ltr">' + escapeHtml(link.url) + '</span>' +
+   766→          '</div>' +
+   767→          '<button class="delete-btn" data-id="' + link.id + '" title="حذف الرابط">' +
+   768→            '<i class="fas fa-trash-alt text-xs"></i>' +
+   769→          '</button>';
+   770→
+   771→        // Delete event
+   772→        card.querySelector('.delete-btn').addEventListener('click', function() {
+   773→          deleteLink(link.id);
+   774→        });
+   775→
+   776→        linksList.appendChild(card);
+   777→      });
+   778→    }
+   779→
+   780→    /* ──────────────────────────────────────────────
+   781→       8. Render Notes
+   782→       ────────────────────────────────────────────── */
+   783→    var noteColors = 6;
+   784→
+   785→    function renderNotes() {
+   786→      var notes = getNotes();
+   787→      notesCounter.textContent = notes.length;
+   788→
+   789→      if (notes.length === 0) {
+   790→        notesList.innerHTML =
+   791→          '<div class="empty-state">' +
+   792→            '<i class="fas fa-sticky-note"></i>' +
+   793→            '<p class="text-sm">لا توجد ملاحظات محفوظة بعد</p>' +
+   794→            '<p class="text-xs mt-1" style="color: rgba(255,255,255,0.12);">دوّن أول نصيحة أو ملاحظة برمجية</p>' +
+   795→          '</div>';
+   796→        return;
+   797→      }
+   798→
+   799→      notesList.innerHTML = '';
+   800→      notes.forEach(function(note, index) {
+   801→        var colorIndex = index % noteColors;
+   802→        var card = document.createElement('div');
+   803→        card.className = 'note-card note-color-' + colorIndex + ' animate-slide-in';
+   804→        card.style.animationDelay = (index * 0.05) + 's';
+   805→
+   806→        var dateStr = '';
+   807→        if (note.date) {
+   808→          var d = new Date(note.date);
+   809→          dateStr = d.toLocaleDateString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+   810→        }
+   811→
+   812→        card.innerHTML =
+   813→          '<div class="flex items-start justify-between gap-3">' +
+   814→            '<p class="text-sm text-gray-200 leading-relaxed flex-1 whitespace-pre-wrap break-words">' + escapeHtml(note.text) + '</p>' +
+   815→            '<button class="delete-btn" data-id="' + note.id + '" title="حذف الملاحظة">' +
+   816→              '<i class="fas fa-times text-xs"></i>' +
+   817→            '</button>' +
+   818→          '</div>' +
+   819→          (dateStr ? '<div class="flex items-center gap-1.5 mt-3"><i class="fas fa-clock text-xs" style="opacity: 0.3;"></i><span class="text-xs" style="opacity: 0.3;">' + dateStr + '</span></div>' : '');
+   820→
+   821→        // Delete event
+   822→        card.querySelector('.delete-btn').addEventListener('click', function() {
+   823→          deleteNote(note.id);
+   824→        });
+   825→
+   826→        notesList.appendChild(card);
+   827→      });
+   828→    }
+   829→
+   830→    /* ──────────────────────────────────────────────
+   831→       9. CRUD Operations — Links
+   832→       ────────────────────────────────────────────── */
+   833→    function addLink() {
+   834→      var name = linkNameInput.value.trim();
+   835→      var url = linkUrlInput.value.trim();
+   836→
+   837→      if (!name) {
+   838→        showToast('أدخل اسم الكورس أولاً', 'delete');
+   839→        linkNameInput.focus();
+   840→        return;
+   841→      }
+   842→      if (!url) {
+   843→        showToast('أدخل رابط الكورس أولاً', 'delete');
+   844→        linkUrlInput.focus();
+   845→        return;
+   846→      }
+   847→
+   848→      // Auto-add https if missing
+   849→      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+   850→        url = 'https://' + url;
+   851→      }
+   852→
+   853→      var links = getLinks();
+   854→      links.unshift({ id: generateId(), name: name, url: url, date: Date.now() });
+   855→      saveLinks(links);
+   856→
+   857→      linkNameInput.value = '';
+   858→      linkUrlInput.value = '';
+   859→
+   860→      renderLinks();
+   861→      showToast('تم إضافة الرابط بنجاح ✓', 'success');
+   862→    }
+   863→
+   864→    function deleteLink(id) {
+   865→      var links = getLinks();
+   866→      links = links.filter(function(l) { return l.id !== id; });
+   867→      saveLinks(links);
+   868→      renderLinks();
+   869→      showToast('تم حذف الرابط', 'delete');
+   870→    }
+   871→
+   872→    /* ──────────────────────────────────────────────
+   873→       10. CRUD Operations — Notes
+   874→       ────────────────────────────────────────────── */
+   875→    function addNote() {
+   876→      var text = noteTextInput.value.trim();
+   877→
+   878→      if (!text) {
+   879→        showToast('اكتب ملاحظتك أولاً', 'delete');
+   880→        noteTextInput.focus();
+   881→        return;
+   882→      }
+   883→
+   884→      var notes = getNotes();
+   885→      notes.unshift({ id: generateId(), text: text, date: Date.now() });
+   886→      saveNotes(notes);
+   887→
+   888→      noteTextInput.value = '';
+   889→      noteCharCount.textContent = '0/500';
+   890→
+   891→      renderNotes();
+   892→      showToast('تم حفظ الملاحظة بنجاح ✓', 'success');
+   893→    }
+   894→
+   895→    function deleteNote(id) {
+   896→      var notes = getNotes();
+   897→      notes = notes.filter(function(n) { return n.id !== id; });
+   898→      saveNotes(notes);
+   899→      renderNotes();
+   900→      showToast('تم حذف الملاحظة', 'delete');
+   901→    }
+   902→
+   903→    /* ──────────────────────────────────────────────
+   904→       11. Clear All
+   905→       ────────────────────────────────────────────── */
+   906→    clearAllBtn.addEventListener('click', function() {
+   907→      confirmOverlay.classList.remove('hidden');
+   908→      confirmOverlay.style.display = 'flex';
+   909→    });
+   910→
+   911→    confirmCancel.addEventListener('click', function() {
+   912→      confirmOverlay.style.display = 'none';
+   913→      confirmOverlay.classList.add('hidden');
+   914→    });
+   915→
+   916→    confirmDelete.addEventListener('click', function() {
+   917→      localStorage.removeItem(LINKS_KEY);
+   918→      localStorage.removeItem(NOTES_KEY);
+   919→      confirmOverlay.style.display = 'none';
+   920→      confirmOverlay.classList.add('hidden');
+   921→      renderLinks();
+   922→      renderNotes();
+   923→      showToast('تم مسح جميع البيانات', 'delete');
+   924→    });
+   925→
+   926→    // Close on overlay click
+   927→    confirmOverlay.addEventListener('click', function(e) {
+   928→      if (e.target === confirmOverlay) {
+   929→        confirmOverlay.style.display = 'none';
+   930→        confirmOverlay.classList.add('hidden');
+   931→      }
+   932→    });
+   933→
+   934→    /* ──────────────────────────────────────────────
+   935→       12. Event Listeners
+   936→       ────────────────────────────────────────────── */
+   937→    addLinkBtn.addEventListener('click', addLink);
+   938→    addNoteBtn.addEventListener('click', addNote);
+   939→
+   940→    // Enter key for link inputs
+   941→    linkNameInput.addEventListener('keydown', function(e) {
+   942→      if (e.key === 'Enter') { linkUrlInput.focus(); }
+   943→    });
+   944→    linkUrlInput.addEventListener('keydown', function(e) {
+   945→      if (e.key === 'Enter') { addLink(); }
+   946→    });
+   947→
+   948→    // Character count for notes
+   949→    noteTextInput.addEventListener('input', function() {
+   950→      var len = noteTextInput.value.length;
+   951→      noteCharCount.textContent = len + '/500';
+   952→      if (len > 450) {
+   953→        noteCharCount.style.color = '#ff3355';
+   954→      } else {
+   955→        noteCharCount.style.color = '';
+   956→      }
+   957→    });
+   958→
+   959→    /* ──────────────────────────────────────────────
+   960→       13. Utility
+   961→       ────────────────────────────────────────────── */
+   962→    function escapeHtml(str) {
+   963→      var div = document.createElement('div');
+   964→      div.appendChild(document.createTextNode(str));
+   965→      return div.innerHTML;
+   966→    }
+   967→
+   968→    /* ──────────────────────────────────────────────
+   969→       14. Initial Render
+   970→       ────────────────────────────────────────────── */
+   971→    renderLinks();
+   972→    renderNotes();
+   973→
+   974→  }); // end DOMContentLoaded
+   975→  </script>
+   976→
+   977→</body>
+   978→</html>

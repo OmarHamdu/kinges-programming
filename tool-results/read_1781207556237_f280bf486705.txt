@@ -1,0 +1,679 @@
+   300→   300→      box-shadow: 0 0 15px rgba(255,51,85,0.15);
+   301→   301→      transform: scale(1.1);
+   302→   302→    }
+   303→   303→
+   304→   304→    /* Section icon wrapper */
+   305→   305→    .section-icon {
+   306→   306→      width: 48px;
+   307→   307→      height: 48px;
+   308→   308→      border-radius: 14px;
+   309→   309→      display: flex;
+   310→   310→      align-items: center;
+   311→   311→      justify-content: center;
+   312→   312→      flex-shrink: 0;
+   313→   313→    }
+   314→   314→
+   315→   315→    /* Empty state */
+   316→   316→    .empty-state {
+   317→   317→      text-align: center;
+   318→   318→      padding: 40px 20px;
+   319→   319→      color: rgba(255,255,255,0.2);
+   320→   320→    }
+   321→   321→    .empty-state i {
+   322→   322→      font-size: 2.5rem;
+   323→   323→      margin-bottom: 12px;
+   324→   324→      display: block;
+   325→   325→    }
+   326→   326→
+   327→   327→    /* Particles */
+   328→   328→    .particle {
+   329→   329→      position: absolute;
+   330→   330→      color: rgba(0,212,255,0.12);
+   331→   331→      pointer-events: none;
+   332→   332→      animation: particleFloat linear infinite;
+   333→   333→      font-family: monospace;
+   334→   334→      user-select: none;
+   335→   335→    }
+   336→   336→    @keyframes particleFloat {
+   337→   337→      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+   338→   338→      10% { opacity: 1; }
+   339→   339→      90% { opacity: 1; }
+   340→   340→      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+   341→   341→    }
+   342→   342→
+   343→   343→    /* Toast notification */
+   344→   344→    .toast {
+   345→   345→      position: fixed;
+   346→   346→      bottom: 30px;
+   347→   347→      left: 50%;
+   348→   348→      transform: translateX(-50%) translateY(100px);
+   349→   349→      padding: 14px 28px;
+   350→   350→      border-radius: 14px;
+   351→   351→      font-family: 'Tajawal', sans-serif;
+   352→   352→      font-weight: 600;
+   353→   353→      font-size: 0.9rem;
+   354→   354→      z-index: 9999;
+   355→   355→      transition: transform 0.4s ease, opacity 0.4s ease;
+   356→   356→      opacity: 0;
+   357→   357→      pointer-events: none;
+   358→   358→    }
+   359→   359→    .toast.show {
+   360→   360→      transform: translateX(-50%) translateY(0);
+   361→   361→      opacity: 1;
+   362→   362→    }
+   363→   363→    .toast-success {
+   364→   364→      background: rgba(0,255,136,0.15);
+   365→   365→      border: 1px solid rgba(0,255,136,0.3);
+   366→   366→      color: #00ff88;
+   367→   367→      backdrop-filter: blur(16px);
+   368→   368→    }
+   369→   369→    .toast-delete {
+   370→   370→      background: rgba(255,51,85,0.15);
+   371→   371→      border: 1px solid rgba(255,51,85,0.3);
+   372→   372→      color: #ff3355;
+   373→   373→      backdrop-filter: blur(16px);
+   374→   374→    }
+   375→   375→
+   376→   376→    /* Scrollbar */
+   377→   377→    ::-webkit-scrollbar { width: 6px; }
+   378→   378→    ::-webkit-scrollbar-track { background: transparent; }
+   379→   379→    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+   380→   380→    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+   381→   381→
+   382→   382→    /* Counter badge */
+   383→   383→    .counter-badge {
+   384→   384→      display: inline-flex;
+   385→   385→      align-items: center;
+   386→   386→      justify-content: center;
+   387→   387→      min-width: 24px;
+   388→   388→      height: 24px;
+   389→   389→      border-radius: 999px;
+   390→   390→      font-size: 0.7rem;
+   391→   391→      font-weight: 800;
+   392→   392→      padding: 0 7px;
+   393→   393→    }
+   394→   394→
+   395→   395→    @media (max-width: 640px) {
+   396→   396→      .neon-input, .neon-textarea { font-size: 0.9rem; padding: 12px 14px; }
+   397→   397→      .neon-btn-blue, .neon-btn-purple { padding: 10px 20px; font-size: 0.85rem; }
+   398→   398→    }
+   399→   399→  </style>
+   400→   400→</head>
+   401→   401→<body class="min-h-screen flex flex-col">
+   402→   402→
+   403→   403→  <!-- ═══════ Background Effects ═══════ -->
+   404→   404→  <div id="particles-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+   405→   405→
+   406→   406→  <!-- ═══════ Toast Notification ═══════ -->
+   407→   407→  <div id="toast" class="toast"></div>
+   408→   408→
+   409→   409→  <!-- ═══════ Header ═══════ -->
+   410→   410→  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: transparent;">
+   411→   411→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   412→   412→      <div class="flex items-center justify-between h-16">
+   413→   413→        <a href="index.html" class="flex items-center gap-3 no-underline">
+   414→   414→          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+   415→   415→            <i class="fas fa-crown text-white text-sm"></i>
+   416→   416→          </div>
+   417→   417→          <span class="text-lg font-bold gradient-text-dual">Kings Tech</span>
+   418→   418→        </a>
+   419→   419→        <div class="flex items-center gap-2">
+   420→   420→          <span class="text-xs text-gray-600 hidden sm:block">by المهندس عمر حمدي محمود</span>
+   421→   421→        </div>
+   422→   422→        <nav class="hidden sm:flex items-center gap-6">
+   423→   423→          <a href="index.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">المجالات</a>
+   424→   424→          <a href="quiz.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">الاختبار المهني</a>
+   425→   425→          <a href="dashboard.html" class="text-sm text-neon-blue font-semibold no-underline">لوحة التحكم</a>
+   426→   426→          <a href="about.html" class="text-sm text-gray-400 hover:text-white transition-colors no-underline">عن المنصة</a>
+   427→   427→        </nav>
+   428→   428→        <button id="mobile-menu-btn" class="sm:hidden text-gray-400 hover:text-white transition-colors bg-transparent border-none cursor-pointer">
+   429→   429→          <i class="fas fa-bars text-xl"></i>
+   430→   430→        </button>
+   431→   431→      </div>
+   432→   432→    </div>
+   433→   433→    <!-- Mobile Menu -->
+   434→   434→    <div id="mobile-menu" class="sm:hidden hidden glass-header">
+   435→   435→      <div class="px-4 py-3 space-y-2">
+   436→   436→        <a href="index.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">المجالات</a>
+   437→   437→        <a href="quiz.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">الاختبار المهني</a>
+   438→   438→        <a href="dashboard.html" class="block text-sm text-neon-blue font-semibold py-2 no-underline">لوحة التحكم</a>
+   439→   439→        <a href="about.html" class="block text-sm text-gray-400 hover:text-white py-2 no-underline">عن المنصة</a>
+   440→   440→      </div>
+   441→   441→    </div>
+   442→   442→  </header>
+   443→   443→
+   444→   444→  <!-- ═══════ Main Content ═══════ -->
+   445→   445→  <main class="flex-1 relative z-10 pt-20 pb-12">
+   446→   446→    <div class="hero-blur-blue" style="top: -150px; right: -150px;"></div>
+   447→   447→    <div class="hero-blur-purple" style="bottom: 200px; left: -100px;"></div>
+   448→   448→
+   449→   449→    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+   450→   450→
+   451→   451→      <!-- ──────── Hero Section ──────── -->
+   452→   452→      <div class="text-center mb-12 animate-fade-in-up">
+   453→   453→        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4" style="background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15);">
+   454→   454→          <i class="fas fa-crown text-neon-blue text-xs"></i>
+   455→   455→          <span class="text-xs font-bold text-neon-blue">مساحتك الشخصية</span>
+   456→   456→        </div>
+   457→   457→        <h1 class="text-3xl sm:text-4xl font-black mb-3">
+   458→   458→          <span class="gradient-text">لوحة التحكم الشخصية</span>
+   459→   459→        </h1>
+   460→   460→        <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+   461→   461→          احفظ كورساتك المفضلة و دوّن ملاحظاتك التقنية — كل شيء مخزّن محلياً في متصفحك وآمن تماماً
+   462→   462→        </p>
+   463→   463→      </div>
+   464→   464→
+   465→   465→      <!-- ──────── Two Column Layout ──────── -->
+   466→   466→      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+   467→   467→
+   468→   468→        <!-- ══════════════════════════════════════════
+   469→   469→             Section 1: My Course Links
+   470→   470→             ══════════════════════════════════════════ -->
+   471→   471→        <div class="glass rounded-2xl p-6 sm:p-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+   472→   472→          <!-- Section Header -->
+   473→   473→          <div class="flex items-center gap-4 mb-6">
+   474→   474→            <div class="section-icon" style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2);">
+   475→   475→              <i class="fas fa-bookmark text-neon-blue text-lg"></i>
+   476→   476→            </div>
+   477→   477→            <div class="flex-1">
+   478→   478→              <h2 class="text-xl font-bold text-white">مستودع روابط الكورسات</h2>
+   479→   479→              <p class="text-xs text-gray-500 mt-0.5">احفظ روابط الكورسات والمصادر التعليمية</p>
+   480→   480→            </div>
+   481→   481→            <span id="links-counter" class="counter-badge" style="background: rgba(0,212,255,0.1); color: #00d4ff; border: 1px solid rgba(0,212,255,0.2);">0</span>
+   482→   482→          </div>
+   483→   483→
+   484→   484→          <!-- Input Fields -->
+   485→   485→          <div class="space-y-3 mb-4">
+   486→   486→            <input
+   487→   487→              id="link-name"
+   488→   488→              type="text"
+   489→   489→              class="neon-input"
+   490→   490→              placeholder="اسم الكورس / المصدر..."
+   491→   491→              maxlength="100"
+   492→   492→            />
+   493→   493→            <input
+   494→   494→              id="link-url"
+   495→   495→              type="url"
+   496→   496→              class="neon-input"
+   497→   497→              placeholder="رابط الكورس (URL)..."
+   498→   498→              dir="ltr"
+   499→   499→            />
+   500→   500→          </div>
+   501→   501→
+   502→   502→          <!-- Add Button -->
+   503→   503→          <button id="add-link-btn" class="neon-btn-blue w-full justify-center mb-6">
+   504→   504→            <i class="fas fa-plus"></i>
+   505→   505→            <span>إضافة الرابط</span>
+   506→   506→          </button>
+   507→   507→
+   508→   508→          <!-- Links List -->
+   509→   509→          <div id="links-list" class="space-y-3 max-h-96 overflow-y-auto pr-1" style="scrollbar-gutter: stable;">
+   510→   510→            <!-- Links will be rendered here -->
+   511→   511→          </div>
+   512→   512→        </div>
+   513→   513→
+   514→   514→        <!-- ══════════════════════════════════════════
+   515→   515→             Section 2: My Technical Notes
+   516→   516→             ══════════════════════════════════════════ -->
+   517→   517→        <div class="glass rounded-2xl p-6 sm:p-8 animate-fade-in-up" style="animation-delay: 0.2s;">
+   518→   518→          <!-- Section Header -->
+   519→   519→          <div class="flex items-center gap-4 mb-6">
+   520→   520→            <div class="section-icon" style="background: rgba(180,74,255,0.1); border: 1px solid rgba(180,74,255,0.2);">
+   521→   521→              <i class="fas fa-sticky-note text-neon-purple text-lg"></i>
+   522→   522→            </div>
+   523→   523→            <div class="flex-1">
+   524→   524→              <h2 class="text-xl font-bold text-white">دفتر النصائح والملاحظات</h2>
+   525→   525→              <p class="text-xs text-gray-500 mt-0.5">دوّن نصائحك وملاحظاتك البرمجية</p>
+   526→   526→            </div>
+   527→   527→            <span id="notes-counter" class="counter-badge" style="background: rgba(180,74,255,0.1); color: #b44aff; border: 1px solid rgba(180,74,255,0.2);">0</span>
+   528→   528→          </div>
+   529→   529→
+   530→   530→          <!-- Textarea -->
+   531→   531→          <div class="mb-4">
+   532→   532→            <textarea
+   533→   533→              id="note-text"
+   534→   534→              class="neon-textarea"
+   535→   535→              placeholder="اكتب نصيحتك أو ملاحظتك البرمجية هنا... &#10;&#10;مثال: تذكر دائماً استخدام useEffect cleanup في React"
+   536→   536→              maxlength="500"
+   537→   537→            ></textarea>
+   538→   538→            <div class="flex items-center justify-between mt-1.5">
+   539→   539→              <span class="text-xs text-gray-600">الحد الأقصى 500 حرف</span>
+   540→   540→              <span id="note-char-count" class="text-xs text-gray-600">0/500</span>
+   541→   541→            </div>
+   542→   542→          </div>
+   543→   543→
+   544→   544→          <!-- Save Button -->
+   545→   545→          <button id="add-note-btn" class="neon-btn-purple w-full justify-center mb-6">
+   546→   546→            <i class="fas fa-save"></i>
+   547→   547→            <span>حفظ الملاحظة</span>
+   548→   548→          </button>
+   549→   549→
+   550→   550→          <!-- Notes List -->
+   551→   551→          <div id="notes-list" class="space-y-3 max-h-96 overflow-y-auto pr-1" style="scrollbar-gutter: stable;">
+   552→   552→            <!-- Notes will be rendered here -->
+   553→   553→          </div>
+   554→   554→        </div>
+   555→   555→
+   556→   556→      </div>
+   557→   557→
+   558→   558→      <!-- ──────── Quick Actions ──────── -->
+   559→   559→      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 animate-fade-in-up" style="animation-delay: 0.3s;">
+   560→   560→        <a href="quiz.html" class="neon-btn-blue text-sm">
+   561→   561→          <i class="fas fa-compass"></i>
+   562→   562→          <span>اختبار المسار المهني</span>
+   563→   563→        </a>
+   564→   564→        <a href="index.html" class="neon-btn-purple text-sm">
+   565→   565→          <i class="fas fa-map"></i>
+   566→   566→          <span>استكشف المجالات</span>
+   567→   567→        </a>
+   568→   568→        <button id="clear-all-btn" class="text-sm px-5 py-2.5 rounded-xl border transition-all duration-300 cursor-pointer" style="background: rgba(255,51,85,0.05); border-color: rgba(255,51,85,0.15); color: rgba(255,51,85,0.6);" onmouseover="this.style.background='rgba(255,51,85,0.12)';this.style.borderColor='rgba(255,51,85,0.3)';this.style.color='#ff3355'" onmouseout="this.style.background='rgba(255,51,85,0.05)';this.style.borderColor='rgba(255,51,85,0.15)';this.style.color='rgba(255,51,85,0.6)'">
+   569→   569→          <i class="fas fa-trash-alt ml-1"></i>
+   570→   570→          <span>مسح الكل</span>
+   571→   571→        </button>
+   572→   572→      </div>
+   573→   573→
+   574→   574→    </div>
+   575→   575→  </main>
+   576→   576→
+   577→   577→  <!-- ═══════ Footer ═══════ -->
+   578→   578→  <footer class="relative z-10 border-t border-white/5 py-4 mt-auto">
+   579→   579→    <div class="max-w-7xl mx-auto px-4 text-center">
+   580→   580→      <p class="text-gray-600 text-sm">
+   581→   581→        © 2025 <span class="gradient-text-dual font-bold">Kings Tech</span> — by المهندس عمر حمدي محمود
+   582→   582→      </p>
+   583→   583→    </div>
+   584→   584→  </footer>
+   585→   585→
+   586→   586→  <!-- ═══════ Confirm Dialog ═══════ -->
+   587→   587→  <div id="confirm-overlay" class="fixed inset-0 z-[9999] hidden items-center justify-center" style="background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);">
+   588→   588→    <div class="glass rounded-2xl p-6 sm:p-8 max-w-sm mx-4 text-center" style="border: 1px solid rgba(255,51,85,0.2);">
+   589→   589→      <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: rgba(255,51,85,0.1); border: 1px solid rgba(255,51,85,0.2);">
+   590→   590→        <i class="fas fa-exclamation-triangle text-2xl text-neon-red"></i>
+   591→   591→      </div>
+   592→   592→      <h3 class="text-lg font-bold text-white mb-2">هل أنت متأكد؟</h3>
+   593→   593→      <p class="text-sm text-gray-400 mb-6">سيتم حذف جميع الروابط والملاحظات نهائياً</p>
+   594→   594→      <div class="flex items-center gap-3">
+   595→   595→        <button id="confirm-cancel" class="flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #e4e4ef;">إلغاء</button>
+   596→   596→        <button id="confirm-delete" class="flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer" style="background: rgba(255,51,85,0.15); border: 1px solid rgba(255,51,85,0.3); color: #ff3355;">حذف الكل</button>
+   597→   597→      </div>
+   598→   598→    </div>
+   599→   599→  </div>
+   600→   600→
+   601→   601→  <!-- ═══════ JavaScript ═══════ -->
+   602→   602→  <script>
+   603→   603→  document.addEventListener('DOMContentLoaded', function() {
+   604→   604→
+   605→   605→    /* ──────────────────────────────────────────────
+   606→   606→       1. LocalStorage Keys
+   607→   607→       ────────────────────────────────────────────── */
+   608→   608→    var LINKS_KEY = 'kingsTech_courseLinks';
+   609→   609→    var NOTES_KEY = 'kingsTech_technicalNotes';
+   610→   610→
+   611→   611→    /* ──────────────────────────────────────────────
+   612→   612→       2. DOM Elements
+   613→   613→       ────────────────────────────────────────────── */
+   614→   614→    var linkNameInput = document.getElementById('link-name');
+   615→   615→    var linkUrlInput = document.getElementById('link-url');
+   616→   616→    var addLinkBtn = document.getElementById('add-link-btn');
+   617→   617→    var linksList = document.getElementById('links-list');
+   618→   618→    var linksCounter = document.getElementById('links-counter');
+   619→   619→
+   620→   620→    var noteTextInput = document.getElementById('note-text');
+   621→   621→    var noteCharCount = document.getElementById('note-char-count');
+   622→   622→    var addNoteBtn = document.getElementById('add-note-btn');
+   623→   623→    var notesList = document.getElementById('notes-list');
+   624→   624→    var notesCounter = document.getElementById('notes-counter');
+   625→   625→
+   626→   626→    var clearAllBtn = document.getElementById('clear-all-btn');
+   627→   627→    var confirmOverlay = document.getElementById('confirm-overlay');
+   628→   628→    var confirmCancel = document.getElementById('confirm-cancel');
+   629→   629→    var confirmDelete = document.getElementById('confirm-delete');
+   630→   630→
+   631→   631→    var toastEl = document.getElementById('toast');
+   632→   632→    var toastTimeout = null;
+   633→   633→
+   634→   634→    /* ──────────────────────────────────────────────
+   635→   635→       3. Header + Mobile Menu
+   636→   636→       ────────────────────────────────────────────── */
+   637→   637→    var header = document.getElementById('main-header');
+   638→   638→    window.addEventListener('scroll', function() {
+   639→   639→      if (window.scrollY > 50) {
+   640→   640→        header.classList.add('glass-header');
+   641→   641→        header.style.background = '';
+   642→   642→      } else {
+   643→   643→        header.classList.remove('glass-header');
+   644→   644→        header.style.background = 'transparent';
+   645→   645→      }
+   646→   646→    });
+   647→   647→
+   648→   648→    var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+   649→   649→    var mobileMenu = document.getElementById('mobile-menu');
+   650→   650→    mobileMenuBtn.addEventListener('click', function() {
+   651→   651→      mobileMenu.classList.toggle('hidden');
+   652→   652→      var icon = mobileMenuBtn.querySelector('i');
+   653→   653→      if (!mobileMenu.classList.contains('hidden')) {
+   654→   654→        icon.classList.remove('fa-bars');
+   655→   655→        icon.classList.add('fa-xmark');
+   656→   656→      } else {
+   657→   657→        icon.classList.remove('fa-xmark');
+   658→   658→        icon.classList.add('fa-bars');
+   659→   659→      }
+   660→   660→    });
+   661→   661→
+   662→   662→    /* ──────────────────────────────────────────────
+   663→   663→       4. Background Particles (deterministic)
+   664→   664→       ────────────────────────────────────────────── */
+   665→   665→    var particlesContainer = document.getElementById('particles-container');
+   666→   666→    var symbols = ['</>', '{ }', '01', '#', '&&', '=>', '++', '**', 'fn', '::', 'AI', '🎨'];
+   667→   667→    for (var i = 0; i < 14; i++) {
+   668→   668→      var p = document.createElement('div');
+   669→   669→      p.className = 'particle';
+   670→   670→      var hash = (i * 2654435761) >>> 0;
+   671→   671→      p.textContent = symbols[hash % symbols.length];
+   672→   672→      p.style.left = (hash % 100) + '%';
+   673→   673→      p.style.fontSize = ((hash % 10) + 10) + 'px';
+   674→   674→      p.style.animationDuration = ((hash % 15) + 15) + 's';
+   675→   675→      p.style.animationDelay = ((hash % 15)) + 's';
+   676→   676→      particlesContainer.appendChild(p);
+   677→   677→    }
+   678→   678→
+   679→   679→    /* ──────────────────────────────────────────────
+   680→   680→       5. Toast Notification
+   681→   681→       ────────────────────────────────────────────── */
+   682→   682→    function showToast(message, type) {
+   683→   683→      if (toastTimeout) clearTimeout(toastTimeout);
+   684→   684→      toastEl.textContent = message;
+   685→   685→      toastEl.className = 'toast toast-' + type;
+   686→   686→      requestAnimationFrame(function() {
+   687→   687→        toastEl.classList.add('show');
+   688→   688→      });
+   689→   689→      toastTimeout = setTimeout(function() {
+   690→   690→        toastEl.classList.remove('show');
+   691→   691→      }, 2500);
+   692→   692→    }
+   693→   693→
+   694→   694→    /* ──────────────────────────────────────────────
+   695→   695→       6. LocalStorage Helpers
+   696→   696→       ────────────────────────────────────────────── */
+   697→   697→    function getLinks() {
+   698→   698→      try {
+   699→   699→        return JSON.parse(localStorage.getItem(LINKS_KEY)) || [];
+   700→   700→      } catch (e) {
+   701→   701→        return [];
+   702→   702→      }
+   703→   703→    }
+   704→   704→
+   705→   705→    function saveLinks(links) {
+   706→   706→      localStorage.setItem(LINKS_KEY, JSON.stringify(links));
+   707→   707→    }
+   708→   708→
+   709→   709→    function getNotes() {
+   710→   710→      try {
+   711→   711→        return JSON.parse(localStorage.getItem(NOTES_KEY)) || [];
+   712→   712→      } catch (e) {
+   713→   713→        return [];
+   714→   714→      }
+   715→   715→    }
+   716→   716→
+   717→   717→    function saveNotes(notes) {
+   718→   718→      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+   719→   719→    }
+   720→   720→
+   721→   721→    function generateId() {
+   722→   722→      return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+   723→   723→    }
+   724→   724→
+   725→   725→    /* ──────────────────────────────────────────────
+   726→   726→       7. Render Links
+   727→   727→       ────────────────────────────────────────────── */
+   728→   728→    function renderLinks() {
+   729→   729→      var links = getLinks();
+   730→   730→      linksCounter.textContent = links.length;
+   731→   731→
+   732→   732→      if (links.length === 0) {
+   733→   733→        linksList.innerHTML =
+   734→   734→          '<div class="empty-state">' +
+   735→   735→            '<i class="fas fa-bookmark"></i>' +
+   736→   736→            '<p class="text-sm">لا توجد روابط محفوظة بعد</p>' +
+   737→   737→            '<p class="text-xs mt-1" style="color: rgba(255,255,255,0.12);">أضف رابط كورسك الأول وابدأ تنظيم مصادرك</p>' +
+   738→   738→          '</div>';
+   739→   739→        return;
+   740→   740→      }
+   741→   741→
+   742→   742→      linksList.innerHTML = '';
+   743→   743→      links.forEach(function(link, index) {
+   744→   744→        var card = document.createElement('div');
+   745→   745→        card.className = 'link-card flex items-center gap-3 animate-slide-in';
+   746→   746→        card.style.animationDelay = (index * 0.05) + 's';
+   747→   747→
+   748→   748→        var favicon = '';
+   749→   749→        try {
+   750→   750→          var urlObj = new URL(link.url);
+   751→   751→          favicon = 'https://www.google.com/s2/favicons?domain=' + urlObj.hostname + '&sz=32';
+   752→   752→        } catch (e) {
+   753→   753→          favicon = '';
+   754→   754→        }
+   755→   755→
+   756→   756→        card.innerHTML =
+   757→   757→          '<div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.12);">' +
+   758→   758→            (favicon
+   759→   759→              ? '<img src="' + favicon + '" alt="" class="w-4 h-4" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" /><i class="fas fa-link text-neon-blue text-xs" style="display:none;"></i>'
+   760→   760→              : '<i class="fas fa-link text-neon-blue text-xs"></i>'
+   761→   761→            ) +
+   762→   762→          '</div>' +
+   763→   763→          '<div class="flex-1 min-w-0">' +
+   764→   764→            '<a href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-white hover:text-neon-blue transition-colors no-underline block truncate">' + escapeHtml(link.name) + '</a>' +
+   765→   765→            '<span class="text-xs text-gray-600 block truncate" dir="ltr">' + escapeHtml(link.url) + '</span>' +
+   766→   766→          '</div>' +
+   767→   767→          '<button class="delete-btn" data-id="' + link.id + '" title="حذف الرابط">' +
+   768→   768→            '<i class="fas fa-trash-alt text-xs"></i>' +
+   769→   769→          '</button>';
+   770→   770→
+   771→   771→        // Delete event
+   772→   772→        card.querySelector('.delete-btn').addEventListener('click', function() {
+   773→   773→          deleteLink(link.id);
+   774→   774→        });
+   775→   775→
+   776→   776→        linksList.appendChild(card);
+   777→   777→      });
+   778→   778→    }
+   779→   779→
+   780→   780→    /* ──────────────────────────────────────────────
+   781→   781→       8. Render Notes
+   782→   782→       ────────────────────────────────────────────── */
+   783→   783→    var noteColors = 6;
+   784→   784→
+   785→   785→    function renderNotes() {
+   786→   786→      var notes = getNotes();
+   787→   787→      notesCounter.textContent = notes.length;
+   788→   788→
+   789→   789→      if (notes.length === 0) {
+   790→   790→        notesList.innerHTML =
+   791→   791→          '<div class="empty-state">' +
+   792→   792→            '<i class="fas fa-sticky-note"></i>' +
+   793→   793→            '<p class="text-sm">لا توجد ملاحظات محفوظة بعد</p>' +
+   794→   794→            '<p class="text-xs mt-1" style="color: rgba(255,255,255,0.12);">دوّن أول نصيحة أو ملاحظة برمجية</p>' +
+   795→   795→          '</div>';
+   796→   796→        return;
+   797→   797→      }
+   798→   798→
+   799→   799→      notesList.innerHTML = '';
+   800→   800→      notes.forEach(function(note, index) {
+   801→   801→        var colorIndex = index % noteColors;
+   802→   802→        var card = document.createElement('div');
+   803→   803→        card.className = 'note-card note-color-' + colorIndex + ' animate-slide-in';
+   804→   804→        card.style.animationDelay = (index * 0.05) + 's';
+   805→   805→
+   806→   806→        var dateStr = '';
+   807→   807→        if (note.date) {
+   808→   808→          var d = new Date(note.date);
+   809→   809→          dateStr = d.toLocaleDateString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+   810→   810→        }
+   811→   811→
+   812→   812→        card.innerHTML =
+   813→   813→          '<div class="flex items-start justify-between gap-3">' +
+   814→   814→            '<p class="text-sm text-gray-200 leading-relaxed flex-1 whitespace-pre-wrap break-words">' + escapeHtml(note.text) + '</p>' +
+   815→   815→            '<button class="delete-btn" data-id="' + note.id + '" title="حذف الملاحظة">' +
+   816→   816→              '<i class="fas fa-times text-xs"></i>' +
+   817→   817→            '</button>' +
+   818→   818→          '</div>' +
+   819→   819→          (dateStr ? '<div class="flex items-center gap-1.5 mt-3"><i class="fas fa-clock text-xs" style="opacity: 0.3;"></i><span class="text-xs" style="opacity: 0.3;">' + dateStr + '</span></div>' : '');
+   820→   820→
+   821→   821→        // Delete event
+   822→   822→        card.querySelector('.delete-btn').addEventListener('click', function() {
+   823→   823→          deleteNote(note.id);
+   824→   824→        });
+   825→   825→
+   826→   826→        notesList.appendChild(card);
+   827→   827→      });
+   828→   828→    }
+   829→   829→
+   830→   830→    /* ──────────────────────────────────────────────
+   831→   831→       9. CRUD Operations — Links
+   832→   832→       ────────────────────────────────────────────── */
+   833→   833→    function addLink() {
+   834→   834→      var name = linkNameInput.value.trim();
+   835→   835→      var url = linkUrlInput.value.trim();
+   836→   836→
+   837→   837→      if (!name) {
+   838→   838→        showToast('أدخل اسم الكورس أولاً', 'delete');
+   839→   839→        linkNameInput.focus();
+   840→   840→        return;
+   841→   841→      }
+   842→   842→      if (!url) {
+   843→   843→        showToast('أدخل رابط الكورس أولاً', 'delete');
+   844→   844→        linkUrlInput.focus();
+   845→   845→        return;
+   846→   846→      }
+   847→   847→
+   848→   848→      // Auto-add https if missing
+   849→   849→      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+   850→   850→        url = 'https://' + url;
+   851→   851→      }
+   852→   852→
+   853→   853→      var links = getLinks();
+   854→   854→      links.unshift({ id: generateId(), name: name, url: url, date: Date.now() });
+   855→   855→      saveLinks(links);
+   856→   856→
+   857→   857→      linkNameInput.value = '';
+   858→   858→      linkUrlInput.value = '';
+   859→   859→
+   860→   860→      renderLinks();
+   861→   861→      showToast('تم إضافة الرابط بنجاح ✓', 'success');
+   862→   862→    }
+   863→   863→
+   864→   864→    function deleteLink(id) {
+   865→   865→      var links = getLinks();
+   866→   866→      links = links.filter(function(l) { return l.id !== id; });
+   867→   867→      saveLinks(links);
+   868→   868→      renderLinks();
+   869→   869→      showToast('تم حذف الرابط', 'delete');
+   870→   870→    }
+   871→   871→
+   872→   872→    /* ──────────────────────────────────────────────
+   873→   873→       10. CRUD Operations — Notes
+   874→   874→       ────────────────────────────────────────────── */
+   875→   875→    function addNote() {
+   876→   876→      var text = noteTextInput.value.trim();
+   877→   877→
+   878→   878→      if (!text) {
+   879→   879→        showToast('اكتب ملاحظتك أولاً', 'delete');
+   880→   880→        noteTextInput.focus();
+   881→   881→        return;
+   882→   882→      }
+   883→   883→
+   884→   884→      var notes = getNotes();
+   885→   885→      notes.unshift({ id: generateId(), text: text, date: Date.now() });
+   886→   886→      saveNotes(notes);
+   887→   887→
+   888→   888→      noteTextInput.value = '';
+   889→   889→      noteCharCount.textContent = '0/500';
+   890→   890→
+   891→   891→      renderNotes();
+   892→   892→      showToast('تم حفظ الملاحظة بنجاح ✓', 'success');
+   893→   893→    }
+   894→   894→
+   895→   895→    function deleteNote(id) {
+   896→   896→      var notes = getNotes();
+   897→   897→      notes = notes.filter(function(n) { return n.id !== id; });
+   898→   898→      saveNotes(notes);
+   899→   899→      renderNotes();
+   900→   900→      showToast('تم حذف الملاحظة', 'delete');
+   901→   901→    }
+   902→   902→
+   903→   903→    /* ──────────────────────────────────────────────
+   904→   904→       11. Clear All
+   905→   905→       ────────────────────────────────────────────── */
+   906→   906→    clearAllBtn.addEventListener('click', function() {
+   907→   907→      confirmOverlay.classList.remove('hidden');
+   908→   908→      confirmOverlay.style.display = 'flex';
+   909→   909→    });
+   910→   910→
+   911→   911→    confirmCancel.addEventListener('click', function() {
+   912→   912→      confirmOverlay.style.display = 'none';
+   913→   913→      confirmOverlay.classList.add('hidden');
+   914→   914→    });
+   915→   915→
+   916→   916→    confirmDelete.addEventListener('click', function() {
+   917→   917→      localStorage.removeItem(LINKS_KEY);
+   918→   918→      localStorage.removeItem(NOTES_KEY);
+   919→   919→      confirmOverlay.style.display = 'none';
+   920→   920→      confirmOverlay.classList.add('hidden');
+   921→   921→      renderLinks();
+   922→   922→      renderNotes();
+   923→   923→      showToast('تم مسح جميع البيانات', 'delete');
+   924→   924→    });
+   925→   925→
+   926→   926→    // Close on overlay click
+   927→   927→    confirmOverlay.addEventListener('click', function(e) {
+   928→   928→      if (e.target === confirmOverlay) {
+   929→   929→        confirmOverlay.style.display = 'none';
+   930→   930→        confirmOverlay.classList.add('hidden');
+   931→   931→      }
+   932→   932→    });
+   933→   933→
+   934→   934→    /* ──────────────────────────────────────────────
+   935→   935→       12. Event Listeners
+   936→   936→       ────────────────────────────────────────────── */
+   937→   937→    addLinkBtn.addEventListener('click', addLink);
+   938→   938→    addNoteBtn.addEventListener('click', addNote);
+   939→   939→
+   940→   940→    // Enter key for link inputs
+   941→   941→    linkNameInput.addEventListener('keydown', function(e) {
+   942→   942→      if (e.key === 'Enter') { linkUrlInput.focus(); }
+   943→   943→    });
+   944→   944→    linkUrlInput.addEventListener('keydown', function(e) {
+   945→   945→      if (e.key === 'Enter') { addLink(); }
+   946→   946→    });
+   947→   947→
+   948→   948→    // Character count for notes
+   949→   949→    noteTextInput.addEventListener('input', function() {
+   950→   950→      var len = noteTextInput.value.length;
+   951→   951→      noteCharCount.textContent = len + '/500';
+   952→   952→      if (len > 450) {
+   953→   953→        noteCharCount.style.color = '#ff3355';
+   954→   954→      } else {
+   955→   955→        noteCharCount.style.color = '';
+   956→   956→      }
+   957→   957→    });
+   958→   958→
+   959→   959→    /* ──────────────────────────────────────────────
+   960→   960→       13. Utility
+   961→   961→       ────────────────────────────────────────────── */
+   962→   962→    function escapeHtml(str) {
+   963→   963→      var div = document.createElement('div');
+   964→   964→      div.appendChild(document.createTextNode(str));
+   965→   965→      return div.innerHTML;
+   966→   966→    }
+   967→   967→
+   968→   968→    /* ──────────────────────────────────────────────
+   969→   969→       14. Initial Render
+   970→   970→       ────────────────────────────────────────────── */
+   971→   971→    renderLinks();
+   972→   972→    renderNotes();
+   973→   973→
+   974→   974→  }); // end DOMContentLoaded
+   975→   975→  </script>
+   976→   976→
+   977→   977→</body>
+   978→   978→</html>
