@@ -722,41 +722,25 @@
        1. Icon Map
        ────────────────────────────────────────────── */
     const iconMap = {
-      faShieldHalved: 'fa-solid fa-shield-halved',
-      faCode: 'fa-solid fa-code',
+      faPalette: 'fa-solid fa-palette',
+      faServer: 'fa-solid fa-server',
+      faCodeBranch: 'fa-solid fa-code-branch',
+      faMobileScreen: 'fa-solid fa-mobile-screen',
       faBrain: 'fa-solid fa-brain',
       faChartLine: 'fa-solid fa-chart-line',
+      faShieldHalved: 'fa-solid fa-shield-halved',
       faCloud: 'fa-solid fa-cloud',
-      faMobileScreen: 'fa-solid fa-mobile-screen',
-      faWifi: 'fa-solid fa-wifi',
-      faLink: 'fa-solid fa-link',
-      faCodeBranch: 'fa-solid fa-code-branch',
       faMicrochip: 'fa-solid fa-microchip',
-      faRobot: 'fa-solid fa-robot',
-      faDatabase: 'fa-solid fa-database',
-      faBug: 'fa-solid fa-bug',
-      faServer: 'fa-solid fa-server',
-      faPalette: 'fa-solid fa-palette',
-      faGamepad: 'fa-solid fa-gamepad',
+      faLink: 'fa-solid fa-link',
       faWandMagicSparkles: 'fa-solid fa-wand-magic-sparkles',
-      faGears: 'fa-solid fa-gears',
-      faSitemap: 'fa-solid fa-sitemap',
-      faCubes: 'fa-solid fa-cubes',
-      faVial: 'fa-solid fa-vial',
-      faReact: 'fa-brands fa-react',
-      faPython: 'fa-brands fa-python',
-      faAws: 'fa-brands fa-aws',
-      faDocker: 'fa-brands fa-docker',
-      faEthereum: 'fa-brands fa-ethereum',
+      faPenNib: 'fa-solid fa-pen-nib',
       faVideo: 'fa-solid fa-video',
       faClapperboard: 'fa-solid fa-clapperboard',
-      faPenNib: 'fa-solid fa-pen-nib',
+      faPaintbrush: 'fa-solid fa-paintbrush',
       faBullhorn: 'fa-solid fa-bullhorn',
-      faDna: 'fa-solid fa-dna',
       faNetworkWired: 'fa-solid fa-network-wired',
       faPuzzlePiece: 'fa-solid fa-puzzle-piece',
       faChartPie: 'fa-solid fa-chart-pie',
-      faTowerBroadcast: 'fa-solid fa-tower-broadcast',
       faCube: 'fa-solid fa-cube',
       faVrCardboard: 'fa-solid fa-vr-cardboard',
     };
@@ -780,31 +764,27 @@
        3. Fields Data
        ────────────────────────────────────────────── */
     const fields = [
-      { id: 1, title: 'تطوير واجهات الويب', icon: 'faPalette', colorTheme: 'neonBlue', tag: 'Front-end', difficultyLevel: 5, students: 12300, duration: '7 أشهر', modules: 72, badge: 'واجهات حديثة', description: 'إتقان بناء واجهات مستخدم حديثة وتفاعلية باستخدام أحدث تقنيات الـ Front-end مثل React و Next.js و TypeScript.' },
-      { id: 2, title: 'تطوير خوادم الويب', icon: 'faServer', colorTheme: 'neonOrange', tag: 'Back-end', difficultyLevel: 6, students: 9500, duration: '8 أشهر', modules: 84, badge: 'خوادم قوية', description: 'بناء خوادم و APIs قوية وقابلة للتوسع باستخدام Node.js و Python و Docker.' },
-      { id: 3, title: 'تطوير الويب المتكامل', icon: 'faCodeBranch', colorTheme: 'neonBlue', tag: 'Full-Stack', difficultyLevel: 7, students: 7800, duration: '10 أشهر', modules: 96, badge: 'متكامل', description: 'الجمع بين Front-end و Back-end لبناء تطبيقات ويب كاملة من الصفر حتى الإنتاج.' },
-      { id: 4, title: 'تطوير تطبيقات الموبايل', icon: 'faMobileScreen', colorTheme: 'neonGreen', tag: 'Mobile', difficultyLevel: 6, students: 6400, duration: '7 أشهر', modules: 64, badge: 'تطبيقات موبايل', description: 'بناء تطبيقات موبايل متعددة المنصات باستخدام React Native أو Flutter.' },
-      { id: 5, title: 'تعلم الآلة والشبكات العصبية', icon: 'faBrain', colorTheme: 'neonPurple', tag: 'AI/ML', difficultyLevel: 9, students: 5700, duration: '12 شهر', modules: 92, badge: 'ذكاء اصطناعي', description: 'تعمق في تعلم الآلة والشبكات العصبية ومعالجة اللغات ورؤية الحاسوب.' },
-      { id: 6, title: 'علم البيانات والتحليلات', icon: 'faChartLine', colorTheme: 'neonGreen', tag: 'بيانات', difficultyLevel: 7, students: 8200, duration: '8 أشهر', modules: 68, badge: 'تحليل بيانات', description: 'تحليل البيانات الضخمة وبناء النماذج التنبؤية واستخراج الرؤى القيمة.' },
-      { id: 7, title: 'الأمن السيبراني', icon: 'faShieldHalved', colorTheme: 'neonRed', tag: 'Cybersecurity', difficultyLevel: 8, students: 8900, duration: '9 أشهر', modules: 72, badge: 'أمن سيبراني', description: 'حماية الأنظمة والشبكات من التهديدات واكتشاف الثغرات الأمنية.' },
-      { id: 8, title: 'الحوسبة السحابية', icon: 'faCloud', colorTheme: 'neonIce', tag: 'Cloud', difficultyLevel: 7, students: 6100, duration: '8 أشهر', modules: 64, badge: 'سحابية', description: 'إدارة البنية التحتية السحابية باستخدام AWS و Azure و GCP و Terraform.' },
-      { id: 9, title: 'إنترنت الأشياء', icon: 'faMicrochip', colorTheme: 'neonNavy', tag: 'IoT', difficultyLevel: 6, students: 3400, duration: '7 أشهر', modules: 52, badge: 'IoT', description: 'بناء أنظمة إنترنت الأشياء من الأجهزة إلى السحابة.' },
-      { id: 10, title: 'البلوكتشين والتطبيقات اللامركزية', icon: 'faEthereum', colorTheme: 'neonNavy', tag: 'Web3', difficultyLevel: 8, students: 2900, duration: '8 أشهر', modules: 56, badge: 'Web3', description: 'تطوير تطبيقات البلوكتشين والعقود الذكية باستخدام Solidity وأدوات Web3.' },
-      { id: 11, title: 'الذكاء الاصطناعي التوليدي', icon: 'faWandMagicSparkles', colorTheme: 'neonPurple', tag: 'GenAI', difficultyLevel: 7, students: 11200, duration: '8 أشهر', modules: 70, badge: 'GenAI', description: 'بناء تطبيقات الذكاء الاصطناعي التوليدي باستخدام LLMs و RAG و LangChain.' },
-      { id: 12, title: 'علوم البيانات الحيوية', icon: 'faDna', colorTheme: 'neonGreen', tag: 'Bioinformatics', difficultyLevel: 8, students: 2100, duration: '10 أشهر', modules: 60, badge: 'بيولوجيا حاسوبية', description: 'تطبيق الحوسبة والتحليل على البيانات البيولوجية والجينومية.' },
-      { id: 13, title: 'هندسة البرمجيات', icon: 'faSitemap', colorTheme: 'neonIce', tag: 'Software Eng', difficultyLevel: 6, students: 7600, duration: '8 أشهر', modules: 64, badge: 'هندسة برمجيات', description: 'إتقان مبادئ هندسة البرمجيات وتصميم النظم والقيادة التقنية.' },
-      { id: 14, title: 'ضمان الجودة والاختبار', icon: 'faVial', colorTheme: 'neonOrange', tag: 'QA', difficultyLevel: 5, students: 5100, duration: '6 أشهر', modules: 48, badge: 'ضمان جودة', description: 'اختبار البرمجيات وضمان الجودة باستخدام أحدث أدوات وأساليب الاختبار.' },
-      { id: 15, title: 'DevOps وهندسة الموثوقية', icon: 'faGears', colorTheme: 'neonGreen', tag: 'DevOps', difficultyLevel: 7, students: 5200, duration: '8 أشهر', modules: 60, badge: 'DevOps', description: 'أتمتة العمليات وإدارة البنية التحتية باستخدام Docker و Kubernetes و CI/CD.' },
-      { id: 16, title: 'تحرير الفيديو والمونتاج', icon: 'faVideo', colorTheme: 'neonRed', tag: 'فيديو', difficultyLevel: 4, students: 14500, duration: '6 أشهر', modules: 54, badge: 'مونتاج احترافي', description: 'إتقان فن تحرير الفيديو والمونتاج الاحترافي من التصوير حتى النشر النهائي.' },
-      { id: 17, title: 'صناعة الفيديوهات القصيرة', icon: 'faClapperboard', colorTheme: 'neonPink', tag: 'محتوى', difficultyLevel: 3, students: 22100, duration: '4 أشهر', modules: 40, badge: 'محتوى قصير', description: 'إتقان فن صناعة المحتوى القصير الفيروسي على Reels و TikTok و Shorts.' },
-      { id: 18, title: 'التصميم الجرافيكي والبراندينج', icon: 'faPenNib', colorTheme: 'neonYellow', tag: 'تصميم', difficultyLevel: 5, students: 16700, duration: '7 أشهر', modules: 62, badge: 'تصميم جرافيكي', description: 'إتقان فن التصميم الجرافيكي وبناء الهويات البصرية الاحترافية.' },
-      { id: 19, title: 'التسويق الرقمي', icon: 'faBullhorn', colorTheme: 'neonOrange', tag: 'تسويق', difficultyLevel: 4, students: 19300, duration: '6 أشهر', modules: 58, badge: 'تسويق رقمي', description: 'إتقان استراتيجيات التسويق الرقمي والإعلانات وتحليل البيانات لتنمية الأعمال.' },
-      { id: 20, title: 'هندسة الشبكات وإدارة السيرفرات', icon: 'faNetworkWired', colorTheme: 'neonIce', tag: 'شبكات', difficultyLevel: 7, students: 7200, duration: '9 أشهر', modules: 74, badge: 'شبكات وسيرفرات', description: 'إتقان تصميم وإدارة الشبكات والسيرفرات والبنية التحتية لتكنولوجيا المعلومات.' },
-      { id: 21, title: 'تطوير البرمجيات بدون كود', icon: 'faPuzzlePiece', colorTheme: 'neonPink', tag: 'No-Code', difficultyLevel: 3, students: 28500, duration: '4 أشهر', modules: 36, badge: 'بدون كود', description: 'بناء تطبيقات ومواقع ومتاجر إلكترونية دون كتابة كود برمجي تقليدي.' },
-      { id: 22, title: 'ذكاء الأعمال وتحليل البيانات', icon: 'faChartPie', colorTheme: 'neonGreen', tag: 'BI', difficultyLevel: 5, students: 11800, duration: '6 أشهر', modules: 56, badge: 'ذكاء أعمال', description: 'تحويل البيانات الخام إلى رؤى استراتيجية لدعم اتخاذ القرارات في المؤسسات.' },
-      { id: 23, title: 'إنترنت الأشياء والأنظمة المدمجة', icon: 'faTowerBroadcast', colorTheme: 'neonNavy', tag: 'IoT/Embedded', difficultyLevel: 7, students: 4600, duration: '9 أشهر', modules: 70, badge: 'IoT مدمج', description: 'بناء أنظمة IoT متكاملة من المستشعرات والأجهزة المدمجة حتى السحابة.' },
-      { id: 24, title: 'التصميم ثلاثي الأبعاد والموشن جرافيك', icon: 'faCube', colorTheme: 'neonYellow', tag: '3D/Motion', difficultyLevel: 6, students: 9400, duration: '8 أشهر', modules: 66, badge: '3D وموشن', description: 'إتقان النمذجة ثلاثية الأبعاد والرسوم المتحركة والموشن جرافيك للإنتاج المرئي.' },
-      { id: 25, title: 'الواقع الافتراضي والمعزز', icon: 'faVrCardboard', colorTheme: 'neonPurple', tag: 'AR/VR', difficultyLevel: 8, students: 3900, duration: '10 أشهر', modules: 78, badge: 'AR/VR', description: 'بناء تجارب غامرة في الواقع الافتراضي والمعزز باستخدام Unity و Unreal Engine.' },
+      { id: 1, title: 'تطوير واجهات الويب', icon: 'faPalette', colorTheme: 'neonBlue', tag: 'Front-end', difficultyLevel: 5, students: 15700, duration: '8 أشهر', modules: 84, badge: 'الأكثر طلباً', description: 'إتقان بناء واجهات مستخدم حديثة وتفاعلية باستخدام أحدث تقنيات الـ Front-end.' },
+      { id: 2, title: 'تطوير الخوادم والـ APIs', icon: 'faServer', colorTheme: 'neonPurple', tag: 'Back-end', difficultyLevel: 6, students: 11200, duration: '8 أشهر', modules: 88, badge: 'طلب مرتفع', description: 'بناء خوادم قوية و APIs آمنة مع إتقان قواعد البيانات والبنية التحتية.' },
+      { id: 3, title: 'تطوير الويب المتكامل', icon: 'faCodeBranch', colorTheme: 'neonGreen', tag: 'Full-stack', difficultyLevel: 7, students: 9800, duration: '10 أشهر', modules: 96, badge: 'الأكثر شمولاً', description: 'إتقان تطوير الويب من الواجهة للخادم لبناء تطبيقات كاملة.' },
+      { id: 4, title: 'تطوير تطبيقات الموبايل', icon: 'faMobileScreen', colorTheme: 'neonOrange', tag: 'Mobile', difficultyLevel: 6, students: 8400, duration: '8 أشهر', modules: 80, badge: 'مستقبل التقنية', description: 'بناء تطبيقات موبايل أصلية ومتعددة المنصات لنظامي iOS و Android.' },
+      { id: 5, title: 'الذكاء الاصطناعي وتعلم الآلة', icon: 'faBrain', colorTheme: 'neonPink', tag: 'AI/ML', difficultyLevel: 8, students: 7100, duration: '10 أشهر', modules: 92, badge: 'ثورة التقنية', description: 'بناء أنظمة ذكية ونماذج تعلم آلة من الصفر حتى الإنتاج.' },
+      { id: 6, title: 'علم البيانات والتحليلات', icon: 'faChartLine', colorTheme: 'neonYellow', tag: 'Data Science', difficultyLevel: 6, students: 6300, duration: '8 أشهر', modules: 76, badge: 'تحليل ذكي', description: 'تحويل البيانات الخام إلى رؤى قابلة للتنفيذ باستخدام التحليلات المتقدمة.' },
+      { id: 7, title: 'الأمن السيبراني', icon: 'faShieldHalved', colorTheme: 'neonRed', tag: 'Cybersecurity', difficultyLevel: 8, students: 5900, duration: '9 أشهر', modules: 86, badge: 'حرج وأساسي', description: 'حماية الأنظمة والشبكات والبيانات من التهديدات والاختراقات.' },
+      { id: 8, title: 'الحوسبة السحابية و DevOps', icon: 'faCloud', colorTheme: 'neonIce', tag: 'Cloud/DevOps', difficultyLevel: 7, students: 6700, duration: '9 أشهر', modules: 82, badge: 'بنية المستقبل', description: 'بناء وإدارة البنية التحتية السحابية وتنسيق عمليات التطوير والنشر.' },
+      { id: 9, title: 'الأنظمة المدمجة وإنترنت الأشياء', icon: 'faMicrochip', colorTheme: 'neonNavy', tag: 'IoT/Embedded', difficultyLevel: 7, students: 3800, duration: '9 أشهر', modules: 78, badge: 'أجهزة ذكية', description: 'بناء أنظمة إلكترونية ذكية وتوصيلها بالإنترنت.' },
+      { id: 10, title: 'البلوك تشين والويب 3', icon: 'faLink', colorTheme: 'neonPurple', tag: 'Blockchain/Web3', difficultyLevel: 8, students: 3100, duration: '8 أشهر', modules: 72, badge: 'الويب اللامركزي', description: 'بناء التطبيقات اللامركزية والعقود الذكية على شبكات البلوك تشين.' },
+      { id: 11, title: 'تطوير الألعاب', icon: 'faWandMagicSparkles', colorTheme: 'neonGreen', tag: 'Game Dev', difficultyLevel: 7, students: 4500, duration: '10 أشهر', modules: 90, badge: 'اصنع عالمك', description: 'بناء ألعاب ثنائية وثلاثية الأبعاد باستخدام Unity و Unreal Engine.' },
+      { id: 12, title: 'تصميم واجهات وتجربة المستخدم', icon: 'faPenNib', colorTheme: 'neonPink', tag: 'UI/UX', difficultyLevel: 4, students: 9200, duration: '7 أشهر', modules: 70, badge: 'التصميم والتجربة', description: 'تصميم تجارب مستخدم استثنائية وواجهات جذابة وسهلة الاستخدام.' },
+      { id: 13, title: 'المونتاج والإنتاج المرئي', icon: 'faVideo', colorTheme: 'neonRed', tag: 'Video Editing', difficultyLevel: 4, students: 10500, duration: '7 أشهر', modules: 68, badge: 'الصناعة الإبداعية', description: 'إتقان المونتاج والإنتاج المرئي من التصوير للنشر الاحترافي.' },
+      { id: 14, title: 'صناعة المحتوى القصير', icon: 'faClapperboard', colorTheme: 'neonOrange', tag: 'Short-form', difficultyLevel: 3, students: 13800, duration: '5 أشهر', modules: 52, badge: 'صناع المحتوى', description: 'إتقان صناعة الريلز والـ Shorts والمحتوى القصير الجذاب.' },
+      { id: 15, title: 'التصميم الجرافيكي', icon: 'faPaintbrush', colorTheme: 'neonYellow', tag: 'Graphic Design', difficultyLevel: 4, students: 11400, duration: '7 أشهر', modules: 66, badge: 'الإبداع البصري', description: 'إتقان التصميم الجرافيكي والفنون البصرية من الشعار للهوية البصرية.' },
+      { id: 16, title: 'التسويق الرقمي', icon: 'faBullhorn', colorTheme: 'neonBlue', tag: 'Digital Marketing', difficultyLevel: 4, students: 12100, duration: '6 أشهر', modules: 64, badge: 'نمو الأعمال', description: 'إتقان استراتيجيات التسويق الرقمي والإعلانات وتحليل البيانات.' },
+      { id: 17, title: 'هندسة الشبكات', icon: 'faNetworkWired', colorTheme: 'neonIce', tag: 'Networking', difficultyLevel: 6, students: 4200, duration: '8 أشهر', modules: 74, badge: 'شبكات متقدمة', description: 'تصميم وإدارة الشبكات المؤسسية وتأمين البنية التحتية للاتصالات.' },
+      { id: 18, title: 'بدون كود / كود منخفض', icon: 'faPuzzlePiece', colorTheme: 'neonGreen', tag: 'No-Code', difficultyLevel: 2, students: 8900, duration: '5 أشهر', modules: 50, badge: 'ابدأ بدون كود', description: 'بناء تطبيقات ومواقع ومتاجر إلكترونية بدون كتابة كود برمجي.' },
+      { id: 19, title: 'ذكاء الأعمال', icon: 'faChartPie', colorTheme: 'neonYellow', tag: 'BI', difficultyLevel: 5, students: 5400, duration: '7 أشهر', modules: 68, badge: 'ذكاء أعمال', description: 'تحويل البيانات الخام إلى قرارات أعمال استراتيجية باستخدام أدوات BI.' },
+      { id: 20, title: 'الـ 3D والموشن جرافيك', icon: 'faCube', colorTheme: 'neonPurple', tag: '3D/Motion', difficultyLevel: 6, students: 4800, duration: '9 أشهر', modules: 80, badge: '3D وموشن', description: 'إتقان التصميم ثلاثي الأبعاد والموشن جرافيك والإنتاج المرئي المتقدم.' },
+      { id: 21, title: 'تطوير الواقع المعزز والافتراضي', icon: 'faVrCardboard', colorTheme: 'neonNavy', tag: 'AR/VR', difficultyLevel: 8, students: 2900, duration: '9 أشهر', modules: 76, badge: 'واقع المستقبل', description: 'بناء تجارب واقع معزز وافتراضي غامرة ومبتكرة.' },
     ];
 
     /* ──────────────────────────────────────────────
@@ -814,91 +794,91 @@
       {
         text: 'ما الذي يثير اهتمامك أكثر؟',
         options: [
-          { text: 'تصميم واجهات جذابة وتجربة المستخدم', scores: { 1: 2, 18: 2 } },
-          { text: 'بناء أنظمة شبكات وسيرفرات قوية', scores: { 20: 2, 15: 1 } },
-          { text: 'إنشاء محتوى مرئي وفيديوهات إبداعية', scores: { 16: 2, 24: 1 } },
-          { text: 'بناء تطبيقات بسرعة بدون كود', scores: { 21: 2, 3: 1 } },
+          { text: 'تصميم واجهات جذابة وتجربة المستخدم', scores: { 1: 2, 12: 2 } },
+          { text: 'بناء أنظمة شبكات وسيرفرات قوية', scores: { 17: 2, 8: 1 } },
+          { text: 'إنشاء محتوى مرئي وفيديوهات إبداعية', scores: { 13: 2, 20: 1 } },
+          { text: 'بناء تطبيقات بسرعة بدون كود', scores: { 18: 2, 3: 1 } },
         ]
       },
       {
         text: 'كيف تفضل أن تعمل؟',
         options: [
-          { text: 'مع واجهات مرئية وألوان وتصميم', scores: { 1: 2, 18: 2 } },
-          { text: 'مع بيانات وأرقام وتحليلات أعمال', scores: { 22: 2, 6: 1 } },
-          { text: 'مع خوادم وأجهزة شبكات', scores: { 20: 2, 15: 1 } },
-          { text: 'مع كاميرا ومونتاج وتأثيرات بصرية', scores: { 16: 2, 24: 2 } },
+          { text: 'مع واجهات مرئية وألوان وتصميم', scores: { 1: 2, 15: 2 } },
+          { text: 'مع بيانات وأرقام وتحليلات أعمال', scores: { 19: 2, 6: 1 } },
+          { text: 'مع خوادم وأجهزة شبكات', scores: { 17: 2, 8: 1 } },
+          { text: 'مع كاميرا ومونتاج وتأثيرات بصرية', scores: { 13: 2, 20: 2 } },
         ]
       },
       {
         text: 'ما نوع التطبيقات التي تحلم ببنائها؟',
         options: [
-          { text: 'مواقع ومتاجر بدون كتابة كود', scores: { 21: 3 } },
-          { text: 'تطبيقات واقع افتراضي ومعزز', scores: { 25: 3 } },
-          { text: 'لوحات تحليلات وذكاء أعمال', scores: { 22: 2, 6: 1 } },
-          { text: 'أنظمة IoT وأجهزة ذكية', scores: { 23: 2, 9: 1 } },
+          { text: 'مواقع ومتاجر بدون كتابة كود', scores: { 18: 3 } },
+          { text: 'تطبيقات واقع افتراضي ومعزز', scores: { 21: 3 } },
+          { text: 'لوحات تحليلات وذكاء أعمال', scores: { 19: 2, 6: 1 } },
+          { text: 'أنظمة IoT وأجهزة ذكية', scores: { 9: 3 } },
         ]
       },
       {
         text: 'عندما تواجه مشكلة تقنية، ماذا تفعل أولاً؟',
         options: [
-          { text: 'أحلل المشكلة بصرياً وأرسم مخطط', scores: { 18: 2, 1: 2 } },
-          { text: 'أقرأ السجلات وأتتبع الأخطاء', scores: { 2: 2, 14: 2 } },
-          { text: 'أبحث عن الثغرات وأختبر الأمان', scores: { 7: 2, 14: 1 } },
-          { text: 'أستخدم أدوات جاهزة لحلها بسرعة', scores: { 21: 2, 22: 1 } },
+          { text: 'أحلل المشكلة بصرياً وأرسم مخطط', scores: { 15: 2, 1: 2 } },
+          { text: 'أقرأ السجلات وأتتبع الأخطاء', scores: { 2: 2, 8: 2 } },
+          { text: 'أبحث عن الثغرات وأختبر الأمان', scores: { 7: 2, 17: 1 } },
+          { text: 'أستخدم أدوات جاهزة لحلها بسرعة', scores: { 18: 2, 19: 1 } },
         ]
       },
       {
         text: 'أي بيئة عمل تفضل؟',
         options: [
-          { text: 'استوديو تصميم 3D وموشن جرافيك', scores: { 24: 2, 18: 1 } },
-          { text: 'غرفة سيرفرات ومعدات شبكات', scores: { 20: 2, 23: 1 } },
-          { text: 'مختبر بيانات ولوحات تحليلات', scores: { 22: 2, 6: 1 } },
-          { text: 'مكتب مرن مع نظارة VR', scores: { 25: 2, 17: 1 } },
+          { text: 'استوديو تصميم 3D وموشن جرافيك', scores: { 20: 2, 15: 1 } },
+          { text: 'غرفة سيرفرات ومعدات شبكات', scores: { 17: 2, 9: 1 } },
+          { text: 'مختبر بيانات ولوحات تحليلات', scores: { 19: 2, 6: 1 } },
+          { text: 'مكتب مرن مع نظارة VR', scores: { 21: 2, 11: 1 } },
         ]
       },
       {
         text: 'ما الموضوع الذي تجده الأكثر إثارة؟',
         options: [
-          { text: 'التصميم المتجاوب والحركات', scores: { 1: 2, 24: 2 } },
-          { text: 'الشبكات والسيرفرات والأمن', scores: { 20: 2, 7: 1 } },
-          { text: 'الواقع الافتراضي والتجارب الغامرة', scores: { 25: 2, 11: 1 } },
-          { text: 'أتمتة العمليات بدون كود', scores: { 21: 2, 15: 1 } },
+          { text: 'التصميم المتجاوب والحركات', scores: { 1: 2, 20: 2 } },
+          { text: 'الشبكات والسيرفرات والأمن', scores: { 17: 2, 7: 1 } },
+          { text: 'الواقع الافتراضي والتجارب الغامرة', scores: { 21: 2, 11: 1 } },
+          { text: 'أتمتة العمليات بدون كود', scores: { 18: 2, 8: 1 } },
         ]
       },
       {
         text: 'كيف تتعلم أفضل؟',
         options: [
-          { text: 'بالمشاهدة والتطبيق العملي المرئي', scores: { 16: 2, 24: 2 } },
-          { text: 'بالثناء على الشهادات المهنية', scores: { 20: 2, 22: 1 } },
-          { text: 'بالتطبيق العملي على أجهزة حقيقية', scores: { 23: 2, 4: 1 } },
-          { text: 'ببناء مشاريع بسرعة بأدوات No-Code', scores: { 21: 2, 3: 1 } },
+          { text: 'بالمشاهدة والتطبيق العملي المرئي', scores: { 13: 2, 14: 2 } },
+          { text: 'بالتحضير للشهادات المهنية', scores: { 17: 2, 19: 1 } },
+          { text: 'بالتطبيق العملي على أجهزة حقيقية', scores: { 9: 2, 4: 1 } },
+          { text: 'ببناء مشاريع بسرعة بأدوات No-Code', scores: { 18: 2, 3: 1 } },
         ]
       },
       {
         text: 'ما الذي تريد أن تكون خبيراً فيه بعد 5 سنوات؟',
         options: [
-          { text: 'بناء هويات بصرية وتصاميم 3D', scores: { 18: 2, 24: 2 } },
-          { text: 'إدارة بنية تحتية شبكية ضخمة', scores: { 20: 2, 15: 1 } },
-          { text: 'بناء تجارب XR غامرة', scores: { 25: 2, 11: 1 } },
-          { text: 'قيادة تحليلات أعمال استراتيجية', scores: { 22: 2, 13: 1 } },
+          { text: 'بناء هويات بصرية وتصاميم 3D', scores: { 15: 2, 20: 2 } },
+          { text: 'إدارة بنية تحتية شبكية ضخمة', scores: { 17: 2, 8: 1 } },
+          { text: 'بناء تجارب XR غامرة', scores: { 21: 2, 11: 1 } },
+          { text: 'قيادة تحليلات أعمال استراتيجية', scores: { 19: 2, 6: 1 } },
         ]
       },
       {
         text: 'أي عبارة تصفك أكثر؟',
         options: [
-          { text: '"التفاصيل البصرية تصنع الفرق"', scores: { 18: 2, 24: 2 } },
-          { text: '"البنية التحتية هي الأساس"', scores: { 20: 2, 23: 1 } },
-          { text: '"البيانات تقود القرار"', scores: { 22: 2, 6: 1 } },
-          { text: '"المستقبل في الواقع الافتراضي"', scores: { 25: 2, 17: 1 } },
+          { text: '"التفاصيل البصرية تصنع الفرق"', scores: { 15: 2, 20: 2 } },
+          { text: '"البنية التحتية هي الأساس"', scores: { 17: 2, 8: 1 } },
+          { text: '"البيانات تقود القرار"', scores: { 19: 2, 6: 1 } },
+          { text: '"المستقبل في الواقع الافتراضي"', scores: { 21: 2, 11: 1 } },
         ]
       },
       {
         text: 'ما حلمك المهني النهائي؟',
         options: [
-          { text: 'Network Architect أو Cloud Infra Lead', scores: { 20: 2, 8: 2 } },
-          { text: 'BI Director أو Chief Data Officer', scores: { 22: 2, 6: 1 } },
-          { text: 'XR Creative Director أو VR Lead', scores: { 25: 2, 24: 1 } },
-          { text: 'No-Code Entrepreneur أو Product Builder', scores: { 21: 2, 13: 1 } },
+          { text: 'Network Architect أو Cloud Infra Lead', scores: { 17: 2, 8: 2 } },
+          { text: 'BI Director أو Chief Data Officer', scores: { 19: 2, 6: 1 } },
+          { text: 'XR Creative Director أو Game Dev Lead', scores: { 21: 2, 11: 1 } },
+          { text: 'No-Code Entrepreneur أو Product Builder', scores: { 18: 2, 16: 1 } },
         ]
       },
     ];
@@ -977,7 +957,7 @@
        ────────────────────────────────────────────── */
     function initScores() {
       fieldScores = {};
-      for (let i = 1; i <= 25; i++) {
+      for (let i = 1; i <= 21; i++) {
         fieldScores[i] = 0;
       }
     }
