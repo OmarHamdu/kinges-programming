@@ -19,3 +19,23 @@ Stage Summary:
 - index.html: 4 field cards matching roadmap data
 - All pages render correctly in browser
 - 404 handling works for invalid IDs
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Update field descriptions with engaging, motivating copy in both roadmap.html and index.html
+
+Work Log:
+- Replaced all 4 field descriptions with compelling, beginner-friendly Arabic copy
+- Full-Stack: "هل حلمت إنك تبني موقع أو تطبيق ويب كامل لوحدك من الصفر؟..."
+- AI/ML: "الذكاء الاصطناعي هو المستقبل، وهنا هتتعلم تبني نماذج بتشبه ChatGPT..."
+- Red Team: "تخيل إنك بتخترق أنظمة بشكل قانوني عشان تحميها!..."
+- Mobile: "كلنا بنستخدم تطبيقات الموبايل يومياً، طيب ليه ما تبنيش تطبيقك أنت؟..."
+- Fixed syntax error in Mobile description (extra } in string)
+- Updated descriptions in both roadmap.html and index.html
+- Verified all 4 pages render correctly with Agent Browser
+
+Stage Summary:
+- Descriptions now appear prominently in the Hero Section of roadmap.html
+- Same descriptions show on field cards in index.html
+- Copy style: motivating, beginner-friendly, explains what the field is + why it's in demand + what you'll build
