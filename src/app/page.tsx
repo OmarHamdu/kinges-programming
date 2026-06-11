@@ -109,7 +109,7 @@ function Header() {
               <div className="w-7 h-7 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
                 <User className="w-4 h-4 text-white" />
               </div>
-              <span className="text-sm text-foreground font-medium">عمر حمدو</span>
+              <span className="text-sm text-foreground font-medium">عمر حمدي محمود</span>
             </div>
             <button className="md:hidden text-muted-foreground hover:text-neon-blue transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
@@ -135,7 +135,7 @@ function Header() {
               <div className="w-7 h-7 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
                 <User className="w-4 h-4 text-white" />
               </div>
-              <span className="text-sm text-foreground font-medium">عمر حمدو</span>
+              <span className="text-sm text-foreground font-medium">عمر حمدي محمود</span>
             </div>
           </div>
         </motion.div>
@@ -165,7 +165,7 @@ function HeroSection() {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full frozen-glass mb-8">
             <Sparkles className="w-4 h-4 text-neon-purple" />
-            <span className="text-sm text-muted-foreground">مقدمة لكم بواسطة <span className="text-neon-blue font-medium">عمر حمدو</span></span>
+            <span className="text-sm text-muted-foreground">مقدمة لكم بواسطة <span className="text-neon-blue font-medium">عمر حمدي محمود</span></span>
           </div>
         </motion.div>
 
@@ -320,7 +320,7 @@ function FieldCard({
 
         {/* CTA Link */}
         <a
-          href={`/roadmap?id=${field.id}`}
+          href={`/roadmap.html?id=${field.id}`}
           className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg
           ${theme.btnBg} ${theme.btnText} border ${theme.btnBorder}
           ${theme.btnHoverBg} ${theme.btnHoverBorder} ${theme.btnGlow}
@@ -639,7 +639,7 @@ function Footer() {
 
         <div className="mt-6 pt-6 border-t border-white/5 text-center">
           <p className="text-sm text-muted-foreground">
-            صنع بحب بواسطة <span className="text-neon-blue font-medium">عمر حمدو</span> © Kings Tech 2026. جميع الحقوق محفوظة.
+            صنع بحب بواسطة <span className="text-neon-blue font-medium">عمر حمدي محمود</span> © Kings Tech 2026. جميع الحقوق محفوظة.
           </p>
         </div>
       </div>

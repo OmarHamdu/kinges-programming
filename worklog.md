@@ -21,3 +21,28 @@ Stage Summary:
 - Contact form with glassmorphism, inquiry type selector, and neonBlue submit button
 - Navigation links on main page updated to point to /about
 - Contact API endpoint functional at /api/contact
+
+---
+Task ID: 5
+Agent: Main Agent
+Task: Create standalone roadmap.html with all 15 fields, fix founder name across all pages
+
+Work Log:
+- Created public/roadmap.html: standalone HTML+CSS+JS page with Tailwind CDN, FontAwesome CDN
+- Includes all 15 fields with complete roadmap data (5-8 steps each)
+- Dynamic rendering: parses ?id= from URL, finds matching field, renders full page
+- Flowing path timeline with vertical line, connector dots, expandable step cards, topic badges
+- Background particles with deterministic positions (Knuth hash)
+- Not-found state for invalid IDs
+- Footer: "صنع بحب بواسطة عمر حمدي محمود © Kings Tech 2026"
+- Updated main page FieldCard links from /roadmap?id= to /roadmap.html?id=
+- Fixed founder name across ALL pages: "عمر حمدو" → "عمر حمدي محمود" in page.tsx, roadmap/page.tsx
+- About page footer already had correct name
+- Lint passes with zero errors
+- Agent Browser verification: all 8 checks pass (id=1 renders correctly, id=5 renders ML, id=999 shows not-found, expand/collapse works, navigation from main page works, zero console errors)
+
+Stage Summary:
+- Standalone roadmap.html created at public/roadmap.html with all 15 fields data
+- Founder name corrected to "عمر حمدي محمود" across all pages
+- Main page links now point to /roadmap.html?id=X
+- Full browser verification passed with zero errors

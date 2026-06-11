@@ -583,7 +583,7 @@ function Footer() {
 
         <div className="mt-6 pt-6 border-t border-white/5 text-center">
           <p className="text-sm text-muted-foreground">
-            صنع بحب بواسطة <span className="text-neon-blue font-medium">عمر حمدي محمود</span> © Kings Tech 2026
+            صنع بحب بواسطة <span className="text-neon-blue font-medium">عمر حمدي محمود</span> © Kings Tech 2026. جميع الحقوق محفوظة.
           </p>
         </div>
       </div>
