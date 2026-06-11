@@ -362,6 +362,7 @@
           <button class="filter-chip px-3 py-1.5 rounded-lg text-xs border border-white/10 bg-white/5 text-gray-300" data-filter="متقدم">متقدم</button>
           <button class="filter-chip px-3 py-1.5 rounded-lg text-xs border border-white/10 bg-white/5 text-gray-300" data-filter="خبير">خبير</button>
           <button class="filter-chip px-3 py-1.5 rounded-lg text-xs border border-white/10 bg-white/5 text-gray-300" data-filter="مبتدئ-متوسط">مبتدئ-متوسط</button>
+          <button class="filter-chip px-3 py-1.5 rounded-lg text-xs border border-white/10 bg-white/5 text-gray-300" data-filter="متوسط-متقدم">متوسط-متقدم</button>
         </div>
       </div>
 
@@ -464,6 +465,12 @@
       faClapperboard: 'fa-solid fa-clapperboard',
       faPenNib: 'fa-solid fa-pen-nib',
       faBullhorn: 'fa-solid fa-bullhorn',
+      faNetworkWired: 'fa-solid fa-network-wired',
+      faPuzzlePiece: 'fa-solid fa-puzzle-piece',
+      faChartPie: 'fa-solid fa-chart-pie',
+      faTowerBroadcast: 'fa-solid fa-tower-broadcast',
+      faCube: 'fa-solid fa-cube',
+      faVrCardboard: 'fa-solid fa-vr-cardboard',
     };
 
     /* ──────────────────────────────────────────────
@@ -518,7 +525,7 @@
     };
 
     /* ──────────────────────────────────────────────
-       3. fieldsData — 19 Comprehensive Fields
+       3. fieldsData — 25 Comprehensive Fields
        ────────────────────────────────────────────── */
     const fieldsData = [
       {
@@ -923,6 +930,137 @@
           { step: 4, title: 'إعلانات Google Ads', description: 'بناء حملات بحث وعرض وتسوق على Google Ads.', topics: ['Google Ads Structure', 'Search Campaigns', 'Display & Shopping Ads', 'YouTube Ads', 'Keyword Match Types', 'Bidding Strategies & Budget'] },
           { step: 5, title: 'التسويق بالمحتوى والبريد الإلكتروني', description: 'بناء استراتيجية محتوى وبريد إلكتروني لتحويل الجمهور.', topics: ['Content Marketing Strategy', 'Blog Writing & SEO Content', 'Email Marketing (Mailchimp)', 'Automation & Sequences', 'Lead Magnets & Landing Pages', 'Newsletter Design'] },
           { step: 6, title: 'التحليلات والنمو', description: 'تحليل البيانات التسويقية واستخدامها لتحسين الأداء والنمو.', topics: ['Google Analytics 4', 'Data Studio / Looker', 'Conversion Rate Optimization', 'Growth Hacking Techniques', 'Marketing Attribution', 'ROI Calculation & Reporting'] },
+        ],
+      },
+      {
+        id: 20,
+        title: 'هندسة الشبكات وإدارة السيرفرات',
+        description: 'إتقان تصميم وإدارة الشبكات والسيرفرات والبنية التحتية لتكنولوجيا المعلومات',
+        difficulty_level: 7,
+        difficulty_label: 'متقدم',
+        icon: 'faNetworkWired',
+        color_theme: 'neonIce',
+        students: '7.2K',
+        duration: '9 أشهر',
+        modules: 74,
+        tag: 'شبكات',
+        roadmap: [
+          { step: 1, title: 'أساسيات الشبكات', description: 'فهم مبادئ الشبكات والبروتوكولات ونماذج الاتصال.', topics: ['OSI & TCP/IP Models', 'Network Topologies', 'IP Addressing & Subnetting', 'Network Devices (Routers/Switches)', 'Cabling & Physical Layer', 'Network Troubleshooting'] },
+          { step: 2, title: 'التوجيه والتبديل', description: 'إتقان بروتوكولات التوجيه والتبديل وإعداد أجهزة Cisco.', topics: ['CCNA Certification', 'Routing Protocols (OSPF/EIGRP/BGP)', 'VLANs & Trunking', 'STP & EtherChannel', 'Cisco IOS Configuration', 'GNS3 & Packet Tracer'] },
+          { step: 3, title: 'إدارة السيرفرات', description: 'إعداد وإدارة سيرفرات Linux و Windows والخدمات الأساسية.', topics: ['Linux Administration (RHEL/Ubuntu)', 'Windows Server', 'Active Directory & LDAP', 'DNS & DHCP Services', 'Shell Scripting & Automation', 'Virtualization (Proxmox/ESXi)'] },
+          { step: 4, title: 'أمن الشبكات', description: 'حماية الشبكات من التهديدات وتطبيق سياسات الأمان.', topics: ['Firewalls (Palo Alto/Fortinet)', 'VPN & IPsec Tunneling', 'IDS/IPS Systems', 'Wireshark & Packet Analysis', 'Network Access Control (NAC)', 'Zero Trust Architecture'] },
+          { step: 5, title: 'الشبكات السحابية والـ SDN', description: 'إدارة الشبكات في البيئات السحابية والشبكات المعرفة برمجياً.', topics: ['AWS VPC & Networking', 'Azure Virtual Networks', 'Software-Defined Networking (SDN)', 'Cloud Load Balancers', 'CDN Configuration', 'CloudFirewall & Security Groups'] },
+          { step: 6, title: 'المراقبة والتحليل', description: 'مراقبة أداء الشبكات وتحليل المشكلات.', topics: ['SNMP & NetFlow', 'Nagios & Zabbix', 'Grafana Dashboards', 'Network Performance Monitoring', 'Log Analysis (ELK)', 'Capacity Planning'] },
+          { step: 7, title: 'الشهادات المهنية المتقدمة', description: 'الحصول على شهادات مهنية معتمدة في الشبكات والسيرفرات.', topics: ['CCNP Enterprise', 'CompTIA Network+', 'RHCSA / RHCE', 'AWS Networking Specialty', 'CISSP Security', 'CCIE Lab Preparation'] },
+        ],
+      },
+      {
+        id: 21,
+        title: 'تطوير البرمجيات بدون كود',
+        description: 'بناء تطبيقات ومواقع ومتاجر إلكترونية دون كتابة كود برمجي تقليدي',
+        difficulty_level: 3,
+        difficulty_label: 'مبتدئ-متوسط',
+        icon: 'faPuzzlePiece',
+        color_theme: 'neonPink',
+        students: '28.5K',
+        duration: '4 أشهر',
+        modules: 36,
+        tag: 'No-Code',
+        roadmap: [
+          { step: 1, title: 'أساسيات التطوير بدون كود', description: 'فهم فلسفة الـ No-Code والمفاهيم الأساسية لبناء التطبيقات.', topics: ['No-Code Movement & Landscape', 'Web Fundamentals', 'Database & Logic Concepts', 'API Basics & Integration', 'Project Planning & MVP', 'Design Thinking for No-Code'] },
+          { step: 2, title: 'بناء المواقع الإلكترونية', description: 'إنشاء مواقع ويب احترافية باستخدام منصات الـ No-Code.', topics: ['WordPress & Themes', 'Webflow Designer', 'Wix & Squarespace', 'Framer & Animations', 'SEO Optimization', 'Domain & Hosting Setup'] },
+          { step: 3, title: 'المتاجر الإلكترونية', description: 'بناء وإدارة متاجر إلكترونية متكاملة.', topics: ['Shopify Store Setup', 'WooCommerce Configuration', 'BigCommerce', 'Payment Gateways (Stripe/PayPal)', 'Product Management & Inventory', 'Shipping & Fulfillment'] },
+          { step: 4, title: 'تطوير تطبيقات الويب', description: 'بناء تطبيقات ويب تفاعلية باستخدام منصات الـ No-Code المتقدمة.', topics: ['Bubble App Builder', 'Softr & Airtable', 'Glide Apps', 'Webflow Logic', 'Backend-less Architecture', 'User Authentication & Databases'] },
+          { step: 5, title: 'الأتمتة والتكامل', description: 'أتمتة سير العمل وربط التطبيقات ببعضها.', topics: ['Zapier Automation', 'Make (Integromat)', 'IFTTT Recipes', 'API Connectors & Webhooks', 'Email Automation', 'CRM Integration'] },
+          { step: 6, title: 'منصات Low-Code المتقدمة', description: 'استخدام منصات Low-Code لبناء تطبيقات أعمال معقدة.', topics: ['Retool Dashboards', 'Appsmith Internal Tools', 'OutSystems Enterprise', 'Mendix Low-Code', 'Microsoft Power Apps', 'Salesforce Lightning'] },
+        ],
+      },
+      {
+        id: 22,
+        title: 'ذكاء الأعمال وتحليل البيانات',
+        description: 'تحويل البيانات الخام إلى رؤى استراتيجية لدعم اتخاذ القرارات في المؤسسات',
+        difficulty_level: 5,
+        difficulty_label: 'متوسط',
+        icon: 'faChartPie',
+        color_theme: 'neonGreen',
+        students: '11.8K',
+        duration: '6 أشهر',
+        modules: 56,
+        tag: 'BI',
+        roadmap: [
+          { step: 1, title: 'أساسيات ذكاء الأعمال', description: 'فهم مفاهيم BI وأهميته في دعم القرارات.', topics: ['BI Concepts & Architecture', 'Data-Driven Decision Making', 'KPIs & Metrics Design', 'Data Warehousing Overview', 'ETL Process Fundamentals', 'Business Analytics Lifecycle'] },
+          { step: 2, title: 'SQL وقواعد البيانات التحليلية', description: 'إتقان SQL للاستعلامات التحليلية المتقدمة.', topics: ['SQL Advanced Queries', 'Window Functions & CTEs', 'PostgreSQL & BigQuery', 'Snowflake Data Cloud', 'Data Modeling for BI (Star Schema)', 'Query Optimization'] },
+          { step: 3, title: 'Microsoft Power BI', description: 'بناء لوحات معلومات وتقارير تفاعلية باستخدام Power BI.', topics: ['Power BI Desktop & Service', 'DAX Formulas & Measures', 'Power Query (M Language)', 'Data Visualization Best Practices', 'Interactive Dashboards', 'Row-Level Security & Sharing'] },
+          { step: 4, title: 'Tableau', description: 'إتقان Tableau لإنشاء تصورات بيانات متقدمة.', topics: ['Tableau Desktop', 'Calculated Fields & LOD Expressions', 'Tableau Prep Builder', 'Interactive Dashboards & Stories', 'Tableau Server / Online', 'Tableau Certifications'] },
+          { step: 5, title: 'Excel المتقدم والتحليلات', description: 'الاستخدام المتقدم لـ Excel في التحليل المالي والبياني.', topics: ['Pivot Tables & Power Pivot', 'VBA & Macros Automation', 'Advanced Charting', 'What-If & Sensitivity Analysis', 'Financial Modeling', 'Excel to BI Integration'] },
+          { step: 6, title: 'مستودعات البيانات و ETL', description: 'تصميم وبناء مستودعات البيانات وخطوط ETL.', topics: ['Data Warehouse Design (Kimball)', 'ETL Pipelines (SSIS / dbt)', 'Data Lake vs Data Warehouse', 'Data Quality & Governance', 'Slowly Changing Dimensions', 'Incremental Loading'] },
+          { step: 7, title: 'التحليلات المتقدمة والاستراتيجية', description: 'تطبيق التحليلات المتقدمة وبناء استراتيجية BI مؤسسية.', topics: ['Predictive Analytics Basics', 'Statistical Analysis Methods', 'A/B Testing Frameworks', 'Executive Dashboards', 'BI Strategy & Roadmap', 'Data Governance & Compliance'] },
+        ],
+      },
+      {
+        id: 23,
+        title: 'إنترنت الأشياء والأنظمة المدمجة',
+        description: 'بناء أنظمة IoT متكاملة من المستشعرات والأجهزة المدمجة حتى السحابة',
+        difficulty_level: 7,
+        difficulty_label: 'متقدم',
+        icon: 'faTowerBroadcast',
+        color_theme: 'neonNavy',
+        students: '4.6K',
+        duration: '9 أشهر',
+        modules: 70,
+        tag: 'IoT/Embedded',
+        roadmap: [
+          { step: 1, title: 'أساسيات الأنظمة المدمجة', description: 'فهم معمارية الأنظمة المدمجة والبرمجة على مستوى الأجهزة.', topics: ['Embedded Systems Overview', 'Microcontroller Architecture (ARM/AVR)', 'C Programming for Embedded', 'Digital Electronics & Logic', 'Binary & Hexadecimal Systems', 'Circuit Fundamentals'] },
+          { step: 2, title: 'برمجة المتحكمات الدقيقة', description: 'برمجة المتحكمات الدقيقة والتعامل مع المنافذ والمقاطعات.', topics: ['Arduino IDE & Framework', 'ESP32 / ESP8266 Programming', 'STM32 & HAL Library', 'GPIO & Timer Configuration', 'Interrupt Handling', 'Serial Communication (UART/SPI/I2C)'] },
+          { step: 3, title: 'أنظمة التشغيل المدمجة (RTOS)', description: 'استخدام أنظمة التشغيل في الوقت الحقيقي للتطبيقات المعقدة.', topics: ['RTOS Concepts & Scheduling', 'FreeRTOS', 'Zephyr OS', 'Task Management & Priorities', 'Inter-Task Communication', 'Memory Management in RTOS'] },
+          { step: 4, title: 'بروتوكولات الاتصال والـ IoT', description: 'إتقان بروتوكولات الاتصال اللاسلكية والسحابية.', topics: ['MQTT & CoAP Protocols', 'LoRaWAN & NB-IoT', 'Bluetooth Low Energy (BLE)', 'Wi-Fi & ESP-NOW', 'Cellular IoT (4G/5G)', 'Gateway & Edge Architecture'] },
+          { step: 5, title: 'تصميم الدوائر والـ PCB', description: 'تصميم الدوائر الإلكترونية ولوحات الدوائر المطبوعة.', topics: ['KiCad Schematic & PCB Design', 'Circuit Simulation (SPICE)', 'PCB Layout & Routing', 'Soldering & Assembly Techniques', 'Power Management Circuits', 'Signal Integrity & EMC'] },
+          { step: 6, title: 'السحابة والتحليلات', description: 'ربط الأجهزة بالسحابة وبناء لوحات مراقبة.', topics: ['AWS IoT Core', 'Azure IoT Hub', 'Edge Computing & Gateway', 'InfluxDB & Time Series Data', 'Grafana IoT Dashboards', 'OTA Firmware Updates'] },
+          { step: 7, title: 'الشهادات والمشاريع المهنية', description: 'الحصول على شهادات مهنية وبناء مشاريع تخرج احترافية.', topics: ['ARM Accredited Engineer', 'CompTIA IoT+', 'Embedded Linux (Yocto/Buildroot)', 'Safety Standards (IEC 61508)', 'Debugging (JTAG/SWD)', 'Capstone IoT Project'] },
+        ],
+      },
+      {
+        id: 24,
+        title: 'التصميم ثلاثي الأبعاد والموشن جرافيك',
+        description: 'إتقان النمذجة ثلاثية الأبعاد والرسوم المتحركة والموشن جرافيك للإنتاج المرئي',
+        difficulty_level: 6,
+        difficulty_label: 'متوسط-متقدم',
+        icon: 'faCube',
+        color_theme: 'neonYellow',
+        students: '9.4K',
+        duration: '8 أشهر',
+        modules: 66,
+        tag: '3D/Motion',
+        roadmap: [
+          { step: 1, title: 'أساسيات التصميم ثلاثي الأبعاد', description: 'فهم مبادئ النمذجة ثلاثية الأبعاد والفضاء الافتراضي.', topics: ['3D Concepts & Terminology', 'Coordinate Systems & Transforms', 'Polygon & NURBS Modeling', 'Rendering Basics', 'Design Principles for 3D', 'Industry Applications Overview'] },
+          { step: 2, title: 'Blender الأساسي', description: 'إتقان Blender كأداة أساسية للنمذجة والتصيير.', topics: ['Blender Interface & Navigation', 'Modeling Tools & Modifiers', 'UV Unwrapping', 'Materials & Shaders (Principled BSDF)', 'Lighting Setup (HDRI/Studio)', 'Rendering (Cycles & Eevee)'] },
+          { step: 3, title: 'النمذجة المتقدمة', description: 'تقنيات النمذجة المتقدمة من النحت إلى الشخصيات.', topics: ['Sculpting & Brushes', 'Retopology Techniques', 'Hard Surface Modeling', 'Character Modeling Pipeline', 'Procedural Modeling', 'Geometry Nodes'] },
+          { step: 4, title: 'Texturing والمواد', description: 'إنشاء مواد ونسيجات واقعية باستخدام أدوات الـ Texturing.', topics: ['Substance Painter', 'PBR Material Workflow', 'Texture Baking & Maps', 'Advanced UV Mapping', 'Substance Designer (Procedural)', 'Material Libraries & Management'] },
+          { step: 5, title: 'الرسوم المتحركة والموشن جرافيك', description: 'إنشاء رسوم متحركة وموشن جرافيك احترافية.', topics: ['Keyframe Animation Principles', 'Rigging & Skinning', 'Motion Graphics in Blender', 'After Effects Integration', 'Cinema 4D MoGraph', 'Particle Systems & Dynamics'] },
+          { step: 6, title: 'المحاكاة والمؤثرات البصرية', description: 'إنشاء محاكاة سوائل وأقمشة ومؤثرات بصرية.', topics: ['Fluid Simulation (Mantaflow)', 'Cloth Simulation', 'Rigid Body Dynamics', 'Particle Effects & Volumes', 'Compositing (Node-based)', 'VFX Pipeline & Matchmoving'] },
+          { step: 7, title: 'الإنتاج والمحفظة المهنية', description: 'إعداد المشاريع للإنتاج النهائي وبناء محفظة أعمال.', topics: ['Render Farms & Optimization', 'Video Editing & Color Grading', 'Portfolio Building (ArtStation)', 'Freelancing & Client Workflow', 'Industry Standards & Formats', 'Demo Reel Production'] },
+        ],
+      },
+      {
+        id: 25,
+        title: 'الواقع الافتراضي والمعزز',
+        description: 'بناء تجارب غامرة في الواقع الافتراضي والمعزز باستخدام Unity و Unreal Engine',
+        difficulty_level: 8,
+        difficulty_label: 'متقدم',
+        icon: 'faVrCardboard',
+        color_theme: 'neonPurple',
+        students: '3.9K',
+        duration: '10 أشهر',
+        modules: 78,
+        tag: 'AR/VR',
+        roadmap: [
+          { step: 1, title: 'أساسيات الواقع الممتد (XR)', description: 'فهم مفاهيم الواقع الافتراضي والمعزز والمختلط.', topics: ['XR Concepts (VR/AR/MR)', 'Headset Hardware Overview', '3D Math (Vectors/Quaternions)', 'Spatial Computing Principles', 'UX in Immersive Environments', 'XR Industry Applications'] },
+          { step: 2, title: 'محرك Unity للـ XR', description: 'إتقان Unity كأداة أساسية لتطوير تطبيقات XR.', topics: ['Unity Interface & Workflow', 'C# Scripting Fundamentals', 'GameObjects & Components', 'Unity XR Interaction Toolkit', 'Physics & Collisions', 'Asset Pipeline & Optimization'] },
+          { step: 3, title: 'محرك Unreal Engine للـ XR', description: 'استخدام Unreal Engine لتطوير تجارب XR عالية الجودة.', topics: ['Unreal Editor & Navigation', 'Blueprints Visual Scripting', 'C++ for Unreal', 'Lumen & Nanite Rendering', 'Unreal XR Framework (OpenXR)', 'Performance Optimization'] },
+          { step: 4, title: 'تطوير تطبيقات الواقع الافتراضي (VR)', description: 'بناء تطبيقات VR تفاعلية مع تصميم تفاعل مناسب.', topics: ['VR Interaction Design', 'Locomotion & Movement Systems', 'Hand Tracking & Grab Mechanics', 'VR UI/UX Patterns', 'SteamVR & Oculus SDK', 'VR Performance Profiling'] },
+          { step: 5, title: 'تطوير تطبيقات الواقع المعزز (AR)', description: 'بناء تطبيقات AR تعمل على الأجهزة المحمولة والنظارات الذكية.', topics: ['ARKit (iOS Development)', 'ARCore (Android Development)', 'AR Foundation (Cross-platform)', 'Plane Detection & Anchors', 'Image & Object Tracking', 'AR Cloud & Persistent Anchors'] },
+          { step: 6, title: 'تقنيات XR المتقدمة', description: 'تقنيات متقدمة مثل الـ Spatial Mapping والـ Haptics.', topics: ['Spatial Mapping & Meshing', 'Eye & Hand Tracking', 'Haptic Feedback Integration', 'Passthrough & Mixed Reality', 'WebXR & Browser-based XR', 'Multiplayer XR Networking'] },
+          { step: 7, title: 'النشر والمحفظة المهنية', description: 'نشر التطبيقات على المتاجر وبناء محفظة أعمال احترافية.', topics: ['Meta Quest Store Publishing', 'SteamVR Distribution', 'App Lab & SideQuest', '3D Asset Optimization for XR', 'XR Certification Programs', 'Demo Reel & Portfolio'] },
         ],
       },
     ];

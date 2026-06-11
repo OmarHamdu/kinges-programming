@@ -753,6 +753,12 @@
       faPenNib: 'fa-solid fa-pen-nib',
       faBullhorn: 'fa-solid fa-bullhorn',
       faDna: 'fa-solid fa-dna',
+      faNetworkWired: 'fa-solid fa-network-wired',
+      faPuzzlePiece: 'fa-solid fa-puzzle-piece',
+      faChartPie: 'fa-solid fa-chart-pie',
+      faTowerBroadcast: 'fa-solid fa-tower-broadcast',
+      faCube: 'fa-solid fa-cube',
+      faVrCardboard: 'fa-solid fa-vr-cardboard',
     };
 
     /* ──────────────────────────────────────────────
@@ -793,6 +799,12 @@
       { id: 17, title: 'صناعة الفيديوهات القصيرة', icon: 'faClapperboard', colorTheme: 'neonPink', tag: 'محتوى', difficultyLevel: 3, students: 22100, duration: '4 أشهر', modules: 40, badge: 'محتوى قصير', description: 'إتقان فن صناعة المحتوى القصير الفيروسي على Reels و TikTok و Shorts.' },
       { id: 18, title: 'التصميم الجرافيكي والبراندينج', icon: 'faPenNib', colorTheme: 'neonYellow', tag: 'تصميم', difficultyLevel: 5, students: 16700, duration: '7 أشهر', modules: 62, badge: 'تصميم جرافيكي', description: 'إتقان فن التصميم الجرافيكي وبناء الهويات البصرية الاحترافية.' },
       { id: 19, title: 'التسويق الرقمي', icon: 'faBullhorn', colorTheme: 'neonOrange', tag: 'تسويق', difficultyLevel: 4, students: 19300, duration: '6 أشهر', modules: 58, badge: 'تسويق رقمي', description: 'إتقان استراتيجيات التسويق الرقمي والإعلانات وتحليل البيانات لتنمية الأعمال.' },
+      { id: 20, title: 'هندسة الشبكات وإدارة السيرفرات', icon: 'faNetworkWired', colorTheme: 'neonIce', tag: 'شبكات', difficultyLevel: 7, students: 7200, duration: '9 أشهر', modules: 74, badge: 'شبكات وسيرفرات', description: 'إتقان تصميم وإدارة الشبكات والسيرفرات والبنية التحتية لتكنولوجيا المعلومات.' },
+      { id: 21, title: 'تطوير البرمجيات بدون كود', icon: 'faPuzzlePiece', colorTheme: 'neonPink', tag: 'No-Code', difficultyLevel: 3, students: 28500, duration: '4 أشهر', modules: 36, badge: 'بدون كود', description: 'بناء تطبيقات ومواقع ومتاجر إلكترونية دون كتابة كود برمجي تقليدي.' },
+      { id: 22, title: 'ذكاء الأعمال وتحليل البيانات', icon: 'faChartPie', colorTheme: 'neonGreen', tag: 'BI', difficultyLevel: 5, students: 11800, duration: '6 أشهر', modules: 56, badge: 'ذكاء أعمال', description: 'تحويل البيانات الخام إلى رؤى استراتيجية لدعم اتخاذ القرارات في المؤسسات.' },
+      { id: 23, title: 'إنترنت الأشياء والأنظمة المدمجة', icon: 'faTowerBroadcast', colorTheme: 'neonNavy', tag: 'IoT/Embedded', difficultyLevel: 7, students: 4600, duration: '9 أشهر', modules: 70, badge: 'IoT مدمج', description: 'بناء أنظمة IoT متكاملة من المستشعرات والأجهزة المدمجة حتى السحابة.' },
+      { id: 24, title: 'التصميم ثلاثي الأبعاد والموشن جرافيك', icon: 'faCube', colorTheme: 'neonYellow', tag: '3D/Motion', difficultyLevel: 6, students: 9400, duration: '8 أشهر', modules: 66, badge: '3D وموشن', description: 'إتقان النمذجة ثلاثية الأبعاد والرسوم المتحركة والموشن جرافيك للإنتاج المرئي.' },
+      { id: 25, title: 'الواقع الافتراضي والمعزز', icon: 'faVrCardboard', colorTheme: 'neonPurple', tag: 'AR/VR', difficultyLevel: 8, students: 3900, duration: '10 أشهر', modules: 78, badge: 'AR/VR', description: 'بناء تجارب غامرة في الواقع الافتراضي والمعزز باستخدام Unity و Unreal Engine.' },
     ];
 
     /* ──────────────────────────────────────────────
@@ -803,27 +815,27 @@
         text: 'ما الذي يثير اهتمامك أكثر؟',
         options: [
           { text: 'تصميم واجهات جذابة وتجربة المستخدم', scores: { 1: 2, 18: 2 } },
-          { text: 'حل المشكلات المنطقية والخوارزميات', scores: { 2: 2, 13: 2 } },
-          { text: 'إنشاء محتوى مرئي وفيديوهات إبداعية', scores: { 16: 2, 17: 2 } },
-          { text: 'التسويق والإعلانات وتحليل البيانات', scores: { 19: 2, 6: 1 } },
+          { text: 'بناء أنظمة شبكات وسيرفرات قوية', scores: { 20: 2, 15: 1 } },
+          { text: 'إنشاء محتوى مرئي وفيديوهات إبداعية', scores: { 16: 2, 24: 1 } },
+          { text: 'بناء تطبيقات بسرعة بدون كود', scores: { 21: 2, 3: 1 } },
         ]
       },
       {
         text: 'كيف تفضل أن تعمل؟',
         options: [
           { text: 'مع واجهات مرئية وألوان وتصميم', scores: { 1: 2, 18: 2 } },
-          { text: 'مع بيانات وأرقام وإحصائيات', scores: { 6: 2, 5: 1 } },
-          { text: 'مع خوادم وأوامر وسطر أوامر', scores: { 15: 2, 2: 2 } },
-          { text: 'مع كاميرا ومونتاج وتأثيرات بصرية', scores: { 16: 2, 17: 2 } },
+          { text: 'مع بيانات وأرقام وتحليلات أعمال', scores: { 22: 2, 6: 1 } },
+          { text: 'مع خوادم وأجهزة شبكات', scores: { 20: 2, 15: 1 } },
+          { text: 'مع كاميرا ومونتاج وتأثيرات بصرية', scores: { 16: 2, 24: 2 } },
         ]
       },
       {
         text: 'ما نوع التطبيقات التي تحلم ببنائها؟',
         options: [
-          { text: 'مواقع ويب حديثة وسريعة', scores: { 1: 2, 3: 2 } },
-          { text: 'تطبيقات موبايل أنيقة', scores: { 4: 3 } },
-          { text: 'أنظمة ذكية وتطبيقات AI', scores: { 5: 2, 11: 2 } },
-          { text: 'حملات تسويقية ناجحة', scores: { 19: 3 } },
+          { text: 'مواقع ومتاجر بدون كتابة كود', scores: { 21: 3 } },
+          { text: 'تطبيقات واقع افتراضي ومعزز', scores: { 25: 3 } },
+          { text: 'لوحات تحليلات وذكاء أعمال', scores: { 22: 2, 6: 1 } },
+          { text: 'أنظمة IoT وأجهزة ذكية', scores: { 23: 2, 9: 1 } },
         ]
       },
       {
@@ -832,61 +844,61 @@
           { text: 'أحلل المشكلة بصرياً وأرسم مخطط', scores: { 18: 2, 1: 2 } },
           { text: 'أقرأ السجلات وأتتبع الأخطاء', scores: { 2: 2, 14: 2 } },
           { text: 'أبحث عن الثغرات وأختبر الأمان', scores: { 7: 2, 14: 1 } },
-          { text: 'أعيد هيكلة الكود وأحسّن الأداء', scores: { 15: 2, 13: 2 } },
+          { text: 'أستخدم أدوات جاهزة لحلها بسرعة', scores: { 21: 2, 22: 1 } },
         ]
       },
       {
         text: 'أي بيئة عمل تفضل؟',
         options: [
-          { text: 'استوديو تصميم مع شاشات كبيرة', scores: { 18: 2, 1: 1 } },
-          { text: 'استوديو تصوير ومونتاج', scores: { 16: 2, 17: 2 } },
-          { text: 'مختبر بيانات مع شاشات Terminal', scores: { 5: 2, 6: 2 } },
-          { text: 'مكتب مرن مع فريق تسويقي', scores: { 19: 2, 13: 1 } },
+          { text: 'استوديو تصميم 3D وموشن جرافيك', scores: { 24: 2, 18: 1 } },
+          { text: 'غرفة سيرفرات ومعدات شبكات', scores: { 20: 2, 23: 1 } },
+          { text: 'مختبر بيانات ولوحات تحليلات', scores: { 22: 2, 6: 1 } },
+          { text: 'مكتب مرن مع نظارة VR', scores: { 25: 2, 17: 1 } },
         ]
       },
       {
         text: 'ما الموضوع الذي تجده الأكثر إثارة؟',
         options: [
-          { text: 'التصميم المتجاوب والحركات', scores: { 1: 2, 18: 2 } },
-          { text: 'الشبكات العصبية والتعلم العميق', scores: { 5: 2, 11: 2 } },
-          { text: 'التشفير وأمن المعلومات', scores: { 7: 2, 10: 1 } },
-          { text: 'صناعة المحتوى الفيروسي', scores: { 17: 2, 19: 1 } },
+          { text: 'التصميم المتجاوب والحركات', scores: { 1: 2, 24: 2 } },
+          { text: 'الشبكات والسيرفرات والأمن', scores: { 20: 2, 7: 1 } },
+          { text: 'الواقع الافتراضي والتجارب الغامرة', scores: { 25: 2, 11: 1 } },
+          { text: 'أتمتة العمليات بدون كود', scores: { 21: 2, 15: 1 } },
         ]
       },
       {
         text: 'كيف تتعلم أفضل؟',
         options: [
-          { text: 'بالمشاهدة والتطبيق العملي المرئي', scores: { 16: 2, 17: 2 } },
-          { text: 'بالقراءة العميقة والتجارب العلمية', scores: { 5: 2, 12: 2 } },
-          { text: 'بالتطبيق العملي واختبار الأنظمة', scores: { 14: 2, 7: 1 } },
-          { text: 'ببناء مشاريع كاملة من الصفر', scores: { 3: 2, 15: 1 } },
+          { text: 'بالمشاهدة والتطبيق العملي المرئي', scores: { 16: 2, 24: 2 } },
+          { text: 'بالثناء على الشهادات المهنية', scores: { 20: 2, 22: 1 } },
+          { text: 'بالتطبيق العملي على أجهزة حقيقية', scores: { 23: 2, 4: 1 } },
+          { text: 'ببناء مشاريع بسرعة بأدوات No-Code', scores: { 21: 2, 3: 1 } },
         ]
       },
       {
         text: 'ما الذي تريد أن تكون خبيراً فيه بعد 5 سنوات؟',
         options: [
-          { text: 'بناء واجهات لا تُنسى وهويات بصرية', scores: { 1: 1, 18: 2 } },
-          { text: 'إدارة بنية تحتية سحابية ضخمة', scores: { 15: 2, 8: 2 } },
-          { text: 'صناعة فيديوهات ومحتوى مؤثر', scores: { 16: 2, 17: 2 } },
-          { text: 'قيادة حملات تسويقية ناجحة', scores: { 19: 2, 13: 1 } },
+          { text: 'بناء هويات بصرية وتصاميم 3D', scores: { 18: 2, 24: 2 } },
+          { text: 'إدارة بنية تحتية شبكية ضخمة', scores: { 20: 2, 15: 1 } },
+          { text: 'بناء تجارب XR غامرة', scores: { 25: 2, 11: 1 } },
+          { text: 'قيادة تحليلات أعمال استراتيجية', scores: { 22: 2, 13: 1 } },
         ]
       },
       {
         text: 'أي عبارة تصفك أكثر؟',
         options: [
-          { text: '"التفاصيل البصرية تصنع الفرق"', scores: { 18: 2, 1: 2 } },
-          { text: '"البيانات لا تكذب أبداً"', scores: { 6: 2, 5: 1 } },
-          { text: '"الأمان أولاً"', scores: { 7: 2, 14: 1 } },
-          { text: '"المحتوى هو الملك"', scores: { 17: 2, 19: 2 } },
+          { text: '"التفاصيل البصرية تصنع الفرق"', scores: { 18: 2, 24: 2 } },
+          { text: '"البنية التحتية هي الأساس"', scores: { 20: 2, 23: 1 } },
+          { text: '"البيانات تقود القرار"', scores: { 22: 2, 6: 1 } },
+          { text: '"المستقبل في الواقع الافتراضي"', scores: { 25: 2, 17: 1 } },
         ]
       },
       {
         text: 'ما حلمك المهني النهائي؟',
         options: [
-          { text: 'Lead Front-end Architect أو مدير إبداعي', scores: { 1: 2, 18: 2 } },
-          { text: 'Principal AI/ML Engineer', scores: { 5: 2, 11: 2 } },
-          { text: 'Chief Security Officer أو Cloud Architect', scores: { 7: 2, 8: 2 } },
-          { text: 'صانع محتوى ناجح أو مدير تسويق رقمي', scores: { 16: 1, 17: 1, 19: 2 } },
+          { text: 'Network Architect أو Cloud Infra Lead', scores: { 20: 2, 8: 2 } },
+          { text: 'BI Director أو Chief Data Officer', scores: { 22: 2, 6: 1 } },
+          { text: 'XR Creative Director أو VR Lead', scores: { 25: 2, 24: 1 } },
+          { text: 'No-Code Entrepreneur أو Product Builder', scores: { 21: 2, 13: 1 } },
         ]
       },
     ];
@@ -965,7 +977,7 @@
        ────────────────────────────────────────────── */
     function initScores() {
       fieldScores = {};
-      for (let i = 1; i <= 19; i++) {
+      for (let i = 1; i <= 25; i++) {
         fieldScores[i] = 0;
       }
     }
